@@ -47,7 +47,8 @@ export const SELL_PRICE={
  /* 🎭 ไอเทมปีศาจ */
  'demon-music':500,'demon-hour':1000,'demon-coffin':1500,'demon-heart':2500,
  /* 💳 บัตร ATM */
- 'atm-lotus':100000000,'atm-moon':100000000,'mkdiaper':2000000,'mkdiaper2':5000000,'mkdiaper3':12000000,'mkdiaper4':40000000};
+ 'atm-lotus':100000000,'atm-moon':100000000,'mkdiaper':2000000,'mkdiaper2':5000000,'mkdiaper3':12000000,'mkdiaper4':40000000,
+ /* fix101 🦑🐬 */ 'sq-pink':50000,'sq-leaf':100000,'sq-fire':200000,'sq-pirate':400000,'sq-wizard':800000,'sq-crystal':1500000,'sq-rainbow':3000000,'sq-king':7500000,dol1:1000000,dol2:3000000,dol3:5000000,dol4:10000000};
 export const SELL_NO=new Set(['demon-music','demon-hour','demon-coffin','demon-heart']);/* fix36 😈 ไอเทมจอมแสบขายไม่ได้ ใช้แกล้งเพื่อนเท่านั้น */
 export const WINE_KEYS={'wine-moon':'moon','wine-rose':'rose','wine-blood':'blood','wine-eclipse':'eclipse'};
 export const HW_KEYS={'halloween-candy':'candy','halloween-bat':'bat','halloween-candle':'candle','halloween-web':'web','halloween-hat':'hat','halloween-broom':'broom','halloween-pumpkin':'pumpkin','halloween-cauldron':'cauldron'};
