@@ -318,8 +318,8 @@ async function enter(user) {
   }
 }
 
-// ---------- หน้าล็อกอิน ซีซั่น 5 (วิดีโอคริสต์มาส + วาดวงกลมเปิดกรอบ) · ช่วงรอเปิดซีซั่น 4: ผู้เล่นเข้าไม่ได้ แอดมินเท่านั้น ----------
-let S4_CLOSED = true;/* S4: แอดมินกดเปิดในศูนย์แอดมิน (settings/global.s4open) */   // เปิดซีซั่น 4 แล้ว เปลี่ยนเป็น false
+// ---------- หน้าล็อกอิน ซีซั่น 5 (วิดีโอคริสต์มาส + วาดวงกลมเปิดกรอบ) · ช่วงรอเปิดซีซั่น 5: ผู้เล่นเข้าไม่ได้ แอดมินเท่านั้น ----------
+let S4_CLOSED = true;/* S4: แอดมินกดเปิดในศูนย์แอดมิน (settings/global.s4open) */   // เปิดซีซั่น 5 แล้ว เปลี่ยนเป็น false
 const S4_CLOSED_MSG = 'ซีซั่น4 เร็วๆนี้น๊า อย่ามาส่องบ่อย';
 const HOF = { 4: { d: '9 – 28 พ.ย. 2569', r: [['มิลิน', '1,547,166,854,725'], ['ไหม', '1,352,499,652,490'], ['เอมมี', '718,275,434,809']] },/* ซีซั่น 4: 3 อันดับแรก (ยัยหนูส่งมา 30 พ.ย.) */ 3: { d: '9 – 30 ต.ค. 2569', r: [['Orn', '17,574,185,545'], ['Milin', '14,281,819,499'], ['Porpla', '13,564,468,060']] },
   2: { d: '4 ก.ย. – 2 ต.ค. 2569', r: [['Porpla', '7,850,112'], ['Kongkwan', '7,496,899'], ['Earn', '6,838,263']] },
@@ -491,7 +491,7 @@ function s4RollScreen(){return new Promise(resolve=>{
    setTimeout(()=>{send({t:'stop',tribe});setTimeout(showResult,6500);/* ถ้าเวทีไม่ตอบ ก็โชว์ผลเอง */},Math.max(0,1800-(Date.now()-t0)));};
 });}
 function renderClosed() {
-  $('#app').innerHTML = `<div class="home"><div class="soon"><h2>🌙 สวนกำลังจะเปิด</h2><p>ยัยหนูกำลังเตรียมซีซั่น 4 อยู่ เข้าระบบไว้แล้ว รอประกาศในกลุ่มได้เลย</p>
+  $('#app').innerHTML = `<div class="home"><div class="soon"><h2>🌙 สวนกำลังจะเปิด</h2><p>ยัยหนูกำลังเตรียมซีซั่น 5 อยู่ เข้าระบบไว้แล้ว รอประกาศในกลุ่มได้เลย</p>
     <div class="grid2"><button class="tile" id="tMail"><span>📮</span>ไปรษณีย์</button><button class="tile" id="tOut"><span>🚪</span>ออกจากระบบ</button></div></div></div>`;
   $('#tMail').onclick = openMail; $('#tOut').onclick = logout;
 }
@@ -1343,11 +1343,11 @@ async function tabSettings() {
   await loadSettings();
   $('#aBody').innerHTML = `<div class="box"><h3>⚙️ เปิด/ปิดเกม</h3><p>ตอนนี้: ${S.settings.open ? '<span class="ok">🟢 เปิดให้ผู้เล่นเข้า</span>' : '<span class="warn">🔴 ปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p>
     <button class="btn ${S.settings.open ? 'pink' : ''}" id="tOpen">${S.settings.open ? 'ปิดเกม' : 'เปิดเกมให้ทุกคน'}</button><p class="note">ตอนปิด ผู้เล่นเข้าระบบได้แต่เห็นหน้า "สวนกำลังจะเปิด"</p></div>
-    <div class="box"><h3>🪷 ซีซั่น 4</h3><p>ตอนนี้: ${S.settings.s4open ? '<span class="ok">🟢 เปิดแล้ว ผู้เล่นทุกคนเข้าได้</span>' : '<span class="warn">🔴 ยังไม่เปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p><button class="btn ${S.settings.s4open ? 'pink' : ''}" id="tS4">${S.settings.s4open ? 'ปิดซีซั่น 4 (กลับเป็นแอดมินเท่านั้น)' : 'เปิดซีซั่น 4 ให้ผู้เล่นทุกคน'}</button><p class="note">ก่อนเปิด ผู้เล่นจะเห็น “ซีซั่น4 เร็วๆนี้” และล็อกอินไม่ได้ · กดเปิดแล้วผู้เล่นล็อกอินได้ทันที</p></div>
+    <div class="box"><h3>🎄 ซีซั่น 5</h3><p>ตอนนี้: ${S.settings.s4open ? '<span class="ok">🟢 เปิดแล้ว ผู้เล่นทุกคนเข้าได้</span>' : '<span class="warn">🔴 ยังไม่เปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p><button class="btn ${S.settings.s4open ? 'pink' : ''}" id="tS4">${S.settings.s4open ? 'ปิดซีซั่น 5 (กลับเป็นแอดมินเท่านั้น)' : 'เปิดซีซั่น 5 ให้ผู้เล่นทุกคน'}</button><p class="note">ก่อนเปิด ผู้เล่นจะเห็น “ซีซั่น4 เร็วๆนี้” และล็อกอินไม่ได้ · กดเปิดแล้วผู้เล่นล็อกอินได้ทันที</p></div>
     
     <div class="box"><h3>ℹ️ ข้อมูลเครื่องนี้</h3><p class="note">รหัสบัญชีของคุณ (ใช้ตั้งสิทธิ์แอดมิน): <b>${S.user.uid}</b><br>ขนาดข้อมูลในหน่วยความจำ: ${(sizeOf(S.P) / 1024).toFixed(1)}KB • ข้อมูลเกมใน Firebase แยกตามระบบแล้ว</p></div>`;
   $('#tOpen').onclick = async () => { try { await setDoc(doc(db, 'settings', 'global'), { open: !S.settings.open, at: serverTimestamp() }, { merge: true }); toast('บันทึกแล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } };
-  $('#tS4').onclick = () => { const on = !S.settings.s4open; modal('<h2>' + (on ? '🪷 เปิดซีซั่น 4?' : 'ปิดซีซั่น 4?') + '</h2><div>' + (on ? 'ผู้เล่นทุกคนล็อกอินเข้าซีซั่น 4 ได้ทันที' : 'ผู้เล่นจะล็อกอินไม่ได้ (เห็นข้อความ ซีซั่น4 เร็วๆนี้) เหลือแอดมินเท่านั้น') + '</div>', [{ t: 'ยกเลิก', c: 'gray' }, { t: on ? 'เปิดเลย' : 'ปิด', f: async () => { try { await setDoc(doc(db, 'settings', 'global'), { s4open: on, s4at: serverTimestamp() }, { merge: true }); await loadSettings(); toast(on ? '🪷 เปิดซีซั่น 4 แล้ว' : 'ปิดซีซั่น 4 แล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } } }]); };
+  $('#tS4').onclick = () => { const on = !S.settings.s4open; modal('<h2>' + (on ? '🎄 เปิดซีซั่น 5?' : 'ปิดซีซั่น 5?') + '</h2><div>' + (on ? 'ผู้เล่นทุกคนล็อกอินเข้าซีซั่น 5 ได้ทันที' : 'ผู้เล่นจะล็อกอินไม่ได้ (เห็นข้อความ ซีซั่น4 เร็วๆนี้) เหลือแอดมินเท่านั้น') + '</div>', [{ t: 'ยกเลิก', c: 'gray' }, { t: on ? 'เปิดเลย' : 'ปิด', f: async () => { try { await setDoc(doc(db, 'settings', 'global'), { s4open: on, s4at: serverTimestamp() }, { merge: true }); await loadSettings(); toast(on ? '🎄 เปิดซีซั่น 5 แล้ว' : 'ปิดซีซั่น 5 แล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } } }]); };
 }
 // ---------- เริ่มต้น ----------
 window.addEventListener('error', () => { });
