@@ -1,8 +1,8 @@
-import {seeded,bkkHour} from './campaigns-engine.js?h=a073b41e';
+import {seeded,bkkHour} from './campaigns-engine.js?h=834a491d';
 import {moleRound,moleHits,moleResult,MOLE} from './mole-engine.js?h=96f1c725';
 import {basketRound,basketSend,basketResult,BASKET} from './basket-engine.js?h=6ca43a1f';
-import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=fe3693c0';
-import {candyStart,candyCheckpoint,candyFinish,candyAbandon} from './candy-engine.js?h=cb33d34d';
+import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=975089a9';
+import {candyStart,candyCheckpoint,candyFinish,candyAbandon} from './candy-engine.js?h=b9dd255f';
 const fail=m=>{throw new Error(m);},choose=(r,a)=>a[Math.floor(r()*a.length)],int=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const shuffle=(r,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,num=n=>Math.round(n).toLocaleString('en-US');
@@ -53,7 +53,7 @@ export const MG_CD={bs:45,mole:40,witch:40,pk:35,basket:25,candy:20};          /
 export const MG_MIN={bs:30000,mole:15000,witch:60000,pk:25000,basket:20000,candy:20000};
 export const MG_MAX_MS={witch:30*60000,candy:15*60000};                           // an active round older than this is settled as abandoned
 export const MG_HOURS={pk:[19,5],bs:[10,18]};
-export const MG_NAMES={bs:'ยิงนกลอยกระทง',mole:'ตุ่นบุกสวน!',witch:'น้ำผึ้งซิ่งใบตองทอง',pk:'จิ้มกระทง',basket:'จัดกระทงให้นางนพมาศ',candy:'โรงงานขนมไทย',kang:'ไพ่แคง'};
+export const MG_NAMES={bs:'ยิงนกลอยกระทง',mole:'ตุ่นบุกสวน!',witch:'น้ำผึ้งซิ่งระฆังทอง',pk:'จิ้มกระทง',basket:'จัดกระทงให้นางนพมาศ',candy:'โรงงานขนมไทย',kang:'ไพ่แคง'};
 export const MG_EMERGENCY='ขออภัย ระบบปิดฉุกเฉิน แวะมาใหม่โอกาสหน้า';
 const LEGACY_FEE={pk:2,bs:3,mole:3,basket:3};
 export const inHours=(hour,[a,b])=>a<b?hour>=a&&hour<b:hour>=a||hour<b;
@@ -62,7 +62,7 @@ export function minigameRules(settings){
  const s=settings||{},fee3={},hours={pk:[...MG_HOURS.pk],bs:[...MG_HOURS.bs]};
  for(const k of MG_GAMES){const d=MG_FEE3[k],o=s.fee15?.[k]||{};fee3[k]={coin:okInt(o.coin,99)?o.coin:d.coin,hat:okInt(o.hat,999)?o.hat:d.hat,mb:okInt(o.mb,999)?o.mb:d.mb};}
  for(const k of ['pk','bs']){const h=s.hours?.[k];if(Array.isArray(h)&&h.length===2&&h.every(n=>Number.isInteger(n)&&n>=0&&n<=23)&&h[0]!==h[1])hours[k]=[h[0],h[1]];}
- const emergency=!!s.emergency,solo=s.solo||{},off={...(s.off||{})},fees=Object.fromEntries(MG_GAMES.map(k=>[k,fee3[k].coin]));
+ const emergency=true/* S5: ไม่มีมินิเกมแล้ว */,solo=s.solo||{},off={...(s.off||{})},fees=Object.fromEntries(MG_GAMES.map(k=>[k,fee3[k].coin]));
  return {fees,fee3,hours,emergency,emergencyAt:s.emergencyAt||0,solo,off:k=>emergency||k==='br'||(k==='kang'?!!off[k]:solo[k]==='closed')};
 }
 /* Owner control: mutates settings in place, throws on bad input. Changes apply to the next entry; nothing is refused because people are seated. */

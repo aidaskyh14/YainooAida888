@@ -1,16 +1,16 @@
-import {CATALOG} from './catalog.js?h=880e4e1b';
-import {BOAT_ALPACA} from './boat-engine.js?h=a4cbbe80';
-/* fix50 🌊 แข่งผีพรายปีนเสา — กติกาเป็นฟังก์ชันล้วน (ใช้ใน transaction บนคลาวด์ · หน้าเว็บใช้แค่ค่าคงที่)
-   10 ทีม · ผีพรายปีนจาก 0 ถึง 200 (เส้นละ 10) ทีมแรกที่ถึง 200 = คว้าธง ชนะ · ไม่มีการ์ด/เตะ/เผา/นางในวรรณคดี/ฝน
+import {CATALOG} from './catalog.js?h=b4e73041';
+import {BOAT_ALPACA} from './boat-engine.js?h=63c1a109';
+/* fix50 ❄️ แข่งเอลฟ์ปีนเสาลูกกวาด — กติกาเป็นฟังก์ชันล้วน (ใช้ใน transaction บนคลาวด์ · หน้าเว็บใช้แค่ค่าคงที่)
+   10 ทีม · เอลฟ์ปีนจาก 0 ถึง 200 (เส้นละ 10) ทีมแรกที่ถึง 200 = คว้าดาว ชนะ · ไม่มีการ์ด/เตะ/เผา/นางในวรรณคดี/ฝน
    ① จังหวะส่ง (fix53): ส่งได้ครั้งละ 1–3 ชิ้น แล้วต้องรอ 5 นาทีก่อนส่งครั้งถัดไป · ไม่อยากรอ = จ่ายค่าเร่ง (ไวน์ 10 ขวด หรือ หมวกกะลาสี/ปีกนางฟ้า/เค้ก/มะพร้าว 300) ส่งต่อได้ทันที · เร่งได้คนละ 10 ครั้งต่อการแข่งขัน
-   ② ผีพรายอยากกิน: ทุกเส้น 10 แต่ละทีมสุ่ม "ของที่อยากกิน" 1 อย่างจากเสบียงที่แอดมินตั้ง ต้องส่งของอย่างนั้นถึงจะปีน
-   ③ น้ำขึ้น: นาทีที่ 0–14 ของทุกชั่วโมง ส่ง 1 ชิ้นปีน 2 ขั้น (นอกช่วง = 1 ขั้น)
+   ② เอลฟ์อยากกิน: ทุกเส้น 10 แต่ละทีมสุ่ม "ของที่อยากกิน" 1 อย่างจากเสบียงที่แอดมินตั้ง ต้องส่งของอย่างนั้นถึงจะปีน
+   ③ ลมเหนือหนุน: นาทีที่ 0–14 ของทุกชั่วโมง ส่ง 1 ชิ้นปีน 2 ขั้น (นอกช่วง = 1 ขั้น)
    เสบียง/จัดทีม/เพิ่มคนระหว่างแข่ง/พัก/รีเซ็ต = แบบเดียวกับแข่งเรือ (แอดมินเท่านั้น) */
 export const PH_TEAMS=10,PH_GOAL=200,PH_STEP=10,PH_MENU_MAX=8;
 /* fix59 🏁 เส้นชัยเลือกได้ต่อรอบ (แอดมินตั้งก่อนเริ่ม) */export const PH_GOALS=[100,200,300,400],phGoal=r=>PH_GOALS.includes(Number(r&&r.goal))?Number(r.goal):PH_GOAL;
 export const PH_SEND_MAX=3,PH_COOLDOWN=5*60000,PH_BOOST_MAX=10;
 /* ค่าเร่ง: [รหัส, ชื่อ, จำนวน, เส้นทางในกระเป๋า, รูป] · ไวน์ = ชนิดใดชนิดหนึ่ง 10 ขวด */
-export const PH_BOOSTS=[['wine-moon','ไวน์องุ่นแสงจันทร์',10,'wine.moon','house-wine-moon.webp'],['wine-rose','ไวน์กุหลาบนพมาศ',10,'wine.rose','house-wine-rose.webp'],['wine-blood','ไวน์องุ่นทับทิม',10,'wine.blood','house-wine-blood.webp'],['wine-eclipse','ไวน์ราชันสุริยคราส',10,'wine.eclipse','house-wine-eclipse.webp'],
+export const PH_BOOSTS=[['wine-moon','ไวน์องุ่นแสงจันทร์',10,'wine.moon','house-wine-moon.webp'],['wine-rose','ไวน์กุหลาบคริสต์มาส',10,'wine.rose','house-wine-rose.webp'],['wine-blood','ไวน์องุ่นทับทิม',10,'wine.blood','house-wine-blood.webp'],['wine-eclipse','ไวน์ราชันสุริยคราส',10,'wine.eclipse','house-wine-eclipse.webp'],
  ['hat','หมวกกะลาสี',300,'item.hat','honey-sailorhat.webp'],['angel','ปีกนางฟ้า',300,'item.angel','item-angelwings.webp'],['cake','เค้ก',300,'item.cake','item-cake.webp'],['coconut','มะพร้าว',300,'item.coconut','item-coconut.webp']];
 export const phBagGet=(g,path)=>{const [a,b]=String(path).split('.');const v=Math.floor(Number(g?.bag?.[a]?.[b]));return Number.isSafeInteger(v)&&v>0?v:0;};
 /* จังหวะส่งของผู้เล่น: ready = ส่งได้เลย · next = เวลาที่ส่งได้ (0 = ได้เลย) · boost = เร่งไปแล้วกี่ครั้ง */
@@ -25,12 +25,12 @@ const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
 const teamOk=t=>Number.isInteger(t)&&t>=1&&t<=PH_TEAMS;
 const TEAMS=Array.from({length:PH_TEAMS},(_,i)=>i+1);
 export const freshPhrai=()=>({status:'setup',p:Array(PH_TEAMS).fill(0),team:{},names:{},menus:{},want:{},en:{},sent:{},combo:{},items:{},log:[],winner:null,round:0,pausedAt:null,off:{},cd:{},boost:{}});
-/* ปิดธง: off={[ทีม]:1} · ทีมที่ปิดไม่ร่วมแข่งรอบนั้น (เสาเทา ส่งไม่ได้ ไม่อยู่ในสรุป) · แอดมินตั้งได้ก่อนเริ่มรอบ */
+/* ปิดดาว: off={[ทีม]:1} · ทีมที่ปิดไม่ร่วมแข่งรอบนั้น (เสาเทา ส่งไม่ได้ ไม่อยู่ในสรุป) · แอดมินตั้งได้ก่อนเริ่มรอบ */
 export const phOff=(r,t)=>!!(r&&r.off&&r.off[t]);
 const nameOf=(r,u)=>String(r.names?.[u]||'สมาชิก');
 const log=(r,t)=>{r.log.unshift({t,at:r._now});r.log=r.log.slice(0,40);};
 export const phMembers=(r,t)=>Object.keys(r.team||{}).filter(u=>r.team[u]===t);
-/* ③ น้ำขึ้น: นาทีที่ 0–14 ของทุกชั่วโมง (นาทีของนาฬิกาเหมือนกันทุกเขตเวลาที่เป็นชั่วโมงเต็ม/ครึ่ง → ใช้เวลาไทย UTC+7) */
+/* ③ ลมเหนือหนุน: นาทีที่ 0–14 ของทุกชั่วโมง (นาทีของนาฬิกาเหมือนกันทุกเขตเวลาที่เป็นชั่วโมงเต็ม/ครึ่ง → ใช้เวลาไทย UTC+7) */
 export function phTide(now){const H=3600000,into=((now%H)+H)%H,win=PH_TIDE_MIN*60000;return into<win?{on:true,until:now-into+win,next:now-into+H}:{on:false,until:0,next:now-into+H};}
 const pickWant=(r,t,rng)=>{const m=r.menus?.[t]||[];if(!m.length){delete r.want[t];return null;}const prev=r.want[t],pool=m.length>1?m.filter(k=>k!==prev):m;const k=pool[Math.floor(rng()*pool.length)%pool.length];r.want[t]=k;return k;};
 const SEND_GROUP=g=>g==='food'?'food':g==='drink'?'drink':g==='bird'?'bird':g==='fishing'?'fishing':'gfood';
@@ -62,26 +62,26 @@ export function phraiAction(source,account,ctx,input,rng=Math.random){
     if(!Array.isArray(menus)||menus.length<1||menus.length>PH_MENU_MAX||new Set(menus).size!==menus.length||menus.some(k=>!phMenuOk(k)))fail('เลือกเสบียง 1–'+PH_MENU_MAX+' เมนูไม่ซ้ำ');
     const ts=input.all===true?TEAMS:[input.team];if(ts.some(t=>!teamOk(t)))fail('ทีมไม่ถูกต้อง');for(const t of ts)r.menus[t]=[...menus];return done();}
   if(type==='flags'){
-    if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='setup')fail('เปิด/ปิดธงได้ก่อนเริ่มรอบเท่านั้น (รีเซ็ตรอบก่อน)');const off=input.off;
-    if(!Array.isArray(off)||off.some(t=>!teamOk(t))||new Set(off).size!==off.length)fail('รายการธงไม่ถูกต้อง');if(off.length>=PH_TEAMS)fail('ต้องเปิดธงไว้อย่างน้อย 1 ทีม');
+    if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='setup')fail('เปิด/ปิดดาวได้ก่อนเริ่มรอบเท่านั้น (รีเซ็ตรอบก่อน)');const off=input.off;
+    if(!Array.isArray(off)||off.some(t=>!teamOk(t))||new Set(off).size!==off.length)fail('รายการดาวไม่ถูกต้อง');if(off.length>=PH_TEAMS)fail('ต้องเปิดดาวไว้อย่างน้อย 1 ทีม');
     r.off=Object.fromEntries(off.map(t=>[t,1]));return done();}
   if(type==='goal'){if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='setup')fail('ตั้งเส้นชัยได้ก่อนเริ่มรอบเท่านั้น (รีเซ็ตรอบก่อน)');const g=Number(input.goal);if(!PH_GOALS.includes(g))fail('เส้นชัยต้องเป็น 100, 200, 300 หรือ 400');r.goal=g;return done();}
   if(type==='pause'){if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='running')fail('สถานะไม่ถูกต้อง');r.status='paused';r.pausedAt=now;log(r,'⏸️ แอดมินพักการแข่งขัน');return done();}
   if(type==='resume'){if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='paused')fail('สถานะไม่ถูกต้อง');const d=Math.max(0,now-(r.pausedAt||now));for(const k of Object.keys(r.cd))if(r.cd[k]>r.pausedAt)r.cd[k]+=d;/* เวลาที่พักไม่นับเป็นเวลารอ */r.status='running';r.pausedAt=null;log(r,'▶️ แข่งต่อ');return done();}
   if(type==='start'){
-    if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='setup')fail('รีเซ็ตรอบเดิมก่อนเริ่มรอบใหม่');if(!Object.keys(r.team).length)fail('ต้องจัดทีมก่อน');if(!TEAMS.some(t=>!phOff(r,t)&&phMembers(r,t).length))fail('ธงที่เปิดอยู่ยังไม่มีสมาชิกเลย จัดทีมหรือเปิดธงก่อน');
-    const f=freshPhrai();f.team={...r.team};f.menus={...r.menus};f.names={...r.names};f.off={...r.off};f.goal=phGoal(r);f.round=now;f.status='running';f._now=now;for(const t of TEAMS)if(!phOff(f,t)&&phMembers(f,t).length)pickWant(f,t,rng);log(f,'🏁 เริ่มแข่งผีพรายปีนเสา');delete f._now;
+    if(!admin)fail('เฉพาะแอดมิน');if(r.status!=='setup')fail('รีเซ็ตรอบเดิมก่อนเริ่มรอบใหม่');if(!Object.keys(r.team).length)fail('ต้องจัดทีมก่อน');if(!TEAMS.some(t=>!phOff(r,t)&&phMembers(r,t).length))fail('ดาวที่เปิดอยู่ยังไม่มีสมาชิกเลย จัดทีมหรือเปิดดาวก่อน');
+    const f=freshPhrai();f.team={...r.team};f.menus={...r.menus};f.names={...r.names};f.off={...r.off};f.goal=phGoal(r);f.round=now;f.status='running';f._now=now;for(const t of TEAMS)if(!phOff(f,t)&&phMembers(f,t).length)pickWant(f,t,rng);log(f,'🏁 เริ่มแข่งเอลฟ์ปีนเสาลูกกวาด');delete f._now;
     return {race:f,player,me:meOf(f),tide:phTide(now)};}
   if(type==='reset'){if(!admin)fail('เฉพาะแอดมิน');const f=freshPhrai();f.team={...r.team};f.names={...r.names};f.menus={...r.menus};f.off={...r.off};f.goal=phGoal(r);f.lastWinner=r.winner||null;return {race:f,player,me:meOf(f),tide:phTide(now)};}
   if(type==='boost'){/* จ่ายค่าเร่ง → ส่งต่อได้ทันที (คนละ PH_BOOST_MAX ครั้งต่อการแข่งขัน) */
     if(r.status==='paused')fail('⏸️ แอดมินพักการแข่งขันอยู่');if(r.status!=='running')fail(r.status==='finished'?'การแข่งขันจบแล้ว':'ยังไม่เริ่มการแข่งขัน');
-    if(!teamOk(t0))fail('คุณยังไม่มีทีม');if(phOff(r,t0))fail('รอบนี้ธงของทีมคุณปิดอยู่');const c=phCool(r,uid,now);if(c.ready)fail('ตอนนี้ส่งได้เลย ไม่ต้องเร่ง');if(c.boostLeft<1)fail('เร่งครบ '+PH_BOOST_MAX+' ครั้งของการแข่งขันนี้แล้ว รอเวลานะ');
+    if(!teamOk(t0))fail('คุณยังไม่มีทีม');if(phOff(r,t0))fail('รอบนี้ดาวของทีมคุณปิดอยู่');const c=phCool(r,uid,now);if(c.ready)fail('ตอนนี้ส่งได้เลย ไม่ต้องเร่ง');if(c.boostLeft<1)fail('เร่งครบ '+PH_BOOST_MAX+' ครั้งของการแข่งขันนี้แล้ว รอเวลานะ');
     const row=PH_BOOSTS.find(b=>b[0]===input.pay);if(!row)fail('เลือกของที่ใช้เร่งไม่ถูกต้อง');const have=phBagGet(player,row[3]);if(have<row[2])fail(row[1]+'ไม่พอ ต้องใช้ '+row[2]+' (มี '+have+')');
-    const [a,b]=row[3].split('.');player.bag[a][b]=have-row[2];delete r.cd[uid];r.boost[uid]=c.boost+1;log(r,'⚡ '+nameOf(r,uid)+' เร่งผีพรายทีม '+t0);
+    const [a,b]=row[3].split('.');player.bag[a][b]=have-row[2];delete r.cd[uid];r.boost[uid]=c.boost+1;log(r,'⚡ '+nameOf(r,uid)+' เร่งเอลฟ์ทีม '+t0);
     return done({boosted:{pay:row[0],n:row[2],name:row[1],left:PH_BOOST_MAX-c.boost-1}});}
   if(type!=='supply')fail('คำสั่งไม่ถูกต้อง');
   if(r.status==='paused')fail('⏸️ แอดมินพักการแข่งขันอยู่');if(r.status!=='running')fail(r.status==='finished'?'การแข่งขันจบแล้ว':'ยังไม่เริ่มการแข่งขัน');
-  if(!teamOk(t0))fail('คุณยังไม่มีทีม รอยัยหนูจัดทีมให้ก่อนนะ');if(phOff(r,t0))fail('รอบนี้ธงของทีมคุณปิดอยู่ ดูการแข่งได้นะ');
+  if(!teamOk(t0))fail('คุณยังไม่มีทีม รอยัยหนูจัดทีมให้ก่อนนะ');if(phOff(r,t0))fail('รอบนี้ดาวของทีมคุณปิดอยู่ ดูการแข่งได้นะ');
   const cool=phCool(r,uid,now);if(!cool.ready){const w=Math.max(1,Math.ceil((cool.next-now)/1000));fail('รออีก '+Math.floor(w/60)+':'+String(w%60).padStart(2,'0')+' นาที ถึงจะส่งได้อีก (หรือจ่ายค่าเร่ง)');}
   const qty=Number(input.n??1);if(!Number.isInteger(qty)||qty<1||qty>PH_SEND_MAX)fail('ส่งได้ครั้งละ 1–'+PH_SEND_MAX+' ชิ้น');
   const alp=input.group==='alpaca',k=String(input.food);let menuKey,have,take;
@@ -91,7 +91,7 @@ export function phraiAction(source,account,ctx,input,rng=Math.random){
   const menus=r.menus[t0]||[];if(menus.length&&!menus.includes(menuKey))fail('อาหารนี้ไม่อยู่ในเสบียงของทีม');
   if(menus.length&&r.want[t0]&&!menus.includes(r.want[t0]))pickWant(r,t0,rng);/* เสบียงถูกแก้ระหว่างรอบ (ไม่ควรเกิด) */
   if(menus.length&&!r.want[t0])pickWant(r,t0,rng);
-  if(menus.length&&r.want[t0]!==menuKey)fail('ตอนนี้ผีพรายอยากกินอย่างอื่น ส่งของที่ผีพรายขอนะ');
+  if(menus.length&&r.want[t0]!==menuKey)fail('ตอนนี้เอลฟ์อยากกินอย่างอื่น ส่งของที่เอลฟ์ขอนะ');
   if(!Number.isSafeInteger(have)||have<qty)fail((alp?'ของแปรรูปไม่พอ':'อาหารไม่พอ')+' (มี '+(Number.isSafeInteger(have)?have:0)+' จะส่ง '+qty+')');
   take();let gain=0;for(let i=0;i<qty;i++)gain+=PH_FOOD_MERIT[0]+Math.floor(rng()*(PH_FOOD_MERIT[1]-PH_FOOD_MERIT[0]+1));
   let c=r.combo[uid];if(!c||c.t!==t0)c=r.combo[uid]={t:t0,got:[]};let combo=0;
@@ -99,8 +99,8 @@ export function phraiAction(source,account,ctx,input,rng=Math.random){
   player.merit=(Number(player.merit)||0)+gain+combo;
   r.cd[uid]=now+PH_COOLDOWN;r.sent[uid]=(r.sent[uid]||0)+qty;r.items[menuKey]=(r.items[menuKey]||0)+qty;
   const tide=phTide(now),step=(tide.on?PH_TIDE_GAIN:1)*qty,before=r.p[t0-1],after=Math.min(phGoal(r),before+step);r.p[t0-1]=after;
-  log(r,nameOf(r,uid)+' ส่งเสบียง '+qty+' ชิ้นให้ผีพรายทีม '+t0+(tide.on?' 🌊 น้ำขึ้น ×2':''));
-  let lineUp=false;if(Math.floor(after/PH_STEP)>Math.floor(before/PH_STEP)&&after<phGoal(r)){lineUp=true;const w=pickWant(r,t0,rng);log(r,'⬆️ ผีพรายทีม '+t0+' ปีนถึงเส้น '+Math.floor(after/PH_STEP)*PH_STEP+(w?' · เปลี่ยนของที่อยากกิน':''));}
-  if(after>=phGoal(r)){r.status='finished';r.winner=t0;log(r,'🏁 ผีพรายทีม '+t0+' คว้าธงที่ '+phGoal(r)+' ชนะ!');}
+  log(r,nameOf(r,uid)+' ส่งเสบียง '+qty+' ชิ้นให้เอลฟ์ทีม '+t0+(tide.on?' ❄️ ลมเหนือหนุน ×2':''));
+  let lineUp=false;if(Math.floor(after/PH_STEP)>Math.floor(before/PH_STEP)&&after<phGoal(r)){lineUp=true;const w=pickWant(r,t0,rng);log(r,'⬆️ เอลฟ์ทีม '+t0+' ปีนถึงเส้น '+Math.floor(after/PH_STEP)*PH_STEP+(w?' · เปลี่ยนของที่อยากกิน':''));}
+  if(after>=phGoal(r)){r.status='finished';r.winner=t0;log(r,'🏁 เอลฟ์ทีม '+t0+' คว้าดาวที่ '+phGoal(r)+' ชนะ!');}
   return done({supply:{gain,combo,step,qty,tide:tide.on,p:after,lineUp,line:Math.floor(after/PH_STEP)*PH_STEP,win:after>=phGoal(r),want:r.want[t0]||null}});
 }

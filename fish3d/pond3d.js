@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
-import {loadCharacter} from '../pv/s4char.js?h=ceb23893';
+import {loadCharacter} from '../pv/s4char.js?h=76162aa6';
 const $=id=>document.getElementById(id);
 const MOBILE=/iPad|iPhone|iPod|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 
@@ -16,8 +16,8 @@ sunbathe:['ปลาตากแดด',3,7.00,9.00],koi:['ปลาคาร์
 catshark:['ฉลามแมว',4,50,60],angelshark:['ฉลามนางฟ้า',4,55,65],manta:['กระเบนราหู',4,60,70],hammerhead:['ฉลามหัวค้อน',4,65,78],
 mola:['ปลาโมลา',5,70,85],strawberry:['ปลาสตรอว์เบอร์รี',5,78,90],unicorn:['ปลายูนิคอร์น',5,85,95],goldsheep:['ปลาแกะทอง',5,90,100]};
 const TIER={1:[],2:[],3:[]};for(const k in FISH){const t=FISH[k][1];if(TIER[t])TIER[t].push(k);}
-const RODS={bamboo:{n:'เบ็ดไผ่ลมหวน',cnt:[85,15,0],tier:[55,35,10]},moon:{n:'เบ็ดจันทร์เสี้ยว',cnt:[95,5,0],tier:[40,35,25]},
-honey:{n:'เบ็ดน้ำผึ้งหวานเจี๊ยบ',cnt:[60,35,5],tier:[70,25,5]},sakura:{n:'เบ็ดซากุระพลิ้ว',cnt:[80,20,0],tier:[50,35,15]}};
+const RODS={bamboo:{n:'เบ็ดพลุทอง',cnt:[85,15,0],tier:[55,35,10]},moon:{n:'เบ็ดเกล็ดหิมะ',cnt:[95,5,0],tier:[40,35,25]},
+honey:{n:'เบ็ดขนมปังขิง',cnt:[60,35,5],tier:[70,25,5]},sakura:{n:'เบ็ดไม้เท้าลูกกวาด',cnt:[80,20,0],tier:[50,35,15]}};
 const VIPL=[['catshark',80],['angelshark',65],['manta',50],['hammerhead',40],['mola',30],['strawberry',22],['unicorn',15],['goldsheep',10]];
 const weighted=l=>{let x=Math.random()*l.reduce((n,w)=>n+w,0);for(let i=0;i<l.length;i++){x-=l[i];if(x<0)return i;}return l.length-1;};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -48,9 +48,9 @@ function init(){
   R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
   R.setPixelRatio(Math.min(MOBILE?1.5:1.75,devicePixelRatio||1));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;$('p3stage').appendChild(R.domElement);
-  sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(56,1,.3,400);
-  sc.add(new THREE.HemisphereLight(0xfffbea,0x6aa7c0,1.6));
-  sun=new THREE.DirectionalLight(0xfff0d0,2.1);sun.position.set(-8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
+  sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(56,1,.3,400);setTimeout(()=>{try{winterInit();}catch(e){console.log('snow',e&&e.message);}},0);
+  sc.add(new THREE.HemisphereLight(0xfff3e4,0xa9c3dc,1.75));/* s5fx แสงหน้าหนาวนุ่ม */
+  sun=new THREE.DirectionalLight(0xffdcb0,1.85);sun.position.set(-8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(MOBILE?1024:2048,MOBILE?1024:2048);
   Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:60});sun.shadow.bias=-.0008;sun.shadow.normalBias=.04;sc.add(sun,sun.target);
   // น้ำ: ใสอมฟ้า แสงระยิบ จางเข้าขอบฟ้า
   waterU={t:{value:0},deep:{value:new THREE.Color()},shal:{value:new THREE.Color()},fogc:{value:new THREE.Color()},cp:{value:new THREE.Vector3()}};
@@ -62,7 +62,7 @@ function init(){
       float caus=n(vW.xz*1.25+vec2(t*.6,t*.4))+n(vW.xz*1.8-vec2(t*.5,-t*.7))+n(vW.xz*.7+vec2(-t*.3,t*.2));
       c+=vec3(.12,.15,.15)*smoothstep(.9,2.4,caus)*(1.-smoothstep(8.,40.,d));
       float gl=n(vW.xz*3.1+vec2(t*1.3,-t*.9))*n(vW.xz*2.3-vec2(t*.7,t*1.1));c+=vec3(.9)*smoothstep(.55,.85,gl)*(1.-smoothstep(5.,26.,d))*.5;
-      float fd=length(vW-cp);c=mix(c,fogc,smoothstep(40.,150.,fd));
+      float fd=length(vW-cp);c=mix(c,fogc,smoothstep(16.,125.,fd));
       gl_FragColor=vec4(c,mix(.74,1.,smoothstep(4.,30.,d)));}`});
   const water=new THREE.Mesh(new THREE.PlaneGeometry(600,600),wm);water.rotation.x=-Math.PI/2;water.renderOrder=2;sc.add(water);
   sc.userData.floor=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshBasicMaterial({color:0x1f7fb0}));sc.userData.floor.rotation.x=-Math.PI/2;sc.userData.floor.position.y=-2.2;sc.add(sc.userData.floor);
@@ -86,11 +86,11 @@ function size(){if(!R)return;const w=innerWidth,h=innerHeight;R.setSize(w,h);cam
 
 // ---------- หน้าตาแต่ละโซน ----------
 const ZONE={
-  lotus:{plat:'fz_plat_wood',sky:['#8fd6f5','#e9f8ff'],deep:'#2a8fb8',shal:'#5fd0c4',walk:[0xd79a5c,0xc4864a,0x8a5a33]},
-  bamboo:{plat:'fz_plat_bamboo',sky:['#86d3ee','#e6f7f2'],deep:'#22869a',shal:'#5cc9b0',walk:[0x9bc45a,0x86b04a,0x5d8a33]},
-  beach:{plat:'fz_plat_drift',sky:['#6fcdf6','#eefaff'],deep:'#1593c9',shal:'#6fe0dc',walk:[0xe2c493,0xd2b07c,0x9c7a50]},
-  falls:{plat:'fz_plat_stone',sky:['#8cd0ef','#eaf6fb'],deep:'#1d7fb4',shal:'#59c4dc',walk:[0xc9a77a,0xb8946a,0x7f6a5a]},
-  vip:{plat:'fz_vip_pav',sky:['#7fc9f2','#fff4df'],deep:'#168fbe',shal:'#62dbd0',walk:[0xfdf6ea,0xf3e6cc,0xe6b84a]}};
+  lotus:{plat:'fz_plat_wood',sky:['#a9cfe8','#fdf1e2'],deep:'#2b7fa6',shal:'#7fd3d6',walk:[0xd79a5c,0xc4864a,0x8a5a33]},
+  bamboo:{plat:'fz_plat_bamboo',sky:['#a3c9e4','#f4efe6'],deep:'#24788f',shal:'#76c8c4',walk:[0x9bc45a,0x86b04a,0x5d8a33]},
+  beach:{plat:'fz_plat_drift',sky:['#9fd0ee','#fbf3e6'],deep:'#1f86b8',shal:'#86dde0',walk:[0xe2c493,0xd2b07c,0x9c7a50]},
+  falls:{plat:'fz_plat_stone',sky:['#a6cde9','#f3f1ea'],deep:'#1e74a6',shal:'#79c9dc',walk:[0xc9a77a,0xb8946a,0x7f6a5a]},
+  vip:{plat:'fz_vip_pav',sky:['#b9c6ee','#ffeedd'],deep:'#1d7fb0',shal:'#7fd9d6',walk:[0xfdf6ea,0xf3e6cc,0xe6b84a]}};
 const GAP=3.25,DECK=.55;
 // [model, ขนาด, x(จากกลางโซน), z, {y, ry, sy}]
 const LANDS={
@@ -99,12 +99,12 @@ const LANDS={
   beach:[['fz_island',{w:28,sy:.28},0,-32],['fz_hill',{w:24,sy:.35},-22,-52,{ry:.3}],['fz_island',{w:14,sy:.25},18,-46],['fz_mountains_twin',{w:40,sy:.7},14,-96]],
   falls:[['fz_hill',{w:18,sy:.5},-14,-30,{ry:1}],['fz_hill',{w:18,sy:.5},15,-32,{ry:-1}],['fz_mountains_twin',{w:40,sy:.9},-24,-64],['fz_mountain_snow',{w:42,sy:.95},24,-68],['fz_mountain_snow',{w:60,sy:1},0,-112]],
   vip:[['fz_island',{w:24,sy:.3},0,-33],['fz_hill',{w:22,sy:.4},-21,-36,{ry:.6}],['fz_hill',{w:22,sy:.4},21,-38,{ry:-.6}],['fz_mountains_twin',{w:50,sy:.8},0,-100]]};
-const ONLAND={
-  lotus:[['fz_tree_pink',{h:6},-11,-30],['fz_tree_green',{h:6.5},-5,-27],['fz_tree_pink',{h:5.5},-8,-35],['fz_tree_green',{h:7},8,-40],['fz_tree_pink',{h:6},13,-38],['fz_tree_green',{h:5.5},-16,-52],['fz_shop',{w:4.5},-1,-31]],
-  bamboo:[['fz_bamboo',{h:7},-11,-25],['fz_bamboo',{h:8},-7,-30],['fz_bamboo',{h:6.5},-14,-31],['fz_bamboo',{h:7.5},10,-30],['fz_bamboo',{h:8},14,-36],['fz_bamboo',{h:6.5},7,-36]],
-  beach:[['fz_umbrella',{h:3.2},-6,-29],['fz_umbrella',{h:3.2},5,-28],['fz_tree_orange',{h:6.5},-10,-34],['fz_tree_orange',{h:6},9,-36],['fz_tree_orange',{h:5.5},12,-31],['fz_driftwood',{w:3},1,-27],['fz_shop',{w:4.5},-1,-35],['fz_tree_orange',{h:5},18,-46]],
-  falls:[['fz_tree_green',{h:6.5},-12,-27],['fz_tree_green',{h:6},-17,-32],['fz_tree_green',{h:6.5},13,-29],['fz_tree_orange',{h:6},17,-34]],
-  vip:[['fz_vip_gate',{h:6},0,-30],['fz_tree_pink',{h:6},-7,-33],['fz_tree_pink',{h:6},7,-33],['fz_vip_lamp',{h:3.4},-3.6,-28],['fz_vip_lamp',{h:3.4},3.6,-28],['fz_tree_pink',{h:5.5},-20,-36],['fz_tree_pink',{h:5.5},20,-38]]};
+/* s5fx: x_* = ของหน้าหนาววาดด้วยโค้ด · ต้นน้อยแต่ใหญ่ + กองของขวัญ */const ONLAND={
+  lotus:[['x_big',{h:11},9,-34],['x_gifts',{h:1.9},5.5,-31],['x_pine',{h:9},-10,-32],['fz_shop',{w:4.5},-1,-31]],
+  bamboo:[['x_big',{h:11},11,-32],['x_gifts',{h:1.9},7.5,-29.5],['x_pine',{h:10},-10,-28]],
+  beach:[['x_snowman',{h:3.4},-5,-28],['x_big',{h:10.5},9,-34],['x_gifts',{h:1.9},5.5,-31],['fz_shop',{w:4.5},-1,-35]],
+  falls:[['x_big',{h:11},14,-30],['x_gifts',{h:1.9},10.5,-27.5],['x_pine',{h:9.5},-13,-29]],
+  vip:[['x_big',{h:12},0,-31],['x_gifts',{h:1.9},-3.4,-28],['x_gifts',{h:1.9},3.4,-28.3],['fz_vip_lamp',{h:3.4},-6,-28],['fz_vip_lamp',{h:3.4},6,-28]]};
 const INWATER={
   lotus:[['fz_log',{w:3.4},6,-14,{y:-.25,ry:.4}],['fz_stones',{w:7},-9,-17,{y:-.1,ry:.25}]],
   bamboo:[['fz_rocks',{w:3},-7,-12,{y:-.3}],['fz_rocks',{w:2.4},8,-14,{y:-.3,ry:2}],['fz_bridge',{w:9},0,-31,{y:.2}]],
@@ -117,14 +117,14 @@ const PADS={lotus:[22,9],bamboo:[6,0],beach:[0,0],falls:[0,0],vip:[8,5]};
 async function build(o){
   const Z=ZONE[o.zone];if(root)sc.remove(root);root=new THREE.Group();sc.add(root);
   sc.background=canvasTex(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,Z.sky[0]);g.addColorStop(.62,Z.sky[1]);g.addColorStop(1,Z.sky[1]);x.fillStyle=g;x.fillRect(0,0,w,h);});
-  waterU.deep.value.set(Z.deep);waterU.shal.value.set(Z.shal);waterU.fogc.value.set(Z.sky[1]);sc.userData.floor.material.color.set(Z.deep).multiplyScalar(.7);
-  sc.fog=new THREE.Fog(Z.sky[1],55,190);
+  waterU.deep.value.set(Z.deep);waterU.shal.value.set(Z.shal);waterU.fogc.value.set('#cfe5f1');sc.userData.floor.material.color.set(Z.deep);/* s5fx น้ำไกล ๆ จางเป็นฟ้าน้ำแข็ง ชนฝั่งหิมะ */
+  sc.fog=new THREE.Fog(Z.sky[1],85,260);/* s5fx หมอกบางลง เห็นเกาะ/ภูเขาหิมะชัด */
   const NSEAT=Math.max(3,Math.min(8,(o.seats||[]).length||4)),cx=((NSEAT-1)/2-o.idx)*GAP,X=k=>(k-o.idx)*GAP;
-  const names=[Z.plat,'fz_basket','fz_bucket','fz_net','punk',...new Set([...LANDS[o.zone],...ONLAND[o.zone],...INWATER[o.zone]].map(d=>d[0]))];
-  if(PADS[o.zone][0])names.push('fz_lotus_leaves');if(PADS[o.zone][1])names.push('fz_lotus_flower');if(o.zone==='vip')names.push('fz_vip_lamp');
+  const names=[Z.plat,'fz_basket','fz_bucket','fz_net','punk',...new Set([...LANDS[o.zone],...ONLAND[o.zone],...INWATER[o.zone]].map(d=>d[0]).filter(n=>!n.startsWith('x_')))];if(ONLAND[o.zone].some(d=>d[0]==='x_big'))names.push('s5_xmastree');/* s5fx ต้นคริสต์มาสของเรา (ต้นเดียวกับนคร) */
+  if(o.zone==='vip')names.push('fz_vip_lamp');
   const G={};await Promise.all(names.map(async n=>G[n]=await get(n)));
   // แท่นทั้ง 4 ของโซน
-  const P=fit(G[Z.plat].scene,o.zone==='vip'?{w:3.0}:{w:2.8});const hTop=new THREE.Box3().setFromObject(P).max.y;
+  const P=xmasCushion(snowify(fit(G[Z.plat].scene,o.zone==='vip'?{w:3.0}:{w:2.8}),.55));const hTop=new THREE.Box3().setFromObject(P).max.y;
   const deck0=hitY(P,0,-1.05,o.zone==='vip'?hTop*.45:1e9)??hTop*.6;
   const mY=o.zone==='vip'?hTop*.45:1e9,cush0=Math.max(...[[.32,0],[-.32,0],[0,.32],[0,-.32]].map(([a,b])=>hitY(P,a,b,mY)??deck0+.3));S.seatY=DECK-deck0+cush0;
   S.seats=[];for(let k=0;k<NSEAT;k++){const p=P.clone(true);p.position.set(X(k),DECK-deck0,0);root.add(p);if(o.zone==='vip')ghostTop(p,S.seatY+.06,X(k),DECK+.06);S.seats.push({k,x:X(k),who:o.seats[k],o:(o.outfits&&o.outfits[k])||null});}
@@ -136,21 +136,21 @@ async function build(o){
   for(let x=cx-40;x<cx+40;x+=2.3)for(const s of [-1,1])Q.push(new THREE.Matrix4().makeTranslation(x,DECK-.75,WZ+s*.85));
   for(const s of S.seats)for(let z=1.25;z<WZ-.8;z+=.46)C.push(new THREE.Matrix4().makeTranslation(s.x,DECK-.06,z));
   const inst=(g,m,l,sh=true)=>{if(!l.length)return;const im=new THREE.InstancedMesh(g,m,l.length);l.forEach((x,i)=>im.setMatrixAt(i,x));im.castShadow=sh;im.receiveShadow=true;root.add(im);};
-  inst(plG,pl1,A);inst(plG,pl2,B);inst(poG,po,Q);inst(cnG,pl1,C);
+  inst(plG,snowMat(pl1,.6),A);inst(plG,snowMat(pl2,.6),B);inst(poG,snowMat(po,.6),Q);inst(cnG,snowMat(pl1,.6),C);
   // ของข้างตัว: ตะกร้า ถังน้ำ สวิง
   const mx=X(o.idx);const deco=(n,opt,x,z,y=DECK,ry=0)=>{const g=fit(G[n].scene,opt);g.position.set(x,y,z);g.rotation.y=ry;root.add(g);return g;};
   if(o.zone!=='vip'){deco('fz_basket',{h:.55},mx+.95,.05,DECK,.4);deco('fz_bucket',{h:.5},mx-1.0,.15,DECK,-.3);deco('fz_net',{w:1.1},mx-.55,.85,DECK,.9);}
   else{deco('fz_basket',{h:.5},mx+1.05,.35,DECK,.4);deco('fz_bucket',{h:.45},mx-1.05,.4,DECK,-.3);}
   // ภูเขา เกาะ ต้นไม้
-  const land=new THREE.Group();root.add(land);
-  for(const [n,opt,x,z,e={}] of LANDS[o.zone]){const g=fit(G[n].scene,opt);g.position.set(x,e.y??-.35,z);g.rotation.y=e.ry||0;land.add(g);g.traverse(m=>{if(m.isMesh){m.castShadow=false;}});}
-  for(const [n,opt,x,z] of ONLAND[o.zone]){const y=hitY(land,x,z)??0;const g=fit(G[n].scene,opt);g.position.set(x,y-.05,z);g.rotation.y=Math.sin(x*7+z)*.6;g.traverse(m=>{if(m.isMesh)m.castShadow=false;});root.add(g);}
-  for(const [n,opt,x,z,e={}] of INWATER[o.zone]){const g=fit(G[n].scene,opt);g.position.set(x,e.y??0,z);g.rotation.y=e.ry||0;root.add(g);}
+  const land=new THREE.Group();root.add(land);root.add(backdrop(o.zone,cx));
+  for(const [n,opt,x,z,e={}] of LANDS[o.zone]){const g=snowify(fit(G[n].scene,opt),.8,.35);/* เกาะ: หิมะบนยอด เห็นหญ้า/ดินด้านข้าง */g.position.set(x,e.y??-.35,z);g.rotation.y=e.ry||0;land.add(g);g.traverse(m=>{if(m.isMesh){m.castShadow=false;}});}
+  for(const [n,opt,x,z] of ONLAND[o.zone]){const y=hitY(land,x,z)??0;const g=n==='x_big'&&G.s5_xmastree?fit(G.s5_xmastree.scene,opt):n.startsWith('x_')?xObj(n,opt):snowify(fit(G[n].scene,opt));g.position.set(x,y-.05,z);g.rotation.y=Math.sin(x*7+z)*.6;g.traverse(m=>{if(m.isMesh)m.castShadow=false;});root.add(g);}
+  for(const [n,opt,x,z,e={}] of INWATER[o.zone]){const g=n==='fz_waterfall'?snowify(fit(G[n].scene,opt),.55):snowify(fit(G[n].scene,opt));g.position.set(x,e.y??0,z);g.rotation.y=e.ry||0;root.add(g);}
   // ใบบัว ดอกบัว (ไม่บังทุ่นและสะพาน)
   const busy=(x,z)=>z>-1.8||S.seats.some(s=>Math.abs(x-s.x)<1.9&&z>-9)||hitY(land,x,z)!=null||(Math.hypot(x,z+45)<14&&o.zone==='falls')||INWATER[o.zone].some(d=>Math.hypot(x-d[2],z-d[3])<2.6);
   let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
   const place=(n,cnt,opt,y)=>{let tries=0;for(let i=0;i<cnt&&tries<cnt*12;tries++){const x=cx+(rn()-.5)*36,z=-2-rn()*24;if(busy(x,z))continue;const g=fit(G[n].scene,{w:opt*(0.7+rn()*.6)});g.position.set(x,y,z);g.rotation.y=rn()*6.3;g.traverse(m=>{if(m.isMesh)m.castShadow=false;});root.add(g);i++;}};
-  if(PADS[o.zone][0])place('fz_lotus_leaves',PADS[o.zone][0],2.2,.02);if(PADS[o.zone][1])place('fz_lotus_flower',PADS[o.zone][1],1.1,0);
+  root.add(iceFloes(Math.max(6,Math.min(14,PADS[o.zone][0]+PADS[o.zone][1])),cx,busy));/* s5fx: แผ่นน้ำแข็งแทนบัว */
   if(o.zone==='vip')for(const s of S.seats)aura(s.x);
   // คน: ฉัน + เพื่อนบนแท่นข้างๆ
   S.girl=G.punk;S.people=[];/* S4 3.6: ตัวเราใส่ชุดจริง */try{const CH=await loadCharacter({THREE,loader:LD,base:'../ch/'});S.meBody=CH.body;S.meClips=CH.clips;window.__s4wearNow=CH.wear;}catch(e){console.log('me outfit',e&&e.message);}
@@ -287,7 +287,61 @@ $('p3leave').onclick=e=>{e.stopPropagation();if(!S||!S.real)return;S.leaving=Dat
 $('p3back').onclick=()=>close();
 
 // ---------- เปิด / ปิด ----------
-let onClose=null,last=0;
+
+    /* s5fx ❄️ หน้าหนาว + ปีใหม่ */
+    const SNOWC=new WeakMap();
+    function snowMat(m,amt,wide){wide=wide||0;if(!m||!(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial))return m;const KS=amt+'|'+wide;let C0=SNOWC.get(m);if(!C0){C0={};SNOWC.set(m,C0);}if(C0[KS])return C0[KS];const n=m.clone();
+     n.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vSnN;').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvSnN=normalize(mat3(modelMatrix)*objectNormal);');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSnN;').replace('#include <color_fragment>','#include <color_fragment>\n{float sn=smoothstep('+(.42-.3*wide).toFixed(2)+','+(.82-.42*wide).toFixed(2)+',vSnN.y)*'+amt.toFixed(2)+';diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.97,1.),sn);}');};
+     n.customProgramCacheKey=()=>'s5snow'+amt.toFixed(2)+'w'+wide;C0[KS]=n;return n;}
+    function snowify(o,amt=.92,wide=0){o.traverse(m=>{if(!m.isMesh||m.isSkinnedMesh)return;m.material=Array.isArray(m.material)?m.material.map(x=>snowMat(x,amt,wide)):snowMat(m.material,amt,wide);});return o;}
+    const XG={},XM={};
+    function xmasTree(h,deco){XG.cone??=[[0,1,.52],[.3,.84,.44],[.55,.66,.38],[.76,.46,.3]];
+     XM.leaf??=[new THREE.MeshLambertMaterial({color:0x2f8a52}),new THREE.MeshLambertMaterial({color:0x3d9a5f})];XM.snow??=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe6eef6,emissiveIntensity:.35});XM.bark??=new THREE.MeshLambertMaterial({color:0x8b5a33});
+     XM.light??=new THREE.MeshBasicMaterial({color:0xfff0a0});XM.star??=new THREE.MeshStandardMaterial({color:0xffd25a,emissive:0xffb81a,emissiveIntensity:1.2,roughness:.35});XM.b??=[0xe2485f,0xffc23a,0x5fa4ec].map(c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.3,roughness:.25,metalness:.2}));
+     const g=new THREE.Group(),v=Math.random()<.5?0:1;const tr=new THREE.Mesh(new THREE.CylinderGeometry(.06*h,.08*h,.16*h,8),XM.bark);tr.position.y=.08*h;g.add(tr);
+     for(const [y,r,ch] of XG.cone){const c=new THREE.Mesh(new THREE.ConeGeometry(r*.42*h,ch*h,14),XM.leaf[v]);c.position.y=.14*h+y*h*.78+ch*h/2;g.add(c);const s=new THREE.Mesh(new THREE.ConeGeometry(r*.42*h*.62,ch*h*.42,14),XM.snow);s.position.y=c.position.y+ch*h*.29;g.add(s);
+      if(deco){for(let i=0;i<5;i++){const a=i/5*6.283+y*4,rr=r*.42*h*.72,yy=c.position.y-ch*h*.2;const b=new THREE.Mesh(new THREE.SphereGeometry(.035*h,8,6),i%2?XM.light:XM.b[i%3]);b.position.set(Math.cos(a)*rr,yy,Math.sin(a)*rr);g.add(b);}}}
+     if(deco){const st=new THREE.Mesh(new THREE.OctahedronGeometry(.06*h,0),XM.star);st.scale.set(1,1.2,.5);st.position.y=1.02*h;g.add(st);}
+     return g;}
+    function snowman(h){const W=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.3}),R=new THREE.MeshLambertMaterial({color:0xe2485f}),K=new THREE.MeshLambertMaterial({color:0x2a2a2a}),O=new THREE.MeshLambertMaterial({color:0xff8a2a});
+     const g=new THREE.Group();for(const [y,r] of [[.22,.24],[.55,.17],[.8,.12]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r*h,14,10),W);b.position.y=y*h;g.add(b);}
+     const n=new THREE.Mesh(new THREE.ConeGeometry(.025*h,.12*h,8),O);n.rotation.x=Math.PI/2;n.position.set(0,.8*h,.15*h);g.add(n);for(const ex of [-.04,.04]){const e=new THREE.Mesh(new THREE.SphereGeometry(.014*h,6,5),K);e.position.set(ex*h,.84*h,.1*h);g.add(e);}
+     const sc=new THREE.Mesh(new THREE.TorusGeometry(.12*h,.03*h,6,14),R);sc.rotation.x=Math.PI/2;sc.position.y=.68*h;g.add(sc);const hat=new THREE.Mesh(new THREE.ConeGeometry(.1*h,.2*h,12),R);hat.position.y=.99*h;g.add(hat);return g;}
+    function gifts(k){const g=new THREE.Group();const C=[[0xe2485f,0xffd25a],[0x2f9a5c,0xffffff],[0x5fa4ec,0xffd25a],[0xffd25a,0xe2485f],[0xf3a6c8,0xffffff],[0xffffff,0xe2485f]];
+     const L=[[0,0,1.1,1,0],[1.15,.2,.8,.75,.5],[-1,.35,.9,.7,.3],[.3,1.1,.7,.6,1],[-.2,-1,.75,.9,.8],[.15,.1,.6,.55,.2,1]];
+     L.forEach(([x,z,w,h,ry,top],i)=>{const [cb,cr]=C[i%C.length];const box=new THREE.Mesh(new THREE.BoxGeometry(w*k,h*k,w*k),new THREE.MeshLambertMaterial({color:cb}));const y=top?1*k+h*k/2:h*k/2;box.position.set(x*k,y,z*k);box.rotation.y=ry;box.castShadow=true;g.add(box);
+      const rm=new THREE.MeshLambertMaterial({color:cr});for(const r of [0,Math.PI/2]){const rb=new THREE.Mesh(new THREE.BoxGeometry(w*k*1.02,h*k*1.02,w*k*.16),rm);rb.position.copy(box.position);rb.rotation.y=ry+r;g.add(rb);}
+      const bw=new THREE.Mesh(new THREE.TorusGeometry(w*k*.16,w*k*.06,6,12),rm);bw.position.set(box.position.x,y+h*k/2+w*k*.1,box.position.z);bw.rotation.y=ry;g.add(bw);});return g;}
+    function xObj(n,opt){const h=opt.h||opt.w||5;return n==='x_gifts'?gifts(h):n==='x_snowman'?snowman(h):n==='x_big'?xmasTree(h,true):xmasTree(h,n==='x_deco');}
+    let SNOWP=null,FW=[],fwNext=3;
+    function winterInit(){const N=MOBILE?450:800,pos=new Float32Array(N*3),sp=new Float32Array(N);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*44;pos[i*3+1]=Math.random()*18;pos[i*3+2]=-Math.random()*36+6;sp[i]=.6+Math.random()*.9;}
+     const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);
+     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));SNOWP=new THREE.Points(geo,new THREE.PointsMaterial({size:.21,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));SNOWP.userData.sp=sp;SNOWP.frustumCulled=false;sc.add(SNOWP);}
+    function firework(){const n=46,pos=new Float32Array(n*3),vel=[];const x=(Math.random()-.5)*70,y=20+Math.random()*10,z=-78-Math.random()*20;for(let i=0;i<n;i++){pos.set([x,y,z],i*3);const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),s=5+Math.random()*2.5;vel.push([Math.sin(b)*Math.cos(a)*s,Math.cos(b)*s,Math.sin(b)*Math.sin(a)*s]);}
+     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const col=[0xffd25a,0xff6f91,0x8fd0ff,0xb6f28a,0xffffff][Math.floor(Math.random()*5)];
+     const m=new THREE.Points(geo,new THREE.PointsMaterial({color:col,size:1.7,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));sc.add(m);FW.push({m,vel,t:0});}
+    function winterTick(dt,t){if(SNOWP){const a=SNOWP.geometry.attributes.position.array,sp=SNOWP.userData.sp;for(let i=0;i<sp.length;i++){let y=a[i*3+1]-sp[i]*dt;if(y<0)y+=18;a[i*3+1]=y;a[i*3]+=Math.sin(t*.8+i)*.004;}SNOWP.geometry.attributes.position.needsUpdate=true;}
+     fwNext-=dt;if(fwNext<=0){fwNext=2.2+Math.random()*2.6;firework();if(Math.random()<.35)setTimeout(firework,280);}
+     for(let i=FW.length-1;i>=0;i--){const f=FW[i];f.t+=dt;const a=f.m.geometry.attributes.position.array;for(let k=0;k<f.vel.length;k++){a[k*3]+=f.vel[k][0]*dt;a[k*3+1]+=(f.vel[k][1]-f.t*4)*dt;a[k*3+2]+=f.vel[k][2]*dt;}f.m.geometry.attributes.position.needsUpdate=true;f.m.material.opacity=Math.max(0,1-f.t/1.8);if(f.t>1.8){sc.remove(f.m);f.m.geometry.dispose();f.m.material.dispose();FW.splice(i,1);}}}
+    function backdrop(zone,cx){/* ฉากหลังไกล: ภูเขาหิมะ + ป่าสนหิมะ วาดด้วยโค้ด (ภาพเดียว ไม่โหลดไฟล์) */
+ const c=document.createElement('canvas');c.width=2048;c.height=320;const x=c.getContext('2d');let sd=zone.length*31+5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const range=(base,amp,n,col,snow)=>{const pts=[];for(let i=0;i<=n;i++)pts.push([i/n*2048,base-amp*(.45+rn()*.55)]);x.fillStyle=col;x.beginPath();x.moveTo(0,320);for(let i=0;i<pts.length;i++){const [px,py]=pts[i];if(i)x.lineTo(px-2048/n/2,base-amp*.1);x.lineTo(px,py);}x.lineTo(2048,320);x.fill();
+  if(snow){x.fillStyle='#ffffff';for(const [px,py] of pts){const w=2048/n*.3,h=amp*.34;x.beginPath();x.moveTo(px,py);x.lineTo(px-w,py+h);x.lineTo(px-w*.4,py+h*.8);x.lineTo(px,py+h*1.05);x.lineTo(px+w*.45,py+h*.78);x.lineTo(px+w,py+h);x.fill();}}};
+ const tall=zone==='falls'?1.25:zone==='beach'?.7:1;{const g=x.createLinearGradient(0,40,0,300);g.addColorStop(0,'rgba(255,214,200,0)');g.addColorStop(1,'rgba(255,226,206,.55)');x.fillStyle=g;x.fillRect(0,0,2048,320);}/* ไม่วาดภูเขาแบน ๆ (ใช้ภูเขาหิมะ 3D ที่มีอยู่แล้วแทน) */
+ for(let i=0;i<7;i++){const px=120+i*290+rn()*90,by=286;x.fillStyle='#8a5a3c';x.fillRect(px-16,by-20,32,20);x.fillStyle='#ffffff';x.beginPath();x.moveTo(px-22,by-18);x.lineTo(px,by-36);x.lineTo(px+22,by-18);x.fill();x.fillStyle='#ffd77a';x.fillRect(px-9,by-14,7,7);x.fillRect(px+3,by-14,7,7);}
+ for(let row=0;row<2;row++)for(let i=0;i<150;i++){const px=rn()*2048,h=(zone==='beach'?22:32)+rn()*34+row*16,by=290+row*18+rn()*6,w=h*.4;x.fillStyle=row?'#3f8a62':'#5f9e7c';x.beginPath();x.moveTo(px,by-h);x.lineTo(px-w,by);x.lineTo(px+w,by);x.fill();x.fillStyle='#ffffff';x.beginPath();x.moveTo(px,by-h);x.lineTo(px-w*.38,by-h*.6);x.lineTo(px+w*.38,by-h*.6);x.fill();}
+ for(let i=0;i<(zone==='lotus'||zone==='vip'?90:36);i++){x.fillStyle=['#ffe08a','#ff8fa3','#9fd8ff'][i%3];x.beginPath();x.arc(rn()*2048,262+rn()*46,2.2,0,6.3);x.fill();}
+ x.fillStyle='#f6f9fc';x.fillRect(0,306,2048,14);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.repeat.x=3;const m=new THREE.Mesh(new THREE.CylinderGeometry(210,210,84,72,1,true),new THREE.MeshBasicMaterial({map:t,transparent:true,fog:false,depthWrite:false,side:THREE.BackSide}));m.position.set(cx,37,0);m.renderOrder=3;return m;}
+function iceFloes(cnt,cx,busy){const g=new THREE.CylinderGeometry(1,1,.1,9),pp=g.attributes.position;for(let i=0;i<pp.count;i++){const x=pp.getX(i),z=pp.getZ(i),r=Math.hypot(x,z);if(r>.5){const a=Math.atan2(z,x),k=.75+.25*Math.sin(a*3+1.1)*Math.cos(a*2);pp.setX(i,x*k);pp.setZ(i,z*k);}}g.computeVertexNormals();
+     const m=new THREE.MeshLambertMaterial({color:0xf4f9ff,emissive:0xd6e6f5,emissiveIntensity:.35});let sd=9;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;const L=[];
+     for(let tries=0;L.length<cnt&&tries<cnt*14;tries++){const x=cx+(rn()-.5)*36,z=-2-rn()*24;if(busy(x,z))continue;L.push([x,z,.5+rn()*.9,rn()*6.3,.6+rn()*.5]);}
+     const im=new THREE.InstancedMesh(g,m,L.length),M=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);L.forEach(([x,z,s,ry,sz],i)=>{q.setFromAxisAngle(up,ry);M.compose(new THREE.Vector3(x,.04,z),q,new THREE.Vector3(s,1,s*sz));im.setMatrixAt(i,M);});im.receiveShadow=true;return im;}
+    
+    /* s5fx 🎄 เบาะนั่งสีคริสต์มาส (เปลี่ยนสีเฉพาะส่วนที่สีส้มสด/ฟ้าสดในลายแท่น · แท่นเหมือนเดิม) */
+    function xmasCushion(o){o.traverse(m=>{if(!m.isMesh)return;const one=mt=>{if(!mt||mt.userData.s5c)return mt;const n=mt.clone();n.userData.s5c=1;const prev=mt.onBeforeCompile;n.onBeforeCompile=(sh,r)=>{if(prev)prev.call(n,sh,r);sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 c=diffuseColor.rgb;float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),sat=(mx-mn)/max(mx,.001);float og=step(.3,sat)*step(c.b*1.6,c.r)*step(c.g,c.r*.92)*step(c.r*.12,c.g);float bl=step(.4,sat)*step(c.r*1.3,c.b)*step(c.g*1.02,c.b);vec3 red=vec3(.78,.08,.11)*(.55+.6*mx),grn=vec3(.09,.42,.22)*(.55+.6*mx);diffuseColor.rgb=mix(c,red,og*.9);diffuseColor.rgb=mix(diffuseColor.rgb,grn,bl*.85);}');};const pk=mt.customProgramCacheKey?mt.customProgramCacheKey.bind(mt):()=>'';n.customProgramCacheKey=()=>'s5cush'+pk();return n;};m.material=Array.isArray(m.material)?m.material.map(one):one(m.material);});return o;}
+    let onClose=null,last=0;
 export async function openPond(o){if(!R)init();onClose=o.onClose;
   S={real:!!o.post,post:o.post||null,waitEnd:0,aura:[],zone:o.zone,vip:o.zone==='vip',rod:o.zone==='vip'?'moon':'bamboo',yaw:1.05,pitch:.04,dist:1,stage:0,hearts:2,bag:0,people:[],swim:[]};
   $('p3').classList.add('on');$('p3load').classList.remove('done');$('p3title').textContent=(S.vip?'👑 ':'🎣 ')+'แท่น'+o.name;
@@ -321,7 +375,7 @@ function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-la
   const me=S.me;if(S.real&&me&&(me.state==='wait'||me.state==='cast')){const sec=Math.ceil((S.waitEnd-now)/1000);if(sec!==S.lastSec){S.lastSec=sec;ui();}}
   if(!S.real&&me&&me.state==='wait'&&now>S.waitEnd){me.state='bite';me.t=0;ripple(me.target.x,me.target.z);splash(me.target.x,me.target.z);ui();}
   if(me&&me.state==='mini')$('p3needle').style.left=needle(now)+'%';
-  for(const c of S.people)tickChar(c,dt,t);fx(dt);auraTick(dt,t);
+  for(const c of S.people)tickChar(c,dt,t);fx(dt);auraTick(dt,t);try{winterTick(dt,t);}catch(e){}
     // กล้อง: อยู่หลังตัวเรา มองออกไปที่ทุ่น
   const L=innerWidth>innerHeight,d=(L?14:15)*(1-.45*Math.min(1,Math.abs(S.yaw)/1.3))*S.dist,yaw=S.yaw,el=(L?.36:.42)+S.pitch;const sw=Math.min(1,Math.abs(yaw)/1.3);const tg=new THREE.Vector3(0,(L?1.1:.6)-(L?.25:-.25)*sw,(L?-4.2:-3)+(L?3.6:2.4)*sw);
   cam.position.set(tg.x+Math.sin(yaw)*Math.cos(el)*d,tg.y+Math.sin(el)*d,tg.z+Math.cos(yaw)*Math.cos(el)*d);cam.lookAt(tg);for(const c of S.people)if(!c.me)c.tag.visible=c.tag.position.distanceTo(cam.position)>6;waterU.cp.value.copy(cam.position);

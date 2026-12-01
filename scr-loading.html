@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>กำลังลอยกระทงเข้าสวน</title>
+<title>กำลังนั่งเลื่อนเข้าสวน</title>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Itim&display=swap" rel="stylesheet">
 <style>
-/* หน้าโหลดซีซั่น 4: น้องผึ้งนั่งกระทงโยนเหรียญ ลอยตามแม่น้ำตามเปอร์เซ็นต์ที่โหลดจริง (loading.js) */
+/* หน้าโหลดซีซั่น 5: น้องผึ้งนั่งเลื่อนโยนเหรียญ ไถลตามลำธารน้ำแข็งตามเปอร์เซ็นต์ที่โหลดจริง (loading.js) */
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:#120628}
+html,body{height:100%;margin:0;overflow:hidden;background:#071236}
 body{font-family:'Mali','Itim',system-ui,sans-serif;color:#fff3cf;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-.load{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#120628 0%,#2b1158 45%,#4a1f6e 70%,#1b2a5c 100%);clip-path:circle(150% at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.3,1)}
+.load{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#071236 0%,#12306e 40%,#1f5a8f 68%,#2f7fae 100%);clip-path:circle(150% at 50% 50%);transition:clip-path 1s cubic-bezier(.6,0,.3,1)}
 .load.done{clip-path:circle(0% at 50% 50%)}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .moon{position:absolute;z-index:2;left:50%;top:calc(env(safe-area-inset-top,0px) + 9%);width:min(42vw,200px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
@@ -18,10 +18,10 @@ body{font-family:'Mali','Itim',system-ui,sans-serif;color:#fff3cf;-webkit-tap-hi
 @keyframes moonGlow{50%{opacity:.75;transform:translate(-50%,-50%) scale(1.06)}}
 .ttl{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 9% + min(42vw,200px) + 20px);text-align:center;font:700 25px/1.3 'Itim','Mali',system-ui,sans-serif;color:#fff3cf;text-shadow:0 0 12px rgba(255,200,90,.8),0 2px 0 #7d1027}
 .ttl small{display:block;font:600 15px 'Mali',system-ui,sans-serif;color:#ff9ec2;text-shadow:0 1px 3px #000}
-.river{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:2;background:linear-gradient(180deg,#3b6fb8 0%,#24468a 40%,#152a5c 100%)}
+.river{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:2;background:linear-gradient(180deg,#bfe8ff 0%,#4f9fe0 30%,#1c4a8f 100%)}
 .river::before{content:"";position:absolute;left:50%;top:0;width:min(40vw,190px);height:70%;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 0%,rgba(255,226,150,.5),transparent 70%);animation:refl 3s ease-in-out infinite}
 @keyframes refl{50%{opacity:.6;transform:translateX(-50%) scaleX(1.15)}}
-.wave{position:absolute;left:0;width:200%;height:26px;top:-18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cpath d='M0 13 Q20 2 40 13 T80 13 T120 13 T160 13 V26 H0Z' fill='%233b6fb8'/%3E%3C/svg%3E") repeat-x;background-size:160px 26px;animation:wv 6s linear infinite}
+.wave{position:absolute;left:0;width:200%;height:26px;top:-18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26'%3E%3Cpath d='M0 13 Q20 2 40 13 T80 13 T120 13 T160 13 V26 H0Z' fill='%23bfe8ff'/%3E%3C/svg%3E") repeat-x;background-size:160px 26px;animation:wv 6s linear infinite}
 .wave.b{top:-10px;opacity:.5;animation-duration:9s;animation-direction:reverse}
 @keyframes wv{to{transform:translateX(-160px)}}
 #kcv{position:absolute;left:0;right:0;bottom:0;height:48%;width:100%;z-index:3}
@@ -38,33 +38,32 @@ body{font-family:'Mali','Itim',system-ui,sans-serif;color:#fff3cf;-webkit-tap-hi
 <div class="load" id="load">
   <canvas id="fx"></canvas>
   <div class="halo"></div><div class="moon"></div>
-  <div class="ttl">กำลังลอยกระทงเข้าสวน<small>น้องผึ้งรออยู่ที่ท่าน้ำแล้ว</small></div>
+  <div class="ttl">กำลังนั่งเลื่อนเข้าสวน<small>น้องผึ้งรออยู่ใต้ต้นคริสต์มาสแล้ว</small></div>
   <div class="river"><div class="wave"></div><div class="wave b"></div></div>
   <canvas id="kcv"></canvas>
   <div class="bar"><div class="pct" id="pct">0%</div><div class="say" id="say"></div><div class="step" id="step"></div><div class="tip" id="tip"></div></div>
   <div id="fill"></div><div id="sea"></div><div id="raft"></div>
 </div>
 <script>
-/* เอฟเฟกต์หน้าโหลด: เปอร์เซ็นต์จริงมาจาก loading.js (#pct) · โคมลอย พลุ (อยู่หลังพระจันทร์) น้องผึ้งโยนเหรียญ */
+/* เอฟเฟกต์หน้าโหลด: เปอร์เซ็นต์จริงมาจาก loading.js (#pct) · หิมะ พลุ (อยู่หลังพระจันทร์) น้องผึ้งโยนเหรียญ */
 (()=>{
 const $=id=>document.getElementById(id),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SAY=['กำลังพับใบตองทำกระทง…','กำลังเก็บดอกดาวเรืองกับกลีบบัว…','กำลังจุดเทียนกับธูป…','กำลังปล่อยกระทงลงน้ำ…','น้องผึ้งวิ่งมาเปิดประตูสวนแล้ว…'];
-const TIPS=['กลางคืนในสวนมีโคมลอยกับกระทงลอยน้ำให้ดู','แตะหมาหรือแมวเพื่อเล่นด้วยได้นะ','กดกระดิ่งที่คอกนกเพื่อเรียกนกกลับเข้าคอก','อย่าลืมให้อาหารสัตว์ทุกวันนะ'];
+const SAY=['กำลังปัดหิมะออกจากเลื่อน…','กำลังห่อกล่องของขวัญ…','กำลังจุดโคมไฟหน้าเลื่อน…','กำลังไถลเลื่อนลงลำธารน้ำแข็ง…','น้องผึ้งวิ่งมาเปิดประตูสวนแล้ว…'];
+const TIPS=['ในสวนมีหิมะตกกับต้นคริสต์มาสให้ดู','แตะหมาหรือแมวเพื่อเล่นด้วยได้นะ','กดกระดิ่งที่คอกนกเพื่อเรียกนกกลับเข้าคอก','อย่าลืมให้อาหารสัตว์ทุกวันนะ'];
 $('tip').textContent='💡 '+pick(TIPS);
 const glow=(r,stops)=>{const c=document.createElement('canvas');c.width=c.height=r*2;const g=c.getContext('2d'),gr=g.createRadialGradient(r,r,0,r,r,r);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);return c;};
 const G={gold:glow(32,[[0,'rgba(255,245,200,1)'],[.3,'rgba(247,201,90,.6)'],[1,'rgba(0,0,0,0)']]),pink:glow(32,[[0,'rgba(255,235,245,1)'],[.3,'rgba(255,120,180,.6)'],[1,'rgba(0,0,0,0)']]),
   red:glow(32,[[0,'rgba(255,230,220,1)'],[.3,'rgba(255,70,70,.6)'],[1,'rgba(0,0,0,0)']]),white:glow(32,[[0,'rgba(255,255,255,1)'],[.3,'rgba(200,220,255,.55)'],[1,'rgba(0,0,0,0)']]),
   warm:glow(48,[[0,'rgba(255,214,140,.95)'],[.35,'rgba(255,140,50,.35)'],[1,'rgba(0,0,0,0)']])};
 const FWC=[G.gold,G.pink,G.red,G.white,G.gold];
-const LAN=(()=>{const c=document.createElement('canvas');c.width=40;c.height=52;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,52);gr.addColorStop(0,'#ffe2a0');gr.addColorStop(.6,'#ff9a3c');gr.addColorStop(1,'#e2582a');g.fillStyle=gr;g.beginPath();g.moveTo(8,4);g.quadraticCurveTo(20,-2,32,4);g.lineTo(36,40);g.quadraticCurveTo(20,48,4,40);g.closePath();g.fill();g.fillStyle='rgba(255,255,220,.9)';g.beginPath();g.ellipse(20,42,7,3,0,0,7);g.fill();return c;})();
 const COIN=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');const gr=g.createRadialGradient(18,16,2,24,24,22);gr.addColorStop(0,'#fff6c4');gr.addColorStop(.45,'#ffd24a');gr.addColorStop(1,'#c98a14');g.fillStyle=gr;g.beginPath();g.arc(24,24,21,0,7);g.fill();g.strokeStyle='#a96f0c';g.lineWidth=3;g.beginPath();g.arc(24,24,14,0,7);g.stroke();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(17,15,6,3,-.6,0,7);g.fill();return c;})();
-const PIG=new Image();PIG.src='images/s4-load-pig-toss-4x4.webp';
+const PIG=new Image();PIG.src='images/s5-load-pig-toss-4x4.webp';
 const fx=$('fx'),c=fx.getContext('2d'),kcv=$('kcv'),k=kcv.getContext('2d');let W=0,H=0,KW=0,KH=0,D=1;
 const size=()=>{D=Math.min(devicePixelRatio||1,1.75);W=fx.clientWidth;H=fx.clientHeight;fx.width=W*D;fx.height=H*D;c.setTransform(D,0,0,D,0,0);KW=kcv.clientWidth;KH=kcv.clientHeight;kcv.width=KW*D;kcv.height=KH*D;k.setTransform(D,0,0,D,0,0);};
 size();addEventListener('resize',size);
 const P=[],FW=[],COINS=[],LL=[];const lx=()=>Math.random()<.5?R(.02,.18):R(.82,.98);
-for(let i=0;i<14;i++)LL.push({x:lx(),y:R(.1,.75),s:R(.4,1.2),vy:R(12,30),ph:R(0,7)});
+for(let i=0;i<46;i++)LL.push({x:Math.random(),y:R(.1,.75),s:R(.4,1.2),vy:R(12,30),ph:R(0,7)});
 const burst=(x,y,n,sp,spd)=>{for(let i=0;i<n;i++){const a=i/n*6.283+R(-.1,.1),s=spd*R(.55,1);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:R(.55,.85),r:R(2,3.6),sp:sp||pick(FWC),tw:Math.random()<.4});}};
 const firework=(x,y,big)=>FW.push({x,y:H+10,ty:y,vy:-R(520,700),trail:[],big});
 let prog=0,shown=0,t=0,pf=0,pft=0,fwT=.6,finished=false;
@@ -76,23 +75,23 @@ function frame(dt){t+=dt;shown+=(prog-shown)*Math.min(1,dt*4);
   $('say').textContent=window.__s4say||SAY[Math.min(SAY.length-1,Math.floor(shown/20.01))];
   c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';
   for(let i=0;i<40;i++){const x=(i*97.3%1)*W,y=(i*61.7%1)*H*.6,a=Math.max(0,Math.sin(t*2+i));c.globalAlpha=a*.8;c.drawImage(G.white,x-6,y-6,12,12);}
-  for(const l of LL){l.y-=l.vy*dt/H;l.ph+=dt;if(l.y<-.08){l.y=.72;l.x=lx();}const x=l.x*W+Math.sin(l.ph*.7)*8,y=l.y*H,s=46*l.s;c.globalAlpha=.55;c.drawImage(G.warm,x-s*1.3,y-s*1.3,s*2.6,s*2.6);c.globalCompositeOperation='source-over';c.globalAlpha=.95;c.drawImage(LAN,x-20*l.s,y-26*l.s,40*l.s,52*l.s);c.globalCompositeOperation='lighter';}
+  for(const l of LL){l.y+=l.vy*2.2*dt/H;l.ph+=dt;if(l.y>.74){l.y=-.04;l.x=Math.random();}const x=l.x*W+Math.sin(l.ph*.9)*14,y=l.y*H,s=9*l.s;c.globalAlpha=.9;c.drawImage(G.white,x-s,y-s,s*2,s*2);}
   fwT-=dt;if(fwT<=0){firework(R(W*.1,W*.9),R(H*.05,H*.35),Math.random()<.3);fwT=R(.6,1.4);}
   for(let i=FW.length-1;i>=0;i--){const f=FW[i];f.y+=f.vy*dt;f.trail.push([f.x+R(-1,1),f.y]);if(f.trail.length>10)f.trail.shift();f.trail.forEach(([x,y],j)=>{c.globalAlpha=j/10*.8;c.drawImage(G.gold,x-5,y-5,10,10);});
     if(f.y<=f.ty){FW.splice(i,1);const n=f.big?110:70;burst(f.x,f.y,n,pick(FWC),f.big?300:220);if(Math.random()<.5)burst(f.x,f.y,n/2,pick(FWC),f.big?170:120);}}
   for(let i=P.length-1;i>=0;i--){const p=P[i];p.life-=dt*p.decay;if(p.life<=0){P.splice(i,1);continue;}p.vx*=1-dt*1.6;p.vy=p.vy*(1-dt*1.6)+90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
     const a=p.tw?p.life*(.4+.6*Math.abs(Math.sin(t*30+i))):p.life,r=p.r*3.2;c.globalAlpha=a;c.drawImage(p.sp,p.x-r,p.y-r,r*2,r*2);}
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
-  // น้องผึ้งบนกระทง เลื่อนจากซ้ายไปขวาตามเปอร์เซ็นต์
+  // น้องผึ้งบนเลื่อน ไถลจากซ้ายไปขวาตามเปอร์เซ็นต์
   k.clearRect(0,0,KW,KH);const x=KW*.14+KW*.72*(shown/100),y=KH*.6+Math.sin(t*2.2)*4,pw=Math.min(KW*.27,120),water=y+pw*.22;
   k.globalCompositeOperation='lighter';for(let i=0;i<24;i++){const tx=x-i*10;if(tx<0)break;k.globalAlpha=(1-i/24)*.5;k.drawImage(G.gold,tx-10,water-6+Math.sin(t*3+i)*2,20,12);}
   k.globalAlpha=.55;k.drawImage(G.warm,x-pw*.6,water-pw*.3,pw*1.2,pw*.6);k.globalCompositeOperation='source-over';
-  for(let j=0;j<3;j++){const q=(t*.8+j/3)%1;k.globalAlpha=(1-q)*.5;k.strokeStyle='#cfe8ff';k.lineWidth=2;k.beginPath();k.ellipse(x,water-4,pw*(.45+q*.5),pw*(.06+q*.06),0,0,7);k.stroke();}
+  for(let j=0;j<3;j++){const q=(t*.8+j/3)%1;k.globalAlpha=(1-q)*.5;k.strokeStyle='#ffffff';k.lineWidth=2;k.beginPath();k.ellipse(x,water-4,pw*(.45+q*.5),pw*(.06+q*.06),0,0,7);k.stroke();}
   k.globalAlpha=1;
   if(PIG.complete&&PIG.naturalWidth){const FWd=PIG.naturalWidth/4,FHd=PIG.naturalHeight/4,ph=pw*FHd/FWd;pft+=dt;
     if(pft>.11){pft=0;pf=(pf+1)%16;if(pf===8)COINS.push({x:x+pw*.22,y:y+pw*.2-ph*.62,vx:R(120,190),vy:R(-260,-200),r:0});}
     k.save();k.translate(x,y+pw*.2);k.rotate(Math.sin(t*1.6)*.04);k.drawImage(PIG,(pf%4)*FWd,Math.floor(pf/4)*FHd,FWd,FHd,-pw/2,-ph,pw,ph);
-    const fl=.75+.25*Math.sin(t*17)+.1*Math.sin(t*5.3);k.globalCompositeOperation='lighter';k.globalAlpha=fl;k.drawImage(G.warm,-pw/2+pw*.79-pw*.16,-ph+ph*.34-pw*.18,pw*.32,pw*.32);k.restore();k.globalCompositeOperation='source-over';}
+    const fl=.75+.25*Math.sin(t*17)+.1*Math.sin(t*5.3);k.globalCompositeOperation='lighter';k.globalAlpha=fl;k.drawImage(G.warm,-pw/2+pw*.88-pw*.16,-ph+ph*.34-pw*.18,pw*.32,pw*.32);k.restore();k.globalCompositeOperation='source-over';}
   for(let i=COINS.length-1;i>=0;i--){const q=COINS[i];q.vy+=520*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=dt*12;
     if(q.y>water&&q.vy>0){COINS.splice(i,1);const r=kcv.getBoundingClientRect();burst(q.x,r.top+q.y,16,G.gold,120);continue;}
     k.globalAlpha=1;k.save();k.translate(q.x,q.y);k.scale(Math.max(.15,Math.abs(Math.cos(q.r))),1);k.drawImage(COIN,-11,-11,22,22);k.restore();
@@ -109,4 +108,4 @@ if(RM){frame(0);setInterval(()=>frame(.1),300);}else requestAnimationFrame(loop)
  window.__s4set=(p,t)=>{const e=document.getElementById('pct');const v=Math.max(0,Math.min(100,Math.floor(p)))+'%';if(e&&e.textContent!==v)e.textContent=v;if(t)window.__s4say=t;};
  window.__s4done=()=>{const l=document.getElementById('load');if(l)l.classList.add('done');};
  const p0=+q.get('p')||0;window.__s4set(p0);})();</script>
-<script src="loading.js?v=ss4-nakorn1&h=111751d0"></script></body></html>
+<script src="loading.js?v=ss4-nakorn1&h=7126777f"></script></body></html>

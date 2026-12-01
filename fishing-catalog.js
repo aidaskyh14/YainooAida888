@@ -8,8 +8,8 @@ sunbathe:['ปลาตากแดด',3,7.00,9.00],koi:['ปลาคาร์
 catshark:['ฉลามแมว',4,50,60],angelshark:['ฉลามนางฟ้า',4,55,65],manta:['กระเบนราหู',4,60,70],hammerhead:['ฉลามหัวค้อน',4,65,78],
 mola:['ปลาโมลา',5,70,85],strawberry:['ปลาสตรอว์เบอร์รี',5,78,90],unicorn:['ปลายูนิคอร์น',5,85,95],goldsheep:['ปลาแกะทอง',5,90,100]};
 const TIER={1:[],2:[],3:[]};for(const k in FISH){const t=FISH[k][1];if(TIER[t])TIER[t].push(k)}
-export const RODS={bamboo:{n:'เบ็ดไผ่ลมหวน',e:'🎋',cnt:[85,15,0],tier:[55,35,10]},moon:{n:'เบ็ดจันทร์เสี้ยว',e:'🌙',cnt:[95,5,0],tier:[40,35,25]},
-honey:{n:'เบ็ดน้ำผึ้งหวานเจี๊ยบ',e:'🍯',cnt:[60,35,5],tier:[70,25,5]},sakura:{n:'เบ็ดซากุระพลิ้ว',e:'🌸',cnt:[80,20,0],tier:[50,35,15]}};
+export const RODS={bamboo:{n:'เบ็ดพลุทอง',e:'🎆',cnt:[85,15,0],tier:[55,35,10]},moon:{n:'เบ็ดเกล็ดหิมะ',e:'❄️',cnt:[95,5,0],tier:[40,35,25]},
+honey:{n:'เบ็ดขนมปังขิง',e:'🍪',cnt:[60,35,5],tier:[70,25,5]},sakura:{n:'เบ็ดไม้เท้าลูกกวาด',e:'🍭',cnt:[80,20,0],tier:[50,35,15]}};
 export const RK=Object.keys(RODS);
 export const VIPL=[['catshark',80],['angelshark',65],['manta',50],['hammerhead',40],['mola',30],['strawberry',22],['unicorn',15],['goldsheep',10]];
 export const SETS=[{n:'ตู้ปลาจิ๋ว',f:['guppy','betta','seahorse','mudskipper'],m:1,it:'rod',q:20},

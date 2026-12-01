@@ -1,0 +1,59 @@
+/* ซีซัน 5 🎄 หน้าแคมเปญแบบคริสต์มาส — แต่งอย่างเดียว ไม่แตะกติกา/คะแนน/รางวัล */
+html,body{background:#fff8f0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(#dbe9f5 1.6px,transparent 2px),radial-gradient(#f4d9df 1.3px,transparent 1.7px);background-size:38px 38px,27px 27px;background-position:0 0,13px 11px}
+main{position:relative;z-index:1;padding:.55rem .6rem 5rem}
+/* หัว: สายไฟคริสต์มาสกะพริบ */
+.hdr{background:linear-gradient(180deg,#2f7a52,#226242);border:0;padding:.55rem .7rem 1rem;box-shadow:0 3px 10px rgba(20,60,40,.25)}
+.hdr h1{color:#ffe9a8;font-size:1rem;margin:0;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.hdr h1 span{color:#cfe9d8!important}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:14px;pointer-events:none;
+ background:radial-gradient(circle at 9px 5px,#ff5a6e 3.2px,transparent 3.8px) 0 0/72px 14px repeat-x,
+  radial-gradient(circle at 27px 8px,#ffd25a 3.2px,transparent 3.8px) 0 0/72px 14px repeat-x,
+  radial-gradient(circle at 45px 5px,#6fc4ff 3.2px,transparent 3.8px) 0 0/72px 14px repeat-x,
+  radial-gradient(circle at 63px 8px,#7be08f 3.2px,transparent 3.8px) 0 0/72px 14px repeat-x;
+ filter:drop-shadow(0 0 3px rgba(255,240,180,.9));animation:s5tw 1.6s steps(2) infinite}
+.hdr::before{content:"";position:absolute;left:-6px;right:-6px;bottom:2px;height:8px;border-bottom:1.5px solid #1b4a33;border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none}
+@keyframes s5tw{50%{filter:drop-shadow(0 0 1px rgba(255,240,180,.4)) brightness(.8)}}
+.h2{color:#9a6a52}
+/* การ์ดแคมเปญ = ป้ายของขวัญ */
+.cc{position:relative;border:0;border-radius:14px;padding:.45rem .55rem .45rem .5rem;gap:.5rem;margin-bottom:.45rem;background:#fff;box-shadow:0 2px 0 #f0dcc4,0 3px 8px rgba(120,60,30,.08)}
+.cc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:14px 0 0 14px;background:repeating-linear-gradient(-45deg,#e2485f 0 5px,#fff 5px 10px)}
+.cc.c1{background:#fff;border:0;box-shadow:0 0 0 1.5px #f6c453,0 2px 0 #f0d08a,0 3px 8px rgba(160,100,10,.12)}
+.cc.c2{opacity:.75}
+.cc .ic{position:relative;width:2.7rem;height:2.7rem;border-radius:50%;font-size:1.35rem;margin-left:.2rem;box-shadow:inset -3px -4px 6px rgba(0,0,0,.12),inset 2px 3px 5px rgba(255,255,255,.8),0 2px 4px rgba(0,0,0,.15)}
+.cc .ic::before{content:"";position:absolute;top:-4px;left:50%;width:9px;height:5px;transform:translateX(-50%);border-radius:2px 2px 0 0;background:linear-gradient(90deg,#b8923a,#ffe9a8,#b8923a)}
+.cc b{font-size:.8rem;color:#5a3b2c}
+.cc small{font-size:.6rem;line-height:1.35}
+.cc small.d{color:#9a7a68;font-weight:600}
+.cc .pb{height:6px;border-radius:6px;background:#f6e9e2;margin:.2rem 0 .1rem}
+.cc .pb i{border-radius:6px;background:repeating-linear-gradient(-45deg,#e2485f 0 4px,#ff8a99 4px 8px)}
+.st{font-size:.56rem;padding:.06rem .45rem}
+.st.s1{background:#2f9156;color:#fff;box-shadow:0 0 0 2px #d8f1e0}
+.st.s1::before{content:"🎄 "}
+.st.s0{background:#f3ece6;color:#9a7a68}
+.st.s2{background:#fde3ea;color:#b03060}
+/* หน้ารายละเอียด */
+.mini{font-size:.66rem;padding:.2rem .65rem;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.mini.gray{background:#fff;color:#c23a55;box-shadow:0 0 0 1.5px #f3c3cd,0 2px 0 #f3c3cd}
+.ct{gap:.25rem;margin:.4rem 0}
+.ct button{font-size:.68rem;padding:.22rem;border:0;background:#fff;color:#7a4a2a;box-shadow:0 0 0 1.5px #f0dcc4,0 2px 0 #f0dcc4}
+.ct button.on{background:#e2485f;color:#fff;box-shadow:0 2px 0 #a8303f}
+.myscore{position:relative;overflow:hidden;border-radius:14px;padding:.4rem .7rem;margin-bottom:.45rem;background:linear-gradient(135deg,#2f9156,#226242);color:#fff}
+.myscore::after{content:"";position:absolute;left:58%;top:0;bottom:0;width:9px;background:#ffd25a;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.myscore>div{position:relative;z-index:1}
+.myscore b{font-size:1.15rem;color:#fff}
+.myscore small{font-size:.58rem;color:#cfe9d8}
+.box{border:0;border-radius:14px;padding:.55rem .6rem;margin-bottom:.45rem;box-shadow:0 2px 0 #f0dcc4,0 3px 8px rgba(120,60,30,.06)}
+.box h3{font-size:.82rem;color:#c23a55}
+.icons span{font-size:.6rem;background:#fff8ef;border-color:#f3dcc4}
+.icons img{width:1.25rem;height:1.25rem}
+.rk{font-size:.72rem;padding:.25rem .2rem;border-bottom:1.5px dashed #f3dcc4}
+.rk.me{background:#fff1d6}
+.tier .lv{width:1.6rem;height:1.6rem;font-size:.68rem;background:radial-gradient(circle at 35% 30%,#fff,#f3e2d2);box-shadow:inset -2px -2px 3px rgba(0,0,0,.08)}
+.tier.ok .lv{background:radial-gradient(circle at 35% 30%,#ff9aa8,#d5354f);color:#fff}
+.news{background:#c23a55;color:#fff}
+.hdr{position:sticky}
+.hdr h1{position:relative}
+.hdr h1::after{content:"";position:absolute;right:-.2rem;bottom:-.55rem;width:74px;height:44px;background:url(../images/s5-santa-nav.webp) 0 0/200% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));animation:s5bob 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes s5bob{50%{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.hdr::after,.hdr h1::after{animation:none}}

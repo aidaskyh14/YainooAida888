@@ -1,7 +1,7 @@
-import {altTake,altHave,payBroom} from './broom-pay.js?h=92e78b5b';
+import {altTake,altHave,payBroom} from './broom-pay.js?h=4bbde6fb';
 /* fix17 🎭 ไอเทมปีศาจ 4 ชิ้น (แกล้งสวนเพื่อน) — กติกาล้วน ใช้บนคลาวด์ (หน้าเว็บใช้ค่าคงที่/ข้อความเท่านั้น)
    🎶 กล่องดนตรีหมูปีศาจ −50,000 ทันที (fix18: เดิม −20,000)
-   ⏳ นาฬิกาทรายปีศาจ ดูด −10,000 ทุก 6 นาที 1 ชม. (รวม −100,000) · เจ้าของคว่ำได้ด้วยใบตองทอง 20 · สวนหนึ่งมีพร้อมกันได้ 3 อัน
+   ⏳ นาฬิกาทรายปีศาจ ดูด −10,000 ทุก 6 นาที 1 ชม. (รวม −100,000) · เจ้าของคว่ำได้ด้วยระฆังทอง 20 · สวนหนึ่งมีพร้อมกันได้ 3 อัน
    ⛓️ หีบบัวต้องมนต์ ล็อกสวน · เจ้าของเลือกตรา 1 ใน 3 (−50,000 / −150,000 / สะท้อน −150,000 ใส่คนแกล้ง หน่วง 5–30 นาที) · ไม่เปิดใน 30 นาที = −150,000 · ทีละ 1 อัน
    💖 หัวใจทับทิมปีศาจ คนถือมีเวลา 10 นาที (นับเมื่อออนไลน์) ส่งต่อได้ 3 ทอด ห้ามคืนคนส่ง · หมดเวลา −250,000 · ทะลุหุ่นไล่กา
    ของในกระเป๋าต้องใช้ใน 48 ชม. ไม่งั้นระเบิดใส่ตัวเอง (≈2 เท่า) · ทิ้งลงบ่อได้ (ครึ่งหนึ่งของระเบิด)
@@ -23,7 +23,7 @@ export const heartItemsHave=game=>altHave(game,'mix');
 export const heartTakeItems=(game,n)=>altTake(game,n,'mix');
 /* fix21 🏮 ของผีสิง (โรงงานอัลปาก้าแปรรูปพลาด)
    คนแปรรูป: ต้องส่งให้เพื่อนภายใน 24 ชม. ไม่งั้นระเบิดใส่ตัวเอง (มูลค่าของชิ้นนั้น) · ทะลุหุ่นไล่กา
-   คนโดน: เข้ากองรอจัดการเงียบ ๆ 24 ชม. · ใช้ใบตองทอง 100/ชิ้น ลดยอดสุ่ม 20–50% หรือรับทราบหักเต็ม · ไม่จัดการ = หักเต็มอัตโนมัติ · ส่งต่อไม่ได้ */
+   คนโดน: เข้ากองรอจัดการเงียบ ๆ 24 ชม. · ใช้ระฆังทอง 100/ชิ้น ลดยอดสุ่ม 20–50% หรือรับทราบหักเต็ม · ไม่จัดการ = หักเต็มอัตโนมัติ · ส่งต่อไม่ได้ */
 export const GHOST_TIME=24*3600000,GHOST_HOLD=200,GHOST_HAND=1000,GHOST_BROOM=100,GHOST_CUT=[.2,.5];
 export const DEMON_EXPIRE=48*3600000,DEMON_USER_DAY=400,DEMON_PAIR_GAP=60000,DEMON_REFLECT=[5*60000,30*60000],DEMON_NOPE='🎭 ตอนนี้ใช้กับคนนี้ไม่ได้ ลองใหม่ทีหลังนะ';
 /* ของดร็อป: ดูแลสัตว์ (ตั๋วละ 5,000 กุศลจากสัตว์ วันละไม่เกิน 40 ตั๋ว) · กล่องสุ่มสัตว์เลี้ยง (ซ่อน: เฉลี่ย 1–2 ชิ้น/500 กล่อง) */
@@ -117,7 +117,7 @@ export function ghostSend({d,td,me,to,ids,now}){if(to===me)fail(DEMON_NOPE);cons
   if(pick.some(h=>now>=num(h.until)))fail('หมดเวลาแล้ว ของต้องมนต์ระเบิดในมือคุณ');if(td.gr.filter(h=>now<num(h.until)).length+pick.length>GHOST_HOLD)fail(DEMON_NOPE);
   d.gh=d.gh.filter(h=>!list.includes(h.id));vLog(d,{k:'ghost',amt:0,n:pick.length,at:now,w:'gsent'});
   for(const h of pick)td.gr.push({id:'r'+h.id.slice(1),at:now,until:now+GHOST_TIME,g:h.g,amt:num(h.amt)});return {n:pick.length};}
-/* คนโดนจัดการกอง: broom = ใช้ใบตองทอง 100/ชิ้น ลด 20–50% · ไม่ใช้ = หักเต็ม */
+/* คนโดนจัดการกอง: broom = ใช้ระฆังทอง 100/ชิ้น ลด 20–50% · ไม่ใช้ = หักเต็ม */
 export function ghostClear(d,game,ids,broom,now,rng,alt){const list=ids==='all'?d.gr.map(h=>h.id):(Array.isArray(ids)?ids:[ids]).map(String);if(list.length>GHOST_HOLD)fail('จัดการได้ครั้งละไม่เกิน '+GHOST_HOLD+' ชิ้น');
   const pick=d.gr.filter(h=>list.includes(h.id));if(!pick.length)fail('ไม่มีของต้องมนต์ให้จัดการ');
   const bp=broom?payBroom(game,GHOST_BROOM*pick.length,alt):{broom:0};

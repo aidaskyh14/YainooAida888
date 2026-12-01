@@ -1,9 +1,9 @@
 /* fix24 💰 ขายของได้ทุกอย่างในกระเป๋า — อย่างละหลายชิ้น หลายอย่างในรอบเดียว (ตะกร้าขาย) + ประเมินราคาโดยรวม
    (ต่อจาก fix20: ขายสัตว์ทีละหลายตัว + ของแถม · ไวน์ 80% ของตลาดสวน)
    ราคาจริงคิดที่เซิร์ฟเวอร์ทุกครั้ง หน้านี้แค่แสดง · ราคาอยู่ใน sell-price.js */
-import {ALPACA_MENU} from './alpaca-menu.js?v=ss3-fix22&h=4c9e1f4e';
+import {ALPACA_MENU} from './alpaca-menu.js?v=ss3-fix22&h=72e4981d';
 import {PET_BONUS,PET_BONUS_EVERY,PET_BONUS_DAY,PET_BONUS_MIN,PET_BONUS_MAX} from './pet-sell-engine.js?h=c397ae44';
-import {SELL_ROWS,SELL_BY_KEY,sellHave} from './sell-price.js?v=ss4-nakorn1&h=a74b0b02';
+import {SELL_ROWS,SELL_BY_KEY,sellHave} from './sell-price.js?v=ss4-nakorn1&h=7d8d9577';
 const H=parent.__HOST,W=window;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=n=>Math.round(Number(n)||0).toLocaleString('en-US');
@@ -20,7 +20,7 @@ async function getQuote(force){if(!force&&quote&&Date.now()-quoteAt<60000)return
 /* S4 ข้อ 20: ของแต่งขายได้เฉพาะชิ้นที่อยู่ในกระเป๋า (ชิ้นที่วางอยู่ในฟาร์ม/โซนขายไม่ได้) */
 const haveOf=r=>{const h=sellHave(S,r.path);if(!r.decor)return h;try{const O=W.S4OWN;if(!O)return 0;O.invalidate&&O.invalidate();const f=O.free(r.decor),pl=O.placed(r.decor);return Math.max(0,Math.min(h,h+(f===Infinity?0:f)-pl));}catch(e){return 0;}};
 /* ขายของธีมแล้วจะไม่ครบรับรางวัลสมุดรอบถัดไป → เตือนก่อน */
-let THEMES=null;import('./decor-prices.js?h=d1908c7e').then(m=>{THEMES=m.THEME_SETS;}).catch(()=>{});
+let THEMES=null;import('./decor-prices.js?h=cebe46b6').then(m=>{THEMES=m.THEME_SETS;}).catch(()=>{});
 function bookWarn(items){if(!THEMES)return [];const out=[];const d=(S.bag&&S.bag.decor)||{},unl=S.unl||{};for(const[t,L]of Object.entries(THEMES)){const need=(Math.floor(Number(unl['book_'+t])||0))+1;let hit=false;for(const it of items){const r=SELL_BY_KEY.get(it.k);if(!r||!r.decor||!L.includes(r.decor))continue;const q=it.q==='all'?haveOf(r):it.q;if((Number(d[r.decor])||0)-q<need&&(Number(d[r.decor])||0)>=need)hit=true;}if(hit)out.push(t);}return out;}
 const priceOf=r=>r.kind==='wine'?(quote?.wine?.[r.w]??null):r.kind==='hw'?(quote?.hw?.[r.h]??null):r.price;
 const imgOf=r=>{if(r.img)return r.img;const m=r.path.match(/^bag\.([^.]+)\.(.+)$/);try{return m?bagImg(m[1],m[2]):'';}catch(e){return '';}};
@@ -114,7 +114,7 @@ $('bagGrid').addEventListener('click',e=>{const a=e.target.closest('[data-a]'),i
 
 /* ---------- แผ่นขายทีละอย่าง ---------- */
 const bonusNote=left=>left>0?'🎁 สัตว์ขายครบทุก '+PET_BONUS_EVERY+' ตัว ได้ของแถมสุ่ม 1 อย่าง '+PET_BONUS_MIN+'–'+PET_BONUS_MAX+' ชิ้น ('+PET_BONUS.map(b=>b[1]).join(' / ')+') · วันนี้นับของแถมได้อีก '+nf(left)+' ตัว':'🎁 วันนี้รับของแถมจากการขายสัตว์ครบแล้ว (ขายต่อได้ตามปกติ)';
-const kindNote=r=>/^atm-/.test(r.k)?'⚠️ ขายบัตรแล้วจะใช้ตู้ธนาคารนี้ (โอน/แลกเงิน) ไม่ได้อีก':r.kind==='wine'?'🍷 ราคา 80% ของตลาดสวน ขึ้นลงตามหุ้นไวน์':r.kind==='hw'?'🪷 ราคาร้านลอยกระทง ช่วงโคมลอยได้โบนัส':r.kind==='pet'?bonusNote(quote?quote.left:PET_BONUS_DAY):'';
+const kindNote=r=>/^atm-/.test(r.k)?'⚠️ ขายบัตรแล้วจะใช้ตู้ธนาคารนี้ (โอน/แลกเงิน) ไม่ได้อีก':r.kind==='wine'?'🍷 ราคา 80% ของตลาดสวน ขึ้นลงตามหุ้นไวน์':r.kind==='hw'?'🎄 ราคาร้านปีใหม่ ช่วงไฟคริสต์มาสได้โบนัส':r.kind==='pet'?bonusNote(quote?quote.left:PET_BONUS_DAY):'';
 function itemSheet(k){const r=SELL_BY_KEY.get(k);if(!r)return;const have=haveOf(r);if(!have)return toast('ไม่มีของนี้แล้ว',1);
  let q=Math.min(have,cart.get(k)||1);const chips=[1,10,100,1000];
  show('<h4>'+pic(imgOf(r),'h')+'<span>ขาย'+esc(r.n)+'</span></h4>'+

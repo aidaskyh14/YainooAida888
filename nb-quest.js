@@ -3,7 +3,7 @@
 /* fix15: เควสต์สุ่มวันละ 10 ข้อ แยกแต่ละบ้าน · เป้าเป็นยอดรวมทั้งบ้าน
    S4 ข้อ 112: ออกแบบชุดภารกิจใหม่ — ตัดวิจัยซาฟารี/ยาพิษ · เพิ่ม ธนาคาร/กระทงรางวัล/เยี่ยมบ้าน · มี 2 ระดับ: กลาง (50,000) · ยาก (100,000 · เป้าสูงกว่า) · ข้อพิเศษ 150,000–300,000
    ความคืบหน้าเป็น % ต่อข้อ · ตะกร้าท้ายวันหักตามจำนวนข้อที่ไม่เสร็จ: ครบ 10 ไม่หัก (+โบนัส 500,000) · 7–9 ข้อ หัก 20% · 4–6 ข้อ หัก 50% · ต่ำกว่า 4 ข้อ ไม่ได้ตะกร้า */
-import {ALPACA_MB} from './alpaca-menu.js?h=4c9e1f4e';
+import {ALPACA_MB} from './alpaca-menu.js?h=72e4981d';
 export const NB_QUESTS=[
  // ปกติ: [key, ชื่อ, เป้ารวมทั้งบ้าน, หน่วย, ไอคอน, รางวัล(ไม่ใส่=50,000 กลาง · 100,000=ยาก)]
  ['harvest','เก็บผักในแปลง',1400,'แปลง','img:nb-q-harvest',100000],
@@ -40,7 +40,7 @@ export function nbPicks(nbId,day){
  const rnd=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
  /* fix19: ข้อพิเศษขึ้นทุกวัน + สุ่มข้อปกติจนครบ 10 (ลำดับสุ่มของข้อปกติเหมือนเดิม) */
  const keys=NB_QUESTS.filter(q=>!q[6]).map(q=>q[0]);for(let i=keys.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]];}
- const pick=new Set([...NB_FIXED,...keys.slice(0,NB_DAILY-NB_FIXED.length)]);return NB_QUESTS.map(q=>q[0]).filter(k=>pick.has(k));
+ const pick=new Set([...NB_FIXED,...keys.filter(k=>k!=='mgmerit')/* S5: ไม่มีมินิเกมแล้ว · ลำดับสุ่มเดิม บ้านที่ไม่ได้ข้อนี้ไม่เปลี่ยน */.slice(0,NB_DAILY-NB_FIXED.length)]);return NB_QUESTS.map(q=>q[0]).filter(k=>pick.has(k));
 }
 export const NB_KEYS=NB_QUESTS.map(q=>q[0]);
 const at=(g,p)=>{const v=p.split('.').reduce((o,k)=>o?.[k],g);return Number.isFinite(Number(v))?Number(v):0;};

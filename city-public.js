@@ -11,7 +11,7 @@ export const MOODS={"happy":{"n":"อารมณ์ดี","e":"😊","img":"mo
 export const PAGEANT={"podiums":16,"finalists":5,"eliminate":8,"payItems":{"hat":1500,"wings":1500,"musicbox":1500},"payWine":20,"talentRounds":3,"talentMax":10,"garland":50000,"dropSec":20,"offlineSec":20,"needOutfits":["swim","thai"]};
 export const HOUSE_UP=[null,{"merit":0},{"merit":30000,"wood":300,"stone":200,"h":12},{"merit":80000,"wood":600,"stone":400,"rope":10,"h":24},{"merit":200000,"wood":1000,"stone":800,"rope":25,"steel":10,"h":36},{"merit":500000,"wood":1500,"stone":1200,"rope":50,"steel":30,"h":48}];
 export const KIDS={"max":2,"pregnantDays":2,"first":{"days":7,"houseLv":2,"happy":70},"second":{"houseLv":3,"happy":80}};
-export const SEASON_DAYS=20,SEASONS=["ฤดูดอกบัว","ฤดูสายฝน","ฤดูโคมลอย","ฤดูลมหนาว"];
+export const SEASON_DAYS=20,SEASONS=["ฤดูดอกบัว","ฤดูสายฝน","ฤดูหิมะตก","ฤดูลมหนาว"];
 export const ENTRY_DEFAULT={"outfits":5,"houseLv":2,"fuelMin":3,"fuelMax":6,"fuelHungry":6};
 export const WED={"ringKey":"ring","divorce":1000000,"queueGapMin":10,"announceSec":30,"minDays":5};
 export const HEART=100,HEARTS=10,LOCK_HEARTS=[3,6,9],IDLE_SOFT_MIN=3,IDLE_KICK_MIN=5;

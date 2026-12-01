@@ -1,4 +1,4 @@
-import {SHOP_CATALOG} from './farmshop-catalog.js?h=d327e54e';
+import {SHOP_CATALOG} from './farmshop-catalog.js?h=9d175291';
 const ITEMS=Object.fromEntries(SHOP_CATALOG.flatMap(c=>c.items.map(([key,name,price])=>[key,{name,price}])));
 const fail=m=>{throw new Error(m);};
 export const farmshopDay=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th"><head><script src="../pv/s4loop.js?h=b43f4bea"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
+<html lang="th"><head><script src="../pv/s4loop.js?h=1d122e4f"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>บ่อตกปลา 20 แท่น</title>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Itim&display=swap" rel="stylesheet">
@@ -134,10 +134,10 @@ const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
 const MW=1254,MH=1254;
 const size=()=>{DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;clampCam();};
 // ---- แท่น 20 แท่น (ตำแหน่งเบาะบนรูป) · A-B = บ่อทั่วไป 1 · C-D = บ่อทั่วไป 2 · V = ห้อง VIP (S3: v1/v2 ห้องละ 8 ท่า) ----
-const Z={A:{n:'น้ำตก',e:'💧',c:'#2f8ff0',p:'n1',chip:[545,515]},B:{n:'ป่าไผ่',e:'🎋',c:'#35a852',p:'n1',chip:[190,492]},
- C:{n:'ชายหาด',e:'🏖️',c:'#f08a1c',p:'n2',chip:[935,505]},D:{n:'สวนดอกไม้',e:'🌸',c:'#ee4f93',p:'n2',chip:[552,935]},
- V:{n:'วิหาร VIP',e:'👑',c:'#e3a400',p:'v',chip:[1022,318]}};
-const PL_N={};
+const Z={A:{n:'น้ำตกน้ำแข็ง',e:'🧊',c:'#2f8ff0',p:'n1',chip:[545,515]},B:{n:'ป่าสนหิมะ',e:'🌲',c:'#35a852',p:'n1',chip:[190,492]},
+ C:{n:'หาดหิมะ',e:'⛄',c:'#f08a1c',p:'n2',chip:[935,505]},D:{n:'สวนไฟคริสต์มาส',e:'🎄',c:'#ee4f93',p:'n2',chip:[552,935]},
+ V:{n:'ศาลาคริสต์มาส VIP',e:'👑',c:'#e3a400',p:'v',chip:[1022,318]}};
+const PL_N={};/* s5fx ชื่อโซนหน้าหนาว */
 const PL=[['A',435,462,0],['A',542,460,1],['A',648,462,2],
  ['B',323,580,3],['B',300,652,4],['B',303,732,5],
  ['C',810,587,0],['C',842,655,1],['C',830,735,2],
@@ -292,7 +292,7 @@ const ZK={A:'falls',B:'bamboo',C:'beach',D:'lotus',V:'vip'};let P3=null,p3open=f
 function mySeatInfo(){for(const p of PL){const s=who(p);if(s&&s.me)return {p,s};}return null;}
 function openP3(){const m=mySeatInfo();if(!m){send('mine');return;}if(p3open)return;p3open=true;p3code=m.p.code;
  const zs=PL.filter(q=>q.z===m.p.z&&pondOf(q)===pondOf(m.p));
- import('./pond3d.js?h=5f9c4715').then(mod=>{P3=mod;window.__p3people=()=>mod.people();return mod.openPond({zone:ZK[m.p.z]||'lotus',idx:Math.max(0,zs.indexOf(m.p)),name:' '+m.p.code,seats:zs.map(q=>{const s=who(q);return s?(s.me?'ฉัน':s.w):null;}),outfits:zs.map(q=>{const s=who(q);return s&&!s.me?(s.o||null):null;}),post:a=>a==='resit'?send('seat',pondOf(m.p)+':'+m.p.seat):(String(a).startsWith('tool:')?(()=>{const q=zs[+String(a).slice(5)];if(q)send('p3tool',pondOf(q)+':'+q.seat);})():send(a)),onClose:()=>{p3open=false;p3skip=p3code;}});}).then(()=>{const m2=mySeatInfo();if(P3&&m2)P3.sync(m2.s);}).catch(e=>{p3open=false;console.error(e);try{P3&&P3.shut&&P3.shut();}catch(_){}/* fix29: ปิดฉากที่ค้างทึบ */feed('⚠️ เปิดฉากนั่งตกปลาไม่สำเร็จ ลองแตะอีกครั้ง');});}
+ import('./pond3d.js?h=8e0a9033').then(mod=>{P3=mod;window.__p3people=()=>mod.people();return mod.openPond({zone:ZK[m.p.z]||'lotus',idx:Math.max(0,zs.indexOf(m.p)),name:' '+m.p.code,seats:zs.map(q=>{const s=who(q);return s?(s.me?'ฉัน':s.w):null;}),outfits:zs.map(q=>{const s=who(q);return s&&!s.me?(s.o||null):null;}),post:a=>a==='resit'?send('seat',pondOf(m.p)+':'+m.p.seat):(String(a).startsWith('tool:')?(()=>{const q=zs[+String(a).slice(5)];if(q)send('p3tool',pondOf(q)+':'+q.seat);})():send(a)),onClose:()=>{p3open=false;p3skip=p3code;}});}).then(()=>{const m2=mySeatInfo();if(P3&&m2)P3.sync(m2.s);}).catch(e=>{p3open=false;console.error(e);try{P3&&P3.shut&&P3.shut();}catch(_){}/* fix29: ปิดฉากที่ค้างทึบ */feed('⚠️ เปิดฉากนั่งตกปลาไม่สำเร็จ ลองแตะอีกครั้ง');});}
 addEventListener('message',e=>{const d=e.data;if(!d)return;if(d.p3res&&P3&&p3open)P3.result(d.p3res);
  if(d.s4sync){const m=mySeatInfo();if(m){if(p3open&&P3&&P3.isOpen()){P3.sync(m.s);/* S4 3.6: เพื่อนมานั่ง/ลุกระหว่างเราอยู่ในฉาก */try{const zs=PL.filter(q=>q.z===m.p.z&&pondOf(q)===pondOf(m.p));P3.roster(zs.map(q=>{const s=who(q);return s?(s.me?'ฉัน':s.w):null;}),zs.map(q=>{const s=who(q);return s&&!s.me?(s.o||null):null;}));}catch(e){}}else if(!p3open&&prevMine!==m.p.code&&p3skip!==m.p.code)openP3();prevMine=m.p.code;}else{prevMine=null;p3skip=null;if(p3open&&P3&&P3.isOpen())P3.standby();}}});
 window.__fzP3=()=>({open:p3open,code:p3code});

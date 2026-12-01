@@ -1,8 +1,8 @@
 /* ซีซั่น 4 · ตู้เสื้อผ้าในห้องนอน (บรีฟ 3.5): ลิ้นชักเลื่อนขึ้นจากด้านล่าง ตัวละครในห้องเปลี่ยนชุดให้ดูทันที (พรีวิวฟรี)
    กด ✓ ใส่ชุดนี้ = บันทึกที่เซิร์ฟเวอร์ (char/wear) · ชุดที่ยังไม่มี = เงาเรืองแสง · ชุดซ้ำขายได้ตามคลาส
    ต้องเบา: ไม่มีฉาก 3D เพิ่ม ใช้ตัวละครในห้องเดิม · เปลี่ยน 100 ครั้ง/วันก็ไม่หน่วง (แค่สลับโมเดล 1 ตัว) */
-import {OUTFITS,TRIBES,CLASS,outfitsOf} from '../outfit-catalog.js?h=bd2b6e12';
-import {charInfo,rememberChar,fetchGlb,OUTFIT_FILE} from './s4char.js?h=ceb23893';
+import {OUTFITS,TRIBES,CLASS,outfitsOf} from '../outfit-catalog.js?h=3145f911';
+import {charInfo,rememberChar,fetchGlb,OUTFIT_FILE} from './s4char.js?h=76162aa6';
 const CC={s:'#7bbf6a',c0:'#9aa3ad',c1:'#4f9be0',c2:'#9a5fd6',c3:'#e8a91e',c4:'#e0457a',r:'#1f9fb8',q:'#b9852a'};
 let EL=null,busy=false;
 const host=()=>{try{return parent.__HOST||parent.parent.__HOST;}catch(e){return null;}};
@@ -54,7 +54,7 @@ export function openWardrobe(){css();const info=charInfo();state={tribe:info.tri
  if(!EL){EL=document.createElement('div');EL.id='s4wd';EL.innerHTML=`<div class="veil"></div><div class="flash"></div><div class="tip"></div><div class="dr"><div class="hd"><b>👗 ตู้เสื้อผ้า</b><span class="tr"></span><button type="button" class="x" data-a="x">✕</button></div><div class="now"></div><div class="grid"></div></div>`;document.body.appendChild(EL);
   EL.querySelector('.veil').onclick=()=>closeWardrobe();
   EL.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){if(a.dataset.a==='x')closeWardrobe();else if(a.dataset.a==='wear')wearNow(state.pv||state.wear);else if(a.dataset.a==='sell')sellDup(state.pv||state.wear);return;}
-   const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;const own=(Number(state.bag[id])||0)>0;state.pv=id;render();if(own){if(window.__s4wear)window.__s4wear(id);}else tip('🔒 '+OUTFITS[id].n+' · '+(OUTFITS[id].cls==='c4'?'ได้จากยัยหนูส่งเท่านั้น':OUTFITS[id].cls==='r'?'รางวัลแข่งเรือ · ยัยหนูส่งให้ผู้ชนะทางตู้ไปรษณีย์':'ลุ้นจากกล่องสุ่มเสื้อผ้า'));});}
+   const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;const own=(Number(state.bag[id])||0)>0;state.pv=id;render();if(own){if(window.__s4wear)window.__s4wear(id);}else tip('🔒 '+OUTFITS[id].n+' · '+(OUTFITS[id].cls==='c4'?'ได้จากยัยหนูส่งเท่านั้น':OUTFITS[id].cls==='r'?'รางวัลแข่งเลื่อน · ยัยหนูส่งให้ผู้ชนะทางตู้ไปรษณีย์':'ลุ้นจากกล่องสุ่มเสื้อผ้า'));});}
  render();EL.classList.add('on');EL.style.pointerEvents='';/* fix29 */try{document.body.classList.add('s4wardrobe');}catch(e){}
  /* ซิงก์กับเซิร์ฟเวอร์เบื้องหลัง (กันของในเซฟยังไม่อัปเดต) */try{const H=host();if(H&&H.cloud)H.cloud('char',{type:'status'}).then(out=>{const v=out&&out.view;if(!v||!EL)return;if(v.tribe){state.tribe=v.tribe;state.wear=v.wear;state.bag=v.outfits||{};state.admin=!!v.admin;rememberChar({tribe:v.tribe,wear:v.wear});render();}}).catch(()=>{});}catch(e){}}
 export function closeWardrobe(){if(!EL)return;EL.classList.remove('on');EL.style.pointerEvents='none';/* fix29 */document.body.classList.remove('s4wardrobe');try{window.__room&&window.__room.zoomTo(1);}catch(e){}if(state.pv&&state.pv!==state.wear&&window.__s4wear)window.__s4wear(state.wear);state.pv=null;}

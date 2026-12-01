@@ -1,11 +1,11 @@
 /* fix24 💰 ราคาขายของทุกอย่างในกระเป๋า (ปลายซีซั่น) — ใช้ร่วมกันทั้งหน้าเว็บและเซิร์ฟเวอร์ (เซิร์ฟเวอร์คิดเงินจริง)
-   ราคาเป็นกุศลต่อชิ้น · ไวน์ = 80% ราคาตลาดสวน (ขึ้นลงตามหุ้น) · ของลอยกระทง 8 อย่าง = ราคาร้านลอยกระทงเดิม (ช่วงผีออกได้โบนัส)
+   ราคาเป็นกุศลต่อชิ้น · ไวน์ = 80% ราคาตลาดสวน (ขึ้นลงตามหุ้น) · ของปีใหม่ 8 อย่าง = ราคาร้านปีใหม่เดิม (ช่วงผีออกได้โบนัส)
    สัตว์ = ราคาเดิมจากระบบขายสัตว์ (มีของแถมทุก 100 ตัว) · ของแปรรูปอัลปาก้า = 30% ของกุศลเมนู
    💳 บัตร ATM ขายได้ใบละ 100,000,000 (ขายแล้วใช้ตู้ ATM ไม่ได้จนกว่าจะได้บัตรใหม่) */
-import {CATALOG} from './catalog.js?h=880e4e1b';
-import {ALPACA_MENU} from './alpaca-menu.js?h=4c9e1f4e';
+import {CATALOG} from './catalog.js?h=b4e73041';
+import {ALPACA_MENU} from './alpaca-menu.js?h=72e4981d';
 import {PET_SELL} from './pet-sell-engine.js?h=c397ae44';
-import {decorSellPrice} from './decor-prices.js?h=d1908c7e';
+import {decorSellPrice} from './decor-prices.js?h=cebe46b6';
 const T=(list,p)=>Object.fromEntries(list.map(k=>[k,p]));
 export const SELL_PRICE={
  /* 🥬 ผัก (ตามราคาเมล็ด/เวลาปลูก) */
@@ -48,7 +48,7 @@ export const SELL_PRICE={
  'demon-music':500,'demon-hour':1000,'demon-coffin':1500,'demon-heart':2500,
  /* 💳 บัตร ATM */
  'atm-lotus':100000000,'atm-moon':100000000,'mkdiaper':2000000,'mkdiaper2':5000000,'mkdiaper3':12000000,'mkdiaper4':40000000,
- /* fix101 🦑🐬 */ 'sq-pink':50000,'sq-leaf':100000,'sq-fire':200000,'sq-pirate':400000,'sq-wizard':800000,'sq-crystal':1500000,'sq-rainbow':3000000,'sq-king':7500000,dol1:1000000,dol2:3000000,dol3:5000000,dol4:10000000};
+ /* fix101 🦑 · s5squid */ 'sq-pink':50000,'sq-leaf':100000,'sq-fire':200000,'sq-pirate':400000,'sq-wizard':800000,'sq-crystal':1500000,'sq-rainbow':3000000,'sq-king':7500000};
 export const SELL_NO=new Set(['demon-music','demon-hour','demon-coffin','demon-heart']);/* fix36 😈 ไอเทมจอมแสบขายไม่ได้ ใช้แกล้งเพื่อนเท่านั้น */
 export const WINE_KEYS={'wine-moon':'moon','wine-rose':'rose','wine-blood':'blood','wine-eclipse':'eclipse'};
 export const HW_KEYS={'halloween-candy':'candy','halloween-bat':'bat','halloween-candle':'candle','halloween-web':'web','halloween-hat':'hat','halloween-broom':'broom','halloween-pumpkin':'pumpkin','halloween-cauldron':'cauldron'};

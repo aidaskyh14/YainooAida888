@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
-import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=03cb46b1';
+import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=16537235';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=c425f90e';
-import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=3f8f0ba3';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=4f653fd6';
+import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=02b7ec59';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=203bead6';
-import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=8bcd6002';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=656286f4';
+import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=8331f84a';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=e26661d1';
-import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=66a99a14';
-import './mahakusal-ui.js?v=ss3-fix18&h=df1982ce';import './atm-ui.js?v=ss3-fix24&h=181738ff';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=e64b2c90';
+import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=c96f0978';
+import './mahakusal-ui.js?v=ss3-fix18&h=df1982ce';import './atm-ui.js?v=ss3-fix24&h=2c4a2174';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=004f2bf2';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=1d921b5e';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=880e4e1b';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=b4e73041';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -41,7 +41,7 @@ const functions=getFunctions(app,'us-central1');
 const db = getFirestore(app);
 const CAT = Object.fromEntries(CATALOG.map(c => [c.k, c]));
 const IMG = n => /^(data:|https?:|\.\.\/)/.test(String(n||''))?n:'images/' + n;
-const COIN_IMG = IMG('gacha-coin.webp');
+const COIN_IMG = IMG('s5ny-coin.webp');
 
 // ---------- เครื่องมือหน้าจอ ----------
 const $ = s => document.querySelector(s);
@@ -318,53 +318,53 @@ async function enter(user) {
   }
 }
 
-// ---------- หน้าล็อกอิน ซีซั่น 4 (วิดีโอลอยกระทง + เอฟเฟกต์) · ช่วงรอเปิดซีซั่น 4: ผู้เล่นเข้าไม่ได้ แอดมินเท่านั้น ----------
+// ---------- หน้าล็อกอิน ซีซั่น 5 (วิดีโอคริสต์มาส + วาดวงกลมเปิดกรอบ) · ช่วงรอเปิดซีซั่น 4: ผู้เล่นเข้าไม่ได้ แอดมินเท่านั้น ----------
 let S4_CLOSED = true;/* S4: แอดมินกดเปิดในศูนย์แอดมิน (settings/global.s4open) */   // เปิดซีซั่น 4 แล้ว เปลี่ยนเป็น false
 const S4_CLOSED_MSG = 'ซีซั่น4 เร็วๆนี้น๊า อย่ามาส่องบ่อย';
-const HOF = { 3: { d: '9 – 30 ต.ค. 2569', r: [['Orn', '17,574,185,545'], ['Milin', '14,281,819,499'], ['Porpla', '13,564,468,060']] },
+const HOF = { 4: { d: '9 – 28 พ.ย. 2569', r: [['มิลิน', '1,547,166,854,725'], ['ไหม', '1,352,499,652,490'], ['เอมมี', '718,275,434,809']] },/* ซีซั่น 4: 3 อันดับแรก (ยัยหนูส่งมา 30 พ.ย.) */ 3: { d: '9 – 30 ต.ค. 2569', r: [['Orn', '17,574,185,545'], ['Milin', '14,281,819,499'], ['Porpla', '13,564,468,060']] },
   2: { d: '4 ก.ย. – 2 ต.ค. 2569', r: [['Porpla', '7,850,112'], ['Kongkwan', '7,496,899'], ['Earn', '6,838,263']] },
   1: { d: '7 – 26 ส.ค. 2569', r: [['Earn', '369,245'], ['Porpla', '359,478'], ['Kongkwan', '341,483']] } };
 let waterOn = false, s4Closed = false;
 function renderLogin() {
-  const CUP = '<svg class="s4l-cup" viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="s4gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#f7c95a"/><stop offset="1" stop-color="#c98a22"/></linearGradient></defs><path d="M18 14c-10 0-12 16 2 22M62 14c10 0 12 16-2 22" fill="none" stroke="url(#s4gg)" stroke-width="6" stroke-linecap="round"/><path d="M18 8h44v12c0 16-10 26-22 26S18 36 18 20z" fill="url(#s4gg)" stroke="#fff3c8" stroke-width="2"/><rect x="34" y="45" width="12" height="10" rx="3" fill="url(#s4gg)"/><rect x="24" y="55" width="32" height="9" rx="4" fill="#c8263f" stroke="#f7c95a" stroke-width="2"/><rect x="20" y="64" width="40" height="8" rx="4" fill="url(#s4gg)"/><path d="M40 15l3 6 6.5 1-4.7 4.5 1.1 6.5L40 30l-5.9 3 1.1-6.5L30.5 22l6.5-1z" fill="#fff8dc"/></svg>';
-  $('#app').innerHTML = `<div class="s4l" id="s4l">
-    <div class="s4l-blur"></div>
-    <img class="s4l-pic" src="images/s4-login-poster.webp" alt="ในสวนของยัยหนู ซีซั่น 4">
-    <video class="s4l-pic s4l-vid" id="s4vid" src="images/s4-login-loop.mp4" poster="images/s4-login-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <canvas class="s4l-fx" id="s4fx"></canvas><div class="s4l-vign"></div>
-    <button class="s4l-hof" id="hofBtn" aria-label="หอเกียรติยศ">🏆</button><div class="s4l-guest" id="guestBox"><button class="s4l-gbtn" id="guestBtn" aria-label="สำหรับผู้มาเยือน" aria-expanded="false">🎟️</button><div class="s4l-gmenu" id="guestMenu"><a class="s4l-vote" id="voteBtn" href="vote.html">🗳️<small>โหวตสวนสวย</small></a><a class="s4l-loy on lock" id="loyBtn" href="loy.html">🪷<small>ลอยกระทง</small></a></div></div>
-    <button class="s4l-start" id="lstart"><span><i>🪷</i>เข้าสวน<i>🪷</i></span></button>
-    <div class="s4l-tro" id="s4tro" role="dialog" aria-label="หอเกียรติยศ"><i class="s4l-tw" style="left:16px;top:8px">✨</i><i class="s4l-tw" style="right:16px;top:10px;animation-delay:.6s">✨</i>
-      <div class="s4l-thead">${CUP}<h3>หอเกียรติยศ</h3></div>
-      <div class="s4l-seg" id="s4seg"><button data-s="3">ซีซั่น 3</button><button data-s="2">ซีซั่น 2</button><button data-s="1">ซีซั่น 1</button></div>
-      <div class="s4l-dates" id="hofD"></div><div class="s4l-rows" id="pod"></div></div>
-    <div class="s4l-msg" id="s4msg"></div>
-    <main class="s4l-card" id="lcard"><div class="s4l-ribbon">ยินดีต้อนรับสู่สวน</div><button class="s4l-close" id="lclose" aria-label="ปิด">✕</button>
-      <label class="s4l-lab" for="ln">ชื่อในเกม</label><div class="s4l-field"><span>🌱</span><input id="ln" placeholder="เช่น มดแดง" autocomplete="username" maxlength="10"></div>
-      <label class="s4l-lab" for="lp">รหัสผ่าน</label><div class="s4l-field"><span>🔑</span><input id="lp" type="password" placeholder="อย่างน้อย 6 ตัว" autocomplete="current-password"></div>
-      <div class="s4l-err" id="lerr"></div>
-      <div id="lp2w" hidden><label class="s4l-lab" for="lp2">ยืนยันรหัสผ่าน</label><div class="s4l-field"><span>🔁</span><input id="lp2" type="password" placeholder="พิมพ์รหัสผ่านอีกครั้ง" autocomplete="new-password"></div></div>
-      <button class="s4l-go" id="lgo">เข้าสวนเลย</button><button class="s4l-go s4l-reg" id="lreg">✨ สมัครสมาชิกใหม่</button><p class="s4l-foot" id="lfoot">ลืมรหัสผ่าน? ทักแอดมินได้เลยจ้า</p></main>
+  /* ซีซัน 5: วิดีโอคริสต์มาสเต็มจอ · ไม่มีปุ่มเข้าสวน — วาดนิ้วเป็นวงกลม (หรือแตะรัว 5 ครั้ง) ที่ท้องฟ้าขวาบน กรอบล็อกอินจึงปรากฏ */
+  $('#app').innerHTML = `<div class="s5l" id="s4l">
+    <img class="s5l-pic" src="images/s5-login-poster.webp" alt="ในสวนของยัยหนู ซีซัน 5">
+    <video class="s5l-pic s5l-vid" id="s4vid" src="images/s5-login-loop.mp4" poster="images/s5-login-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <canvas class="s5l-fx" id="s4fx"></canvas><div class="s5l-vign"></div>
+    <div class="s5l-logo"><img src="images/s5-logo.webp" alt=""><i style="left:6%;top:22%">✨</i><i style="right:4%;top:12%;animation-delay:.5s">✨</i><i style="left:44%;top:2%;animation-delay:.9s">✦</i><i style="right:10%;bottom:14%;animation-delay:1.3s">✨</i><i style="left:12%;bottom:8%;animation-delay:.3s">✦</i></div>
+    <button class="s5l-hof" id="hofBtn" aria-label="หอเกียรติยศ">🏆</button>
+    <div class="s5l-zone" id="lstart"></div><div class="s5l-flash" id="s5flash"></div>
+    <div class="s5l-tro" id="s4tro" role="dialog" aria-label="หอเกียรติยศ"><h3>🏆 หอเกียรติยศ</h3>
+      <div class="s5l-seg" id="s4seg"><button data-s="4">ซีซั่น 4</button><button data-s="3">ซีซั่น 3</button><button data-s="2">ซีซั่น 2</button><button data-s="1">ซีซั่น 1</button></div>
+      <div class="s5l-dates" id="hofD"></div><div class="s5l-rows" id="pod"></div></div>
+    <div class="s5l-msg" id="s4msg"></div>
+    <main class="s5l-card" id="lcard"><button class="s5l-close" id="lclose" aria-label="ปิด">✕</button><div class="s5l-ribbon">🎄 ยินดีต้อนรับ 🎁</div>
+      <label class="s5l-lab" for="ln">ชื่อในเกม</label><div class="s5l-field"><span>🌱</span><input id="ln" placeholder="ชื่อในเกม" autocomplete="username" maxlength="10"></div>
+      <label class="s5l-lab" for="lp">รหัสผ่าน</label><div class="s5l-field"><span>🔑</span><input id="lp" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"></div>
+      <div id="lp2w" hidden><label class="s5l-lab" for="lp2">ยืนยันรหัสผ่าน</label><div class="s5l-field"><span>🔁</span><input id="lp2" type="password" placeholder="ยืนยันรหัส" autocomplete="new-password"></div></div>
+      <div class="s5l-err" id="lerr"></div>
+      <button class="s5l-go" id="lgo">⛄ เข้าสวนเลย</button><button class="s5l-go s5l-reg" id="lreg">✨ สมัครสมาชิกใหม่</button><p class="s5l-foot" id="lfoot">ลืมรหัสผ่าน? ทักแอดมินได้เลยจ้า</p></main>
   </div>`;
-  const card = $('#lcard'), go = $('#lgo'), start = $('#lstart'), msgEl = $('#s4msg');
+  const card = $('#lcard'), go = $('#lgo'), start = $('#lstart'), msgEl = $('#s4msg'), tro = $('#s4tro'); let hofOn = false;
   let msgT = 0;
   const showMsg = () => { msgEl.textContent = S4_CLOSED_MSG; msgEl.classList.add('on'); clearTimeout(msgT); msgT = setTimeout(() => msgEl.classList.remove('on'), 3200); };
-  const openCard = () => { card.classList.add('open'); start.classList.add('hide'); };
-  // ช่วงปิดซีซั่น: แตะปุ่ม = ขึ้นข้อความ · กดค้าง 3 วินาที = เปิดช่องล็อกอิน (สำหรับแอดมิน)
-  let holdT = 0, held = false;
-  start.addEventListener('pointerdown', () => { held = false; clearTimeout(holdT); if (S4_CLOSED) holdT = setTimeout(() => { held = true; openCard(); }, 3000); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => start.addEventListener(ev, () => clearTimeout(holdT)));
-  start.addEventListener('contextmenu', e => e.preventDefault());
-  start.onclick = () => { if (held) return; const r = start.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 50, null, 260); FX.ring(r.left + r.width / 2, r.top + r.height / 2); FX.salvo();
-    if (S4_CLOSED) loadSettings().then(() => { if (S4_CLOSED) showMsg(); else openCard(); }); else openCard(); };
+  const FX = s4LoginFx();
+  const openCard = (x, y) => { if (card.classList.contains('open')) return; tro.classList.remove('on'); hofOn = false; const r = card.getBoundingClientRect(); FX.light(x ?? r.left + r.width / 2, y ?? r.top + r.height / 2); card.classList.add('open'); start.classList.add('hide'); };
+  /* ท่าเปิด: วาดวงกลม (กวาดมุมรอบจุดกึ่งกลางเส้น ≥ ~300°) หรือแตะรัว 5 ครั้งใน 2.5 วิ · ช่วงปิดซีซั่น = ขึ้นข้อความ (แอดมิน: กดค้าง 3 วิ) */
+  const isCircle = p => { if (p.length < 10) return false; let cx = 0, cy = 0; for (const q of p) { cx += q[0]; cy += q[1]; } cx /= p.length; cy /= p.length; let rs = 0; for (const q of p) rs += Math.hypot(q[0] - cx, q[1] - cy); if (rs / p.length < 16) return false; let sw = 0, pa = Math.atan2(p[0][1] - cy, p[0][0] - cx); for (let i = 1; i < p.length; i++) { const a = Math.atan2(p[i][1] - cy, p[i][0] - cx); let d = a - pa; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; sw += d; pa = a; } return Math.abs(sw) >= 5.2; };
+  const trigger = (x, y) => { if (S4_CLOSED) loadSettings().then(() => { if (S4_CLOSED) showMsg(); else openCard(x, y); }); else openCard(x, y); };
+  let path = null, holdT = 0; const TAPS = [];
+  start.addEventListener('pointerdown', e => { path = [[e.clientX, e.clientY]]; try { start.setPointerCapture(e.pointerId); } catch (_) {} clearTimeout(holdT); if (S4_CLOSED) holdT = setTimeout(() => { path = null; openCard(e.clientX, e.clientY); }, 3000); });
+  start.addEventListener('pointermove', e => { if (!path) return; const l = path[path.length - 1]; if (Math.hypot(e.clientX - l[0], e.clientY - l[1]) < 4) return; if (path.length > 6) clearTimeout(holdT); path.push([e.clientX, e.clientY]); FX.trail(e.clientX, e.clientY); if (path.length > 400) path.shift();
+    if (isCircle(path)) { let cx = 0, cy = 0; for (const q of path) { cx += q[0]; cy += q[1]; } cx /= path.length; cy /= path.length; path = null; clearTimeout(holdT); trigger(cx, cy); } });
+  const endP = () => { clearTimeout(holdT); if (path && path.length < 4) { const n = performance.now(), q = path[path.length - 1]; TAPS.push(n); while (TAPS.length && n - TAPS[0] > 2500) TAPS.shift(); if (TAPS.length >= 5) { TAPS.length = 0; trigger(q[0], q[1]); } } path = null; };
+  start.addEventListener('pointerup', endP); start.addEventListener('pointercancel', endP); start.addEventListener('contextmenu', e => e.preventDefault());
   $('#lclose').onclick = () => { card.classList.remove('open'); start.classList.remove('hide'); };
-  // หอเกียรติยศ: การ์ดเล็กมีถ้วยรางวัล
-  const tro = $('#s4tro'); let hofOn = false;
+  // หอเกียรติยศ
   const showHof = n => { const x = HOF[n], M = ['🥇', '🥈', '🥉']; $('#hofD').textContent = x.d;
-    $('#pod').innerHTML = x.r.map((r, i) => `<div class="s4l-row r${i + 1}"><span class="md">${M[i]}</span><b>${r[0]}</b><small>${r[1]}</small></div>`).join('');
+    $('#pod').innerHTML = x.r && x.r.length ? x.r.map((r, i) => `<div class="s5l-row r${i + 1}"><span class="md">${M[i]}</span><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>`).join('') : '<div class="s5l-wait">⏳ รอสรุปผลตอนปิดซีซั่น</div>';
     document.querySelectorAll('#s4seg button').forEach(b => b.classList.toggle('on', b.dataset.s == n)); };
-  /* fix45 🎟️ มุมผู้มาเยือน: แตะสัญลักษณ์ → กางเมนู โหวต / ลอยกระทง · ลอยกระทงล็อกจนแอดมินเปิดเทศกาล (ถามเซิร์ฟเวอร์ครั้งเดียว · ไม่ต้องล็อกอิน) */try{const gb=document.getElementById('guestBtn'),gm=document.getElementById('guestMenu'),lb=document.getElementById('loyBtn');if(gb&&gm){const setOpen=o=>{gm.classList.toggle('on',o);gb.classList.toggle('on',o);gb.setAttribute('aria-expanded',o?'true':'false');};gb.onclick=e=>{e.stopPropagation();setOpen(!gm.classList.contains('on'));};document.addEventListener('click',e=>{if(!e.target.closest('#guestBox'))setOpen(false);});}if(lb){lb.classList.add('on','lock');lb.addEventListener('click',e=>{if(lb.classList.contains('lock')){e.preventDefault();try{toast('🪷 เทศกาลลอยกระทง ยังไม่เปิด รอยัยหนูกดเริ่มก่อนนะคะ');}catch(x){}}});httpsCallable(functions,'loyFestCloud')({input:{type:'status'}}).then(r=>{const d=r&&r.data;if(d&&d.cfg&&d.cfg.open){lb.classList.remove('lock');if(gb)gb.classList.add('fest');}}).catch(()=>{});}}catch(e){}
-  $('#hofBtn').onclick = e => { e.stopPropagation(); hofOn = !tro.classList.contains('on'); tro.classList.toggle('on', hofOn); if (hofOn) showHof(3); };
+  $('#hofBtn').onclick = e => { e.stopPropagation(); hofOn = !tro.classList.contains('on'); if (hofOn) { card.classList.remove('open'); start.classList.remove('hide'); } tro.classList.toggle('on', hofOn); if (hofOn) showHof(HOF[4] && HOF[4].r && HOF[4].r.length ? 4 : 3); };
   document.querySelectorAll('#s4seg button').forEach(b => b.onclick = () => showHof(b.dataset.s));
   $('#s4l').addEventListener('pointerdown', e => { if (hofOn && !e.target.closest('#s4tro,#hofBtn')) { tro.classList.remove('on'); hofOn = false; } });
   const doGo = async () => {
@@ -373,12 +373,12 @@ function renderLogin() {
     if (pw.length < 6) { err.textContent = '🐷 รหัสผ่านต้องมีอย่างน้อย 6 ตัวนะ'; return; }
     err.textContent = ''; busy(go, true, 'กำลังเข้าสวน…');
     try { const email = await emailFor(name); await signInWithEmailAndPassword(auth, email, pw); }
-    catch (e) { err.textContent = '🐷 ' + thaiError(e); busy(go, false, 'เข้าสวนเลย'); }
+    catch (e) { err.textContent = '🐷 ' + thaiError(e); busy(go, false, '⛄ เข้าสวนเลย'); }
   };
   go.onclick = doGo;
-  /* fix33s: สมัครสมาชิกใหม่ (กดปุ่มครั้งแรก = เปิดช่องยืนยันรหัส · ครั้งที่สอง = สมัคร) */
+  /* สมัครสมาชิกใหม่ (กดปุ่มครั้งแรก = เปิดช่องยืนยันรหัส · ครั้งที่สอง = สมัคร) */
   const reg = $('#lreg'); let regMode = false;
-  const setMode = m => { regMode = m; $('#lp2w').hidden = !m; go.hidden = m; reg.textContent = m ? '✨ สมัครเลย' : '✨ สมัครสมาชิกใหม่'; $('#lfoot').innerHTML = m ? 'มีบัญชีแล้ว? <a href="#" id="lback">กลับไปเข้าสวน</a>' : 'ลืมรหัสผ่าน? ทักแอดมินได้เลยจ้า'; card.querySelector('.s4l-ribbon').textContent = m ? 'สมัครสมาชิกใหม่' : 'ยินดีต้อนรับสู่สวน'; $('#lerr').textContent = ''; const b = $('#lback'); if (b) b.onclick = e => { e.preventDefault(); setMode(false); }; };
+  const setMode = m => { regMode = m; $('#lp2w').hidden = !m; go.hidden = m; reg.textContent = m ? '✨ สมัครเลย' : '✨ สมัครสมาชิกใหม่'; $('#lfoot').innerHTML = m ? 'มีบัญชีแล้ว? <a href="#" id="lback">กลับไปเข้าสวน</a>' : 'ลืมรหัสผ่าน? ทักแอดมินได้เลยจ้า'; card.querySelector('.s5l-ribbon').textContent = m ? '✨ สมัครสมาชิก' : '🎄 ยินดีต้อนรับ 🎁'; $('#lerr').textContent = ''; const b = $('#lback'); if (b) b.onclick = e => { e.preventDefault(); setMode(false); }; };
   const doReg = async () => {
     const name = $('#ln').value.trim(), pw = $('#lp').value, pw2 = $('#lp2').value, err = $('#lerr');
     const bad = checkName(name); if (bad) { err.textContent = '🐷 ' + bad; return; }
@@ -390,84 +390,26 @@ function renderLogin() {
   };
   reg.onclick = () => { if (!regMode) { setMode(true); $('#lp2').focus(); } else doReg(); };
   card.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { if (regMode) doReg(); else doGo(); } }));
-  const FX = s4LoginFx();
   if (s4Closed) { s4Closed = false; setTimeout(showMsg, 400); }
 }
-// เอฟเฟกต์หน้าล็อกอิน: พลุ ละอองทอง กลีบดอกไม้ ดาวตก หิ่งห้อย สายแสง · ไม่บังหน้า · เครื่องช้าลดเอฟเฟกต์เอง · ออกจากหน้านี้แล้วหยุดเอง
+// เอฟเฟกต์หน้าล็อกอิน ซีซัน 5: หิมะเบา ๆ · ประกายตามนิ้ว · แสงวาบ+ประกายตอนกรอบปรากฏ · ออกจากหน้านี้แล้วหยุดเอง · เครื่องประหยัดข้อมูล/ลดการเคลื่อนไหว = ไม่เล่นวิดีโอ
 function s4LoginFx() {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, SAVE = navigator.connection && navigator.connection.saveData;
-  const R = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
   const v = $('#s4vid');
   if (SAVE || RM) v.remove(); else { v.addEventListener('playing', () => v.classList.add('on'), { once: true }); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
   const vis = () => { if (!v.isConnected) { document.removeEventListener('visibilitychange', vis); return; } if (document.hidden) v.pause(); else v.play().catch(() => {}); };
   if (v.isConnected) document.addEventListener('visibilitychange', vis);
-  const glow = (r, stops) => { const c = document.createElement('canvas'); c.width = c.height = r * 2; const g = c.getContext('2d'), gr = g.createRadialGradient(r, r, 0, r, r, r); stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c; };
-  const G = { gold: glow(32, [[0, 'rgba(255,245,200,1)'], [.3, 'rgba(247,201,90,.6)'], [1, 'rgba(0,0,0,0)']]), pink: glow(32, [[0, 'rgba(255,235,245,1)'], [.3, 'rgba(255,120,180,.6)'], [1, 'rgba(0,0,0,0)']]),
-    red: glow(32, [[0, 'rgba(255,230,220,1)'], [.3, 'rgba(255,70,70,.6)'], [1, 'rgba(0,0,0,0)']]), white: glow(32, [[0, 'rgba(255,255,255,1)'], [.3, 'rgba(200,220,255,.55)'], [1, 'rgba(0,0,0,0)']]),
-    fly: glow(20, [[0, 'rgba(230,255,170,1)'], [.35, 'rgba(170,255,120,.45)'], [1, 'rgba(0,0,0,0)']]), bokeh: glow(64, [[0, 'rgba(255,220,150,.35)'], [.7, 'rgba(255,190,120,.18)'], [1, 'rgba(0,0,0,0)']]) };
-  const FWC = [G.gold, G.pink, G.red, G.white, G.gold], PC = ['#ffb300', '#ff9ec2', '#ffd34d', '#ff7aa8', '#fff1c4', '#ff8a3d'];
-  const STAR = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.translate(32, 32); g.fillStyle = '#fff6d0'; g.shadowColor = '#ffd76a'; g.shadowBlur = 12; g.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 5 : 30, a = i * Math.PI / 4; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); return c; })();
-  const cv = $('#s4fx'), cx = cv.getContext('2d'); let W = 0, H = 0;
-  const size = () => { if (!cv.isConnected) { removeEventListener('resize', size); return; } const D = Math.min(devicePixelRatio || 1, 1.75); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0); };
+  const cv = $('#s4fx'), g = cv.getContext('2d'); let W = 0, H = 0, D = 1, SN = [];
+  const size = () => { if (!cv.isConnected) { removeEventListener('resize', size); return; } D = Math.min(devicePixelRatio || 1, 1.75); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * D; cv.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); SN = Array.from({ length: W < 500 ? 30 : 46 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 18 + Math.random() * 40, p: Math.random() * 6 })); };
   size(); addEventListener('resize', size);
-  // จุดบนรูปปก (u,v = 0..1) → ตำแหน่งบนจอ ตาม object-fit (มือถือ cover · จอกว้าง contain)
-  const vmap = (u, vv) => { const ar = 9 / 16, wide = W / H >= .6; let w, h; if (wide) { h = H; w = H * ar; if (w > W) { w = W; h = W / ar; } } else if (W / H > ar) { w = W; h = W / ar; } else { h = H; w = H * ar; } return [(W - w) / 2 + u * w, (wide ? (H - h) / 2 : 0) + vv * h, w, h]; };
-  const vinv = (x, y) => { const a = vmap(0, 0), b = vmap(1, 1); return [(x - a[0]) / (b[0] - a[0]), (y - a[1]) / (b[1] - a[1])]; };
-  // ไม่ให้แสงใดๆ ไปบังหน้าคนกับหน้าน้องผึ้ง
-  const face = (x, y) => { const [u, vv] = vinv(x, y); return (u > .1 && u < .74 && vv > .16 && vv < .62) || (u > .55 && u < .97 && vv > .6 && vv < .84); };
-  const P = [], FW = [], small = W < 500; let t = 0, flash = 0;
-  const burst = (x, y, n, spr, spd = 200) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283 + R(-.1, .1), s = spd * R(.55, 1); P.push({ k: 's', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: R(.55, .85), r: R(2, 3.6), sp: spr || pick(FWC), tw: Math.random() < .4 }); } };
-  const ring = (x, y) => P.push({ k: 'r', x, y, r: 6, life: 1 });
-  const petals = (x, y, n) => { for (let i = 0; i < n; i++) { const a = R(0, 6.283), s = R(80, 260); P.push({ k: 'p', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, r: R(5, 9), rot: R(0, 6.3), vr: R(-6, 6), fl: R(0, 6), c: pick(PC), life: 1 }); } };
-  const firework = (x, y, big) => FW.push({ x, y: H + 10, ty: y, vy: -R(520, 700), trail: [], big: !!big });
-  const fwSpot = () => { const r = Math.random(); const [u, vv] = r < .5 ? [R(.06, .94), R(.03, .13)] : r < .75 ? [R(.78, .96), R(.24, .46)] : [R(.03, .09), R(.24, .4)]; return vmap(u, vv); };
-  const salvo = () => { for (let k = 0; k < 5; k++) setTimeout(() => { const [x, y] = fwSpot(); firework(x, y, true); }, k * 180); };
-  const edgeU = () => Math.random() < .5 ? R(.01, .1) : R(.88, .99);
-  const D = [], PT = [], F = [], B = [], ST = [];
-  for (let i = 0; i < (small ? 70 : 110); i++) D.push({ x: R(0, W), y: R(0, H), r: R(1, 3), ph: R(0, 7), sp: R(1.5, 4), vy: R(-14, -3) });
-  const newPt = y => ({ x: R(-20, W), y: y ?? R(-60, -10), r: R(6, 11), rot: R(0, 6.3), vr: R(-1.6, 1.6), vy: R(26, 48), vx: R(10, 30), ph: R(0, 7), c: pick(PC), fl: R(0, 6.3) });
-  for (let i = 0; i < (small ? 26 : 40); i++) PT.push(newPt(R(0, H)));
-  for (let i = 0; i < (small ? 14 : 22); i++) F.push({ u: R(0, 1), v: R(.66, .97), ph: R(0, 7), vu: R(-.03, .03), vv: R(-.01, .01) });
-  for (let i = 0; i < (small ? 7 : 11); i++) B.push({ u: edgeU(), v: R(0, 1), r: R(30, 70), ph: R(0, 7), vv: R(-.006, -.002) });
-  for (let i = 0; i < (small ? 14 : 20); i++) ST.push({ u: R(0, 1), v: R(0, .6), ph: R(0, 7), sp: R(1, 2.5), s: R(.4, 1) });
-  const RB = [0, 1, 2].map(i => ({ ph: i * 2.1, sp: R(.6, 1), amp: R(.025, .045), v: .86 + i * .035, c: i === 1 ? '255,150,200' : '255,215,120' }));
-  let star = null, starT = R(1.5, 3), fwT = 1.2, Q = 1, qAcc = 0, qN = 0;
-  const thin = a => Q < 1 ? a.filter((_, i) => i % 2 === 0) : a;
-  $('#s4l').addEventListener('pointerdown', e => { if (e.target.closest('.s4l-card,.s4l-tro,button')) return; burst(e.clientX, e.clientY, 34, null, 240); ring(e.clientX, e.clientY); petals(e.clientX, e.clientY, 10); });
-  function frame(dt) {
-    t += dt; qAcc += dt; qN++; if (qN >= 60) { if (Q === 1 && qAcc / qN > 1 / 34) Q = .5; qAcc = 0; qN = 0; }
-    cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
-    for (const b of thin(B)) { b.v += b.vv * dt; b.ph += dt; if (b.v < -.1) { b.v = 1.05; b.u = edgeU(); } const [x, y] = vmap(b.u, b.v); cx.globalAlpha = .5 + .3 * Math.sin(b.ph); cx.drawImage(G.bokeh, x - b.r, y - b.r, b.r * 2, b.r * 2); }
-    for (const s of ST) { s.ph += dt * s.sp; const [x, y] = vmap(s.u, s.v); if (face(x, y)) continue; const a = Math.max(0, Math.sin(s.ph)); if (a < .05) continue; const r = 14 * s.s * a; cx.globalAlpha = a; cx.save(); cx.translate(x, y); cx.rotate(s.ph * .3); cx.drawImage(STAR, -r, -r, r * 2, r * 2); cx.restore(); }
-    for (const d of thin(D)) { d.ph += dt * d.sp; d.y += d.vy * dt; if (d.y < -10) { d.y = H + 10; d.x = R(0, W); } if (face(d.x, d.y)) continue; const a = .25 + .75 * Math.max(0, Math.sin(d.ph)), s = d.r * 6; cx.globalAlpha = a; cx.drawImage(G.gold, d.x - s, d.y - s, s * 2, s * 2); }
-    for (const f of F) { f.ph += dt * 2; f.u += (f.vu + Math.sin(f.ph) * .02) * dt; f.v += (f.vv + Math.cos(f.ph * .8) * .01) * dt; if (f.u < 0) f.u = 1; if (f.u > 1) f.u = 0; if (f.v < .66 || f.v > .98) f.vv *= -1; const [x, y] = vmap(f.u, f.v); if (face(x, y)) continue; cx.globalAlpha = .35 + .65 * Math.max(0, Math.sin(f.ph * 1.7)); cx.drawImage(G.fly, x - 11, y - 11, 22, 22); }
-    const [kx, ky, vw] = vmap(.17, .79);
-    for (let i = 0; i < (Q < 1 ? 1 : 3); i++) P.push({ k: 's', x: kx + R(-vw * .06, vw * .06), y: ky + R(-vw * .03, vw * .02), vx: R(-90, 60), vy: R(-160, -40), life: 1, decay: R(.7, 1.1), r: R(1.5, 3), sp: Math.random() < .75 ? G.gold : G.pink, tw: true });
-    for (const rb of RB) { rb.ph += dt * rb.sp; cx.lineCap = 'round'; for (let pass = 0; pass < 2; pass++) { cx.beginPath(); for (let k = 0; k <= 40; k++) { const u = k / 40, vv = rb.v + Math.sin(u * 9 + rb.ph * 2) * rb.amp, [x, y] = vmap(u, vv); if (k) cx.lineTo(x, y); else cx.moveTo(x, y); }
-      cx.globalAlpha = pass ? .9 : .25; cx.strokeStyle = 'rgba(' + rb.c + ',' + (pass ? .9 : .6) + ')'; cx.lineWidth = pass ? 2.2 : 9; cx.stroke(); }
-      const u = (rb.ph * .25) % 1, [hx, hy] = vmap(u, rb.v + Math.sin(u * 9 + rb.ph * 2) * rb.amp); cx.globalAlpha = 1; cx.drawImage(G.gold, hx - 14, hy - 14, 28, 28); }
-    starT -= dt; if (!star && starT <= 0) { const [x, y] = vmap(R(.05, .6), R(.02, .12)); star = { x, y, vx: R(420, 560), vy: R(110, 180), life: 1 }; starT = R(2, 4); }
-    if (star) { star.x += star.vx * dt; star.y += star.vy * dt; star.life -= dt * 1.1; const g = cx.createLinearGradient(star.x, star.y, star.x - star.vx * .22, star.y - star.vy * .22); g.addColorStop(0, 'rgba(255,250,220,' + Math.max(0, star.life) + ')'); g.addColorStop(1, 'rgba(255,250,220,0)');
-      cx.globalAlpha = 1; cx.strokeStyle = g; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(star.x, star.y); cx.lineTo(star.x - star.vx * .22, star.y - star.vy * .22); cx.stroke(); cx.drawImage(G.white, star.x - 10, star.y - 10, 20, 20); if (star.life <= 0) star = null; }
-    fwT -= dt; if (fwT <= 0) { const [x, y] = fwSpot(); firework(x, y, Math.random() < .3); fwT = R(.9, 2.2) / Q; }
-    for (let i = FW.length - 1; i >= 0; i--) { const f = FW[i]; f.y += f.vy * dt; f.trail.push([f.x + R(-1, 1), f.y]); if (f.trail.length > 10) f.trail.shift();
-      f.trail.forEach(([x, y], j) => { if (face(x, y)) return; cx.globalAlpha = j / 10 * .8; cx.drawImage(G.gold, x - 5, y - 5, 10, 10); });
-      if (f.y <= f.ty) { FW.splice(i, 1); const n = f.big ? 110 : 70; burst(f.x, f.y, n, pick(FWC), f.big ? 300 : 220); if (Math.random() < .5) burst(f.x, f.y, n / 2, pick(FWC), f.big ? 170 : 120); ring(f.x, f.y); flash = Math.max(flash, f.big ? .25 : .12); } }
-    for (let i = P.length - 1; i >= 0; i--) { const p = P[i];
-      if (p.k === 's') { p.life -= dt * p.decay; if (p.life <= 0) { P.splice(i, 1); continue; } p.vx *= 1 - dt * 1.6; p.vy = p.vy * (1 - dt * 1.6) + 90 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (face(p.x, p.y)) continue;
-        const a = p.tw ? p.life * (.4 + .6 * Math.abs(Math.sin(t * 30 + i))) : p.life, r = p.r * 3.2; cx.globalAlpha = a; cx.drawImage(p.sp, p.x - r, p.y - r, r * 2, r * 2); if (p.life > .3) { cx.globalAlpha = a * .5; cx.drawImage(p.sp, p.x - p.vx * .04 - r * .6, p.y - p.vy * .04 - r * .6, r * 1.2, r * 1.2); } }
-      else if (p.k === 'r') { p.life -= dt * 1.8; if (p.life <= 0) { P.splice(i, 1); continue; } p.r += dt * 260; cx.globalAlpha = p.life * .6; cx.strokeStyle = '#ffe7a3'; cx.lineWidth = 3 * p.life; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.stroke(); } }
-    if (flash > 0) { cx.globalAlpha = flash * .25; cx.fillStyle = '#ffd98a'; cx.fillRect(0, 0, W, H); flash -= dt; }
-    cx.globalCompositeOperation = 'source-over';
-    const petal = (p, pa) => { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.scale(1, Math.abs(Math.cos(p.fl)) * .8 + .2); cx.globalAlpha = pa; cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 7); cx.fill(); cx.globalAlpha = pa * .55; cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(-p.r * .3, -p.r * .15, p.r * .35, p.r * .15, 0, 0, 7); cx.fill(); cx.restore(); };
-    for (const p of thin(PT)) { p.ph += dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph * 1.3) * 22) * dt; p.rot += p.vr * dt; p.fl += dt * 3; if (p.y > H + 20 || p.x > W + 30) Object.assign(p, newPt()); petal(p, face(p.x, p.y) ? .12 : .92); }
-    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; if (p.k !== 'p') continue; p.life -= dt * .35; if (p.life <= 0 || p.y > H + 30) { P.splice(i, 1); continue; } p.vx *= 1 - dt * .8; p.vy = Math.min(p.vy + 160 * dt, 90); p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.fl += dt * 4; petal(p, Math.min(1, p.life * 1.5)); }
-    cx.globalAlpha = 1;
-  }
-  let last = performance.now();
-  const loop = now => { if (!cv.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (!document.hidden) frame(dt); requestAnimationFrame(loop); };
-  if (RM) frame(0); else requestAnimationFrame(loop);
-  return { burst, ring, salvo };
+  const TR = [], SP = []; let last = performance.now();
+  const frame = now => { if (!cv.isConnected) return; requestAnimationFrame(frame); if (document.hidden) { last = now; return; } const dt = Math.min(.05, (now - last) / 1000); last = now; const rc = cv.getBoundingClientRect(); g.clearRect(0, 0, W, H);
+    for (let i = TR.length - 1; i >= 0; i--) { const q = TR[i]; q.life -= dt * 1.8; if (q.life <= 0) { TR.splice(i, 1); continue; } g.fillStyle = 'rgba(255,226,140,' + q.life + ')'; g.beginPath(); g.arc(q.x - rc.left, q.y - rc.top, 2 + 4 * q.life, 0, 6.3); g.fill(); }
+    for (let i = SP.length - 1; i >= 0; i--) { const q = SP[i]; q.life -= dt * q.k; if (q.life <= 0) { SP.splice(i, 1); continue; } q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= 1 - dt * 1.8; q.vy = q.vy * (1 - dt * 1.8) - 8 * dt; const X = q.x - rc.left, Y = q.y - rc.top, R2 = q.r * (.6 + q.life); g.fillStyle = 'rgba(255,240,190,' + (q.life * .35) + ')'; g.beginPath(); g.arc(X, Y, R2 * 2.4, 0, 6.3); g.fill(); g.fillStyle = 'rgba(255,255,255,' + q.life + ')'; g.beginPath(); g.arc(X, Y, R2 * .7, 0, 6.3); g.fill(); }
+    if (!RM) { g.fillStyle = 'rgba(255,255,255,.85)'; for (const p of SN) { p.y += p.s * dt; p.x += Math.sin(now / 900 + p.p) * 12 * dt; if (p.y > H + 4) { p.y = -4; p.x = Math.random() * W; } g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.3); g.fill(); } } };
+  requestAnimationFrame(frame);
+  return { trail(x, y) { if (TR.length < 160) TR.push({ x, y, life: 1 }); },
+    light(x, y) { const f = $('#s5flash'), st = $('#s4l'); if (f && st) { const r = st.getBoundingClientRect(); f.style.left = (x - r.left) + 'px'; f.style.top = (y - r.top) + 'px'; f.classList.remove('lit'); void f.offsetWidth; f.classList.add('lit'); } for (let i = 0; i < 46; i++) { const a = Math.random() * 6.283, s = 90 + Math.random() * 300; SP.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60, life: 1, k: .5 + Math.random() * .7, r: 1.5 + Math.random() * 3 }); } } };
 }
 function startWater() {
   // น้ำกระเซ็น + ประกายน้ำ เป็นภาพเคลื่อนไหวในเครื่องล้วน ไม่แตะฐานข้อมูล
@@ -535,7 +477,7 @@ function s4RollScreen(){return new Promise(resolve=>{
    #s4roll .btn{width:min(88vw,360px);font-size:1.1rem;padding:14px;border-radius:18px;border:0;background:linear-gradient(#fff3c4,#e8b64c);color:#4a2333;font-weight:800;box-shadow:0 5px 0 #b9852a,0 10px 24px rgba(0,0,0,.4)}#s4roll .btn:disabled{opacity:.6}#s4roll .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b9852a}
    #s4roll .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;background:#140a1f;transition:opacity .4s}#s4roll .ld.off{opacity:0;pointer-events:none}</style>
    <iframe src="roll3d/index.html?h=236e6fd6" allow="autoplay" title="เวที"></iframe><div class="ld" id="s4rollLd">✨ กำลังเตรียมเวที…</div>
-   <div class="top"><h2>🎲 สุ่มตัวละครของคุณ</h2><p>ซีซั่น 4 ทุกคนสุ่มได้ครั้งเดียว · ตัวละครที่ได้จะอยู่กับคุณไปตลอด (เปลี่ยนได้ด้วยบัตรศัลยกรรมเท่านั้น)</p></div>
+   <div class="top"><h2>🎲 สุ่มตัวละครของคุณ</h2><p>ทุกคนสุ่มได้ครั้งเดียว · ตัวละครที่ได้จะอยู่กับคุณไปตลอด (เปลี่ยนได้ด้วยบัตรศัลยกรรมเท่านั้น)</p></div>
    <div class="bot"><div class="plate" id="s4res"></div><button class="btn" id="s4rollBtn" disabled>กำลังโหลด…</button></div></div>`;
   const btn=$('#s4rollBtn'),ifr=app.querySelector('#s4roll iframe'),ld=$('#s4rollLd');let ready=false,done=false,tribe=null;
   const stageOk=()=>{if(ready)return;ready=true;ld.classList.add('off');btn.disabled=false;btn.textContent='🎲 ทอยลูกเต๋า';};
@@ -641,7 +583,7 @@ function subSet(K, v, scope) {
   if (first && G.sub[C.id] === undefined) { G.sub[C.id] = o; assertInventory(G,prior); S.P.g=G; queueGameplay(prior,G,C.id,campaignBoxes.splice(0)); change('g'); setTimeout(reloadScreen, 50); return; }
   G.sub[C.id] = Object.assign(G.sub[C.id] || {}, o);/* fix29 */if(invWipe(prior,G,'โมดูล '+C.id)){showSave('🛡️ ข้อมูลกระเป๋าในหน้านี้ไม่ตรงกับล่าสุด กำลังโหลดใหม่…',true);try{if(Date.now()-(window.__fix29ReloadAt||0)>3000){window.__fix29ReloadAt=Date.now();setTimeout(reloadScreen,50);}}catch(e){}return;}assertInventory(G,prior);S.P.g=G;queueGameplay(prior,G,C.id,campaignBoxes.splice(0)); if (before !== JSON.stringify(G)) change('g');
 }
-const SCREENS = {city:'🏙️ นครยัยหนู',neighborhood:'🏘️ เนเบอร์ฮูด',treewar:'🌳 ศึกโคมลอย',funrun:'🪷 แรลลี่กระทง',minigames:'🎮 มินิเกม',campaigns:'🏅 แคมเปญ',topspenders:'🏆 Top Spenders',fishing:'🎣 ตกปลา',farmshop:'🛒 แผงขายหน้าบ้าน',boat:'🚤 แข่งเรือ',phrai:'🌊 ศึกพรายชิงธง',/* fix50 */ safari: '🔬 วิจัยซาฟารี', shop: '🏪 ตลาดสวน', loading: '', farm: '', house: '', backyard: '🏡 หลังบ้าน', forest: '🌲 ป่าต้องห้าม', barn: '🐔 โรงเรือนสัตว์ภาคการเกษตร', birds: '🦒 ซาฟารี', catpen: '🐱 สวนแมว', dog: '🐶 สวนหมา', alpaca: '🦙 ทุ่งอัลปาก้า' };
+const SCREENS = {city:'🏙️ นครยัยหนู',neighborhood:'🏘️ เนเบอร์ฮูด',campaigns:'🏅 แคมเปญ',fishing:'🎣 ตกปลา',farmshop:'🛒 แผงขายหน้าบ้าน',boat:'🛷 แข่งเลื่อนหิมะ',phrai:'🧝 ศึกเอลฟ์ชิงดาว',/* fix50 */ safari: '🔬 วิจัยซาฟารี', shop: '🏪 ตลาดสวน', loading: '', farm: '', house: '', backyard: '🏡 หลังบ้าน', forest: '🌲 ป่าต้องห้าม', barn: '🐔 โรงเรือนสัตว์ภาคการเกษตร', birds: '🦒 ซาฟารี', catpen: '🐱 สวนแมว', dog: '🐶 สวนหมา', alpaca: '🦙 ทุ่งอัลปาก้า' };
 const LS_CAP = 128 * 1024;
 // lastSetError: the latest failed Host.set/subSet (cleared at the start of every set). frameSave(true) throws it.
 let lastSetError = null;
@@ -845,7 +787,6 @@ function sceneHost(ids){
   h.del=function(k){if(gen!==sceneGen){staleSaves++;return;}HOST_BASE.del(k);};
   return h;
 }
-/* fix37 🗳️ เปิดหน้าโหวตในเกม (ไม่ออกจากเกม · ล็อกอินอยู่ = นับเป็นผู้เล่น) */window.__openVote=()=>{try{let o=document.getElementById('s4voteOv');if(o)o.remove();o=document.createElement('div');o.id='s4voteOv';o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#fff6fb';o.innerHTML='<iframe src="vote.html?in=1&h='+Date.now().toString(36)+'" style="width:100%;height:100%;border:0" title="โหวตสวนสวย"></iframe>';document.body.appendChild(o);const onMsg=e=>{if(e.data&&e.data.s4vote==='close'){o.remove();removeEventListener('message',onMsg);}};addEventListener('message',onMsg);}catch(e){console.warn('vote',e);}};
 window.__HOST = sceneHost(null);
 function hostSet(k, v, scope) {
     if (!S.P || S.blocked) { setFailed(new Error(S.blocked ? 'เครื่องนี้หยุดบันทึกแล้ว ของยังไม่เปลี่ยน' : 'ยังโหลดเซฟไม่เสร็จ ของยังไม่เปลี่ยน')); return; }
@@ -862,9 +803,9 @@ function hostSet(k, v, scope) {
     S.P.g._ls[k] = String(v); change('g');
 }
 /* fix36 🔔 กระดิ่งกุศลลด · fix37: การ์ดแจ้งเตือนน่ารัก มีรูปไอเทม/ไอคอน เด้งใต้กระดิ่ง ไม่บังจอ · แตะ = รายการย้อนหลัง (มีรูป) */
-window.__s4bell=(()=>{const PIC=w=>/กล่องดนตรี/.test(w)?'images/prank-musicbox.webp':/นาฬิกา/.test(w)?'images/prank-hourglass.webp':/หีบ/.test(w)?'images/prank-coffin.webp':/หัวใจ/.test(w)?'images/prank-heart.webp':/ขวด|ยาพิษ/.test(w)?'images/hw-poison-1.webp':/แกล้ง|ปีศาจ|จอมแสบ/.test(w)?'images/prank-bat.webp':null;
- const ICON=w=>/ระเบิด/.test(w)?'💥':/ปีศาจ|จอมแสบ|หีบบัว|กล่องดนตรี|นาฬิกาทราย|หัวใจทับทิม|แกล้ง/.test(w)?'😈':/ปล้น/.test(w)?'🏴‍☠️':/ตัด/.test(w)?'🪓':/ขวด|ยาพิษ/.test(w)?'🧪':/โคม|ศึก/.test(w)?'🏮':/นคร|ของขวัญ|แต่งงาน/.test(w)?'🏙️':/เรือ|แข่ง/.test(w)?'🚣':'📉';
- const TITLE=w=>/ระเบิดคาตัว/.test(w)?'ระเบิดคาตัว!':/โดนแกล้ง/.test(w)?'โดนแกล้งแล้ว!':/ปล้น/.test(w)?'โดนปล้น!':/ตัด/.test(w)?'โดนตัดต้นไม้!':/ขวด|ยาพิษ/.test(w)?'โดนขวดยาพิษ!':'กุศลถูกหัก';
+window.__s4bell=(()=>{const PIC=w=>/กล่องดนตรี/.test(w)?'images/prank-musicbox.webp':/นาฬิกา/.test(w)?'images/prank-hourglass.webp':/หีบ/.test(w)?'images/prank-coffin.webp':/หัวใจ/.test(w)?'images/prank-heart.webp':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'images/s5mk-poison-1.webp':/แกล้ง|ปีศาจ|จอมแสบ/.test(w)?'images/prank-bat.webp':null;
+ const ICON=w=>/ระเบิด/.test(w)?'💥':/ปีศาจ|จอมแสบ|หีบบัว|กล่องดนตรี|นาฬิกาทราย|หัวใจทับทิม|แกล้ง/.test(w)?'😈':/ปล้น/.test(w)?'🏴‍☠️':/ตัด/.test(w)?'🪓':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'❄️':/โคม|ศึก/.test(w)?'🏮':/นคร|ของขวัญ|แต่งงาน/.test(w)?'🏙️':/เรือ|แข่ง/.test(w)?'🚣':'📉';
+ const TITLE=w=>/ระเบิดคาตัว/.test(w)?'ระเบิดคาตัว!':/โดนแกล้ง/.test(w)?'โดนแกล้งแล้ว!':/ปล้น/.test(w)?'โดนปล้น!':/ตัด/.test(w)?'โดนตัดต้นไม้!':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'โดนของแกล้ง!':'กุศลถูกหัก';
  const seenKey=()=>'s4bell-seen-'+(S.user&&S.user.uid||'');let rows=[],lastAt=0;
  const label=x=>{let txt='',d=x.delta;if(x.note)txt=x.note;else if(x.why&&x.why.length){const w=x.why[0];txt=w.t+' '+(w.msg||'');d=w.m||x.delta;}else txt=x.src==='client'?'กุศลลดจากเครื่องผู้เล่น ('+(x.system||'หน้าเกม')+')':'ระบบ '+(x.system||'')+' '+(x.type||'');
   const parts=txt.split(': ');const sub=(parts.length>1?parts.slice(1).join(': '):txt).replace(/^[^\wก-๙]+/,'');return {i:ICON(txt),t:TITLE(txt),sub,d,pic:PIC(txt)};};
@@ -887,7 +828,7 @@ function renderGame(screen) {
     $('#gback').onclick = () => goScreen('farm');
     /* S4 ข้อ 40: ทุกหน้ามีทางลัดไประบบอื่นตรง ไม่ต้องผ่านฟาร์มหลัก */
     $('#gnav').onclick = () => { const P=$('#s4navP'); if(!P.hidden){P.hidden=true;return;}
-      const SYS=[['farm','🌾','ฟาร์ม'],['house','🏠','บ้าน'],['backyard','🍳','หลังบ้าน'],['barn','🐔','โรงเรือนสัตว์'],['birds','🦒','ซาฟารี'],['dog','🐶','สวนหมา'],['catpen','🐱','สวนแมว'],['alpaca','🦙','ทุ่งอัลปาก้า'],['fishing','🎣','ตกปลา'],['shop','📈','ตลาดสวน'],['neighborhood','🏘️','เนเบอร์ฮูด'],['boat','🚤','แข่งเรือ'],['phrai','🌊','ศึกพรายชิงธง'],/* fix50 */['minigames','🎮','มินิเกม'],['topspenders','🏆','Top Spenders'],['campaigns','🏅','แคมเปญ']];
+      const SYS=[['farm','🌾','ฟาร์ม'],['house','🏠','บ้าน'],['backyard','🍳','หลังบ้าน'],['barn','🐔','โรงเรือนสัตว์'],['birds','🦒','ซาฟารี'],['dog','🐶','สวนหมา'],['catpen','🐱','สวนแมว'],['alpaca','🦙','ทุ่งอัลปาก้า'],['fishing','🎣','ตกปลา'],['shop','📈','ตลาดสวน'],['neighborhood','🏘️','เนเบอร์ฮูด'],['boat','🛷','แข่งเลื่อนหิมะ'],['phrai','🧝','ศึกเอลฟ์ชิงดาว'],/* fix50 */['campaigns','🏅','แคมเปญ']];
       P.innerHTML='<div class="s4navB"><h3>🗺️ ไปที่…</h3><div class="s4navG">'+SYS.map(x=>'<button data-g="'+x[0]+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join('')+'</div></div>';P.hidden=false;
       P.onclick=e=>{const b=e.target.closest('[data-g]');if(b){P.hidden=true;goScreen(b.dataset.g);}else if(e.target===P)P.hidden=true;}; };
     S.frame = $('#scr');
@@ -949,7 +890,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=9012140e'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=4087d3ac'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1051,11 +992,11 @@ function renderAdmin() {
   const host = $('#ov') && !$('#ov').hidden ? $('#ov') : $('#app');
   host.innerHTML = `<div class="home" style="background:#FFF4EA"><div class="page">
     <div class="row"><button class="btn sm gray" id="aBack">‹ กลับ</button><b style="font-size:1.05rem">👑 ศูนย์แอดมิน</b></div>
-    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['vote', '🗳️ โหวต'], ['loy', '🪷 ลอยกระทง'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div id="aBody"></div></div></div>`;
   $('#aBack').onclick = () => { const o = $('#ov'); if (o && !o.hidden) { o.hidden = true; o.innerHTML = ''; reloadScreen(); } else renderClosed(); };
   document.querySelectorAll('.atabs button').forEach(b => b.onclick = () => { A.tab = b.dataset.t; renderAdmin(); });
-  A.fresh=true;({ approvals: tabApprovals, send: tabSend, nb: tabNb, rumor: tabRumor, demon: tabDemon, atm: tabAtm, stats: tabStats, char: tabChar, city: tabCity, vote: tabVote, loy: tabLoy, players: tabPlayers, reset: tabReset, inventory: tabInventory, backup: tabBackup, settings: tabSettings })[A.tab]();
+  A.fresh=true;({ approvals: tabApprovals, send: tabSend, nb: tabNb, rumor: tabRumor, demon: tabDemon, atm: tabAtm, stats: tabStats, char: tabChar, city: tabCity, players: tabPlayers, reset: tabReset, inventory: tabInventory, backup: tabBackup, settings: tabSettings })[A.tab]();
 }
 /* fix15f: แท็บแอดมินวาดตัวเองซ้ำ (กดเพิ่มของ/เลือกคน/อนุมัติ) → คงตำแหน่งที่เลื่อนไว้ ทั้งหน้าและรายการย่อย */
 const ADMIN_LISTS=['.as-pick','.as-chips','.ppl','.news'];
@@ -1081,78 +1022,21 @@ async function s4CityGo(){S4CITY.going=true;try{let st=await cloudAction('city',
 const CITYFX={seen:new Set(),timer:0,world:null};
 function s4CityEvents(W){CITYFX.world=W;if(!W)return;const now=serverNow();
  for(const w of W.weddings||[]){const key='w'+w.uid+w.at;if(CITYFX.seen.has(key)||w.at<now-90000)continue;if(w.at-now>45000){clearTimeout(CITYFX.timer);CITYFX.timer=setTimeout(()=>s4CityEvents(CITYFX.world),Math.max(1000,w.at-now-40000));continue;}CITYFX.seen.add(key);s4WeddingShow(w,now);}
- for(const d of W.divorces||[]){const key='d'+d.uid+d.at;if(CITYFX.seen.has(key)||d.at<now-120000)continue;CITYFX.seen.add(key);s4Overlay(s4Q('city3d/wed.html?h=56b8a271')+'mode=divorce&name='+encodeURIComponent(d.name)+'&man='+encodeURIComponent(d.man)+'&manName='+encodeURIComponent(d.manName||''),12000,'💔 '+d.name+' หย่ากับ'+(d.manName||'สามี')+'แล้ว');}
+ for(const d of W.divorces||[]){const key='d'+d.uid+d.at;if(CITYFX.seen.has(key)||d.at<now-120000)continue;CITYFX.seen.add(key);s4Overlay(s4Q('city3d/wed.html?h=f4504a62')+'mode=divorce&name='+encodeURIComponent(d.name)+'&man='+encodeURIComponent(d.man)+'&manName='+encodeURIComponent(d.manName||''),12000,'💔 '+d.name+' หย่ากับ'+(d.manName||'สามี')+'แล้ว');}
  if(W.announce&&W.announce.at>now-60000&&!CITYFX.seen.has('a'+W.announce.at)){CITYFX.seen.add('a'+W.announce.at);toast('📢 นคร: '+W.announce.msg);}
  s4PageantBanner(W.pageantAt||0,now);}
 function s4WeddingShow(w,now){const wait=Math.max(0,w.at-now);const b=s4Banner('wedding','💒 งานแต่งของ <b>'+esc(w.name)+'</b> กับ <b>'+esc(w.manName)+'</b> กำลังจะเริ่ม',wait);
- setTimeout(()=>{b.remove();s4Overlay(s4Q('city3d/wed.html?h=56b8a271')+'mode=wedding&bride='+encodeURIComponent(w.wear||'punk')+'&tribe='+encodeURIComponent(w.tribe||'pink')+'&name='+encodeURIComponent(w.name)+'&man='+encodeURIComponent(w.man)+'&manName='+encodeURIComponent(w.manName||''),75000,'💒 งานแต่ง '+w.name+' ♥ '+w.manName,true);},wait);}
+ setTimeout(()=>{b.remove();s4Overlay(s4Q('city3d/wed.html?h=f4504a62')+'mode=wedding&bride='+encodeURIComponent(w.wear||'punk')+'&tribe='+encodeURIComponent(w.tribe||'pink')+'&name='+encodeURIComponent(w.name)+'&man='+encodeURIComponent(w.man)+'&manName='+encodeURIComponent(w.manName||''),75000,'💒 งานแต่ง '+w.name+' ♥ '+w.manName,true);},wait);}
 function s4Banner(id,html,ms){let b=document.getElementById('s4bn-'+id);if(!b){b=document.createElement('div');b.id='s4bn-'+id;b.className='s4bn';document.body.appendChild(b);}
  const tick=()=>{const left=Math.max(0,Math.round((ms-(Date.now()-t0))/1000));b.innerHTML='<span>'+html+'</span><b>'+(left>0?left+' วิ':'เริ่มแล้ว')+'</b>';if(left>0)b._t=setTimeout(tick,1000);};const t0=Date.now();tick();b.remove=()=>{clearTimeout(b._t);b.parentNode&&b.parentNode.removeChild(b);};return b;}
 function s4PageantBanner(at,now){let b=document.getElementById('s4bn-pageant');const left=at-now;if(!at||left<-15*60000||left>10*60000){if(b)b.remove();return;}
  if(!b){b=document.createElement('div');b.id='s4bn-pageant';b.className='s4bn pg';document.body.appendChild(b);b.onclick=()=>{/* ส่วน ⑥: แตะป้ายจากทุกหน้า รวมศูนย์แอดมิน → ปิดแผงแล้วเด้งไปนคร */try{const o=$('#ov');if(o&&!o.hidden){o.hidden=true;o.innerHTML='';}}catch(e){}if(S.screen!=='city'){s4CityGo();/* fix29: เข้านครผ่านรถเท่านั้น (fix23) */}else toast('👑 อยู่ในนครแล้ว · กดปุ่ม 👑 ในแถบเครื่องมือ');};}
- const tick=()=>{const l=at-serverNow();const m=Math.floor(Math.abs(l)/60000),sec=Math.floor(Math.abs(l)%60000/1000);b.innerHTML='<span>👑 ประกวดนางนพมาศ '+(l>0?'อีก '+m+':'+String(sec).padStart(2,'0')+(l<=3*60000?' · <b>เปิดแย่งโพเดียมแล้ว!</b>':''):'<b>เริ่มแล้ว!</b>')+'</span><i>แตะเพื่อไปนคร</i>';if(document.contains(b))b._t=setTimeout(tick,1000);};clearTimeout(b._t);tick();}
+ const tick=()=>{const l=at-serverNow();const m=Math.floor(Math.abs(l)/60000),sec=Math.floor(Math.abs(l)%60000/1000);b.innerHTML='<span>👑 ประกวดเทพีคริสต์มาส '+(l>0?'อีก '+m+':'+String(sec).padStart(2,'0')+(l<=3*60000?' · <b>เปิดแย่งโพเดียมแล้ว!</b>':''):'<b>เริ่มแล้ว!</b>')+'</span><i>แตะเพื่อไปนคร</i>';if(document.contains(b))b._t=setTimeout(tick,1000);};clearTimeout(b._t);tick();}
 const s4Q=p=>p+(p.includes('?')?'&':'?');/* ลิงก์+แฮชแคชแล้วค่อยต่อพารามิเตอร์ */
 function s4Overlay(src,ms,title,lock){let o=document.getElementById('s4cityov');if(o)o.remove();o=document.createElement('div');o.id='s4cityov';o.innerHTML='<iframe src="'+src+'" title="'+esc(title)+'"></iframe><button class="x" aria-label="ปิด">✕</button>';document.body.appendChild(o);
  const close=()=>{o.remove();};o.querySelector('.x').onclick=close;if(lock){o.querySelector('.x').style.display='none';setTimeout(()=>{o.querySelector('.x').style.display='';},20000);}setTimeout(close,ms);
  /* ล็อกจอแต่ของที่ทำค้างอยู่ไม่หาย: แค่ซ้อนทับ ไม่โหลดหน้าใหม่ */}
 /* S4 นครยัยหนู: ศูนย์แอดมิน "นคร/ประกวด" — ปุ่มชัด กดแล้วมีผลทันที · ปิดนคร = ทุกคนเด้งกลับฟาร์ม · คอนโซลเวทีประกวด (สำคัญที่สุด) · ธนาคารคำถาม */
-/* fix37 🗳️ ศูนย์แอดมิน: โหวตสวนสวย — เปิด/ปิด · ช่วงเวลา · ยอดรวม · ยอดรายวันต่อคน (เห็นเฉพาะแอดมิน) · ใครให้ใจ (จับโกง) · รีเซ็ต */
-async function tabVote(day){const B=$('#aBody');B.innerHTML='<div class="box">กำลังโหลด…</div>';const vA=input=>httpsCallable(functions,'voteActionCloud')({input:{type:'admin',...input}}).then(r=>r.data);
- let st;try{st=await vA({op:'view',...(day?{day}:{})});}catch(e){B.innerHTML='<div class="box">โหลดไม่สำเร็จ: '+esc(thaiError(e))+'</div>';return;}if(!document.contains(B))return;
- const C=st.cfg;const when=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';const toLocal=t=>{if(!t)return '';const d=new Date(t+7*3600000);return d.toISOString().slice(0,16);};
- const link=location.origin+location.pathname.replace(/[^/]*$/,'')+'vote.html';
- B.innerHTML=`<div class="box"><h3>🗳️ โหวตสวนสวย</h3><p>สถานะ: <b>${C.open?'🟢 เปิด':'🔴 ปิด'}</b> · รอบที่ ${C.round} · ยอดใจรวมสะสม <b>💗 ${fmt(st.total)}</b>${C.from?' · เริ่ม '+when(C.from):''}${C.to?' · ถึง '+when(C.to):''}</p>
-  <p class="note">ลิงก์ให้คนนอก: <input value="${esc(link)}" readonly style="width:100%;font-size:.85rem" onclick="this.select()"> <button class="btn sm" id="vCopy">คัดลอกลิงก์</button></p>
-  <div class="row"><label>ชื่อหัวข้อ <input id="vTitle" value="${esc(C.title||'โหวตสวนสวยในสวนของยัยหนู')}" maxlength="60" style="width:100%"></label></div>
-  <div class="row"><label>เริ่ม (เวลาไทย) <input type="datetime-local" id="vFrom" value="${toLocal(C.from)}"></label><label>ถึง <input type="datetime-local" id="vTo" value="${toLocal(C.to)}"></label></div>
-  <p class="note">ปล่อยว่าง = ไม่จำกัดเวลา (เปิด/ปิดด้วยปุ่มเท่านั้น) · กติกา: 5 ใจ/ชั่วโมง/เครื่อง · เครือข่ายเดียวกันรวม 15 ใจ/ชม. 60/วัน · ต้องดูสวน ≥10 วิ · ยอดรวมไม่รีเซ็ตเอง</p>
-  <div class="row">${C.open?'<button class="btn sm red" id="vClose">⏸ ปิดโหวต</button>':'<button class="btn sm" id="vOpen">▶ เปิดโหวต</button>'}<button class="btn sm gray" id="vSave">💾 บันทึกชื่อ/เวลา</button><button class="btn sm gray" id="vReset">🧹 รีเซ็ตยอดรวม (เริ่มรอบใหม่)</button></div></div>
-  <div class="box"><h3>🏆 อันดับยอดรวม (ทุกคนเห็น)</h3>${st.list.length?st.list.slice(0,60).map(x=>`<div class="row" style="justify-content:space-between;padding:.15rem 0;border-bottom:1px solid rgba(0,0,0,.05)"><span>${x.r<=3?['🥇','🥈','🥉'][x.r-1]:x.r+'.'} ${esc(x.n)}</span><b>💗 ${fmt(x.v)}</b></div>`).join(''):'<p class="note">ยังไม่มีคะแนน</p>'}</div>
-  <div class="box"><h3>📅 ยอดใจรายวัน (เห็นเฉพาะแอดมิน)</h3><div class="row"><label>วัน <select id="vDay">${(st.days.length?st.days:[{day:st.day,total:st.dayTotal}]).map(d=>`<option value="${d.day}" ${d.day===st.day?'selected':''}>${d.day} (💗 ${d.total})</option>`).join('')}</select></label><span>รวมวันนี้ <b>💗 ${fmt(st.dayTotal)}</b></span></div>
-  ${st.daily.length?st.daily.map((x,i)=>`<div class="row" style="justify-content:space-between;padding:.15rem 0;border-bottom:1px solid rgba(0,0,0,.05)"><span>${i+1}. ${esc(x.n)}</span><b>💗 ${fmt(x.v)}</b></div>`).join(''):'<p class="note">ไม่มีใจในวันนี้</p>'}
-  <details style="margin-top:.5rem"><summary>🔎 ใครให้ใจวันนี้ (เครื่อง/บัญชี · เครือข่าย) ${st.voters.length} ราย</summary>${st.voters.map(v=>`<div class="note" style="display:flex;justify-content:space-between"><span>${esc(v.k)}</span><b>${v.n}</b></div>`).join('')||'<p class="note">—</p>'}</details></div>`;
- const ms=v=>{if(!v)return 0;const t=Date.parse(v+':00Z');return Number.isFinite(t)?t-7*3600000:0;};
- const doSet=async(extra)=>{try{await vA({op:'set',title:$('#vTitle').value,from:ms($('#vFrom').value),to:ms($('#vTo').value),...extra});toast('✅ บันทึกแล้ว');tabVote();}catch(e){toast(thaiError(e));}};
- $('#vSave').onclick=()=>doSet({});if($('#vOpen'))$('#vOpen').onclick=()=>doSet({open:true});if($('#vClose'))$('#vClose').onclick=()=>doSet({open:false});
- $('#vReset').onclick=async()=>{if(!confirm('รีเซ็ตยอดใจรวมทุกคนเป็น 0 และเริ่มรอบใหม่? (ยอดเดิมเก็บไว้ในประวัติ)'))return;try{await vA({op:'reset'});toast('🧹 เริ่มรอบใหม่แล้ว');tabVote();}catch(e){toast(thaiError(e));}};
- $('#vDay').onchange=e=>tabVote(e.target.value);$('#vCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('📋 คัดลอกลิงก์แล้ว');}catch(e){toast('คัดลอกเองจากช่องด้านบนนะ');}};}
-async function tabLoy(day){const B=$('#aBody');B.innerHTML='<div class="box">กำลังโหลด…</div>';const lA=input=>httpsCallable(functions,'loyFestCloud')({input:{type:'admin',...input}}).then(r=>r.data);
- let st;try{st=await lA({op:'view',...(day?{day}:{})});}catch(e){B.innerHTML='<div class="box">โหลดไม่สำเร็จ: '+esc(thaiError(e))+'</div>';return;}if(!document.contains(B))return;
- const C=st.cfg,K=st.secret;const when=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';const toLocal=t=>{if(!t)return '';const d=new Date(t+7*3600000);return d.toISOString().slice(0,16);};
- const link=location.origin+location.pathname.replace(/[^/]*$/,'')+'loy.html';const IT=st.items;const itn=k=>(IT.find(i=>i.k===k)||{}).n||k;
- const winRows=(K.win||[]).map((w,i)=>`<div class="row" data-wi="${i}" style="flex-wrap:wrap;border:1px dashed #ccc;border-radius:8px;padding:.3rem;margin:.3rem 0"><input class="wName" value="${esc(w.name||'')}" placeholder="ชื่อช่วง (เห็นเฉพาะคุณ)" style="width:9rem"> <input class="wFrom" value="${esc(w.from||'')}" placeholder="19:00" style="width:4.5rem"> – <input class="wTo" value="${esc(w.to||'')}" placeholder="21:00" style="width:4.5rem"> <input class="wDays" value="${esc((w.days||[]).join(','))}" placeholder="วันที่ (ว่าง=ทุกวัน) 2026-11-15,2026-11-16" style="width:14rem"> <label><input type="checkbox" class="wNS" ${w.noStreak?'checked':''}> ไม่คิดโทษลอยติดกัน</label>${IT.map(it=>`<label>${it.e}${esc(it.n)} <input class="wW" data-k="${it.k}" type="number" min="0" max="1000" value="${Number((w.w||{})[it.k])||0}" style="width:3.6rem"></label>`).join(' ')} <button class="btn sm red wDel">ลบ</button></div>`).join('');
- B.innerHTML=`<div class="box"><h3>🪷 เทศกาลลอยกระทง (หน้าสาธารณะ)</h3><p>สถานะ: <b>${C.open?'🟢 เปิด':'🔴 ปิด'}</b> · ลอยแล้วทั้งหมด <b>${fmt(st.total)}</b> ครั้ง · แต้มรวมปัจจุบันทุกบ้าน <b>${fmt(st.villages.reduce((a,v)=>a+v.tot.pts,0))}</b>${C.from?' · เริ่ม '+when(C.from):''}${C.to?' · ถึง '+when(C.to):''}${K.activeWin?' · <b style="color:#b02a5b">ช่วงลับกำลังทำงาน: '+esc(K.activeWin)+'</b>':''}</p>
-  <p class="note">ลิงก์ให้คนนอก: <input value="${esc(link)}" readonly style="width:100%;font-size:.85rem" onclick="this.select()"> <button class="btn sm" id="lCopy">คัดลอกลิงก์</button> · ปุ่ม 🪷 หน้าแรกโชว์อัตโนมัติเมื่อเปิด</p>
-  <div class="row"><label>ชื่อหัวข้อ <input id="lTitle" value="${esc(C.title||'เทศกาลลอยกระทง ในสวนของยัยหนู')}" maxlength="80" style="width:100%"></label></div>
-  <div class="row" style="display:none"><label>เริ่ม <input type="datetime-local" id="lFrom" value="${toLocal(C.from)}"></label><label>ถึง <input type="datetime-local" id="lTo" value="${toLocal(C.to)}"></label></div><p class="muted" style="margin:4px 0">🔘 เปิด/ปิดด้วยปุ่มนี้เท่านั้น — เปิดแล้วรันต่อเนื่องทุกวันจนกว่าจะกดปิด (เที่ยงคืนล้างแม่น้ำ จ่ายกุศล แต่ไม่ปิดเทศกาล)</p>
-  <label>ข้อความต้อนรับ (หน้าต่างแรก)<textarea id="lWelcome" rows="5" style="width:100%;font-size:.85rem">${esc(C.welcome||'')}</textarea></label>
-  <div class="row">${C.open?'<button class="btn sm red" id="lClose">⏸ ปิดเทศกาล</button>':'<button class="btn sm" id="lOpen">▶ เปิดเทศกาล</button>'}<button class="btn sm gray" id="lSave">💾 บันทึกชื่อ/เวลา/ข้อความ</button><button class="btn sm gray" id="lClear">🌊 เคลียร์แม่น้ำเดี๋ยวนี้ (ยอดคงอยู่)</button><button class="btn sm gray" id="lReset">🧹 รีเซ็ตยอดรวม (เก็บประวัติ)</button></div></div>
-  <div class="box"><h3>🏘️ ยอดต่อบ้าน (ทุกคนเห็น) · วันนี้ในวงเล็บ</h3>${st.villages.map(v=>`<div class="row" style="justify-content:space-between;align-items:center;padding:.2rem 0;border-bottom:1px solid rgba(0,0,0,.05);flex-wrap:wrap"><span>${esc(v.emblem||'')} <b>${esc(v.name)}</b> <small>👥${v.n}</small></span><span>แต้ม <b>${fmt(v.tot.pts)}</b> (${fmt(v.day.pts)}) · ลอย ${fmt(v.tot.n)} (${fmt(v.day.n)}) · ${IT.map(it=>it.e+fmt(v.tot[it.k])).join(' ')} · กระทงยักษ์แบบ <select data-giant="${esc(v.id)}">${[1,2,3,4].map(g=>`<option value="${g}" ${g===v.giant?'selected':''}>${g}</option>`).join('')}</select></span><span style="flex-basis:100%;font-size:.8rem">🐉 ${v.giantDone?'ลงขันครบแล้ว ('+v.fundBy+' คนส่ง)':'ลงขัน '+(v.fund||0)+'% ('+(v.fundBy||0)+' คนส่ง)'} · สถานะ: <b>${v.giantOk?'🟢 เปิดให้คนนอกลอย':'🔒 ล็อก (ยังไม่มีกระทงใหญ่)'}</b>${v.giantForce===true?' · <i>ยัยหนูปลดล็อกเอง</i>':v.giantForce===false?' · <i>ยัยหนูล็อกเอง</i>':''} <button class="btn sm" data-gf="${esc(v.id)}" data-f="true">ปลดล็อก</button> <button class="btn sm" data-gf="${esc(v.id)}" data-f="false">ล็อก</button> <button class="btn sm" data-gf="${esc(v.id)}" data-f="null">ตามการลงขัน</button></span></div>`).join('')||'<p class="note">ยังไม่มีเนเบอร์ฮู้ดที่เปิดอยู่</p>'}
-   <p class="muted" style="font-size:.78rem">🐉 กติกากระทงยักษ์: สมาชิกลงขัน ${(st.giantCost||[]).map(c=>c.n+' '+fmt(c.need)).join(' · ')} · ทุกคนในบ้านต้องส่งอย่างน้อย 1 ชิ้น · ครบแล้วบ้านถึงเปิดให้คนนอกลอยได้ (ปลดล็อก/ล็อกเองได้จากปุ่มข้างบน)</p></div>
-  <div class="box"><h3>🔒 ค่าลับ (เห็นเฉพาะแอดมิน · ห้ามบอกใคร)</h3>
-  <div class="row" style="flex-wrap:wrap"><label>เครื่องละ <input id="kDevN" type="number" min="1" max="100" value="${K.devN}" style="width:4rem"> ครั้ง/3 ชม.</label><label>เครื่อง+เบราว์เซอร์ <input id="kUaN" type="number" min="1" max="500" value="${K.uaN}" style="width:4rem"></label><label>เครือข่าย (IP) <input id="kIpN" type="number" min="1" max="2000" value="${K.ipN}" style="width:4rem"></label><label>ต้องชมก่อน (วินาที) <input id="kView" type="number" min="0" max="60" value="${Math.round(K.viewMs/1000)}" style="width:4rem"></label></div>
-  <div class="row" style="flex-wrap:wrap"><label>โทษลอยบ้านเดียวติดกัน: ของลบ ×(1+ครั้ง×<input id="kSM" type="number" step="0.1" min="0" max="10" value="${K.streakMul}" style="width:4rem">)</label><label>กระทง ×<input id="kSK" type="number" step="0.05" min="0.01" max="1" value="${K.streakKt}" style="width:4rem">^ครั้ง</label></div>
-  <div class="row" style="flex-wrap:wrap"><label>กุศลให้สมาชิกบ้าน: ต่อ 1 ครั้งที่มีคนมาลอย <input id="kMF" type="number" min="0" value="${K.meritPerFloat}" style="width:7rem"></label><label>ต่อ 1 แต้มบวก <input id="kMP" type="number" min="0" value="${K.meritPerPt}" style="width:6rem"></label><label>เพดาน/วัน/คน <input id="kMC" type="number" min="0" value="${K.meritCap}" style="width:8rem"></label><label>เคลียร์แม่น้ำเวลา <input id="kCH" type="number" min="0" max="23" value="${K.clearHour}" style="width:3.5rem">:00 ไทย</label></div>
-  <p class="note">น้ำหนักสุ่มปกติ (ยิ่งมากยิ่งออกบ่อย · ไม่ใช่ %): ${IT.map(it=>`<label>${it.e}${esc(it.n)} <input class="kW" data-k="${it.k}" type="number" min="0" max="1000" value="${Number((K.w||{})[it.k])||0}" style="width:3.6rem"></label>`).join(' ')}</p>
-  <details ${(K.win||[]).length?'open':''}><summary>🕰️ ช่วงเวลาลับ (${(K.win||[]).length}) — เปลี่ยนน้ำหนักสุ่มเฉพาะช่วงเวลา เช่น 19:00–21:00 กระทง 100 อย่างอื่น 0 = ได้กระทงแน่นอน</summary><div id="kWins">${winRows}</div><button class="btn sm gray" id="kWinAdd">＋ เพิ่มช่วง</button></details>
-  <div class="row"><button class="btn sm" id="kSave">💾 บันทึกค่าลับ</button></div></div>
-  <div class="box"><h3>📅 ประวัติรายวัน (เก็บตลอด · เห็นเฉพาะแอดมิน)</h3><div class="row"><label>วัน <select id="lDay">${(st.days.length?st.days:[{day:st.day,total:st.dayTotal}]).map(d=>`<option value="${d.day}" ${d.day===st.day?'selected':''}>${d.day} (${d.total} ครั้ง${d.people?' · '+d.people+' คน':''}${d.paid?' · จ่ายกุศลแล้ว':''})</option>`).join('')}</select></label><span>วันนี้: <b>${fmt(st.dayPeople)}</b> คนมาช่วย · <b>${fmt(st.dayTotal)}</b> ครั้ง</span><button class="btn sm gray" id="lPay">🙏 จ่ายกุศลให้บ้านของวันที่เลือกด้วยมือ</button></div>
-  <div class="note">แยกต่อบ้าน (วันที่เลือก): ${st.villages.map(v=>`<div style="display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;border-bottom:1px solid rgba(0,0,0,.05);padding:.1rem 0"><span>${esc(v.emblem||'')} ${esc(v.name)} · ${fmt(v.dayPeople)} คน · ${fmt(v.day.n)} ครั้ง · แต้มวันนี้ ${fmt(v.day.pts)}</span><span>${IT.map(it=>it.e+fmt(v.day[it.k])).join(' ')}</span></div>`).join('')}</div>
-  <details style="margin-top:.5rem"><summary>📆 ย้อนหลัง ${st.days.length} วัน (ครั้ง · คน · แยก 6 อย่าง)</summary>${st.days.map(d=>`<div class="note" style="display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap"><span><b>${d.day}</b> ${fmt(d.total)} ครั้ง · ${fmt(d.people)} คน · แต้ม ${fmt(d.sum?d.sum.pts:0)}</span><span>${IT.map(it=>it.e+fmt(d.sum?d.sum[it.k]:0)).join(' ')}</span></div>`).join('')||'<p class="note">—</p>'}</details>
-  <details style="margin-top:.5rem"><summary>🔎 ใครลอยบ้าง (เครื่อง · เครือข่าย) ${st.by.length} ราย</summary>${st.by.map(v=>`<div class="note" style="display:flex;justify-content:space-between"><span>${esc(v.k)}</span><b>${v.n}</b></div>`).join('')||'<p class="note">—</p>'}</details>
-  <details style="margin-top:.5rem"><summary>📜 รายการล่าสุด ${st.recent.length}</summary>${st.recent.map(x=>`<div class="note" style="display:flex;justify-content:space-between;gap:.4rem"><span>${new Date(x.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} ${esc(x.nb)} · <b>${esc(x.name)}</b> → ${esc(itn(x.k))} (${x.pts>0?'+':''}${x.pts})${x.streak?' ติดกัน'+x.streak:''}</span><span>${esc(x.who)}</span></div>`).join('')||'<p class="note">—</p>'}</details></div>`;
- const ms=v=>{if(!v)return 0;const t=Date.parse(v+':00Z');return Number.isFinite(t)?t-7*3600000:0;};
- const doSet=async(extra)=>{try{const giant={};document.querySelectorAll('[data-giant]').forEach(sel=>{giant[sel.dataset.giant]=+sel.value;});await lA({op:'set',title:$('#lTitle').value,from:ms($('#lFrom').value),to:ms($('#lTo').value),welcome:$('#lWelcome').value,giant,...extra});toast('✅ บันทึกแล้ว');tabLoy();}catch(e){toast(thaiError(e));}};
- $('#lSave').onclick=()=>doSet({});if($('#lOpen'))$('#lOpen').onclick=()=>doSet({open:true});if($('#lClose'))$('#lClose').onclick=()=>doSet({open:false});
- document.querySelectorAll('[data-gf]').forEach(b=>b.onclick=async()=>{try{const f=b.dataset.f==='true'?true:b.dataset.f==='false'?false:null;await lA({op:'giantForce',nb:b.dataset.gf,force:f});toast('🐉 บันทึกสถานะกระทงยักษ์แล้ว');tabLoy(day);}catch(e){toast('⚠️ '+e.message);}});
- $('#lClear').onclick=async()=>{if(!confirm('เคลียร์ของที่ลอยอยู่ในแม่น้ำทุกบ้านเดี๋ยวนี้? (ยอดรวมคงอยู่)'))return;try{await lA({op:'clear'});toast('🌊 เคลียร์แม่น้ำแล้ว');tabLoy();}catch(e){toast(thaiError(e));}};
- $('#lReset').onclick=async()=>{if(!confirm('รีเซ็ตยอดรวมทุกบ้านเป็น 0? (ยอดเดิมเก็บไว้ในประวัติ)'))return;try{await lA({op:'reset'});toast('🧹 รีเซ็ตแล้ว');tabLoy();}catch(e){toast(thaiError(e));}};
- $('#lPay').onclick=async()=>{const d=$('#lDay').value;if(!confirm('จ่ายกุศลให้สมาชิกบ้านตามยอดของวัน '+d+' (ถ้าจ่ายแล้วจะไม่จ่ายซ้ำ)'))return;try{await lA({op:'payout',day:d});toast('🙏 สั่งจ่ายแล้ว');tabLoy(d);}catch(e){toast(thaiError(e));}};
- $('#lDay').onchange=e=>tabLoy(e.target.value);$('#lCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('📋 คัดลอกลิงก์แล้ว');}catch(e){toast('คัดลอกเองจากช่องด้านบนนะ');}};
- const readWins=()=>[...document.querySelectorAll('#kWins [data-wi]')].map(r=>({name:r.querySelector('.wName').value,from:r.querySelector('.wFrom').value,to:r.querySelector('.wTo').value,days:r.querySelector('.wDays').value.split(',').map(x=>x.trim()).filter(Boolean),noStreak:r.querySelector('.wNS').checked,w:Object.fromEntries([...r.querySelectorAll('.wW')].map(i=>[i.dataset.k,+i.value||0]))}));
- $('#kWinAdd').onclick=()=>{const d=document.createElement('div');d.className='row';d.dataset.wi='x';d.style.cssText='flex-wrap:wrap;border:1px dashed #ccc;border-radius:8px;padding:.3rem;margin:.3rem 0';d.innerHTML=`<input class="wName" placeholder="ชื่อช่วง" style="width:9rem"> <input class="wFrom" placeholder="19:00" style="width:4.5rem"> – <input class="wTo" placeholder="21:00" style="width:4.5rem"> <input class="wDays" placeholder="วันที่ (ว่าง=ทุกวัน)" style="width:14rem"> <label><input type="checkbox" class="wNS"> ไม่คิดโทษลอยติดกัน</label>${IT.map(it=>`<label>${it.e}${esc(it.n)} <input class="wW" data-k="${it.k}" type="number" min="0" max="1000" value="${it.k==='kt'?100:0}" style="width:3.6rem"></label>`).join(' ')} <button class="btn sm red wDel">ลบ</button>`;$('#kWins').appendChild(d);};
- $('#kWins').addEventListener('click',e=>{const b=e.target.closest('.wDel');if(b)b.closest('[data-wi]').remove();});
- $('#kSave').onclick=async()=>{try{await lA({op:'cfg',devN:+$('#kDevN').value,uaN:+$('#kUaN').value,ipN:+$('#kIpN').value,viewMs:Math.max(0,+$('#kView').value)*1000,streakMul:+$('#kSM').value,streakKt:+$('#kSK').value,meritPerFloat:+$('#kMF').value,meritPerPt:+$('#kMP').value,meritCap:+$('#kMC').value,clearHour:+$('#kCH').value,w:Object.fromEntries([...document.querySelectorAll('.kW')].map(i=>[i.dataset.k,+i.value||0])),win:readWins()});toast('🔒 บันทึกค่าลับแล้ว');tabLoy();}catch(e){toast(thaiError(e));}};}
 /* fix59 🧷 แท็บประกวด/นคร: รีเฟรชเงียบ ๆ ไม่ล้างจอ ไม่เลื่อนจอ ไม่ลบที่พิมพ์ค้าง */const s4Keep=B=>{const v={};B.querySelectorAll('input[id],select[id],textarea[id]').forEach(e=>{v[e.id]=e.value;});const rc=B.querySelector('input[name=qC]:checked');const sc=[];for(let e=B;e;e=e.parentElement)if(e.scrollTop>0)sc.push([e,e.scrollTop]);const ql=B.querySelector('[data-qd]');const qs=ql&&ql.parentElement&&ql.parentElement.parentElement?ql.parentElement.parentElement.scrollTop:0;return {v,rc:rc?rc.value:null,sc,qs,pg:window.scrollY||0};},s4Restore=(B,K)=>{try{for(const [id,val] of Object.entries(K.v)){const e=B.querySelector('#'+CSS.escape(id));if(!e||val==null)continue;if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===val))e.value=val;}else e.value=val;}if(K.rc!=null){const r=B.querySelector('input[name=qC][value="'+K.rc+'"]');if(r)r.checked=true;}const ql=B.querySelector('[data-qd]');if(ql&&K.qs)ql.parentElement.parentElement.scrollTop=K.qs;for(const [e,t] of K.sc)e.scrollTop=t;if(K.pg)window.scrollTo(0,K.pg);}catch(e){}};
 async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#qQ'))B.innerHTML='<div class="box">กำลังโหลด…</div>';else quiet=2;const cA=input=>httpsCallable(functions,'cityAdminCloud')({input}).then(r=>r.data),pA=input=>httpsCallable(functions,'pageantAdminCloud')({input}).then(r=>r.data);
  let st,pv,qs;try{[st,pv,qs]=await Promise.all([cA({type:'status'}),httpsCallable(functions,'pageantActionCloud')({raw:true,input:{}}).then(r=>r.data),pA({type:'qList'})]);}catch(e){if(quiet===2){clearTimeout(A.cityT);A.cityT=setTimeout(()=>{if(A.tab==='city'&&document.contains(B))tabCity(true);},5000);return;}B.innerHTML='<div class="box">โหลดไม่สำเร็จ: '+esc(thaiError(e))+'</div>';return;}if(!document.contains(B)||A.tab!=='city')return;
@@ -1165,7 +1049,7 @@ async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#
   <div class="row" style="margin-top:.4rem"><label>ชุด <input id="cOut" type="number" min="0" max="20" value="${W.entry.outfits}" style="width:4rem"></label><label>บ้าน Lv. <input id="cLv" type="number" min="1" max="3" value="${W.entry.houseLv}" style="width:3.5rem"></label><button class="btn sm" id="cSet">บันทึกเกณฑ์</button></div>
   <div class="row" style="margin-top:.4rem"><input id="cMsg" placeholder="ประกาศในนคร (ทุกคนเห็น)" style="flex:1"><button class="btn sm" id="cAnn">📢 ประกาศ</button></div>
   ${st.inside.length?`<div class="ppl" style="margin-top:.4rem">${st.inside.map(x=>`<button data-kick="${esc(x.uid)}">${esc(x.name)} ✕</button>`).join('')}</div><p class="note">แตะชื่อเพื่อเตะออกจากนคร</p>`:''}</div>
- <div class="box"><h3>👑 เวทีประกวดนางนพมาศ</h3><p>สถานะ: <b>${ST[P.state]||P.state}</b>${P.startAt?' · เริ่ม '+when(P.startAt):''} · ผู้ประกวด ${P.n||0} คน (เหลือ ${alive})${P.round?' · โชว์รอบ '+P.round+'/3':''}${P.quiz?' · กำลังถาม: '+esc(P.quiz.q):''}</p>
+ <div class="box"><h3>👑 เวทีประกวดเทพีคริสต์มาส</h3><p>สถานะ: <b>${ST[P.state]||P.state}</b>${P.startAt?' · เริ่ม '+when(P.startAt):''} · ผู้ประกวด ${P.n||0} คน (เหลือ ${alive})${P.round?' · โชว์รอบ '+P.round+'/3':''}${P.quiz?' · กำลังถาม: '+esc(P.quiz.q):''}</p>
   ${P.state==='idle'?`<div class="row"><input id="pgAt" type="datetime-local" style="flex:1"><button class="btn" id="pgSch">🗓️ ตั้งเวลาประกวด</button></div><p class="note">ตั้งแล้ว: ป้ายนับถอยหลังขึ้นทุกคน · ก่อนเริ่ม 3 นาทีเปิดแย่งโพเดียม · วันนั้นเข้านครฟรี</p>`:''}
   ${['announce','podium'].includes(P.state)?`<div class="row"><button class="btn" id="pgStart" style="background:#6B3FA0;color:#fff">🎬 เริ่มประกวด (รอบดับไฟ)</button><button class="btn sm gray" id="pgCancel">ยกเลิกการประกวด</button></div>`:''}
   ${P.state==='thai'?`<div class="row"><button class="btn" id="pgTalent" ${P.round>=3?'disabled':''}>🎯 เริ่มโชว์ความสามารถรอบ ${Math.min(3,(P.round||0)+1)}</button></div>`:''}
@@ -1252,7 +1136,7 @@ async function tabSend(){
  const COL=['#F2A23A','#5BB6D4','#B07CC6','#F27E9B','#6CC9A8','#E07A5F','#7C9CE0','#D4A017'],TINT=['#FFEBD9','#EFE6FF','#E4F7EF','#FFF5D6','#FFE3EC','#E3F1FB'];
  const colOf=uid=>COL[Math.max(0,ps.findIndex(p=>p.uid===uid))%COL.length],ini=s=>esc([...String(s||'?')][0].toUpperCase()),nameOf=uid=>ps.find(p=>p.uid===uid)?.name||uid;
  const filt=CATALOG.filter(c=>!['car-small','car-luxury'].includes(c.k)&&!/^decor-h_/.test(c.k)&&/* fix29: รถรุ่นเก่าไม่โชว์ (แปลงเป็นรถเขียว/ม่วงอัตโนมัติแล้ว) · fix30: ของค้างเก่า decor-h_* 16 ชิ้นไม่โชว์ */(A.category==='favorites'?A.favorites.includes(c.k):A.q?true:(A.category===DECO||A.category===OUTF)?c.g===SUBPFX+A.sub:c.g===A.category)&&(!A.q||c.n.includes(A.q)||c.k.includes(A.q.toLowerCase())));
- const parts=(n=1)=>[g.kusal?['<span class="as-e">💛</span>','กุศล',g.kusal*n,1]:null,g.coins?['<span class="as-e">🪙</span>','เหรียญกระทงทอง',g.coins*n,1]:null,...Object.entries(g.items).filter(([k])=>CAT[k]).map(([k,q])=>[`<img class="as-e" src="${IMG(CAT[k].i)}" alt="">`,CAT[k].n,q*n,0,k])].filter(Boolean);
+ const parts=(n=1)=>[g.kusal?['<span class="as-e">💛</span>','กุศล',g.kusal*n,1]:null,g.coins?['<span class="as-e">🪙</span>','เหรียญปีใหม่',g.coins*n,1]:null,...Object.entries(g.items).filter(([k])=>CAT[k]).map(([k,q])=>[`<img class="as-e" src="${IMG(CAT[k].i)}" alt="">`,CAT[k].n,q*n,0,k])].filter(Boolean);
  const line=n=>parts(n).map(([e,nm,v])=>`${esc(nm)} ×${fmt(v)}`).join(' · ')||'แพ็กยังว่าง';
  const tplCard=(t,i)=>{const b=t.body||{},its=Object.keys(b.items||{}).filter(k=>CAT[k]);return `<button class="as-tpl${i===A.tpl?' on':''}" style="--tint:${TINT[i%TINT.length]}" data-template="${i}"><span class="as-bi">${its[0]?`<img src="${IMG(CAT[its[0]].i)}" alt="">`:esc(b.icon||'🎁')}</span><b>${esc(t.name)}</b><span class="as-mini">${its.slice(1,5).map(k=>`<img src="${IMG(CAT[k].i)}" alt="">`).join('')}</span><span class="as-ks">${b.kusal?'💛 '+fmt(b.kusal):b.coins?'🪙 '+fmt(b.coins):'📦 '+its.length+' อย่าง'}</span><i data-del-template="${i}" aria-label="ลบแพ็ก">✕</i></button>`;};
  B.innerHTML=`<div class="asd">
@@ -1261,7 +1145,7 @@ async function tabSend(){
  <section class="as-card"><div class="as-ch"><span class="as-n">2</span><div class="as-grow"><h2>ของใน 1 แพ็ก</h2><small>${esc(g.icon||'🎁')} ${esc(g.title)}</small></div><button class="as-link" id="asEdit">${A.editOpen?'✓ เสร็จ':'✏️ แก้ไข'}</button></div>
   <div class="as-items">${parts().map(([e,nm,v,k,key])=>`<div class="as-it${k?' k':''}">${e}<span>${esc(nm)}</span>${A.editOpen&&key?`<input type="number" min="0" data-k="${key}" value="${v}" aria-label="จำนวน ${esc(nm)}"><button class="as-x" data-rm="${key}" aria-label="ลบ">✕</button>`:`<b>×${fmt(v)}</b>`}</div>`).join('')||'<div class="as-empty" style="grid-column:1/-1"><b>📦</b>แตะ ✏️ แก้ไข เพื่อใส่ของ</div>'}</div>
   <div class="as-editor" ${A.editOpen?'':'hidden'}>
-   <div class="as-form"><label>📝 หัวข้อ<input id="gT" value="${esc(g.title)}"></label><label>💬 ข้อความ<input id="gM" value="${esc(g.msg)}"></label><label>💛 กุศล<input id="gK" type="number" min="0" value="${g.kusal||0}"></label><label>🪙 เหรียญกระทงทอง<input id="gC" type="number" min="0" value="${g.coins||0}"></label></div>
+   <div class="as-form"><label>📝 หัวข้อ<input id="gT" value="${esc(g.title)}"></label><label>💬 ข้อความ<input id="gM" value="${esc(g.msg)}"></label><label>💛 กุศล<input id="gK" type="number" min="0" value="${g.kusal||0}"></label><label>🪙 เหรียญปีใหม่<input id="gC" type="number" min="0" value="${g.coins||0}"></label></div>
    <div class="as-srch">🔍<input id="gQ" placeholder="ค้นหาไอเทมทุกหมวด" value="${esc(A.q)}"></div>
    <div class="as-cats"><button data-cat="favorites" class="${A.category==='favorites'?'on':''}">⭐ โปรด</button>${categories.map(c=>`<button data-cat="${esc(c)}" class="${A.category===c&&!A.q?'on':''}">${esc(c)}</button>`).join('')}</div>${(A.category===DECO||A.category===OUTF)&&!A.q?`<div class="as-cats as-subs">${subs.map(c=>`<button data-sub="${esc(c)}" class="${A.sub===c?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}
    <div class="as-pick">${filt.map(c=>`<div><img src="${IMG(c.i)}" loading="lazy" alt=""><span>${esc(c.n)}</span><button class="star" data-favorite="${c.k}" aria-label="รายการโปรด">${A.favorites.includes(c.k)?'★':'☆'}</button><button data-add="${c.k}" aria-label="เพิ่ม">＋</button></div>`).join('')||'<p class="note">หมวดนี้ยังไม่มีรายการ</p>'}</div>
@@ -1270,7 +1154,7 @@ async function tabSend(){
   <div class="as-srch">🔍<input id="asQ" placeholder="ค้นหาชื่อผู้เล่น" autocomplete="off" value="${esc(A.pq)}"><button class="as-link" id="sAll">ทุกคน</button><button class="as-link" id="sReload" aria-label="โหลดรายชื่อใหม่">🔄</button></div>
   <div class="as-chips" id="asChips"></div></section>
  <section class="as-card"><div class="as-ch"><span class="as-n">4</span><div class="as-grow"><h2>จำนวนแพ็กของแต่ละคน</h2><small>ระบบคูณยอดให้เอง</small></div></div><div id="asSel"></div></section>
- <details class="as-card as-hist"><summary>📜 ประวัติส่งล่าสุด ${A.history.length} รายการ</summary>${A.history.filter(h=>h.type==='gift').map(h=>`<div class="hist"><b>${esc(h.title)}</b><small> · ${h.at?new Date(typeof h.at==='number'?h.at:h.at.toMillis()).toLocaleString('th-TH'):''}</small><p>${esc((h.to||[]).join(', '))} (${h.count} คน)</p><div class="items">${itemsHtml(h.items||{})}</div><p>กุศลต่อแพ็ก ${fmt(h.kusal)} · เหรียญกระทงทอง ${fmt(h.coins)}</p>${h.packs?'<p>แพ็ก: '+Object.entries(h.packs).map(([uid,n])=>esc(nameOf(uid))+' ×'+n).join(' · ')+'</p>':''}</div>`).join('')||'ยังไม่มีประวัติ'}</details>
+ <details class="as-card as-hist"><summary>📜 ประวัติส่งล่าสุด ${A.history.length} รายการ</summary>${A.history.filter(h=>h.type==='gift').map(h=>`<div class="hist"><b>${esc(h.title)}</b><small> · ${h.at?new Date(typeof h.at==='number'?h.at:h.at.toMillis()).toLocaleString('th-TH'):''}</small><p>${esc((h.to||[]).join(', '))} (${h.count} คน)</p><div class="items">${itemsHtml(h.items||{})}</div><p>กุศลต่อแพ็ก ${fmt(h.kusal)} · เหรียญปีใหม่ ${fmt(h.coins)}</p>${h.packs?'<p>แพ็ก: '+Object.entries(h.packs).map(([uid,n])=>esc(nameOf(uid))+' ×'+n).join(' · ')+'</p>':''}</div>`).join('')||'ยังไม่มีประวัติ'}</details>
  <div class="as-dock"><div class="in"><div class="as-stack" id="asStack"></div><div class="as-sum" id="asSum"></div><button class="as-go" id="gSend">ตรวจยอด →</button></div></div>
  <div class="as-modal" id="asModal"><div class="as-sheet" id="asSheet"></div></div></div>`;
  const keep=()=>{const v=id=>B.querySelector('#'+id);if(v('gT')){g.title=v('gT').value.trim()||'ของขวัญจากยัยหนู';g.msg=v('gM').value.trim();g.kusal=Math.max(0,Math.floor(Number(v('gK').value)||0));g.coins=Math.max(0,Math.floor(Number(v('gC').value)||0));}B.querySelectorAll('[data-k]').forEach(i=>{const n=Math.floor(Number(i.value)||0);if(n>0)g.items[i.dataset.k]=n;else delete g.items[i.dataset.k];});};
@@ -1322,7 +1206,7 @@ async function tabSend(){
 async function tribeAsk80(uids,names,items){
  const ids=Object.keys(items||{}).filter(k=>k.startsWith('outfit-')&&items[k]>0).map(k=>k.slice(7));if(!ids.length)return true;
  const E={pink:'💗',mint:'💚',red:'❤️',bob:'🖤'};const bad=[];let err=false;
- try{const {OUTFITS}=await import('./outfit-catalog.js?h=bd2b6e12');const fits=ids.map(id=>OUTFITS[id]).filter(o=>o&&E[o.tribe]);if(!fits.length)return true;
+ try{const {OUTFITS}=await import('./outfit-catalog.js?h=3145f911');const fits=ids.map(id=>OUTFITS[id]).filter(o=>o&&E[o.tribe]);if(!fits.length)return true;
   if(!A.tribes80||Date.now()-A.tribes80.at>60000){const st=(await httpsCallable(functions,'charAdminCloud')({input:{type:'stats'}})).data;A.tribes80={at:Date.now(),m:Object.fromEntries((st.rows||[]).map(r=>[r.uid,r.tribe||'?']))};}
   uids.forEach((u,i)=>{const t=A.tribes80.m[u];if(!t)return;for(const o of fits)if(o.tribe!==t)bad.push({n:names[i]||'ผู้เล่น',t,o});});
  }catch(e){err=true;}
@@ -1406,7 +1290,7 @@ async function tabPlayers() {
   const pct=p=>Math.round(p._size/LS_CAP*100),cls=p=>pct(p)>=90?'warn':pct(p)>=70?'near':'';
   const big = ps.filter(p => pct(p)>=90),near=ps.filter(p=>pct(p)>=70&&pct(p)<90);
   B.innerHTML = `<style>.pl td.near{background:#fff3c4;color:#8a5a00;font-weight:800}.pl td.warn{background:#ffd9d9;color:#b00020;font-weight:800}.pl .bar{display:inline-block;width:60px;height:8px;border-radius:4px;background:#eee;vertical-align:middle;margin-left:4px;overflow:hidden}.pl .bar i{display:block;height:100%;background:#58b368}.pl td.near .bar i{background:#f0a500}.pl td.warn .bar i{background:#e23c3c}</style><div class="box"><h3>👥 ผู้เล่นทั้งหมด ${ps.length} คน</h3>${big.length ? `<p class="warn">⚠️ เซฟใกล้เต็ม (≥90% ของ 128KB) ${big.length} คน</p>` : ''}${near.length?`<p class="note">🟡 เซฟเกิน 70%: ${near.length} คน</p>`:''}${!big.length&&!near.length?'<p class="ok">✅ ขนาดเซฟทุกคนปกติ</p>':''}
-    <table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 กระทงทอง</th><th>เซฟ (ส่วนใหญ่สุด / ขีด 128KB)</th><th>เข้าล่าสุด</th></tr>${[...ps].sort((a,b)=>b._size-a._size).map(p => `<tr><td>${esc(p.name)}</td><td>${fmt(p.g && p.g.merit)}</td><td>${fmt(p.coins)}</td><td class="${cls(p)}">${(p._size / 1024).toFixed(1)}KB · ${pct(p)}%${p.maxPartName?` · ${esc(p.maxPartName)}`:''}<span class="bar"><i style="width:${Math.min(100,pct(p))}%"></i></span></td><td>${p.lastLogin && p.lastLogin.toDate ? p.lastLogin.toDate().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td></tr>`).join('')}</table>
+    <table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 เหรียญปีใหม่</th><th>เซฟ (ส่วนใหญ่สุด / ขีด 128KB)</th><th>เข้าล่าสุด</th></tr>${[...ps].sort((a,b)=>b._size-a._size).map(p => `<tr><td>${esc(p.name)}</td><td>${fmt(p.g && p.g.merit)}</td><td>${fmt(p.coins)}</td><td class="${cls(p)}">${(p._size / 1024).toFixed(1)}KB · ${pct(p)}%${p.maxPartName?` · ${esc(p.maxPartName)}`:''}<span class="bar"><i style="width:${Math.min(100,pct(p))}%"></i></span></td><td>${p.lastLogin && p.lastLogin.toDate ? p.lastLogin.toDate().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td></tr>`).join('')}</table>
     <p class="note">หน้านี้อ่านข้อมูลเฉพาะตอนกดเปิด ไม่อ่านค้าง</p></div>`;
 }
 /* S4 ข้อ 162/162b/157 🧹 เริ่มศูนย์ผู้เล่น: ดูก่อน (ขนาดก่อน→หลัง · กระเป๋าตรงทุกชิ้น) → พิมพ์ "รีเซ็ต" → ล้างจริง (สำรองก่อน) · ทั้งหมดครั้งเดียวต่อซีซั่น */
@@ -1415,20 +1299,20 @@ async function tabReset(){const B=$('#aBody');B.innerHTML='<div class="box">ก�
  let st;try{st=await call({type:'status'});}catch(e){B.innerHTML='<div class="box">'+esc(thaiError(e))+'</div>';return;}
  let roster=[];try{roster=((await httpsCallable(functions,'gameRoster')({})).data||[]).filter(x=>x&&x.uid).sort((a,b)=>String(a.name).localeCompare(String(b.name),'th'));}catch(e){}
  let mode='all',preview=null,result=null;
- const draw=()=>{B.innerHTML='<div class="box"><h3>🧹 เริ่มศูนย์ผู้เล่น (เก็บกระเป๋า)</h3>'
-  +'<p class="note">เก็บ: ของในกระเป๋าทุกชิ้นตามจำนวนเดิม (รวมสัตว์/นก/ของหมา/อัลปาก้าที่อยู่ในกระเป๋า) + รูปโปรไฟล์<br>ล้าง: กุศล→0 · เลเวล→1 · แปลงผัก · บ้าน/หลังบ้าน/แมว/หมา/อัลปาก้าที่วางแล้ว · ของตกแต่งทุกโซน · สมุดปลา · พอร์ตหุ้น · จดหมาย · บัตร ATM ซีซั่น 3 + PIN · เหรียญกระทงทอง · ของค้างรับ<br>สำรองเซฟเดิมไว้ที่ resetBackups ก่อนทุกครั้ง · เครื่องที่เปิดเกมค้างอยู่ต้องเข้าเกมใหม่</p>'
+ const draw=()=>{B.innerHTML='<div class="box"><h3>🧹 รีเซ็ตแต้มกุศล ซีซัน 5</h3>'/* s5reset */
+  +'<p class="note">เปลี่ยน 3 อย่าง: <b>กุศล → 0</b> (รวมหน้าอันดับ) · <b>ลบกระทงโลมา 4 แบบ</b>ออกจากกระเป๋า · <b>สัตว์ที่วางในคอกแล้วหาย</b> (หมา แมว แฮมสเตอร์ อัลปาก้า นก ลิง · สัตว์ในกระเป๋าไม่หาย · โรงเรือนสัตว์ไม่แตะ)<br>ไม่แตะ: กระเป๋า · ของตกแต่งที่วาง · พื้นที่/เลเวล · ตัวละคร/เสื้อผ้า · บ้าน/สัตว์/แปลง · หุ้น · เหรียญ · จดหมาย<br>ล้างรายการค้างจากซีซันก่อนที่จะตามมาหักกุศล/หักของ (ปลาไหลช็อต ของแกล้ง คำสาปจอมแสบ ปล้นเสบียง) + <b>ไอเทมจอมแสบที่ค้างในกระเป๋า/จดหมาย</b> (ถือไว้ 48 ชม. ระเบิดหักกุศล)<br>ล้างประวัติที่ทำให้ข้อมูลโต: บันทึกกุศลย้อนหลัง · สถิติรายวัน · ชุดสำรองเก่า (เก็บ 3 ชุดล่าสุด)<br>สำรองเซฟเดิมไว้ที่ resetBackups ก่อนทุกครั้ง · เครื่องที่เปิดเกมค้างอยู่ต้องเข้าเกมใหม่ · หลังรีเซ็ต กุศลนับขึ้นใหม่ตามปกติ</p>'
   +(st.resetAt?'<p class="warn">✅ รีเซ็ตทั้งหมดทำไปแล้วเมื่อ '+when(st.resetAt)+' ('+st.resetCount+' คน) — ทำได้ครั้งเดียวต่อซีซั่น (รายคนยังทำได้)</p>':'<p class="note">ยังไม่เคยรีเซ็ตทั้งหมดในซีซั่นนี้</p>')
-  +'<div class="row" style="gap:.4rem;flex-wrap:wrap;margin:.4rem 0"><label><input type="radio" name="rsM" value="all" '+(mode==='all'?'checked':'')+'> ทุกคน (ยกเว้นแอดมิน)</label><label><input type="radio" name="rsM" value="one" '+(mode==='one'?'checked':'')+'> รายคน</label>'
+  +'<div class="row" style="gap:.4rem;flex-wrap:wrap;margin:.4rem 0"><label><input type="radio" name="rsM" value="all" '+(mode==='all'?'checked':'')+'> ทุกคน (รวมแอดมิน)</label><label><input type="radio" name="rsM" value="one" '+(mode==='one'?'checked':'')+'> รายคน</label>'
   +'<select id="rsU" '+(mode==='one'?'':'disabled')+' style="padding:.35rem;border-radius:.5rem;border:2px solid #F3E9DE;font:inherit">'+roster.map(x=>'<option value="'+esc(x.uid)+'">'+esc(x.name)+(x.admin?' 👑':'')+'</option>').join('')+'</select></div>'
   +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>';
   B.querySelectorAll('[name=rsM]').forEach(r=>r.onchange=()=>{mode=r.value;preview=null;draw();});
   $('#rsPv').onclick=async()=>{const o=$('#rsOut');o.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{preview=await call({type:'preview',all:mode==='all',uid:$('#rsU').value});result=null;drawOut();}catch(e){o.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}};
   drawOut();};
  const drawOut=()=>{const o=$('#rsOut');if(!o)return;
-  if(result){o.innerHTML='<h4>✅ ล้างแล้ว '+result.rows.length+' คน'+(result.errors.length?' · ❌ ผิดพลาด '+result.errors.length:'')+'</h4><table class="pl"><tr><th>ชื่อ</th><th>กุศลเดิม</th><th>เซฟ ก่อน→หลัง</th><th>ส่วน</th><th>ของในกระเป๋า</th><th>จดหมายที่ล้าง</th></tr>'+result.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.merit)+'</td><td>'+kb(r.before)+' → '+kb(r.after)+'</td><td>'+r.nBefore+'→'+r.nAfter+'</td><td>'+r.bagN+' ชนิด ✓</td><td>'+r.mails+'</td></tr>').join('')+'</table>'+result.errors.map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join('');return;}
+  if(result){o.innerHTML='<h4>✅ ล้างแล้ว '+result.rows.length+' คน'+(result.errors.length?' · ❌ ผิดพลาด '+result.errors.length:'')+'</h4><table class="pl"><tr><th>ชื่อ</th><th>กุศลเดิม</th><th>เซฟ ก่อน→หลัง</th><th>ส่วน</th><th>ของในกระเป๋า</th><th>บันทึกกุศลที่ล้าง</th><th>สัตว์ในคอก</th><th>🐬</th></tr>'+result.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.merit)+'</td><td>'+kb(r.before)+' → '+kb(r.after)+'</td><td>'+r.nBefore+'→'+r.nAfter+'</td><td>'+r.bagN+' ชนิด ✓</td><td>'+r.mails+'</td><td>−'+(r.pets||0)+'</td><td>−'+(r.dol||0)+'</td></tr>').join('')+'</table>'+result.errors.map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join('');return;}
   if(!preview)return;const p=preview;
   o.innerHTML='<h4>ขั้น 1 ผล: '+p.tot.n+' คน · เซฟรวม '+kb(p.tot.before)+' → '+kb(p.tot.after)+(p.tot.bad?' · <span class="warn">⚠️ กระเป๋าไม่ตรง/อ่านไม่ได้ '+p.tot.bad+' คน (จะไม่ล้างคนนั้น)</span>':' · กระเป๋าตรงทุกชิ้นทุกคน ✓')+'</h4>'
-   +'<div style="max-height:16rem;overflow:auto"><table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 กระทงทอง</th><th>เซฟ ก่อน→หลัง</th><th>ส่วน</th><th>กระเป๋า</th><th>จดหมาย</th></tr>'+p.rows.map(r=>r.error?'<tr><td>'+esc(r.name)+'</td><td colspan="6" class="warn">'+esc(r.error)+'</td></tr>':'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.merit)+'</td><td>'+fmt(r.coins)+'</td><td>'+kb(r.before)+' → '+kb(r.after)+'</td><td>'+r.nBefore+'→'+r.nAfter+'</td><td'+(r.ok?'>'+r.bagN+' ชนิด ✓':' class="warn">✗ '+esc(r.diff.map(d=>d[0]+' '+d[1]+'→'+d[2]).join(', '))+'</td>')+'<td>'+r.mails+'</td></tr>').join('')+'</table></div>'
+   +'<div style="max-height:16rem;overflow:auto"><table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 เหรียญปีใหม่</th><th>เซฟ ก่อน→หลัง</th><th>ส่วน</th><th>กระเป๋า</th><th>จดหมาย</th><th>สัตว์ในคอกที่จะหาย</th><th>🐬 ที่จะลบ</th><th>😈 จอมแสบ</th></tr>'+p.rows.map(r=>r.error?'<tr><td>'+esc(r.name)+'</td><td colspan="6" class="warn">'+esc(r.error)+'</td></tr>':'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.merit)+'</td><td>'+fmt(r.coins)+'</td><td>'+kb(r.before)+' → '+kb(r.after)+'</td><td>'+r.nBefore+'→'+r.nAfter+'</td><td'+(r.ok?'>'+r.bagN+' ชนิด ✓':' class="warn">✗ '+esc(r.diff.map(d=>d[0]+' '+d[1]+'→'+d[2]).join(', '))+'</td>')+'<td>'+r.mails+'</td><td>'+(r.pets||0)+'</td><td>'+(r.dol||0)+'</td><td>'+(r.demon||0)+'</td></tr>').join('')+'</table></div>'
    +'<div style="margin-top:.6rem;border-top:2px dashed #F3E9DE;padding-top:.5rem"><b>ขั้น 2 ล้างจริง</b><p class="note">พิมพ์คำว่า <b>รีเซ็ต</b> แล้วกดปุ่ม · ย้อนกลับไม่ได้ (มีสำรองใน resetBackups)</p><div class="row" style="gap:.4rem"><input id="rsC" placeholder="พิมพ์ รีเซ็ต" style="padding:.4rem .6rem;border:2px solid #F3E9DE;border-radius:.6rem;font:inherit"><button class="btn sm" id="rsGo" style="background:#e23c3c;color:#fff">🧹 ล้างจริง'+(mode==='all'?' ทุกคน':'')+'</button>'+(mode==='all'&&st.resetAt?'<label style="font-size:.75rem"><input type="checkbox" id="rsF"> ทำซ้ำทั้งที่เคยทำแล้ว</label>':'')+'</div></div>';
   $('#rsGo').onclick=async()=>{const c=$('#rsC').value.trim();if(c!=='รีเซ็ต')return toast('พิมพ์คำว่า รีเซ็ต ก่อน');if(!confirm('ยืนยันล้างข้อมูล '+(mode==='all'?'ผู้เล่นทุกคน':'ผู้เล่นคนนี้')+' (เก็บกระเป๋า) ?'))return;
    const b=$('#rsGo');b.disabled=true;b.textContent='⏳ กำลังล้าง… ห้ามปิดหน้า';try{result=await call({type:'run',all:mode==='all',uid:$('#rsU').value,confirm:c,force:!!($('#rsF')&&$('#rsF').checked)});toast('🧹 เริ่มศูนย์เสร็จ '+result.rows.length+' คน');try{st=await call({type:'status'});}catch(e){}draw();}catch(e){b.disabled=false;b.textContent='🧹 ล้างจริง';toast(thaiError(e));}};};
@@ -1443,7 +1327,7 @@ async function tabInventory() {
       const uid=$('#iPlayer').value;if(!uid)return;$('#iResult').textContent='กำลังอ่านคลาวด์…';
       try {
         const data=await store.readFull(uid), G=data.g||{};
-        $('#iResult').innerHTML='<p>✨ กุศล '+fmt(G.merit)+' · เหรียญกระทงทอง '+fmt(data.coins)+'</p><p class="note">กุศล: wallet · เหรียญ: ข้อมูลบัญชีผู้เล่น · ของและสัตว์รอวาง: inventory</p><table class="pl"><tr><th>ของ</th><th>จำนวน</th><th>เซฟหลัก</th></tr>'+CATALOG.map(c=>{
+        $('#iResult').innerHTML='<p>✨ กุศล '+fmt(G.merit)+' · เหรียญปีใหม่ '+fmt(data.coins)+'</p><p class="note">กุศล: wallet · เหรียญ: ข้อมูลบัญชีผู้เล่น · ของและสัตว์รอวาง: inventory</p><table class="pl"><tr><th>ของ</th><th>จำนวน</th><th>เซฟหลัก</th></tr>'+CATALOG.map(c=>{
           const v=getp(G,c.p.startsWith('sub.')||c.p.startsWith('pend.')?c.p:'bag.'+c.p)||0;
           return '<tr><td>'+esc(c.n)+'</td><td>'+fmt(v)+'</td><td>inventory</td></tr>';
         }).join('')+'</table>';
@@ -1460,26 +1344,11 @@ async function tabSettings() {
   $('#aBody').innerHTML = `<div class="box"><h3>⚙️ เปิด/ปิดเกม</h3><p>ตอนนี้: ${S.settings.open ? '<span class="ok">🟢 เปิดให้ผู้เล่นเข้า</span>' : '<span class="warn">🔴 ปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p>
     <button class="btn ${S.settings.open ? 'pink' : ''}" id="tOpen">${S.settings.open ? 'ปิดเกม' : 'เปิดเกมให้ทุกคน'}</button><p class="note">ตอนปิด ผู้เล่นเข้าระบบได้แต่เห็นหน้า "สวนกำลังจะเปิด"</p></div>
     <div class="box"><h3>🪷 ซีซั่น 4</h3><p>ตอนนี้: ${S.settings.s4open ? '<span class="ok">🟢 เปิดแล้ว ผู้เล่นทุกคนเข้าได้</span>' : '<span class="warn">🔴 ยังไม่เปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p><button class="btn ${S.settings.s4open ? 'pink' : ''}" id="tS4">${S.settings.s4open ? 'ปิดซีซั่น 4 (กลับเป็นแอดมินเท่านั้น)' : 'เปิดซีซั่น 4 ให้ผู้เล่นทุกคน'}</button><p class="note">ก่อนเปิด ผู้เล่นจะเห็น “ซีซั่น4 เร็วๆนี้” และล็อกอินไม่ได้ · กดเปิดแล้วผู้เล่นล็อกอินได้ทันที</p></div>
-    <div class="box" id="hwmBox"><h3>🎮 มินิเกมลอยกระทง</h3><p class="note">กำลังโหลด…</p></div>
+    
     <div class="box"><h3>ℹ️ ข้อมูลเครื่องนี้</h3><p class="note">รหัสบัญชีของคุณ (ใช้ตั้งสิทธิ์แอดมิน): <b>${S.user.uid}</b><br>ขนาดข้อมูลในหน่วยความจำ: ${(sizeOf(S.P) / 1024).toFixed(1)}KB • ข้อมูลเกมใน Firebase แยกตามระบบแล้ว</p></div>`;
   $('#tOpen').onclick = async () => { try { await setDoc(doc(db, 'settings', 'global'), { open: !S.settings.open, at: serverTimestamp() }, { merge: true }); toast('บันทึกแล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } };
   $('#tS4').onclick = () => { const on = !S.settings.s4open; modal('<h2>' + (on ? '🪷 เปิดซีซั่น 4?' : 'ปิดซีซั่น 4?') + '</h2><div>' + (on ? 'ผู้เล่นทุกคนล็อกอินเข้าซีซั่น 4 ได้ทันที' : 'ผู้เล่นจะล็อกอินไม่ได้ (เห็นข้อความ ซีซั่น4 เร็วๆนี้) เหลือแอดมินเท่านั้น') + '</div>', [{ t: 'ยกเลิก', c: 'gray' }, { t: on ? 'เปิดเลย' : 'ปิด', f: async () => { try { await setDoc(doc(db, 'settings', 'global'), { s4open: on, s4at: serverTimestamp() }, { merge: true }); await loadSettings(); toast(on ? '🪷 เปิดซีซั่น 4 แล้ว' : 'ปิดซีซั่น 4 แล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } } }]); };
-  hwmAdmin();
 }
-/* fix16: เปิด/ปิด + เวลาเปิดร้าน ของมินิเกมลอยกระทง (เก็บที่ world/hwmini · ผู้เล่นเห็นผลตอนเปิดเกมครั้งถัดไป) */
-async function hwmAdmin(){const box=$('#hwmBox');if(!box)return;let v;
-  try{v=(await cloudAction('hwmini',{type:'status'})).view;}catch(e){box.innerHTML='<h3>🎮 มินิเกมลอยกระทง</h3><p class="warn">'+esc(thaiError(e))+'</p>';return;}
-  if(!document.contains(box))return;
-  const G=[['cup','🎩 หาแมวในแก้ว','คอกแมว'],['soup','🪷 ร้านซุปนางนพมาศ','หลังบ้าน']],hh=(n,sel,max)=>Array.from({length:max+1},(_,i)=>i).filter(i=>n==='to'?i>=1:i<=23).map(i=>`<option value="${i}"${i===sel?' selected':''}>${String(i).padStart(2,'0')}:00</option>`).join('');
-  box.innerHTML='<h3>🎮 มินิเกมลอยกระทง</h3>'+G.map(([k,n,where])=>{const c=v.cfg[k];return `<div class="hwm" style="border:2px solid #F3E9DE;border-radius:1rem;padding:.6rem;margin:.4rem 0;background:#fff">
-   <div class="row" style="justify-content:space-between"><b>${n} <small style="color:#9A7A68">(${where})</small></b><span>${c.on?(v.open[k]?'<span class="ok">🟢 เปิดอยู่</span>':'<span class="warn">🌙 นอกเวลา</span>'):'<span class="warn">🔴 ปิด</span>'}</span></div>
-   <div class="row" style="gap:.4rem;margin-top:.4rem;flex-wrap:wrap"><label>เปิด <select data-hf="${k}">${hh('from',c.from,23)}</select></label><label>ปิด <select data-ht="${k}">${hh('to',c.to,24)}</select></label>
-   <button class="btn sm" data-hs="${k}">💾 บันทึกเวลา</button><button class="btn sm ${c.on?'pink':''}" data-ho="${k}">${c.on?'ปิดเกม':'เปิดเกม'}</button></div></div>`}).join('')+'<p class="note">เวลาไทย • เปลี่ยนแล้วมีผลทันทีกับการเริ่มรอบใหม่</p>';
-  const save=async(k,set)=>{try{await cloudAction('hwmini',{type:'config',game:k,set});toast('บันทึกแล้ว');hwmAdmin();}catch(e){toast(thaiError(e));}};
-  box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{const k=b.dataset.hs;save(k,{from:+box.querySelector(`[data-hf="${k}"]`).value,to:+box.querySelector(`[data-ht="${k}"]`).value});});
-  box.querySelectorAll('[data-ho]').forEach(b=>b.onclick=()=>save(b.dataset.ho,{on:!v.cfg[b.dataset.ho].on}));
-}
-
 // ---------- เริ่มต้น ----------
 window.addEventListener('error', () => { });
 (async () => {

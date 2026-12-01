@@ -1,7 +1,7 @@
-import {payBroom,altHave,ALT_X} from './broom-pay.js?h=92e78b5b';
+import {payBroom,altHave,ALT_X} from './broom-pay.js?h=4bbde6fb';
 /* fix16 มินิเกมลอยกระทงของสัตว์ (เซิร์ฟเวอร์ตัดสิน)
-   🐱 cup  = หาแมวในแก้ว (คอกแมว)      ค่าเข้า พวงมาลัย/ใบตองทอง/ดอกดาวเรือง อย่างละ 20
-   🐹 soup = ร้านซุปแม่มด (หลังบ้าน)    ค่าเข้า หม้อยา/ฟักทอง/ธูปหอม อย่างละ 20
+   🐱 cup  = หาแมวในแก้ว (คอกแมว)      ค่าเข้า พวงมาลัย/ระฆังทอง/ลูกอมไม้เท้า อย่างละ 20
+   🐹 soup = ร้านซุปแม่มด (หลังบ้าน)    ค่าเข้า หม้อยา/ฟักทอง/เทียนคริสต์มาส อย่างละ 20
    3 ด่าน · ผ่านแล้วเลือก "พอแค่นี้" (รับกุศลของด่านล่าสุด) หรือ "ไปต่อ" (พลาด = ไม่ได้อะไร)
    พลาดด่าน 1 = เสีย 500–3,000 กุศล · จบรอบแล้วคูลดาวน์ 5 นาที (นับต่อแม้ออกจากเกม)
    เปิด 10:00–18:00 เวลาไทย (แอดมินเปิด/ปิด/แก้เวลาได้ใน world/hwmini) · กุศลที่ได้นับแคมเปญ Pet Care
@@ -68,9 +68,9 @@ export function hwmAction(account,ctx,input,world,rng=Math.random){
     if(!hwmOpen(cfg[g],now))fail(cfg[g].on?'ร้านปิดแล้ว เปิด '+String(cfg[g].from).padStart(2,'0')+':00–'+String(cfg[g].to).padStart(2,'0')+':00 น.':'ปิดปรับปรุงชั่วคราว');
     if((m.cd[g]||0)>now)fail('เล่นได้อีกใน '+Math.ceil((m.cd[g]-now)/60000)+' นาที');
     const bag=game.bag ||= {},hw=bag.halloween ||= {},fee=HWM_FEE[g];
-    const alt=fee.broom&&input.alt&&input.alt!=='broom'?input.alt:null;/* fix23: ใบตองทองใช้ของแทนได้ ×5 */
-    if(Object.entries(fee).some(([k,q])=>!(alt&&k==='broom')&&!(Number.isSafeInteger(hw[k])&&hw[k]>=q)))fail('ของลอยกระทงไม่พอจ่ายค่าเข้า');
-    if(alt&&altHave(game,alt)<fee.broom*ALT_X)fail('ของแทนใบตองทองไม่พอ ต้องมี '+(fee.broom*ALT_X)+' ชิ้น');
+    const alt=fee.broom&&input.alt&&input.alt!=='broom'?input.alt:null;/* fix23: ระฆังทองใช้ของแทนได้ ×5 */
+    if(Object.entries(fee).some(([k,q])=>!(alt&&k==='broom')&&!(Number.isSafeInteger(hw[k])&&hw[k]>=q)))fail('ของปีใหม่ไม่พอจ่ายค่าเข้า');
+    if(alt&&altHave(game,alt)<fee.broom*ALT_X)fail('ของแทนระฆังทองไม่พอ ต้องมี '+(fee.broom*ALT_X)+' ชิ้น');
     for(const [k,q] of Object.entries(fee)){if(alt&&k==='broom'){payBroom(game,q,alt);continue;}hw[k]-=q;}
     m.n[g]=(m.n[g]||0)+1;newRound(m,g,0,now,rng);m.r.bank=0;
     return {game,view:hwmView(m,cfg,now,g),tidy,fee};}

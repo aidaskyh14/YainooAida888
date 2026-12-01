@@ -4,7 +4,7 @@
    type:'run'     → ล้างจริง: ต้องพิมพ์ confirm='รีเซ็ต' · สำรองก่อนทุกคน (resetBackups/{uid} + /parts/{id}) · ทั้งหมดทำได้ครั้งเดียวต่อซีซั่น (force=true ข้ามได้)
    ต่อคน: ล้างจดหมาย · ledger · privateAtm (PIN/ประวัติ ATM) · เหรียญ 0 · x17 · session ใหม่ (เครื่องที่เปิดค้างต้องเข้าใหม่) · ส่วนเซฟเหลือตาม resetGame */
 import {splitGame,joinGame,bytes} from './save-schema.js?h=eef4832b';
-import {resetGame,bagSummary,bagDiff} from './reset-engine.js?h=47933142';
+import {resetGame,bagSummary,bagDiff} from './reset-engine.js?h=b98daa8b';
 const fail=(message,code='invalid-argument')=>{throw Object.assign(new Error(message),{code});};
 const UID=/^[-a-zA-Z0-9_]{1,128}$/;
 async function loadParts(db,uid){const s=await db.collection('players/'+uid+'/saves').get();const parts=new Map();for(const d of s.docs||[])parts.set(d.id,d.data());return parts;}

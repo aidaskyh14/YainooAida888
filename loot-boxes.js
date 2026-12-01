@@ -1,5 +1,5 @@
-import {BOXES,BOX_QUANTITIES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=03cb46b1';
-import {CATALOG} from './catalog.js?v=ss4-nakorn1&h=880e4e1b';
+import {BOXES,BOX_QUANTITIES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=16537235';
+import {CATALOG} from './catalog.js?v=ss4-nakorn1&h=b4e73041';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('th-TH');
 const itemFor=box=>CATALOG.find(c=>c.k===box.key)||{n:'กล่องสุ่ม',i:box.image};
@@ -135,12 +135,12 @@ const choice=message=>{
    else if(others.length===1){const o=others[0];card='<h2>ได้รับ</h2><div class="lbbig lbreveal">'+iconHTML(o.c)+'<b>'+escape(o.c.n)+'</b><span>×'+fmt(o.quantity)+'</span></div>';}
    else if(others.length){card='<h2>ได้รับ</h2><div class="lbresult lbreveal">'+others.map((o,i)=>award(o,i)).join('')+'</div>';}
    else if(r.merit){card='<h2>ได้รับ</h2><div class="lbbig lbreveal"><span class="lbemoji">🙏</span><b>กุศล</b><span>+'+fmt(r.merit)+'</span></div>';}
-   else if(r.coins){card='<h2>ได้รับ</h2><div class="lbbig lbreveal"><img src="'+IMG+'gacha-coin.webp" alt="" style="width:120px;height:120px;object-fit:contain"><b>เหรียญกระทงทอง</b><span>+'+fmt(r.coins)+'</span></div>';}
+   else if(r.coins){card='<h2>ได้รับ</h2><div class="lbbig lbreveal"><img src="'+IMG+'s5ny-coin.webp" alt="" style="width:120px;height:120px;object-fit:contain"><b>เหรียญปีใหม่</b><span>+'+fmt(r.coins)+'</span></div>';}
    else card='<h2>กล่องเกลือ</h2><div class="lbbig lbreveal"><img src="'+IMG+'lb-salt.webp" alt="" style="width:140px;height:140px;object-fit:contain"><b>ครั้งนี้ไม่ได้ไอเทม</b><span>ลองใหม่นะ</span></div>';
    const extra=(animals.length||others.length||decos.length)&&r.merit?'<div class="lbchips"><span class="lbchip">🙏 กุศล +'+fmt(r.merit)+'</span></div>':'';
    show('<p class="lbnote">'+box+'</p>'+card+extra+'<p class="lbnote">ของเข้ากระเป๋าและบันทึกแล้ว ✓</p>'+actions);
   }else{
-   const chips=(r.merit?'<span class="lbchip">🙏 กุศล +'+fmt(r.merit)+'</span>':'')+(r.coins?'<span class="lbchip"><img src="'+IMG+'gacha-coin.webp" alt="" style="width:1.3em;height:1.3em;vertical-align:middle"> เหรียญกระทงทอง +'+fmt(r.coins)+'</span>':'')+(r.salt?'<span class="lbchip"><img src="'+IMG+'lb-salt.webp" alt="" style="width:1.5em;height:1.5em;vertical-align:middle"> กล่องเกลือ '+fmt(r.salt)+'</span>':'');
+   const chips=(r.merit?'<span class="lbchip">🙏 กุศล +'+fmt(r.merit)+'</span>':'')+(r.coins?'<span class="lbchip"><img src="'+IMG+'s5ny-coin.webp" alt="" style="width:1.3em;height:1.3em;vertical-align:middle"> เหรียญปีใหม่ +'+fmt(r.coins)+'</span>':'')+(r.salt?'<span class="lbchip"><img src="'+IMG+'lb-salt.webp" alt="" style="width:1.5em;height:1.5em;vertical-align:middle"> กล่องเกลือ '+fmt(r.salt)+'</span>':'');
    show('<h2>🎁 เปิด '+fmt(r.quantity)+' กล่อง</h2><p class="lbnote">'+box+'</p>'+
     (animals.length?'<div class="lbsec">✨ สัตว์ที่ได้</div><div class="lbanimals">'+animals.map((a,i)=>award(a,i,true)).join('')+'</div>':'')+
     (decos.length?'<div class="lbsec">🎨 ของแต่งที่ได้ ✨</div><div class="lbanimals lbdeco">'+decos.map((a,i)=>award(a,i,true)).join('')+'</div>':'')+    (chips?'<div class="lbchips">'+chips+'</div>':'')+

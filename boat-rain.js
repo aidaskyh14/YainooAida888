@@ -1,15 +1,15 @@
-/* fix17 ⛈️ ฝนกุศล บนหน้าแข่งเรือ (โมดูลหน้าเว็บ)
+/* fix17 ⛈️ ฝนกุศล บนหน้าแข่งเลื่อน (โมดูลหน้าเว็บ)
    · ทุกคนเห็นฝนชุดเดียวกัน (seed จากเซิร์ฟเวอร์) · กดฟองเก็บไว้ในเครื่อง แล้วส่งรายการกดครั้งเดียวตอนฝนหยุด → เซิร์ฟเวอร์คิดคะแนนเอง
    · 👑 ฟองทอง: ถามเซิร์ฟเวอร์ทันที (คนแรกคนเดียว) · พลังทีมสด: ส่งคะแนนตัวเองทุก ~5 วิ และฟังกระดานทีมเฉพาะตอนฝนตก
    · ไม่มีฝน = ไม่ฟังอะไรเพิ่ม ไม่อ่านอะไรเพิ่ม */
 import {rainLogic,rainGeom,RAIN_MS,RAIN_WARN,RAIN_STORM,RAIN_PLUS,RAIN_LEVELS,RAIN_SETTLE,RAIN_FREE_MISS,RAIN_MISS,RAIN_RATE,RAIN_LAG} from './rain-engine.js?v=ss3-fix17&h=2e082531';
 const LEVELS=[{lvl:1,e:'✨',name:'เบาๆ',est:'~5 แสน'},{lvl:2,e:'🌟',name:'คึกคัก',est:'~1 ล้าน'},{lvl:5,e:'💥',name:'มหาเทศกาล',est:'~2.5–3 ล้าน'}];
 // ลอยกระทง: แอดมินเลือกหน้าตาได้ 4 แบบ กติกาเหมือนกันทุกแบบ (บวก · ลบ · สมอ · ทองคำ)
-const THEMES={lantern:{e:'🏮',name:'โคมลอยกุศล',thing:'โคม',img:'lantern',warn:'🏮 โคมลอยกุศลกำลังจะขึ้นฟ้า',storm:'🌬️ ลมแรง'},
-  krathong:{e:'🪷',name:'กระทงกุศล',thing:'กระทง',img:'krathong',warn:'🪷 กระทงกุศลกำลังจะลอยมา',storm:'🌊 น้ำหลาก'},
+const THEMES={lantern:{e:'🎄',name:'ลูกบอลคริสต์มาสกุศล',thing:'ลูกบอล',img:'lantern',warn:'🎄 ลูกบอลคริสต์มาสกุศลกำลังจะลอยมา',storm:'🌬️ ลมแรง'},
+  krathong:{e:'🎁',name:'กล่องของขวัญกุศล',thing:'กล่องของขวัญ',img:'krathong',warn:'🎁 กล่องของขวัญกุศลกำลังจะไถลมา',storm:'❄️ พายุหิมะ'},
   firework:{e:'🎆',name:'ดอกไม้ไฟกุศล',thing:'พลุ',img:'firework',warn:'🎆 ดอกไม้ไฟกุศลกำลังจะจุด',storm:'🎇 พลุชุดใหญ่'},
   rain:{e:'🌧️',name:'ฝนกุศล',thing:'ฟอง',img:null,warn:'⛈️ ฝนกุศลกำลังจะตก',storm:'⛈️ พายุ'}};
-const SPR={};if(typeof Image==='function')for(const t of ['lantern','krathong','firework'])for(const k of ['plus','minus','anchor','gold']){const i=new Image();i.src='images/boat-drop-'+t+'-'+k+'.webp';SPR[t+'-'+k]=i;}
+const SPR={};if(typeof Image==='function')for(const t of ['lantern','krathong','firework'])for(const k of ['plus','minus','anchor','gold']){const i=new Image();i.src='images/sled-drop-'+t+'-'+k+'.webp';SPR[t+'-'+k]=i;}
 const CSS=`
 #rnSky{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity 2.5s ease;background:linear-gradient(180deg,rgba(14,22,48,.82) 0%,rgba(20,34,70,.5) 32%,rgba(20,40,80,.18) 70%,rgba(20,40,80,.1) 100%)}
 #rnSky.on{opacity:1}
@@ -167,10 +167,10 @@ export function mountRain(X){
   function hit(b,x,y,r,e){const M=m();
     if(b.type==='gold'){b.done=true;addPop(x,y,r*1.4,'#FFD86B');taps.push([b.id,Math.round(e)]);
       X.raw({type:'rainGold',id:rain.id,gid:b.id}).then(o=>{if(o?.ok){me.gold++;const v=b.v*M;me.plus+=v;me.pos++;addText(x,y,'👑 +'+fmt(v),'#FFE08A',true);X.ann('👑 <b>คุณ</b> คว้า'+TH().thing+'ทองคำ! +'+fmt(v));flash();hudUpd();}
-        else if(o?.by)X.ann('👑 <b>'+esc(o.by)+'</b> (เรือ '+o.boat+') คว้าไปก่อนแล้ว!',1);else addText(x,y,'💨','#CFEFFF');}).catch(()=>addText(x,y,'💨','#CFEFFF'));return;}
+        else if(o?.by)X.ann('👑 <b>'+esc(o.by)+'</b> (เลื่อน '+o.boat+') คว้าไปก่อนแล้ว!',1);else addText(x,y,'💨','#CFEFFF');}).catch(()=>addText(x,y,'💨','#CFEFFF'));return;}
     b.done=true;me.popped++;taps.push([b.id,Math.round(e)]);
     if(b.type==='neg'){const v=b.v*M;me.minus+=v;addPop(x,y,r,'#C88BEB');addText(x,y,'−'+fmt(v),'#FF8FA6');hurt();breakCombo();}
-    else if(b.type==='anchor'){me.anc++;addPop(x,y,r,'#B8CBE6');addText(x,y,'⚓ เรือ '+X.myBoat()+' −2','#D6E4FF');hurt();breakCombo();}
+    else if(b.type==='anchor'){me.anc++;addPop(x,y,r,'#B8CBE6');addText(x,y,'⚓ เลื่อน '+X.myBoat()+' −2','#D6E4FF');hurt();breakCombo();}
     else{me.combo++;me.best=Math.max(me.best,me.combo);const mult=me.combo>=20?3:me.combo>=10?2:me.combo>=5?1.5:1,v=Math.round(b.v*M*mult);me.plus+=v;me.pos++;
       addPop(x,y,r,b.type==='rainbow'?'#FFC4F0':'#DFF7FF');addText(x,y,'+'+fmt(v),b.type==='rainbow'?'#FFD9F6':'#FFE89A');comboUI(mult);}
     hudUpd();}
@@ -181,7 +181,7 @@ export function mountRain(X){
   function teamUI(){const t=[1,2,3,4,5].map(b=>{const s=board[b]||{};return Object.values(s).reduce((a,v)=>a+(Number(v)||0),0);});const mb=X.myBoat();if(mb&&inTeam()){const s=board[mb]||{};t[mb-1]+=me.plus-me.minus-(Number(s[X.me])||0);}
     const mx=Math.max(1,...t),lead=t.indexOf(Math.max(...t));$('rnTrows').innerHTML=t.map((v,i)=>'<div class="rn-trow'+(i+1===mb?' me':'')+(i===lead&&v>0?' lead':'')+'" style="color:'+X.boats[i][2]+'"><img src="'+X.img('b'+(i+1))+'" alt=""><div class="tb"><i style="width:'+Math.max(3,v/mx*100)+'%;background:'+X.boats[i][2]+'"></i></div><span style="color:#fff">'+short(Math.max(0,v))+'</span></div>').join('');}
   /* ---------- ฟังกระดานเฉพาะตอนฝนตก ---------- */
-  function listen(){unlisten();stops.push(X.watch('rainLive',v=>{if(!v||v.id!==rain?.id)return;for(const [gid,w] of Object.entries(v.gold||{})){if(goldTaken[gid])continue;goldTaken[gid]=w;const b=list.find(x=>x.id===+gid);if(b&&!b.done){b.done=true;if(phase==='rain'&&w.n!==X.label(X.me)){const st=bubbleState({...b,done:false},elapsed());if(st){const [x,y]=toS(st.x,st.y);addPop(x,y,b.r*sc()*1.4,'#FFD86B');}X.ann('👑 <b>'+esc(w.n)+'</b> (เรือ '+w.b+') คว้าฟองทองคำ!');}}}}));
+  function listen(){unlisten();stops.push(X.watch('rainLive',v=>{if(!v||v.id!==rain?.id)return;for(const [gid,w] of Object.entries(v.gold||{})){if(goldTaken[gid])continue;goldTaken[gid]=w;const b=list.find(x=>x.id===+gid);if(b&&!b.done){b.done=true;if(phase==='rain'&&w.n!==X.label(X.me)){const st=bubbleState({...b,done:false},elapsed());if(st){const [x,y]=toS(st.x,st.y);addPop(x,y,b.r*sc()*1.4,'#FFD86B');}X.ann('👑 <b>'+esc(w.n)+'</b> (เลื่อน '+w.b+') คว้าฟองทองคำ!');}}}}));
     for(const b of [1,2,3,4,5])stops.push(X.watch('rainLive-'+b,v=>{if(!v||v.id!==rain?.id)return;board[b]=v.s||{};}));}
   function unlisten(){for(const s of stops)try{s();}catch(e){}stops=[];}
   /* ---------- ลำดับเวลา ---------- */
@@ -201,9 +201,9 @@ export function mountRain(X){
   function showResult(s,id){if(resShown.has(id))return;resShown.add(id);const net=s.net||0,L=lv();
     resEl.innerHTML='<div class="hd"><div class="e">'+TH().e+'</div><h3>'+TH().name+'จบแล้ว!</h3><span class="lv">'+L.e+' '+L.name+' ×'+L.lvl+'</span></div>'+
       '<div class="rn-sec"><h5>👤 ของคุณ</h5><div class="rn-tiles"><div class="rn-tile p"><small>➕ ได้</small><b>'+fmt(s.plus||0)+'</b></div><div class="rn-tile m"><small>➖ เสีย</small><b>'+fmt(s.minus||0)+'</b></div><div class="rn-tile n'+(net<0?' neg':'')+'"><small>✨ สุทธิ</small><b>'+sgn(net)+'</b></div></div>'+
-      '<div class="rn-facts"><span>'+TH().e+' '+TH().thing+'บวก '+(s.pos||0)+'</span><span>🔥 คอมโบสูงสุด '+(s.best||0)+'</span>'+(s.missPen?'<span>💦 จิ้มพลาด −'+fmt(s.missPen)+'</span>':'')+(s.gold?'<span class="g">👑 '+TH().thing+'ทองคำ ×'+s.gold+'</span>':'')+(s.anc?'<span>⚓ เรือ '+X.myBoat()+' −'+s.anc*2+'</span>':'')+'</div>'+
+      '<div class="rn-facts"><span>'+TH().e+' '+TH().thing+'บวก '+(s.pos||0)+'</span><span>🔥 คอมโบสูงสุด '+(s.best||0)+'</span>'+(s.missPen?'<span>💦 จิ้มพลาด −'+fmt(s.missPen)+'</span>':'')+(s.gold?'<span class="g">👑 '+TH().thing+'ทองคำ ×'+s.gold+'</span>':'')+(s.anc?'<span>⚓ เลื่อน '+X.myBoat()+' −'+s.anc*2+'</span>':'')+'</div>'+
       ((s.pos||0)<3?'<div class="rn-facts"><span style="background:#FFEFF2;color:#E0475E">กดฟองบวกไม่ถึง 3 ลูก ไม่นับว่าช่วยทีม</span></div>':'')+'</div>'+
-      '<div class="rn-sec"><h5>🚤 ทีม</h5><div class="rn-facts"><span>👥 ทีมต้องมีอย่างน้อย 3 คนที่กดฟองบวก ≥3 ลูก</span><span>⏳ สรุปทีมหลังฝนหยุด</span></div></div>'+
+      '<div class="rn-sec"><h5>🛷 ทีม</h5><div class="rn-facts"><span>👥 ทีมต้องมีอย่างน้อย 3 คนที่กดฟองบวก ≥3 ลูก</span><span>⏳ สรุปทีมหลังฝนหยุด</span></div></div>'+
       '<div class="rn-paid">✅ กุศลเข้ากระเป๋าแล้ว ไม่ต้องไปรับที่ไปรษณีย์</div><button class="rn-big gold" id="rnOk">✨ รับทราบ</button>';
     resEl.classList.add('on');$('rnOk').onclick=()=>{resEl.classList.remove('on');if(net>0)X.fx('coins',X.W/2,X.H*.45,24);};}
   function warnTick(){const left=Math.max(0,Math.ceil((rain.start-X.now())/1000));$('rnWnum').textContent=left;$('rnWarc').style.strokeDashoffset=94.25*(1-left/15);}
@@ -212,14 +212,14 @@ export function mountRain(X){
     if(stormOn&&e-lastFlash>2200+Math.random()*1500){lastFlash=e;flash();}
     if(inTeam()&&Date.now()-lastPing>5000){lastPing=Date.now();X.raw({type:'rainPing',id:rain.id,net:me.plus-me.minus}).catch(()=>{});}
     if(Date.now()-pinged>2500){pinged=Date.now();teamUI();}}
-  /* หน้าเรือเรียกทุกครั้งที่ข้อมูลการแข่งเปลี่ยน + ทุก 250ms ระหว่างฝน */
+  /* หน้าเลื่อนเรียกทุกครั้งที่ข้อมูลการแข่งเปลี่ยน + ทุก 250ms ระหว่างฝน */
   function update(R){const r=R.rain&&R.status!=='setup'?R.rain:null,now=X.now();
     if(r&&(!rain||rain.id!==r.id)){rain=r;list=rainGeom(r.seed,rainLogic(r.seed),X.laneX);phase='idle';reset();}
     if(!r){if(phase!=='idle'){phase='idle';cv.classList.remove('live');hud.classList.remove('on');teamsEl.classList.remove('on');warnEl.classList.remove('on');sky.classList.remove('on');unlisten();}rain=null;return;}
     rain=r;
     // ทีมที่ถอยหลังจากการตัดสิน
     if(r.done&&Array.isArray(r.back)&&!settledShown.has(r.id)){settledShown.add(r.id);if(now<r.end+RAIN_SETTLE+120000){for(const b of r.back){const d=document.createElement('span');d.className='rn-drop';d.textContent='⬇️ −10';X.boatEls[b-1]?.appendChild(d);setTimeout(()=>d.remove(),3000);}
-      if(r.back.length)X.fx('banner','stop','⛈️ ฝนกุศลจบ · เรือ <b>'+r.back.join(', ')+'</b> ช่วยกันไม่ถึง 3 คน<small>ถอย −10</small>');else X.fx('banner','merit','⛈️ ฝนกุศลจบ · ทุกเรือช่วยกันครบ 👏');}}
+      if(r.back.length)X.fx('banner','stop','⛈️ ฝนกุศลจบ · เลื่อน <b>'+r.back.join(', ')+'</b> ช่วยกันไม่ถึง 3 คน<small>ถอย −10</small>');else X.fx('banner','merit','⛈️ ฝนกุศลจบ · ทุกเลื่อนช่วยกันครบ 👏');}}
     if(now<r.start){if(phase!=='warn'){phase='warn';sky.classList.add('on');sky.classList.toggle('lk',!!TH().img);warnEl.querySelector('.wt').innerHTML=TH().warn+'<small>เตรียมรับกุศล!</small>';warnEl.classList.add('on');}warnTick();return;}
     if(phase==='warn')warnEl.classList.remove('on');
     if(now<r.end){if(phase!=='rain'){sky.classList.add('on');start();}rainTick();return;}
@@ -228,8 +228,8 @@ export function mountRain(X){
     if(inTeam()&&!submitted.has(r.id)&&!R.rainRes?.[X.me]&&now<r.end+10*60000&&!pending){const saved=load(r.id);if(saved){taps=saved.taps||[];miss=saved.miss||[];}submit();}
   }
   /* ---------- แอดมิน: เรียกฝน ---------- */
-  function openAdmin(){let pick=LEVELS[2],tpick='lantern';const render=()=>{X.open('<h3>'+THEMES[tpick].e+' '+THEMES[tpick].name+'</h3><div class="hint">🔒 เห็นเฉพาะบัญชีแอดมิน · รอบละ 1 นาที · เตือนทุกคน 15 วินาที</div><div class="rn-themes">'+['lantern','krathong','firework','rain'].map(t=>'<button class="rn-th" data-t="'+t+'" aria-pressed="'+(t===tpick)+'">'+(THEMES[t].img?'<img src="images/boat-drop-'+THEMES[t].img+'-plus.webp" alt="">':'<span>🌧️</span>')+'<b>'+THEMES[t].name+'</b></button>').join('')+'</div><div class="rn-lvls">'+LEVELS.map(l=>'<button class="rn-lvl" data-l="'+l.lvl+'" aria-pressed="'+(l===pick)+'"><span class="e">'+l.e+'</span><div><b>'+l.name+' ×'+l.lvl+'</b><small>'+THEMES[tpick].thing+'บวก '+short(3000*l.lvl)+'–'+short(10000*l.lvl)+' · '+THEMES[tpick].thing+'ลบ '+short(1000*l.lvl)+'–'+short(5000*l.lvl)+'</small></div><span>'+l.est+'</span></button>').join('')+'</div>'+
-      '<div class="rn-rules"><span>🫧 ➕ 3k–10k</span><span>🟣 ➖ 1k–5k</span><span>⚓ เรือทีมตัวเอง −2</span><span>👑 '+THEMES[tpick].thing+'ทอง 6–8 (แย่งกัน)</span><span>🔥 คอมโบ ×1.5/×2/×3</span><span>'+THEMES[tpick].storm+' 15 วิสุดท้าย ×2</span><span>👥 ทีมกดไม่ถึง 3 คน = เรือ −10</span></div><button class="rn-big" id="rnCall">'+THEMES[tpick].e+' เรียก'+THEMES[tpick].name+'</button>');
+  function openAdmin(){let pick=LEVELS[2],tpick='lantern';const render=()=>{X.open('<h3>'+THEMES[tpick].e+' '+THEMES[tpick].name+'</h3><div class="hint">🔒 เห็นเฉพาะบัญชีแอดมิน · รอบละ 1 นาที · เตือนทุกคน 15 วินาที</div><div class="rn-themes">'+['lantern','krathong','firework','rain'].map(t=>'<button class="rn-th" data-t="'+t+'" aria-pressed="'+(t===tpick)+'">'+(THEMES[t].img?'<img src="images/sled-drop-'+THEMES[t].img+'-plus.webp" alt="">':'<span>🌧️</span>')+'<b>'+THEMES[t].name+'</b></button>').join('')+'</div><div class="rn-lvls">'+LEVELS.map(l=>'<button class="rn-lvl" data-l="'+l.lvl+'" aria-pressed="'+(l===pick)+'"><span class="e">'+l.e+'</span><div><b>'+l.name+' ×'+l.lvl+'</b><small>'+THEMES[tpick].thing+'บวก '+short(3000*l.lvl)+'–'+short(10000*l.lvl)+' · '+THEMES[tpick].thing+'ลบ '+short(1000*l.lvl)+'–'+short(5000*l.lvl)+'</small></div><span>'+l.est+'</span></button>').join('')+'</div>'+
+      '<div class="rn-rules"><span>🫧 ➕ 3k–10k</span><span>🟣 ➖ 1k–5k</span><span>⚓ เลื่อนทีมตัวเอง −2</span><span>👑 '+THEMES[tpick].thing+'ทอง 6–8 (แย่งกัน)</span><span>🔥 คอมโบ ×1.5/×2/×3</span><span>'+THEMES[tpick].storm+' 15 วิสุดท้าย ×2</span><span>👥 ทีมกดไม่ถึง 3 คน = เลื่อน −10</span></div><button class="rn-big" id="rnCall">'+THEMES[tpick].e+' เรียก'+THEMES[tpick].name+'</button>');
     document.querySelectorAll('.rn-th').forEach(b=>b.onclick=()=>{tpick=b.dataset.t;render();});
     document.querySelectorAll('.rn-lvl').forEach(b=>b.onclick=()=>{pick=LEVELS.find(l=>l.lvl===+b.dataset.l);render();});
     document.getElementById('rnCall').onclick=async e=>{e.currentTarget.disabled=true;const out=await X.act({type:'rainCall',lvl:pick.lvl,theme:tpick});if(out&&!out.error){X.closeAll();X.ann(THEMES[tpick].e+' เรียก'+THEMES[tpick].name+'แล้ว! เตือนทุกคน 15 วินาที');}else e.currentTarget.disabled=false;};};render();}

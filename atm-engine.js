@@ -43,7 +43,7 @@ export function atmCheckPin(priv,pin,now,hash){
  priv.fails=0;return true;}
 export function atmRecord(priv,now,to){const d=atmDay(now);if(priv.day!==d){priv.day=d;priv.sent={};}priv.sent[to]=(priv.sent[to]||0)+1;}
 export function atmPushHist(priv,row){priv.hist=[row,...(Array.isArray(priv.hist)?priv.hist:[])].slice(0,ATM_HIST);}
-/* fix19 💱 แลกเงิน: เหรียญกระทงทอง 1 + กระทงทอง 1 = กุศลตามเรท (ทศนิยม 2 ตำแหน่ง) · เรทเปลี่ยนทุกชั่วโมงไทย ทุกคนเห็นเท่ากัน
+/* fix19 💱 แลกเงิน: เหรียญปีใหม่ 1 + พลุปีใหม่ทอง 1 = กุศลตามเรท (ทศนิยม 2 ตำแหน่ง) · เรทเปลี่ยนทุกชั่วโมงไทย ทุกคนเห็นเท่ากัน
    · ปกติ 13,000–18,000 · 🏮 18:00–22:00 18,000–25,000 · fix24: แลกได้ไม่จำกัด ไม่มีค่าธรรมเนียม · กุศลเข้าไปรษณีย์ (ยอด = ชุด × เรท ปัดเศษทิ้ง) */
 export const FX_PER_DAY=1e9,FX_MAX=100000000;
 const fxHash=s=>{let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}h^=h>>>13;h=Math.imul(h,0x5bd1e995)>>>0;h^=h>>>15;return h>>>0;};
@@ -59,6 +59,6 @@ export function fxToday(priv,now){return priv?.fxDay===atmDay(now)?Number(priv.f
 export function fxCheck(n,coins,cauldron,priv,now){
  if(!Number.isSafeInteger(n)||n<1||n>FX_MAX)fail('แลกได้ครั้งละ 1–'+FX_MAX.toLocaleString('en-US')+' ชุด');
  if(fxToday(priv,now)>=FX_PER_DAY)fail('วันนี้แลกครบ '+FX_PER_DAY+' ครั้งแล้ว');
- if((Number(coins)||0)<n)fail('เหรียญกระทงทองไม่พอ (มี '+(Number(coins)||0).toLocaleString('en-US')+')');
- if((Number(cauldron)||0)<n)fail('กระทงทองไม่พอ (มี '+(Number(cauldron)||0).toLocaleString('en-US')+')');}
+ if((Number(coins)||0)<n)fail('เหรียญปีใหม่ไม่พอ (มี '+(Number(coins)||0).toLocaleString('en-US')+')');
+ if((Number(cauldron)||0)<n)fail('พลุปีใหม่ทองไม่พอ (มี '+(Number(cauldron)||0).toLocaleString('en-US')+')');}
 export function fxRecord(priv,now){const d=atmDay(now);if(priv.fxDay!==d){priv.fxDay=d;priv.fxN=0;}priv.fxN=(priv.fxN||0)+1;}

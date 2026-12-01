@@ -1,5 +1,5 @@
 /* Bounded collection receipts. No clock writes and no writes to the visited owner. */
-import {seeded} from './campaigns-engine.js?h=a073b41e';
+import {seeded} from './campaigns-engine.js?h=834a491d';
 /* S4 รอบ 3 ข้อ 13: ไม้/หิน/หญ้าขึ้นเร็วขึ้น — ฟาร์มตัวเองทุก 10 นาที (ขึ้นแน่ 2–4 ชิ้น) · ฟาร์มเพื่อนทุก 20 นาที (2–5 ชิ้น มีไม้/หินด้วย) */
 export const DROP_OWN_MS=10*60000,DROP_FRIEND_MS=20*60000;
 export function farmDropRows(owner,farm,now,friend=false){

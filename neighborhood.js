@@ -1,5 +1,5 @@
 /* fix14 เนเบอร์ฮูด — หน้าเกม (หน้าตาตามที่อนุมัติ) · ทุกอย่างที่เปลี่ยนข้อมูลทำบนเซิร์ฟเวอร์ (Host.cloud('nb',…)) */
-import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=99f92a56';
+import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=5264230a';
 const H=parent.__HOST;if(!H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');
 const $=id=>document.getElementById(id),fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -151,15 +151,7 @@ document.addEventListener('click',e=>{
 fit();render();act({type:'status'});
 /* fix15: คำเชิญมาถึงทันทีแม้เปิดหน้าชุมชนค้างอยู่ */try{if(H.watchNbInv)H.watchNbInv(d=>{try{const list=((d&&d.list)||[]).filter(x=>x&&x.nb);const was=V.invites.length;V.invites=list;render();if(list.length>was){toast('nb-invite','💌 มีคำเชิญเข้าเนเบอร์ฮูดใหม่');/* fix29: ยังไม่มีบ้าน → เปิดหน้าคำเชิญให้เลย */try{if(!V.nb&&!document.querySelector('.sheet.on,#sheet.on'))openInvites();}catch(e){}}}catch(e){}});}catch(e){}
 setInterval(()=>{if(!document.hidden&&!busy&&!H.watchNb)act({type:'status'},true);},60000);
-/* fix19 🌳 ศึกโคมลอย: การ์ดแถบเดียว (แตะไปหน้าศึก) */
-(()=>{if(!H.watchWorld)return;const bar=document.createElement('button');bar.type='button';bar.id='twBar';bar.hidden=true;
- bar.style.cssText='position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 3.9rem);display:flex;align-items:center;gap:.35rem;max-width:calc(100% - 1.5rem);border:2px solid #FFD36B;border-radius:999px;background:rgba(42,26,69,.92);color:#FFF4E2;font:700 .72rem Mali,sans-serif;padding:.3rem .75rem;box-shadow:0 4px 12px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer';
- bar.onclick=()=>{try{parent.postMessage({go:'treewar'},'*');}catch(e){}};$('view').appendChild(bar);let st=null;
- const draw=()=>{const r=st?.round,l=st?.last;if(!st||(!st.on&&!r)){bar.hidden=true;return;}bar.hidden=false;
-  if(r){const rows=Object.entries(r.houses||{}),me=V.nbId&&r.houses?.[V.nbId];const left=Math.max(0,r.end-SNow()),h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000);
-   bar.textContent='🌳 ศึกโคมลอยกำลังแข่ง'+(me?' · บ้านคุณร่วมศึก':'')+' · ⏳ '+h+':'+String(m).padStart(2,'0')+' ›';}
-  else bar.textContent='🌳 ศึกโคมลอย · พักเบรก'+(l?.winner&&l.houses?.[l.winner]?' · 🏆 '+l.houses[l.winner].n:'')+' ›';};
- H.watchWorld('treeWar',d=>{st=d;draw();});setInterval(draw,30000);})();
+
 
 /* ซีซัน 4: ส่งสถานะเนเบอร์ฮูดให้ฉาก 3D (อ่านอย่างเดียว · กติกาเดิมทั้งหมด) */
 window.__nbS=()=>{const nb=V.nb;let q=null;try{if(nb&&nb.status==='active'){const p=prog();q=[p.done,p.rows.length];}}catch(e){}
@@ -167,7 +159,7 @@ window.__nbS=()=>{const nb=V.nb;let q=null;try{if(nb&&nb.status==='active'){cons
   /* S4 ข้อ 105/108/109: ธีม · ของแต่ง/แบบบ้านของทุกคน · เลเวลบ้าน+งานอัปเกรด จากเอกสารชุมชน */theme:nb?.theme||null,deco:nb?.deco||{},houses:nb?.houses||{},trees:nb?.trees||null,leader:nb?nb.leader===ME:false,now:Date.now()+off,loy:(window.__loyNb?window.__loyNb():null)/* fix45 🪷 */};};
 window.__nbAct=input=>act(input,false);
 /* fix45 🪷 เทศกาลลอยกระทง: สมาชิกเห็นแม่น้ำค่ำคืน + ของที่คนนอกมาลอยในชุมชนของตัวเอง (อ่านอย่างเดียว · ไม่แตะของแต่ง) */
-let LOYF={at:0,d:null,nb:''};async function loyPull(){const nb=V.nb;if(!nb||nb.status!=='active'||!V.nbId){LOYF.d=null;return;}const now=Date.now();if(LOYF.nb===V.nbId&&now-LOYF.at<15000)return;LOYF.at=now;LOYF.nb=V.nbId;
+let LOYF={at:0,d:null,nb:''};async function loyPull(){LOYF.d=null;return;/* S5: ไม่มีเทศกาลลอยกระทงแล้ว */const nb=V.nb;if(!nb||nb.status!=='active'||!V.nbId){LOYF.d=null;return;}const now=Date.now();if(LOYF.nb===V.nbId&&now-LOYF.at<15000)return;LOYF.at=now;LOYF.nb=V.nbId;
  const CALL=(n,d)=>(parent&&parent.__call)?parent.__call(n,d):Promise.reject(new Error('no call'));try{const st=await CALL('loyFestCloud',{input:{type:'status'}});if(!st||!st.win||!st.win.on){LOYF.d={on:false};return;}const r=await CALL('loyFestCloud',{input:{type:'river',nb:V.nbId}});const vg=(st.villages||[]).find(v=>v.id===V.nbId)||{};LOYF.d={on:true,name:nb.name||'',giant:vg.giant||1,giantOk:vg.giantOk!==false,fund:Number(vg.fund)||0,tot:r.tot||{},river:r.river||{list:[]},serverNow:r.serverNow||Date.now()};}catch(e){if(!LOYF.d)LOYF.d={on:false};}
  /* สถานะเปลี่ยน (เปิด/ปิด · มียักษ์ · %) → วาดหน้าชุมชนใหม่ให้ปุ่ม 🐉 โผล่/หาย */const sig=JSON.stringify([!!(LOYF.d&&LOYF.d.on),LOYF.d&&LOYF.d.giantOk,LOYF.d&&LOYF.d.fund]);if(sig!==LOYF.sig){LOYF.sig=sig;try{render();}catch(e){}}}
 window.__loyNb=()=>{try{loyPull();}catch(e){}return LOYF.d;};

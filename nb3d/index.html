@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th"><head><script src="../pv/s4loop.js?h=b43f4bea"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
+<html lang="th"><head><script src="../pv/s4loop.js?h=1d122e4f"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>เนเบอร์ฮูด 3D</title>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
@@ -75,7 +75,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
 import {makeTreeKit} from '../pv/s4tree.js?h=1280726f';
 import {makeLoy} from './loy3d.js?h=5f9f5098';/* fix45 🪷 */
-import {loadCharacter} from '../pv/s4char.js?h=ceb23893';
+import {loadCharacter} from '../pv/s4char.js?h=76162aa6';
 {const pb=document.createElement('button');pb.id='photoB';pb.innerHTML='<i>📸</i>ถ่ายรูป';document.body.appendChild(pb);const st=document.createElement('style');st.textContent='#photoB{position:fixed;z-index:6;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;cursor:pointer;font:800 9.5px Mali,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}#photoB i{width:44px;height:44px;border-radius:14px;border:3px solid #fff;font-style:normal;font-size:21px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#8fd0ff,#3f94e4);box-shadow:0 4px 0 rgba(0,0,0,.18)}body.s4photo #photoB{visibility:hidden}';document.head.appendChild(st);
  pb.onclick=e=>{e.stopPropagation();if(window.S4PHOTO)S4PHOTO.shoot(()=>new Promise(res=>{window.__zsnap=res;}));};}
 const $=s=>document.querySelector(s);/* fix45 🪷 */const PUB=/[?&]pub=1/.test(location.search);if(PUB)document.body.classList.add('pub');
@@ -93,9 +93,7 @@ class Orbit{constructor(cam,el){this.cam=cam;this.el=el;this.target=new THREE.Ve
  rot(dx,dy){const s=this.sph();s.theta-=dx*.006;s.phi-=dy*.006;this.set(s);}
  zoom(k){const s=this.sph();s.radius*=k;this.set(s);}
  update(){this.cam.lookAt(this.target);}}
-const HOUSES={1:[['nb_h1_snow','หิมะ'],['nb_h1_diamond','เพชร'],['nb_h1_moon','พระจันทร์'],['nb_h1_daisy','เดซี่']],
- 2:[['nb_h2_green','เขียว'],['nb_h2_yellow','เหลือง'],['nb_h2_blue','ฟ้า'],['nb_h2_pink','ชมพู']],
- 3:[['nb_h3_shell','หอย'],['nb_h3_rainbow','สายรุ้ง'],['nb_h3_princess','เจ้าหญิง'],['nb_h3_star','ดาว']]};
+/* s5nbx 🎄 บ้านคริสต์มาส 4 แบบ (ทุกเลเวลใช้แบบเดียวกัน · เลเวลสูง = บ้านใหญ่ขึ้น) · แบบที่ 1–4 เดิมของแต่ละคน = สีที่ 1–4 */const HOUSES={1:[['nb5_house_red','แดง'],['nb5_house_green','เขียว'],['nb5_house_blue','ฟ้า'],['nb5_house_purple','ม่วง']],2:[['nb5_house_red','แดง'],['nb5_house_green','เขียว'],['nb5_house_blue','ฟ้า'],['nb5_house_purple','ม่วง']],3:[['nb5_house_red','แดง'],['nb5_house_green','เขียว'],['nb5_house_blue','ฟ้า'],['nb5_house_purple','ม่วง']]};
 // [รุ่น, ชื่อ, ขนาด, หมวด]
 const DECO=[['nb_bench','ม้านั่ง',1.4,'seat'],['nb_swing','ชิงช้า',1.7,'seat'],['nb_patio_set','โต๊ะสนาม',1.5,'seat'],['nb_gazebo','ศาลา',2.7,'seat'],
  ['nb_planter','กระถาง',.8,'flower'],['nb_flower_urn','แจกันดอกไม้',1,'flower'],['nb_hedge_arch','ซุ้มต้นไม้',2.1,'flower'],
@@ -131,22 +129,35 @@ R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicTone
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(42,1,.1,320);
 const HEMI=new THREE.HemisphereLight(0xfff1dc,0x9a8fb8,1.75);S.add(HEMI);/* fix45 */const sun=new THREE.DirectionalLight(0xffd9a0,2.2);sun.position.set(14,24,16);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:24,bottom:-24,near:1,far:90});sun.shadow.bias=-.0005;S.add(sun);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:46,bottom:-46,near:1,far:170});sun.shadow.bias=-.0005;S.add(sun);
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 addEventListener('resize',size);size();
 S.background=new THREE.Color(0xcfe9f7);S.fog=new THREE.Fog(0xf4e4d6,80,220);
 const ctr=new Orbit(cam,cv);ctr.target.set(0,0,2);cam.position.set(22,40,52);
+const ANIMX=[];/* s5nbx: งานขยับที่ไม่ถูกล้างตอนเปลี่ยนธีม */
+/* s5nbx ❄️ หิมะตกเบา ๆ */{const N=matchMedia('(max-width:500px)').matches?700:1000,pos=new Float32Array(N*3),sp=new Float32Array(N),BX=60,BY=30;for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*BX;pos[i*3+1]=Math.random()*BY;pos[i*3+2]=(Math.random()-.5)*BX;sp[i]=.9+Math.random()*1.4;}
+ const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32);
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:1.05,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,fog:false}));pts.frustumCulled=false;S.add(pts);
+ let last=0;ANIMX.push(t=>{const dt=Math.min(.1,Math.max(0,t-last));last=t;const cx=ctr.target.x,cz=ctr.target.z;pts.position.set(cx,0,cz);for(let i=0;i<N;i++){let y=pos[i*3+1]-sp[i]*dt;if(y<0)y+=BY;pos[i*3+1]=y;pos[i*3]+=Math.sin(t*.7+i)*.006;}geo.attributes.position.needsUpdate=true;});
+ try{S4LOOP.ambient(()=>!document.hidden);}catch(e){}}
+
 
 /* ---------- พื้น ทาง ลานกลาง ---------- */
 const TL=new THREE.TextureLoader();const gTex=TL.load('../farm3d/grass.jpg');gTex.wrapS=gTex.wrapT=THREE.RepeatWrapping;gTex.repeat.set(36,36);gTex.colorSpace=THREE.SRGBColorSpace;const rTex=TL.load('../farm3d/road.jpg');rTex.wrapS=rTex.wrapT=THREE.RepeatWrapping;rTex.colorSpace=THREE.SRGBColorSpace;
-const ground=new THREE.Mesh(new THREE.CircleGeometry(90,72),new THREE.MeshLambertMaterial({map:gTex}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+/* s5nbx ❄️ พื้นหิมะ (วาดด้วยโค้ด ไม่ต้องโหลดรูป) */const snowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#f4f8fc';x.fillRect(0,0,256,256);for(let i=0;i<900;i++){const r=Math.random();x.fillStyle=r<.5?'rgba(205,222,240,.45)':r<.8?'rgba(255,255,255,.9)':'rgba(190,210,232,.35)';x.beginPath();x.arc(Math.random()*256,Math.random()*256,.6+Math.random()*2.6,0,6.3);x.fill();}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(30,30);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const ground=new THREE.Mesh(new THREE.CircleGeometry(90,72),new THREE.MeshLambertMaterial({map:snowTex,emissive:0xdde6f0,emissiveIntensity:.42}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+/* s5nbx 🏡 พื้นแยกโซน: โซนบ้านซ้าย/ขวา = หินปูทางสีเทา (ยัยหนูเลือก B) · โซนศาลา = หินปูทางโทนอุ่น · นอกโซน = ทุ่งหิมะ */{const t=TL.load('s5-cobble.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+ const rect=(X0,X1,Z0,Z1,rr)=>{const sh=new THREE.Shape();sh.moveTo(X0+rr,Z0);sh.lineTo(X1-rr,Z0);sh.quadraticCurveTo(X1,Z0,X1,Z0+rr);sh.lineTo(X1,Z1-rr);sh.quadraticCurveTo(X1,Z1,X1-rr,Z1);sh.lineTo(X0+rr,Z1);sh.quadraticCurveTo(X0,Z1,X0,Z1-rr);sh.lineTo(X0,Z0+rr);sh.quadraticCurveTo(X0,Z0,X0+rr,Z0);const g=new THREE.ShapeGeometry(sh,8);g.rotateX(Math.PI/2);return g;};
+ const floor=(X0,X1,Z0,Z1,col)=>{const geo=rect(X0,X1,Z0,Z1,4.5),uv=geo.attributes.uv,p=geo.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,p.getX(i)*.2,p.getZ(i)*.2);const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:t,color:col,side:THREE.DoubleSide}));m.position.y=.025;m.receiveShadow=true;S.add(m);
+  const e=new THREE.Mesh(rect(X0-.55,X1+.55,Z0-.55,Z1+.55,5),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.3,side:THREE.DoubleSide}));e.position.y=.02;S.add(e);};
+ floor(-50.4,-14.6,-13.4,15.8,0xffffff);floor(14.6,50.4,-13.4,15.8,0xffffff);floor(-14,14,-34.5,-9.5,0xf6e2cf);}
 const pathM=new THREE.MeshLambertMaterial({map:rTex,color:0xffffff});
-for(const [w,d,x,z] of [[3,46,0,-5],[34,3,0,0]]){const t=rTex.clone();t.needsUpdate=true;t.repeat.set(w/3,d/3);const p=new THREE.Mesh(new THREE.BoxGeometry(w,.06,d),new THREE.MeshLambertMaterial({map:t}));p.position.set(x,.03,z);p.receiveShadow=true;S.add(p);}
-const plaza=new THREE.Mesh(new THREE.CylinderGeometry(3.6,3.6,.08,48),new THREE.MeshStandardMaterial({color:0xf3e2bd,roughness:.85}));plaza.position.y=.05;plaza.receiveShadow=true;S.add(plaza);
+for(const [w,d,x,z] of [[38.6,3.6,-30,-.25],[38.6,3.6,30,-.25],[47.6,3,-25.3,13.3],[47.6,3,25.3,13.3],[3.6,6,0,14]]){/* s5nbx: ซอยในโซนบ้าน 2 ซอย/ฝั่ง + ทางลงสะพาน */const t=rTex.clone();t.needsUpdate=true;t.repeat.set(w/3,d/3);const p=new THREE.Mesh(new THREE.BoxGeometry(w,.06,d),new THREE.MeshLambertMaterial({map:t,color:0xd9dfe8,emissive:0xb8c4d2,emissiveIntensity:.25}));p.position.set(x,.03,z);p.receiveShadow=true;S.add(p);}
+{const curb=new THREE.Mesh(new THREE.RingGeometry(11,11.5,96),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.3}));curb.rotation.x=-Math.PI/2;curb.position.y=.075;S.add(curb);}/* s5nbx 🎄 ลานวงกลมกลางชุมชน ลายวาดด้วยโค้ด (ไม่โหลดรูป) */const plaza=new THREE.Mesh(new THREE.CircleGeometry(11,96),new THREE.MeshLambertMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d'),C=512;x.fillStyle='#efe5d6';x.fillRect(0,0,1024,1024);x.strokeStyle='rgba(150,128,108,.33)';x.lineWidth=3;for(let r=70;r<470;r+=50){x.beginPath();x.arc(C,C,r,0,6.283);x.stroke();}for(let i=0;i<32;i++){const a=i/32*6.283;x.beginPath();x.moveTo(C+Math.cos(a)*70,C+Math.sin(a)*70);x.lineTo(C+Math.cos(a)*470,C+Math.sin(a)*470);x.stroke();}for(let i=0;i<48;i++){x.fillStyle=i%2?'#ffffff':'#d8394f';x.beginPath();x.arc(C,C,508,i/48*6.283,(i+1)/48*6.283);x.arc(C,C,470,(i+1)/48*6.283,i/48*6.283,true);x.fill();}x.strokeStyle='#d9a63a';x.lineWidth=12;x.setLineDash([30,20]);x.beginPath();x.arc(C,C,330,0,6.283);x.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;})()}));plaza.rotation.x=-Math.PI/2;plaza.position.set(0,.06,0);plaza.receiveShadow=true;S.add(plaza);
 
 /* ---------- 8 แปลงบ้าน: แถวหน้า 4 หลัง หันเข้าทาง · แถวหลัง 4 หลัง ---------- */
 const ZW=10,ZD=9.5,MAXD=20;
-const LOTS=[[7,7,Math.PI],[-7,7,Math.PI],[-7,-7,0],[7,-7,0],[-7,-20,0],[7,-20,0]];// S4 ข้อ 107: 6 ช่องบ้าน (4 + ช่องว่าง 5,6)
+/* s5nbx 🏡 10 แปลง · โซนบ้านซ้าย/ขวาของลานต้นคริสต์มาส แยกจากศาลา · ทุกหลังหันหน้าทางใต้ · แปลง 7–10 = ที่ดินรอขยายทีม */const LOTS=[[-21.5,-7,Math.PI],[21.5,-7,Math.PI],[-21.5,6.5,Math.PI],[21.5,6.5,Math.PI],[-32.5,-7,Math.PI],[32.5,-7,Math.PI],[-32.5,6.5,Math.PI],[32.5,6.5,Math.PI],[-43.5,-7,Math.PI],[43.5,-7,Math.PI]];const inV=(x,z)=>Math.abs(x)<54&&z>-38&&z<19;/* เขตหมู่บ้าน: ต้นไม้/หินธีมไม่ขึ้นทับ */// S4 ข้อ 107: 6 ช่องบ้าน (4 + ช่องว่าง 5,6)
 const DEMO=[{u:'me',n:'บ้านฉัน',me:1,lv:1,st:0},{u:'f1',n:'น้องบัว',lv:2,st:3},{u:'f2',n:'น้องดาวเรือง',lv:3,st:2},{u:'f3',n:'น้องมะลิ',lv:1,st:1}];
 const FDECO=[[['nb_bench',-2,1.5,0],['nb_flower_urn',2.6,2.2,0],['nb_street_lamp',3.6,-1,0],['nb_mailbox',-3.4,2.6,0]],
  [['nb_gazebo',-2.4,1.6,.6],['nb_tier_fountain',2.4,2,0],['nb_hedge_arch',0,3.2,0],['nb_swing',3.4,-1.8,-.4]],
@@ -158,7 +169,7 @@ function tag(text,col){const c=document.createElement('canvas');c.width=512;c.he
 function frameOf(z,me){if(z.frame)S.remove(z.frame);const g=new THREE.Group(),t=.16,m=new THREE.MeshBasicMaterial({color:me?0xff8fc0:0xffffff,transparent:true,opacity:me?.6:.22});
  for(const [w,d,x,zz] of [[ZW,t,0,-ZD/2],[ZW,t,0,ZD/2],[t,ZD,-ZW/2,0],[t,ZD,ZW/2,0]]){const b=new THREE.Mesh(new THREE.BoxGeometry(w,.05,d),m);b.position.set(x,.08,zz);g.add(b);}
  g.position.set(z.cx,0,z.cz);S.add(g);z.frame=g;}
-const HOUSE_SIZE={1:4.2,2:4.8,3:5.6};
+const HOUSE_SIZE={1:4.7,2:5.4,3:6.3};/* s5nbx: บ้านใหญ่ขึ้นนิด ให้เต็มแปลง */
 const houseZ=z=>z.cz+(z.face===Math.PI?-(ZD/2-2.6):(ZD/2-2.6));
 async function putHouse(z){if(z.house){S.remove(z.house);z.house=null;}if(z.tag){S.remove(z.tag);z.tag=null;}if(z.sign){S.remove(z.sign);z.sign=null;}
  if(!z.id){// แปลงว่าง: ป้าย + ดอกไม้
@@ -178,10 +189,25 @@ const flat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,flatShading:t
 // ต้นไม้แบบเดียวกับฟาร์มหลัก (ใบฟูหนา) · โหลดต้นแบบครั้งเดียวแล้วโคลน
 const protoOf=async n=>{const ab=await (await fetch('../farm3d/'+n+'.gltf.json')).arrayBuffer();const glb=ab.byteLength>4&&new DataView(ab).getUint32(0,true)===0x46546C67;const g=await new Promise((r,j)=>LD.parse(glb?ab:new TextDecoder().decode(ab),new URL('../farm3d/',location.href).href,r,j));return g.scene;};
 let KIT=null;const KITP=(async()=>{try{KIT=makeTreeKit(THREE,BGU,{oak:await protoOf('oak_l'),sakura:await protoOf('sakura_l'),jaca:await protoOf('jaca_l')});}catch(e){console.log('treekit',e&&e.message);}})();
-const TPR={};const tproto=(k,v)=>TPR[k+v]||(TPR[k+v]=k==='pine'?KIT.makeChubbyPine(5+v*13,6.2):KIT.lushTree(k,9+v*19+k.length*3,5.4));
+/* s5nbx 🎄 ต้นไม้คริสต์มาส: กรวยซ้อน 4 ชั้น ยอดแต่ละชั้นมีหิมะ (สีในตัว ไม่เพิ่มวัสดุ) · ชนิดสี = ต้นประดับลูกบอลสีนั้น + ไฟจิ๋ว + ดาวทอง · รวมชิ้นส่วนต่อวัสดุ */
+const XMAS={green:null,pine:null,sakura:[0xff7aa8,0xffd25a,0xffffff],maple:[0xe2485f,0xffd25a,0xffffff],purple:[0xb07cff,0xffd25a,0x8fd0ff],gold:[0xffc23a,0xe2485f,0xffffff]};
+const xmasTree=(k,v)=>{const g=new THREE.Group(),pal=XMAS[k]===undefined?XMAS.sakura:XMAS[k],dec=!!pal,rng=(()=>{let s=(k.length*97+v*31+7)%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647;})();
+ const leaf=[],H=6.4,lv=[[0,2.6,2.3],[1.5,2.1,2.0],[2.8,1.65,1.75],[3.95,1.15,1.6]];
+ const snow=[];for(const [y,r,h] of lv){const c=new THREE.ConeGeometry(r,h,18,1);c.translate(0,y+h/2+.75,0);leaf.push(c);const rim=new THREE.CylinderGeometry(r*.8,r*1.04,h*.17,18,1,true);rim.translate(0,y+.75+h*.085-.02,0);snow.push(rim);}{const [y,r,h]=lv[lv.length-1],k=.34,cap=new THREE.ConeGeometry(r*k*1.08,h*k*1.02,18,1);cap.translate(0,y+.75+h-h*k*1.02/2+.02,0);snow.push(cap);}
+ const tr=new THREE.CylinderGeometry(.32,.45,1.0,10);tr.translate(0,.5,0);
+ const add=(geos,mat,sh=true)=>{const m=new THREE.Mesh(BGU.mergeGeometries(geos),mat);m.castShadow=sh;g.add(m);};
+ add(leaf,XM.leaf[v%2]);add(snow,XM.snow);add([tr],XM.bark);
+ if(dec){const balls=[[],[],[]],lights=[];for(const [y,r,h] of lv){for(let i=0;i<6;i++){const a=i/6*6.283+rng()*.6,t=.12+rng()*.4,rr=r*(1-t)+.06,yy=y+.75+h*t;const b=new THREE.SphereGeometry(.24,10,8);b.translate(Math.cos(a)*rr,yy,Math.sin(a)*rr);balls[i%3].push(b);}
+   for(let i=0;i<9;i++){const a=i/9*6.283+y,t=.05+(i%3)*.12,rr=r*(1-t)+.05,yy=y+.75+h*t;const l=new THREE.SphereGeometry(.1,6,5);l.translate(Math.cos(a)*rr,yy,Math.sin(a)*rr);lights.push(l);}}
+  balls.forEach((b,i)=>{if(b.length)add(b,XM.ball(pal[i]),false);});add(lights,XM.light,false);
+  const st=new THREE.OctahedronGeometry(.55,0);st.scale(1,1.15,.5);st.translate(0,H+.95,0);add([st],XM.star,false);}
+ return g;};
+const XM={leaf:[new THREE.MeshLambertMaterial({color:0x37a463}),new THREE.MeshLambertMaterial({color:0x2c9658})],snow:new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.35,side:THREE.DoubleSide}),bark:new THREE.MeshLambertMaterial({color:0x8b5a33}),light:new THREE.MeshBasicMaterial({color:0xfff2a8}),
+ star:new THREE.MeshStandardMaterial({color:0xffd25a,emissive:0xffb81a,emissiveIntensity:1.1,roughness:.35,metalness:.3}),_b:{},ball(c){return this._b[c]||(this._b[c]=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35,roughness:.2,metalness:.25}));}};
+const TPR={};const tproto=(k,v)=>TPR[k+v]||(TPR[k+v]=xmasTree(k,v));
 const KINDS=['green','sakura','maple','purple','gold','green'];let TI=0;
-const TREES=[];function placeTree(x,z,s,kind){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.random()*6.3;thG.add(g);g.userData.tree=TREES.length;g.userData.home=[x,z];TREES.push(g);const v=(TI++)%2;
- KITP.then(()=>{if(!KIT)return;try{const t=tproto(kind,v).clone(true);const b=new THREE.Box3().setFromObject(t),h=(b.max.y-b.min.y)||1;t.scale.setScalar(4.6*s/h);t.traverse(m=>{if(m.isMesh)m.castShadow=true;});g.add(t);}catch(e){console.log('lush',e&&e.message);}});return g;}
+const TREES=[];function placeTree(x,z,s,kind){const g=new THREE.Group();g.userData.hv=inV(x,z);g.visible=!g.userData.hv;g.position.set(x,0,z);g.rotation.y=Math.random()*6.3;thG.add(g);g.userData.tree=TREES.length;g.userData.home=[x,z];TREES.push(g);const v=(TI++)%2;
+ KITP.then(()=>{if(!KIT)return;if((g.userData.tree*37)%10<5)return;/* s5nbx: ต้นไม้น้อยลง */try{const t=tproto(kind,v).clone(true);const b=new THREE.Box3().setFromObject(t),h=(b.max.y-b.min.y)||1;t.scale.setScalar(4.6*s/h);t.traverse(m=>{if(m.isMesh)m.castShadow=true;});g.add(t);}catch(e){console.log('lush',e&&e.message);}});return g;}
 function tree(x,z,s,col){const hex=typeof col==='number'?col:0;const r=(hex>>16)&255,gg=(hex>>8)&255,b=hex&255;const kind=r>200&&b>150?'sakura':r>200&&gg<190?'maple':b>gg&&b>r*.8?'purple':r>200&&gg>180?'gold':KINDS[(TI)%KINDS.length];return placeTree(x,z,s,kind);}
 function pine(x,z,s){return placeTree(x,z,s,'pine');}
 
@@ -198,7 +224,13 @@ function waterfall(x,z){const cliff=new THREE.Group();for(const [dx,h,w] of [[-7
  for(const [dx,dz] of [[-4.5,4],[4.6,4.4],[-3,7.6],[3.4,7.8]]){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.8,0),flat(0xa59a90));r.position.set(x+dx,.3,z+dz);thG.add(r);}}
 const GARDEN_COL=[0x6cc24a,0x8ad35a,0xffa8c8,0xf7c948,0x5cb85c];
 // ฉากหลังไกลๆ แบบหลังสุดของฟาร์มหลัก (ภาพน้ำตก ทะเลสาบ ภูเขา)
-{const bt=TL.load('../farm3d/backdrop.jpg');bt.colorSpace=THREE.SRGBColorSpace;for(const [x,z,ry,flip] of [[0,-62,0,0],[-58,-30,Math.PI/2.6,1],[58,-30,-Math.PI/2.6,1]]){const t=flip?bt.clone():bt;if(flip){t.needsUpdate=true;t.repeat.x=-1;t.offset.x=1;}const m=new THREE.Mesh(new THREE.PlaneGeometry(108,36),new THREE.MeshBasicMaterial({map:t,fog:false}));m.position.set(x,14,z);m.rotation.y=ry;S.add(m);}}
+{const bt=(()=>{const c=document.createElement('canvas');c.width=1024;c.height=342;const x=c.getContext('2d');let sd=3;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+ const sky=x.createLinearGradient(0,0,0,342);sky.addColorStop(0,'#bcd7ee');sky.addColorStop(1,'#eaf2fa');x.fillStyle=sky;x.fillRect(0,0,1024,342);
+ const range=(base,amp,n,col,snow)=>{const pts=[];for(let i=0;i<=n;i++)pts.push([i/n*1024,base-amp*(.45+rn()*.55)]);x.fillStyle=col;x.beginPath();x.moveTo(0,342);for(let i=0;i<pts.length;i++){const [px,py]=pts[i];if(i)x.lineTo(px-1024/n/2,base-amp*.12);x.lineTo(px,py);}x.lineTo(1024,342);x.fill();
+  if(snow){x.fillStyle='#ffffff';for(const [px,py] of pts){const w=1024/n*.32,h=amp*.32;x.beginPath();x.moveTo(px,py);x.lineTo(px-w,py+h);x.lineTo(px-w*.4,py+h*.8);x.lineTo(px,py+h*1.05);x.lineTo(px+w*.45,py+h*.78);x.lineTo(px+w,py+h);x.fill();}}};
+ range(200,150,9,'#a9bfd6',1);range(240,110,13,'#c3d3e3',1);
+ for(let row=0;row<2;row++)for(let i=0;i<70;i++){const px=rn()*1024,h=34+rn()*40+row*22,by=292+row*26+rn()*8,w=h*.42;x.fillStyle=row?'#2f7a52':'#4d8f6c';x.beginPath();x.moveTo(px,by-h);x.lineTo(px-w,by);x.lineTo(px+w,by);x.fill();x.fillStyle='#ffffff';x.beginPath();x.moveTo(px,by-h);x.lineTo(px-w*.36,by-h*.62);x.lineTo(px+w*.36,by-h*.62);x.fill();}
+ x.fillStyle='#f4f8fc';x.fillRect(0,330,1024,12);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();for(const [x,z,ry,flip] of [[0,-74,0,0],[-82,-34,Math.PI/2.6,1],[82,-34,-Math.PI/2.6,1]]){const t=flip?bt.clone():bt;if(flip){t.needsUpdate=true;t.repeat.x=-1;t.offset.x=1;}const m=new THREE.Mesh(new THREE.PlaneGeometry(150,46),new THREE.MeshBasicMaterial({map:t,fog:false}));m.position.set(x,18,z);m.rotation.y=ry;S.add(m);}}
 const WTX=TL.load('../farm3d/water.jpg');WTX.wrapS=WTX.wrapT=THREE.RepeatWrapping;WTX.colorSpace=THREE.SRGBColorSpace;
 function ribbon(pts,w,y,mat){const cvv=new THREE.CatmullRomCurve3(pts.map(([x,z])=>new THREE.Vector3(x,0,z)));const N=120,Pp=[],U=[],I=[];for(let i=0;i<=N;i++){const t=i/N,p=cvv.getPoint(t),tg=cvv.getTangent(t),nx=-tg.z,nz=tg.x;Pp.push(p.x+nx*w/2,y,p.z+nz*w/2,p.x-nx*w/2,y,p.z-nz*w/2);U.push(0,t*10,1,t*10);if(i<N){const a=i*2;I.push(a,a+2,a+1,a+1,a+2,a+3);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;thG.add(m);return m;}
@@ -206,28 +238,32 @@ function river(pts,w){/* fix45 🪷 แม่น้ำแบบฟาร์ม�
  const cvv=new THREE.CatmullRomCurve3(pts.map(([x,z])=>new THREE.Vector3(x,0,z)));const LEN=cvv.getLength();
  const rib=(ww,y,mat,vrep)=>{const N=160,Pp=[],U=[],I=[];for(let i=0;i<=N;i++){const t=i/N,p=cvv.getPoint(t),tg=cvv.getTangent(t),nx=-tg.z,nz=tg.x;Pp.push(p.x+nx*ww/2,y,p.z+nz*ww/2,p.x-nx*ww/2,y,p.z-nz*ww/2);U.push(0,t*vrep,1,t*vrep);if(i<N){const a=i*2;I.push(a,a+2,a+1,a+1,a+2,a+3);}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.receiveShadow=true;thG.add(m);return m;};
- const RT=TL.load('../farm3d/road.jpg');RT.wrapS=RT.wrapT=THREE.RepeatWrapping;RT.colorSpace=THREE.SRGBColorSpace;rib(w+5.2,.03,new THREE.MeshLambertMaterial({map:RT}),LEN/3);
- rib(w+1.4,.045,new THREE.MeshLambertMaterial({color:0x7a5a3a}),LEN/6);
- const WT=TL.load('../farm3d/water.jpg');WT.wrapS=WT.wrapT=THREE.RepeatWrapping;WT.colorSpace=THREE.SRGBColorSpace;{const wm=new THREE.MeshLambertMaterial({map:WT});wm.userData.water=1;rib(w,.06,wm,LEN/3.3);}
+ rib(w+5.2,.03,new THREE.MeshLambertMaterial({map:snowTex,emissive:0xdde6f0,emissiveIntensity:.42}),LEN/3);/* s5nbx ตลิ่งหิมะ */
+ rib(w+1.4,.045,new THREE.MeshLambertMaterial({color:0xbfd9ec}),LEN/6);
+ const WT=TL.load('../farm3d/water.jpg');WT.wrapS=WT.wrapT=THREE.RepeatWrapping;WT.colorSpace=THREE.SRGBColorSpace;{const wm=new THREE.MeshLambertMaterial({map:WT,color:0xa9dcf5});wm.userData.water=1;rib(w,.06,wm,LEN/3.3);}
  const WT2=TL.load('../farm3d/water.jpg');WT2.wrapS=WT2.wrapT=THREE.RepeatWrapping;WT2.colorSpace=THREE.SRGBColorSpace;const shm=new THREE.MeshBasicMaterial({map:WT2,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false});shm.userData.shimmer=1;const shimmer=rib(w,.075,shm,LEN/5);
+ /* s5nbx 🧊 แผ่นน้ำแข็งเคลือบหิมะ ลอยครึ่งแม่น้ำ (วาดครั้งเดียว) */{const iceG=new THREE.CylinderGeometry(1,1,.12,9);const ip=iceG.attributes.position;for(let i=0;i<ip.count;i++){const a=Math.atan2(ip.getZ(i),ip.getX(i)),r=Math.hypot(ip.getX(i),ip.getZ(i));if(r>.5){const k=.78+.22*Math.sin(a*3+1.3)*Math.cos(a*2);ip.setX(i,ip.getX(i)*k);ip.setZ(i,ip.getZ(i)*k);}}iceG.computeVertexNormals();
+  const icM=new THREE.MeshLambertMaterial({color:0xf4f9ff,emissive:0xd6e6f5,emissiveIntensity:.35}),L=[];let sd=11;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
+  for(let d=1;d<LEN;d+=2.1){if(rr()<.42)continue;const t=d/LEN,p=cvv.getPoint(t),tg=cvv.getTangent(t),o=(rr()-.5)*(w-1.6);L.push([p.x-tg.z*o,p.z+tg.x*o,.7+rr()*1.3,rr()*6.3,.65+rr()*.5]);}
+  const iim=new THREE.InstancedMesh(iceG,icM,L.length),im4=new THREE.Matrix4(),iq=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);L.forEach(([x,z,s,ry,sz],i)=>{iq.setFromAxisAngle(up,ry);im4.compose(new THREE.Vector3(x,.1,z),iq,new THREE.Vector3(s,1,s*sz));iim.setMatrixAt(i,im4);});iim.receiveShadow=true;thG.add(iim);}
  const stoneM=new THREE.MeshLambertMaterial({color:0xbab3a5}),stoneG=new THREE.SphereGeometry(.46,10,8);const ps=[];
  for(let d=0;d<LEN;d+=.78){const t=d/LEN,p=cvv.getPoint(t),tg=cvv.getTangent(t),nx=-tg.z,nz=tg.x;if(Math.abs(p.x)<3.4)continue;for(const sgn of [1,-1]){const off=w/2+.35;ps.push([p.x+nx*off*sgn+Math.sin(d*3.1)*.12,p.z+nz*off*sgn+Math.cos(d*2.3)*.1]);}}
- const im=new THREE.InstancedMesh(stoneG,stoneM,ps.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc3=new THREE.Vector3(1,.55,.8);ps.forEach(([x,z],i)=>{m4.compose(new THREE.Vector3(x,.05,z),q,sc3);im.setMatrixAt(i,m4);});im.receiveShadow=true;im.castShadow=true;thG.add(im);
+ const im=new THREE.InstancedMesh(stoneG,stoneM,ps.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),sc3=new THREE.Vector3(1,.55,.8);ps.forEach(([x,z],i)=>{m4.compose(new THREE.Vector3(x,.05,z),q,sc3);im.setMatrixAt(i,m4);});im.receiveShadow=true;im.castShadow=true;thG.add(im);{const capG=new THREE.SphereGeometry(.4,10,6,0,6.283,0,1.25),cm=new THREE.InstancedMesh(capG,new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.3}),ps.length),s2=new THREE.Vector3(1.05,.45,.85);ps.forEach(([x,z],i)=>{m4.compose(new THREE.Vector3(x,.18,z),q,s2);cm.setMatrixAt(i,m4);});thG.add(cm);}/* s5nbx หินมีหิมะคลุม */
  const foams=[];const foamIM=new THREE.InstancedMesh(new THREE.CircleGeometry(.12,8).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55,depthWrite:false}),60);for(let i=0;i<60;i++)foams.push({t:Math.random(),o:(Math.random()-.5)*(w-1.2),s:.6+Math.random()*.7,p:Math.random()*6});thG.add(foamIM);const fv=new THREE.Vector3(),fs=new THREE.Vector3();
- ANIM.push(t=>{WT.offset.y=t*.075;WT.offset.x=Math.sin(t*.6)*.02;WT2.offset.y=-t*.12;WT2.offset.x=t*.015;shimmer.material.opacity=(LOY.on?.5:.28)+Math.sin(t*1.7)*.08;
+ ANIM.push(t=>{WT.offset.y=t*.075;WT.offset.x=Math.sin(t*.6)*.02;WT2.offset.y=-t*.12;WT2.offset.x=t*.015;shimmer.material.opacity=.16+Math.sin(t*1.7)*.05;
   foams.forEach((f,i)=>{f.t+=.0006;if(f.t>1)f.t-=1;const p=cvv.getPoint(f.t),tg=cvv.getTangent(f.t);const k=f.s*(.6+.4*Math.sin(t*2+f.p));fv.set(p.x-tg.z*f.o,.08,p.z+tg.x*f.o);m4.compose(fv,q,fs.set(k,1,k));foamIM.setMatrixAt(i,m4);});foamIM.instanceMatrix.needsUpdate=true;});}
-function rock(x,z,s){const r=new THREE.Mesh(new THREE.IcosahedronGeometry(s,1),new THREE.MeshLambertMaterial({color:0xb9b3a8,flatShading:true}));r.scale.y=.6;r.position.set(x,s*.25,z);r.castShadow=true;thG.add(r);}
+function rock(x,z,s){if(inV(x,z))return;const r=new THREE.Mesh(new THREE.IcosahedronGeometry(s,1),new THREE.MeshLambertMaterial({color:0xb9b3a8,flatShading:true}));r.scale.y=.6;r.position.set(x,s*.25,z);r.castShadow=true;thG.add(r);}
 function buildTheme(){thG.clear();ANIM.length=0;TREES.length=0;
- const ringT=(r0,n,kinds)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(r0%2)*.13,r=r0+(i%3)*2.6;const x=Math.cos(a)*r,z=Math.sin(a)*r*.82;if(theme==='sea'&&z>14)continue;if((theme==='river'||LOY.on)&&Math.abs(z-24)<7)continue;placeTree(x,z,1.05+(i%4)*.16,kinds[i%kinds.length]);}};
+ const ringT=(r0,n,kinds)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(r0%2)*.13,r=r0*1.75+(i%3)*2.6;/* s5nbx: ผังใหม่กว้างขึ้น */const x=Math.cos(a)*r,z=Math.sin(a)*r*.82;if(theme==='sea'&&z>14)continue;if(theme!=='sea'&&Math.abs(z-24)<7)continue;placeTree(x,z,1.05+(i%4)*.16,kinds[i%kinds.length]);}};
  if(theme==='forest'){ringT(31,30,['green','sakura','green','maple','gold','purple']);ringT(40,30,['green','pine','green','pine']);for(const [x,z] of [[-24,2],[24,2],[-14,-13],[14,-13]])placeTree(x,z,1.15,'sakura');if(!LOY.on)for(let i=0;i<10;i++)rock(-30+i*6.5,30+Math.sin(i)*2,.6);}
  if(theme==='mount'){/* S4 ข้อ 105: ภูเขาต้องต่างจริง — พื้นหินเทารอบนอก · ยอดเขาหิมะ · สนล้วน · หินใหญ่ */
-  const ring=new THREE.Mesh(new THREE.RingGeometry(27,90,64),new THREE.MeshLambertMaterial({color:0xb9b2a4}));ring.rotation.x=-Math.PI/2;ring.position.y=.015;ring.receiveShadow=true;thG.add(ring);
-  const rim=new THREE.Mesh(new THREE.RingGeometry(26,27.6,64),new THREE.MeshLambertMaterial({color:0x8e8577}));rim.rotation.x=-Math.PI/2;rim.position.y=.02;thG.add(rim);
-  for(let i=0;i<9;i++){const a=i/9*Math.PI*2,r=58+(i%2)*8,h=16+(i%3)*6,w=10+(i%3)*3;const mt=new THREE.Mesh(new THREE.ConeGeometry(w,h,7),new THREE.MeshLambertMaterial({color:0x7d7468,flatShading:true}));mt.position.set(Math.cos(a)*r,h/2-.5,Math.sin(a)*r*.85);thG.add(mt);const sn=new THREE.Mesh(new THREE.ConeGeometry(w*.38,h*.38,7),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}));sn.position.set(mt.position.x,h-h*.19-.5,mt.position.z);thG.add(sn);}
+  const ring=new THREE.Mesh(new THREE.RingGeometry(56,90,64),new THREE.MeshLambertMaterial({color:0xe9eef3,emissive:0xd8e2ec,emissiveIntensity:.3}));ring.rotation.x=-Math.PI/2;ring.position.y=.015;ring.receiveShadow=true;thG.add(ring);
+  const rim=new THREE.Mesh(new THREE.RingGeometry(55,56.6,64),new THREE.MeshLambertMaterial({color:0xc3ccd6}));rim.rotation.x=-Math.PI/2;rim.position.y=.02;thG.add(rim);
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2,r=58+(i%2)*8,h=16+(i%3)*6,w=10+(i%3)*3;const mt=new THREE.Mesh(new THREE.ConeGeometry(w,h,7),new THREE.MeshLambertMaterial({color:0x8e9aab,flatShading:true}));mt.position.set(Math.cos(a)*r,h/2-.5,Math.sin(a)*r*.85);thG.add(mt);const sn=new THREE.Mesh(new THREE.ConeGeometry(w*.38,h*.38,7),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}));sn.position.set(mt.position.x,h-h*.19-.5,mt.position.z);thG.add(sn);}
   ringT(32,26,['pine','pine','pine','gold']);ringT(41,26,['pine']);for(let i=0;i<18;i++)rock(Math.cos(i)*(28+(i%3)*4),Math.sin(i*1.7)*24,.8+(i%3)*.45);S.background.set(0xdbe9f3);}
- if(theme==='sea'){const sand=new THREE.Mesh(new THREE.PlaneGeometry(140,16),new THREE.MeshLambertMaterial({color:0xf3dfb0}));sand.rotation.x=-Math.PI/2;sand.position.set(0,.02,26);thG.add(sand);
+ if(theme==='sea'){const sand=new THREE.Mesh(new THREE.PlaneGeometry(140,16),new THREE.MeshLambertMaterial({color:0xf3f1ea,emissive:0xe2e6ea,emissiveIntensity:.3}));sand.rotation.x=-Math.PI/2;sand.position.set(0,.02,26);thG.add(sand);
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(220,80),new THREE.MeshLambertMaterial({map:WTX,color:0x7fd0f0}));WTX.repeat.set(30,12);sea.rotation.x=-Math.PI/2;sea.position.set(0,.04,72);thG.add(sea);ANIM.push(t=>{WTX.offset.x=t*.01;WTX.offset.y=Math.sin(t*.5)*.03;});
-  if(KITP)KITP.then(()=>{if(!KIT||!KIT.makePalm)return;for(const x of [-26,-16,16,26]){if(LOY&&LOY.on)continue;const pm=KIT.makePalm(x*3+7);pm.position.set(x,0,24);pm.scale.setScalar(1.1);pm.userData.palm=1;thG.add(pm);}});ringT(31,22,['green','sakura','maple']);}
+  if(KITP)KITP.then(()=>{if(!KIT||!KIT.makePalm)return;for(const x of [-26,-16,16,26]){if(1)continue;/* s5nbx: ไม่มีต้นมะพร้าวในฤดูหนาว */const pm=KIT.makePalm(x*3+7);pm.position.set(x,0,24);pm.scale.setScalar(1.1);pm.userData.palm=1;thG.add(pm);}});ringT(31,22,['green','sakura','maple']);}
  if(theme==='river'){river([[-70,30],[-40,24],[-16,26],[0,23],[18,25],[42,22],[70,28]],5);
   /* S4 ข้อ 110: สะพานโค้งไม้แบบเดียวกับฟาร์มหลัก (แผ่นไม้สลับสี · เสา · ราว) */
   {const L1=new THREE.MeshLambertMaterial({color:0xc98d4c}),L2=new THREE.MeshLambertMaterial({color:0xb27638}),DK=new THREE.MeshLambertMaterial({color:0x7a4a26}),RD=new THREE.MeshLambertMaterial({color:0x8a5a30});const W=4.4,z0=18.5,z1=28.5,N=18,len=z1-z0,brY=z=>.35+1.1*Math.sin(Math.PI*(z-z0)/len);
@@ -235,10 +271,10 @@ function buildTheme(){thG.clear();ANIM.length=0;TREES.length=0;
    for(const sx of [-1,1])for(let k=0;k<=6;k++){const z=z0+len*k/6,y=brY(z);const post=new THREE.Mesh(new THREE.BoxGeometry(.22,1.1,.22),DK);post.position.set(sx*(W/2+.05),y+.5,z);thG.add(post);if(k<6){const zn=z0+len*(k+1)/6,yn=brY(zn);const r=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,Math.hypot(zn-z,yn-y)),RD);r.position.set(sx*(W/2+.05),(y+yn)/2+1,(z+zn)/2);r.rotation.x=-Math.atan2(yn-y,zn-z);thG.add(r);}}
    for(const z of [z0-.3,z1+.3])for(const sx of [-1,1]){const pr=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.9,8),new THREE.MeshLambertMaterial({color:0x9c948a}));pr.position.set(sx*1.6,.3,z);thG.add(pr);}}
   ringT(32,28,['green','sakura','green','maple','purple']);}
- S.background.set(0xcfe9f7);S.fog.color.set(0xf4e4d6);try{applyTrees();}catch(e){}/* fix45 🪷 */try{LOY.theme();}catch(e){console.warn('loy theme',e&&e.message);}R.shadowMap.needsUpdate=true;}
+ if(theme!=='sea'&&theme!=='river')river([[-70,30],[-40,24],[-16,26],[0,23],[18,25],[42,22],[70,28]],5);S.background.set(0xd9e8f5);S.fog.color.set(0xeef3f9);try{applyTrees();}catch(e){}/* fix45 🪷 */try{LOY.theme();}catch(e){console.warn('loy theme',e&&e.message);}R.shadowMap.needsUpdate=true;}
 /* S4 ข้อ 43: ต้นไม้ส่วนกลาง หัวหน้าย้ายได้ (บันทึกที่เอกสารชุมชน ทุกคนเห็นเหมือนกัน) */
-let TMV={};function applyTrees(){const t=typeof NBS!=='undefined'&&NBS&&NBS.trees;TMV=t&&t.th===theme&&t.m?Object.assign({},t.m):(applyTrees.loc&&applyTrees.loc.th===theme?Object.assign({},applyTrees.loc.m):{});for(const g of TREES){const v=TMV[g.userData.tree];const [x,z]=v||g.userData.home;g.position.set(x,0,z);}try{R.shadowMap.needsUpdate=true;}catch(e){}}
-const treeOk=p=>{if(Math.hypot(p.x,p.z)>46||Math.hypot(p.x,p.z-1)<6.5)return false;for(const [cx,cz] of LOTS)if(Math.abs(p.x-cx)<ZW/2+.8&&Math.abs(p.z-cz)<ZD/2+.8)return false;return true;};
+let TMV={};function applyTrees(){const t=typeof NBS!=='undefined'&&NBS&&NBS.trees;TMV=t&&t.th===theme&&t.m?Object.assign({},t.m):(applyTrees.loc&&applyTrees.loc.th===theme?Object.assign({},applyTrees.loc.m):{});for(const g of TREES){const v=TMV[g.userData.tree];const [x,z]=v||g.userData.home;g.position.set(x,0,z);g.visible=!(g.userData.hv&&!v);}try{R.shadowMap.needsUpdate=true;}catch(e){}}
+const treeOk=p=>{if(Math.hypot(p.x,p.z)>62||Math.hypot(p.x,p.z)<12.5||Math.abs(p.x)<15&&p.z<-9.5&&p.z>-35)return false;/* s5nbx: ไม่ทับลานกลาง/โซนศาลา */for(const [cx,cz] of LOTS)if(Math.abs(p.x-cx)<ZW/2+.8&&Math.abs(p.z-cz)<ZD/2+.8)return false;return true;};
 
 /* ---------- ตัวละคร (เดินได้ นั่งเฟอร์นิเจอร์ได้) ---------- */
 const P={x:7,z:13,tx:null,tz:null,dir:Math.PI,sit:null,goSeat:null};let girl=null,gmix=null,gacts={},gcur=null;
@@ -253,13 +289,55 @@ function sitOn(g){const w=seatOf(g);if(!w)return false;P.goSeat=w;const fx=w.x+M
 
 /* ---------- โหลด ---------- */
 const lb=document.getElementById('lb');let done=0;
-const need=['nb_hall_thai','nb_quest_board','nb_dolphin_fountain','nb_signpost',...Object.values(HOUSES).flat().map(h=>h[0]).slice(0,12),...new Set(FDECO.flat().map(d=>d[0]))];
+const need=['nb5_hall','nb5_xtree','nb_quest_board','nb_street_lamp','nb_signpost',...Object.values(HOUSES).flat().map(h=>h[0]).slice(0,12),...new Set(FDECO.flat().map(d=>d[0]))];
 await Promise.all([...new Set(need)].map(n=>load(n).then(()=>{lb.style.width=(++done/need.length*90)+'%';})));
-const hall=await inst('nb_hall_thai',4.6);hall.position.set(0,.09,-1.2);S.add(hall);
-const ftn=await inst('nb_dolphin_fountain',1.9);ftn.position.set(0,.09,2);S.add(ftn);
-const qb=await inst('nb_quest_board',1.7);qb.position.set(-2.6,.09,1.6);qb.rotation.y=.5;qb.userData.quest=1;S.add(qb);
-const sp0=await inst('nb_signpost',1.5);sp0.position.set(2.7,.09,1.7);sp0.rotation.y=-.5;S.add(sp0);
-const pt=tag('ลานกลาง · 📋 ภารกิจทีม','rgba(233,138,43,.9)');pt.position.set(0,5.6,-1.2);pt.scale.set(5.4,1.35,1);S.add(pt);
+/* s5nbx 🎄 ผังชุมชนซีซัน 5: ศาลากลาง (เหนือ) · ลานวงกลมต้นคริสต์มาสต้นเดียว (กลาง) · โซนบ้าน ซ้าย/ขวา · ของแต่งวาดรวม ไม่หนักเครื่อง */
+const hall=await inst('nb5_hall',16);hall.position.set(0,.09,-24.5);S.add(hall);
+const qb=await inst('nb_quest_board',1.7);qb.position.set(-5,.09,-13.4);qb.rotation.y=.35;qb.userData.quest=1;S.add(qb);
+const sp0=await inst('nb_signpost',1.5);sp0.position.set(5,.09,-13.4);sp0.rotation.y=-.35;S.add(sp0);
+{const LAMPS=[[-8,-12.6],[8,-12.6]];for(let i=0;i<8;i++){const a=(i+.5)/8*6.283;LAMPS.push([Math.cos(a)*10.4,Math.sin(a)*10.4]);}for(const sx of [-1,1])for(const x of [27,38])LAMPS.push([sx*x,-2.5],[sx*x,15.2]);
+ for(const [x,z] of LAMPS){const l=await inst('nb_street_lamp',2.3);l.position.set(x,.09,z);S.add(l);}}
+const pt=tag('ศาลากลาง · 📋 ภารกิจทีม','rgba(194,58,85,.92)');pt.position.set(0,hall.userData.size.y+1.8,-24.5);pt.scale.set(5.4,1.35,1);S.add(pt);
+for(const a of [.785,2.356,3.927,5.498]){const r=8.3,x=Math.cos(a)*r,z=Math.sin(a)*r,bn=await inst('nb_bench',2.2);bn.position.set(x,.09,z);bn.rotation.y=Math.atan2(x,z);/* นั่งหันหน้าเข้าต้นคริสต์มาส */S.add(bn);}
+{const GC=[0xe2485f,0x2f9156,0xffc23a,0x5fa4ec,0xf0688f,0xb07cff,0xffffff],RC=[0xffd25a,0xffffff,0xe2485f];let sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647;const G=[];
+ const pile=(cx,cz,n,spread,big=1)=>{for(let i=0;i<n;i++){const a=rn()*6.283,d=Math.sqrt(rn())*spread,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d,w=(.55+rn()*.6)*big,h=w*(.7+rn()*.6);G.push([x,0,z,w,h,rn()*6.3,Math.floor(rn()*GC.length)]);if(rn()<.45){const w2=w*.6;G.push([x+(rn()-.5)*.2,h,z+(rn()-.5)*.2,w2,w2*(.7+rn()*.5),rn()*6.3,Math.floor(rn()*GC.length)]);}}};
+ for(let k=0;k<9;k++){const a=k/9*6.283+.2;pile(Math.cos(a)*5.1,Math.sin(a)*5.1,3,.6);}
+ pile(-10.5,-19.5,7,1.5,1.1);pile(10.5,-19.5,7,1.5,1.1);pile(-13.2,8,4,.9);pile(13.2,8,4,.9);
+ const box=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),M=new THREE.Matrix4(),q=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),c=new THREE.Color();
+ const gm=new THREE.InstancedMesh(box,new THREE.MeshStandardMaterial({roughness:.55}),G.length),r1=new THREE.InstancedMesh(box,new THREE.MeshStandardMaterial({roughness:.4,metalness:.2}),G.length*2),bw=new THREE.InstancedMesh(new THREE.TorusGeometry(.5,.18,6,12),new THREE.MeshStandardMaterial({roughness:.4,metalness:.2}),G.length*2);
+ G.forEach(([x,y,z,w,h,ry,ci],i)=>{q.setFromAxisAngle(up,ry);M.compose(new THREE.Vector3(x,y+.09,z),q,new THREE.Vector3(w,h,w*.9));gm.setMatrixAt(i,M);gm.setColorAt(i,c.set(GC[ci]));const rc=c.set(RC[(ci+1)%3]===GC[ci]?RC[(ci+2)%3]:RC[(ci+1)%3]).clone();
+  M.compose(new THREE.Vector3(x,y+.09-.005,z),q,new THREE.Vector3(w*1.02,h+.02,w*.18));r1.setMatrixAt(i*2,M);r1.setColorAt(i*2,rc);M.compose(new THREE.Vector3(x,y+.09-.005,z),q,new THREE.Vector3(w*.18,h+.02,w*.92));r1.setMatrixAt(i*2+1,M);r1.setColorAt(i*2+1,rc);
+  for(const k of [0,1]){const qq=q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(up,k*1.2-.6)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),1.2));M.compose(new THREE.Vector3(x,y+.09+h+.1*w,z),qq,new THREE.Vector3(w*.32,w*.32,w*.32));bw.setMatrixAt(i*2+k,M);bw.setColorAt(i*2+k,rc);}});
+ for(const im of [gm,r1,bw]){im.castShadow=true;im.receiveShadow=true;im.instanceColor.needsUpdate=true;S.add(im);}
+ /* 🎄 ต้นคริสต์มาสใหญ่ต้นเดียวกลางลาน (โมเดลของยัยหนู) · ฐานหมุนช้า ๆ · ดาวบนยอดวิบวับเบา ๆ (สไปรต์ ไม่เพิ่มไฟจริง) */
+ {const XH=13,gl=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,250,215,1)');g.addColorStop(.25,'rgba(255,226,120,.75)');g.addColorStop(1,'rgba(255,200,60,0)');x.fillStyle=g;x.fillRect(0,0,64,64);x.globalCompositeOperation='lighter';x.fillStyle='rgba(255,250,220,.9)';x.fillRect(31,2,2,60);x.fillRect(2,31,60,2);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+  const t=await inst('nb5_xtree',XH);t.position.set(0,.09,0);t.userData.xtree=1;S.add(t);
+  const sy=t.userData.size.y*.955,halo=new THREE.Sprite(new THREE.SpriteMaterial({map:gl,color:0xffe9a0,transparent:true,depthWrite:false,opacity:.7}));halo.position.set(0,.09+sy,0);halo.scale.setScalar(3);halo.renderOrder=2;S.add(halo);
+  const sp=[];for(let i=0;i<6;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:gl,color:0xfff6d0,transparent:true,depthWrite:false,opacity:0}));m.renderOrder=2;m.userData.k=i;S.add(m);sp.push(m);}
+  ANIMX.push(tt=>{t.rotation.y=tt*.2;const k=.5+.5*Math.sin(tt*2.2);halo.material.opacity=.45+.4*k;halo.scale.setScalar(2.7+1*k);
+   for(const m of sp){const i=m.userData.k,u=(tt*.45+i/6)%1,a=i*1.05+tt*.3;m.position.set(Math.cos(a)*(.45+u*.65),.09+sy+(u-.4)*1.2,Math.sin(a)*(.45+u*.65));m.material.opacity=Math.sin(u*Math.PI)*.9;m.scale.setScalar(.62*Math.sin(u*Math.PI)+.08);}});}
+ /* ไม้เท้าลูกกวาด: ประตูลาน 4 ทิศ */
+ const ccv=document.createElement('canvas');ccv.width=16;ccv.height=128;const cx2=ccv.getContext('2d');for(let i=0;i<8;i++){cx2.fillStyle=i%2?'#ffffff':'#e2485f';cx2.fillRect(0,i*16,16,16);}const ctx=new THREE.CanvasTexture(ccv);ctx.colorSpace=THREE.SRGBColorSpace;const cm=new THREE.MeshStandardMaterial({map:ctx,roughness:.35});
+ const cane=(x,z,ry,s=1)=>{const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,2.2,10),cm);st.position.y=1.1;g.add(st);const hk=new THREE.Mesh(new THREE.TorusGeometry(.38,.13,8,16,Math.PI),cm);hk.position.set(.38,2.2,0);g.add(hk);g.position.set(x,.09,z);g.rotation.y=ry;g.scale.setScalar(s);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});S.add(g);};
+ for(const [x,z,ry] of [[-2.6,11.6,0],[2.6,11.6,Math.PI],[-2.6,-11.6,0],[2.6,-11.6,Math.PI],[-11.6,-2.8,Math.PI/2],[-11.6,2.3,-Math.PI/2],[11.6,-2.8,Math.PI/2],[11.6,2.3,-Math.PI/2]])cane(x,z,ry);
+ /* ซุ้มประตูโซนบ้าน: เสาลูกกวาด + พวงหรีด */
+ const WR=new THREE.MeshStandardMaterial({color:0x2f9156,roughness:.6}),RB=new THREE.MeshStandardMaterial({color:0xe2485f,roughness:.4}),WB=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.3});
+ for(const sx of [-1,1])for(const zc of [-.25,13.3]){const w=zc<0?2.3:1.9,g=new THREE.Group();for(const dz of [-w,w]){const st=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,3.6,10),cm);st.position.set(0,1.8,dz);g.add(st);}const bm=new THREE.Mesh(new THREE.BoxGeometry(.5,.5,w*2+.6),WB);bm.position.y=3.65;g.add(bm);const wr=new THREE.Mesh(new THREE.TorusGeometry(.62,.2,8,20),WR);wr.position.set(sx*.32,3.1,0);wr.rotation.y=Math.PI/2;g.add(wr);const bo=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),RB);bo.position.set(sx*.4,2.55,0);g.add(bo);g.position.set(sx*15.3,.09,zc);g.traverse(o=>{if(o.isMesh)o.castShadow=true;});S.add(g);}
+ /* รั้วไม้ขาวรอบโซนบ้าน (ด้านติดลานเปิดโล่ง) */
+ {const PG=new THREE.BoxGeometry(.16,1,.16).translate(0,.5,0),pts=[],rails=[];const side=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/.6);for(let i=0;i<=n;i++)pts.push([x0+(x1-x0)*i/n,z0+(z1-z0)*i/n]);rails.push([x0,z0,x1,z1]);};
+  for(const sx of [-1,1]){side(sx*15.2,-13.6,sx*50.6,-13.6);side(sx*50.6,-13.6,sx*50.6,16);side(sx*50.6,16,sx*15.2,16);}
+  const pm=new THREE.InstancedMesh(PG,WB,pts.length),M2=new THREE.Matrix4();pts.forEach(([x,z],i)=>{M2.makeTranslation(x,.09,z);pm.setMatrixAt(i,M2);});pm.castShadow=true;S.add(pm);
+  for(const [x0,z0,x1,z1] of rails)for(const y of [.4,.78]){const L=Math.hypot(x1-x0,z1-z0),r=new THREE.Mesh(new THREE.BoxGeometry(L,.1,.07),WB);r.position.set((x0+x1)/2,.09+y,(z0+z1)/2);r.rotation.y=-Math.atan2(z1-z0,x1-x0);S.add(r);}}
+ /* ตุ๊กตาหิมะ หน้าโซนบ้าน */
+ const W=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xe8eef5,emissiveIntensity:.3}),K=new THREE.MeshLambertMaterial({color:0x2a2a2a}),O=new THREE.MeshLambertMaterial({color:0xff8a2a}),RM=new THREE.MeshLambertMaterial({color:0xe2485f});
+ for(const [x,z,s,ry] of [[-13.2,-6.6,.9,.6],[13.2,-6.6,.9,-.6]]){const g=new THREE.Group();for(const [y,r] of [[.7,.8],[1.75,.58],[2.55,.42]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),W);b.position.y=y;g.add(b);}const n=new THREE.Mesh(new THREE.ConeGeometry(.08,.4,8),O);n.rotation.x=Math.PI/2;n.position.set(0,2.55,.55);g.add(n);for(const ex of [-.14,.14]){const e=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),K);e.position.set(ex,2.68,.37);g.add(e);}const sc=new THREE.Mesh(new THREE.TorusGeometry(.42,.11,8,16),RM);sc.rotation.x=Math.PI/2;sc.position.y=2.15;g.add(sc);const hat=new THREE.Mesh(new THREE.ConeGeometry(.36,.7,14),RM);hat.position.y=3.15;g.add(hat);const pb=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),W);pb.position.y=3.52;g.add(pb);g.position.set(x,.09,z);g.scale.setScalar(s);g.rotation.y=ry;g.traverse(o=>{if(o.isMesh)o.castShadow=true;});S.add(g);}
+ /* พุ่มหิมะหัวมุมแปลงริมซอย (วาดรวมครั้งเดียว) */
+ {const B=[];for(const sx of [-1,1])for(const x of [16,27,38,49])for(const z of [-2.4,2.1,11.6]){if(x===27&&z<0||x===38&&z<0)continue;B.push([sx*x,z]);}
+  const bg=new THREE.SphereGeometry(.55,10,8),bm=new THREE.InstancedMesh(bg,new THREE.MeshLambertMaterial({color:0x2f8a52}),B.length),sm=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,10,6,0,6.283,0,1.2),W,B.length),M3=new THREE.Matrix4(),q3=new THREE.Quaternion();
+  B.forEach(([x,z],i)=>{bm.setMatrixAt(i,M3.compose(new THREE.Vector3(x,.4,z),q3,new THREE.Vector3(1,.8,1)));sm.setMatrixAt(i,M3.compose(new THREE.Vector3(x,.62,z),q3,new THREE.Vector3(1.1,.7,1.1)));});bm.castShadow=true;S.add(bm);S.add(sm);}
+ /* แนวสนหิมะ: ขอบโซนศาลา + มุมโซนบ้าน */
+ KITP.then(()=>{const P2=[];for(let z=-33;z<=-15;z+=3.6)P2.push([-15.4,z],[15.4,z]);for(const sx of [-1,1])P2.push([sx*52.8,-15.6],[sx*52.8,18],[sx*13.3,-15.2],[sx*53,1.2]);const P3=[];for(const sx of [-1,1])P3.push([sx*49.4,-.25],[sx*49.4,13.3]);P3.forEach(([x,z],i)=>{const t=xmasTree(['maple','gold','purple','sakura'][i%4],0).clone(true);t.position.set(x,.09,z);t.scale.setScalar(.42);S.add(t);});P2.forEach(([x,z],i)=>{const t=xmasTree(i%5?'green':'pine',i%2).clone(true);t.position.set(x,.09,z);t.scale.setScalar(.5+(i%3)*.06);t.traverse(o=>{if(o.isMesh)o.castShadow=true;});S.add(t);});try{R.shadowMap.needsUpdate=true;}catch(e){}});
+}
 try{LOY=makeLoy({THREE,BGU,GLTFLoader,S,thG,ANIM,TL,cam,ctr,R,HEMI,sun,TREES,PUB,river,theme:()=>theme,rebuild:()=>buildTheme()});window.__loy=LOY;}catch(e){console.warn('loy init',e&&e.message);}/* fix45 🪷 */
 buildTheme();
 let MEMBERS=DEMO.slice(),live=false;let NBS=null;/* ข้อมูลชุมชนจากเซิร์ฟเวอร์ (theme/deco/houses) */const ODECO=new Map();/* ของแต่งของสมาชิกคนอื่นที่วางแล้ว uid→[objs] */
@@ -343,11 +421,11 @@ addEventListener('pointerup',async e=>{if(TED){const t=TDRAG;TDRAG=null;ctr.enab
   if(placed.filter(p=>p.userData.mine).length>=MAXD){toast('วางครบ '+MAXD+' ชิ้นแล้ว');return;}
   const m=ME();const g=await putDeco(m,pick,hitP.x-m.cx,(hitP.z-m.cz)*(m.face===Math.PI?1:-1),0,true);g.scale.setScalar(.01);let k=0;const pop=()=>{k=Math.min(1,k+.12);g.scale.setScalar(Math.max(.01,k)*(1+Math.sin(k*Math.PI)*.2));if(k<1)requestAnimationFrame(pop);else g.scale.setScalar(1);};pop();cnt();burst(hitP.x,hitP.z);nbSave();return;}
  const hits=ray.intersectObjects([...placed,...ZONES.map(z=>z.house||z.sign).filter(Boolean),qb],true);const g=hits.length?rootOf(hits[0].object):null;
- if(g&&g.userData.quest){walkTo(-2.6,3.4);toast('📋 เปิดภารกิจทีม');setTimeout(()=>send('quest'),500);return;}
+ if(g&&g.userData.quest){walkTo(-4.2,-11.8);toast('📋 เปิดภารกิจทีม');setTimeout(()=>send('quest'),500);return;}
  if(g&&g.userData.n&&SEATS[g.userData.n]&&sitOn(g))return;
  if(g&&g.userData.lot){const z=g.userData.lot;if(!z.id){if(z.i<6){toast('📨 เชิญเพื่อนบ้าน');send('invite');}else toast('🏗️ ที่ดินว่าง · รองรับการขยายทีมในอนาคต');return;}
   if(z.me){focusMe();return;}/* เก็บตก 12: หัวหน้าแตะบ้านสมาชิก = เปิดหน้าสมาชิก (ส่งของ · เตะออก) · สมาชิกทั่วไป = ส่งของ */if(window.__nbLead){toast('👥 สมาชิก · ส่งของ / เชิญออก');send('members');return;}toast('🎁 ส่งของให้ '+z.name);send('gift',z.id);return;}
- if(ray.ray.intersectPlane(plane,hitP)&&Math.hypot(hitP.x,hitP.z)<40){P.goSeat=null;walkTo(hitP.x,hitP.z);ring(hitP.x,hitP.z);}});
+ if(ray.ray.intersectPlane(plane,hitP)&&Math.hypot(hitP.x,hitP.z)<60){P.goSeat=null;walkTo(hitP.x,hitP.z);ring(hitP.x,hitP.z);}});
 function showPop(g,e){sel=g;const p=$('#pop'),r=cv.getBoundingClientRect();p.style.left=(e.clientX-r.left)+'px';p.style.top=(e.clientY-r.top)+'px';p.style.display='flex';}
 function hidePop(){$('#pop').style.display='none';}
 $('#rot').onclick=()=>{if(sel){sel.rotation.y+=Math.PI/4;nbSave();}};
@@ -375,7 +453,7 @@ const upNow=()=>{try{const h=NBS&&NBS.houses&&NBS.houses[(ME()||{}).id];return !
 /* ---------- วนลูป ---------- */
 const clock=new THREE.Clock();let T=0;
 /* S4 P1: วาดเฉพาะตอนมีอะไรขยับ */S4LOOP.busy(()=>P.tx!=null||P.goSeat||FX.length>0||!!window.__zsnap||!!TDRAG||LOY.on);function loop(dt){clock.getDelta();T+=dt;if(KIT)KIT.treeTime.value=T;
- for(const f of ANIM)f(T);/* fix45 🪷 */try{LOY.tick(T);}catch(e){}
+ for(const f of ANIM)f(T);for(const f of ANIMX)f(T);/* fix45 🪷 */try{LOY.tick(T);}catch(e){}
  for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=f.t/f.l;if(f.ring){f.m.scale.setScalar(1+k*4);f.m.material.opacity=1-k;}else{f.v.y-=9*dt;f.m.position.addScaledVector(f.v,dt);}if(k>=1){S.remove(f.m);FX.splice(i,1);}}
  if(girl){let moving=false;
   if(P.sit){gset('sit');girl.position.set(P.sit.x,P.sit.y-.38,P.sit.z);girl.rotation.y=P.sit.dir;}

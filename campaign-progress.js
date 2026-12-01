@@ -1,4 +1,4 @@
-import {recordCampaign,bkkHour,dayKey,HALLOWEEN,featuredMenus} from './campaigns-engine.js?v=ss3-fix16&h=a073b41e';
+import {recordCampaign,bkkHour,dayKey,HALLOWEEN,featuredMenus,PUMP_CROP,PUMP_N} from './campaigns-engine.js?v=ss3-fix16&h=834a491d';
 const at=(g,p)=>p.split('.').reduce((o,k)=>o?.[k],g)||0;
 const increase=(a,b,p)=>Math.max(0,at(b,p)-at(a,p));
 const values=g=>Object.values(g||{}).reduce((s,n)=>s+(Number(n)||0),0);
@@ -24,9 +24,9 @@ export function observeGameplay(before,after,source,config,now,boxes=[],rng=Math
    for(const[k,w]of Object.entries({moon:20,rose:30,blood:50,eclipse:80}))cook+=increase(before,after,'bag.wine.'+k)*w*(hour>=22||hour<1?2:1);
    for(const[k,w]of Object.entries(FLOWER_POINTS))cook+=increase(before,after,'bag.flower.'+k)*w*(hour>=6&&hour<10?2:1);
    cook+=Math.max(0,values(after.bag?.hedge)-values(before.bag?.hedge))*2*(hour>=20||hour<2?2:1);recordCampaign(after,config,'cook',cook,now);
-   let plots=0;for(const[f,rows]of Object.entries(before.farms||{}))for(let i=0;i<rows.length;i++)if(rows[i]?.c==='pumpkin'&&rows[i].ph==='ready'&&!after.farms?.[f]?.[i]&&increase(before,after,'bag.crop.pumpkin'))plots++;
+   let plots=0;for(const[f,rows]of Object.entries(before.farms||{}))for(let i=0;i<rows.length;i++)if(rows[i]?.c===PUMP_CROP&&rows[i].ph==='ready'&&!after.farms?.[f]?.[i]&&increase(before,after,'bag.crop.'+PUMP_CROP))plots++;
    if(Number.isSafeInteger(options.pumpHarvests))plots=Math.max(0,options.pumpHarvests);
-   if(plots){const x=recordCampaign(after,config,'pump',0,now);if(x){const old=x.pumpPlots;x.pumpPlots+=plots;let points=0;for(let i=Math.floor(old/10);i<Math.floor(x.pumpPlots/10);i++){const weights=HALLOWEEN.map(v=>v[hour>=18&&hour<22?4:3]);let r=rng()*values(weights),index=weights.length-1;for(let j=0;j<weights.length;j++){r-=weights[j];if(r<0){index=j;break;}}const item=HALLOWEEN[index];x.items[item[0]]=(x.items[item[0]]||0)+1;after.bag.halloween ||= {};after.bag.halloween[item[0]]=(after.bag.halloween[item[0]]||0)+1;points+=item[2];}recordCampaign(after,config,'pump',points,now);}}
+   if(plots){const x=recordCampaign(after,config,'pump',0,now);if(x){const old=x.pumpPlots;x.pumpPlots+=plots;let points=0;for(let i=Math.floor(old/PUMP_N);i<Math.floor(x.pumpPlots/PUMP_N);i++){const weights=HALLOWEEN.map(v=>v[hour>=18&&hour<22?4:3]);let r=rng()*values(weights),index=weights.length-1;for(let j=0;j<weights.length;j++){r-=weights[j];if(r<0){index=j;break;}}const item=HALLOWEEN[index];x.items[item[0]]=(x.items[item[0]]||0)+1;after.bag.halloween ||= {};after.bag.halloween[item[0]]=(after.bag.halloween[item[0]]||0)+1;points+=item[2];}recordCampaign(after,config,'pump',points,now);}}
  }
  if(boxes.length){const x=recordCampaign(after,config,'box',0,now);if(x){if(x.box.day!==dayKey(now))x.box={day:dayKey(now),n:0};for(const b of boxes){const pts=b.k==='merit'?(b.q||0)/2:b.k==='salt'?-5:['cat','dog','alpaca','hamster','bird'].includes(b.k)?100:50;recordCampaign(after,config,'box',pts*(x.box.n++<100?5:1),now);}}}
  return after;

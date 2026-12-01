@@ -7,17 +7,17 @@ export function installSquid(C){
  let Q=new URLSearchParams(location.search);try{if(!Q.get('sqtune')&&top&&top.location&&top.location.search)Q=new URLSearchParams(top.location.search);}catch(e){}
  /* ---------- ค่าปรับแต่ง ---------- */
  const TUNE=Object.assign({
-  farX:58,farZ:-108,            /* ท่ากลางน้ำ */
-  deckW:26,deckD:6.2,deckY:1.55, /* แท่นยืน */
-  spots:6,                     /* ที่ยืน */
+  farX:58,farZ:-168,            /* ท่ากลางน้ำ */
+  deckW:44,deckD:11,deckY:1.55, /* แท่นยืน */
+  spots:8,                     /* ที่ยืน */
   boatDockX:40,boatDockZ:-61,  /* เรือจอดท่าริมเมือง */
-  boatDeck:1.25,               /* ความสูงพื้นเรือที่ยืน (ปรับตามโมเดล) */
+  boatDeck:1.96,               /* ความสูงพื้นเรือที่ยืน (ปรับตามโมเดล) */
   boatHead:0,                  /* หมุนหัวเรือเพิ่ม (เรเดียน) ถ้าโมเดลหันผิดทาง */
-  rideSec:15,                  /* เวลาแล่น */
-  camBackZ:8.5,camUp:7.5,camSideX:1.4,camLookZ:-9,camLookY:.4,fov:48,rodTilt:-.85,bowZ:2.3, /* กล้องตอนตก (เฉียงจากบน แบบ SoS) */
-  rideCamX:9,rideCamY:11,rideCamZ:-16,
+  rideSec:24,                  /* เวลาแล่น */
+  camBackZ:23,camUp:16.5,camSideX:1.4,camLookZ:-4,camLookY:.4,fov:48,rodTilt:-.85,bowZ:2.3, /* กล้องตอนตก (เฉียงจากบน แบบ SoS) */
+  rideCamX:30,rideCamY:34,rideCamZ:-46,
   castDist:6.2,                /* ทุ่นห่างจากท่า */
- },(()=>{try{const t=JSON.parse(localStorage.getItem('sq3tune')||'{}');/* fix31: มุมกล้องตอนแล่นใช้ค่าใหม่เสมอ (ค่าที่เคยจูนไว้ในเครื่องไม่ทับ) */delete t.rideCamX;delete t.rideCamY;delete t.rideCamZ;return t;}catch(e){return {};}})());
+ },(()=>{try{const t=JSON.parse(localStorage.getItem('sq3tune')||'{}');/* fix31: มุมกล้องตอนแล่นใช้ค่าใหม่เสมอ (ค่าที่เคยจูนไว้ในเครื่องไม่ทับ) */return {};/* S5: ใช้ค่าท่าใหม่เสมอ */}catch(e){return {};}})());
  window.__sq3tune=TUNE;
  const FAR=()=>({x:TUNE.farX,z:TUNE.farZ});
  const v3=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -36,12 +36,20 @@ export function installSquid(C){
   /* ราวกันตกด้านหลัง + โคมไฟ 2 ดวง */{const rail=new THREE.Mesh(new THREE.BoxGeometry(TUNE.deckW,.08,.08),dark);rail.position.set(0,TUNE.deckY+1.0,TUNE.deckD/2-.15);pier.add(rail);{const NB=Math.max(4,Math.round(TUNE.deckW/3.2));for(let i=0;i<=NB;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.08,1.0,.08),dark);b.position.set(-TUNE.deckW/2+.4+i*(TUNE.deckW-.8)/NB,TUNE.deckY+.5,TUNE.deckD/2-.15);pier.add(b);}}
    for(const x of [-TUNE.deckW/2+.5,TUNE.deckW/2-.5]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,2.4,8),dark);pole.position.set(x,TUNE.deckY+1.2,TUNE.deckD/2-.4);pier.add(pole);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,12,10),new THREE.MeshStandardMaterial({color:0xfff0b0,emissive:0xffb347,emissiveIntensity:1.1}));lamp.position.set(x,TUNE.deckY+2.5,TUNE.deckD/2-.4);pier.add(lamp);try{const LU=(window.__sqModels||{}).lantern;if(LU){loader.load(LU,g=>{const m=g.scene;shrinkTex&&shrinkTex(m,512);const bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3());m.scale.setScalar(1.1/(sz.y||1));const b2=new THREE.Box3().setFromObject(m);m.position.set(x-(b2.min.x+b2.max.x)/2,TUNE.deckY+1.9-b2.min.y,TUNE.deckD/2-.4-(b2.min.z+b2.max.z)/2);m.rotation.y=Math.PI;pier.add(m);lamp.visible=false;pole.visible=false;},undefined,()=>{});}}catch(e){}}}
   /* ป้าย */try{if(C.label){const sp=C.label('🦑 ท่าตกหมึกกลางน้ำ',{sc:7,fs:44,sign:true,h:104});sp.position.set(0,TUNE.deckY+4.2,TUNE.deckD/2);pier.add(sp);DECK.sign=sp;}}catch(e){}
+  /* S5 ประดับท่า: กองของขวัญ · ไฟประดับตามราว · เสาลูกกวาด · ต้นคริสต์มาสหัวท่า 2 ต้น */try{const Wd=TUNE.deckW,Dp=TUNE.deckD,Y=TUNE.deckY+.17,R5=mat(0xd9434f),G5=mat(0x2f8a46),Y5=mat(0xf7c95a),W5=mat(0xffffff),B5=mat(0x4aa3ff);const rr=(()=>{let s=77;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};})();
+   const gift=(x,z,sz)=>{const c=[R5,G5,Y5,W5,B5][Math.floor(rr()*5)],b=new THREE.Mesh(new THREE.BoxGeometry(sz,sz,sz),c);b.position.set(x,Y+sz/2,z);b.rotation.y=rr()*1.5;b.castShadow=true;pier.add(b);const rb=new THREE.Mesh(new THREE.BoxGeometry(sz*1.04,sz*1.04,sz*.2),c===Y5?R5:Y5);rb.position.copy(b.position);rb.rotation.y=b.rotation.y;pier.add(rb);const rb2=rb.clone();rb2.rotation.y+=Math.PI/2;pier.add(rb2);};
+   for(let i=0;i<26;i++){const x=-Wd/2+1.2+rr()*(Wd-2.4);gift(x,Dp/2-.9-rr()*1.6,.5+rr()*.55);}
+   for(const ex of [-1,1])for(let i=0;i<9;i++)gift(ex*(Wd/2-1-rr()*2.6),-Dp/2+2.6+rr()*(Dp-4),.5+rr()*.7);
+   const LC=[0xff4d6d,0xffd24a,0x4aa3ff,0x63d68a,0xff8fc0],NL=Math.round(Wd/1.1);for(let i=0;i<=NL;i++){const l=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),new THREE.MeshStandardMaterial({color:LC[i%5],emissive:LC[i%5],emissiveIntensity:1.4}));l.position.set(-Wd/2+.4+i*(Wd-.8)/NL,TUNE.deckY+1.02-Math.abs(Math.sin(i*.9))*.22,Dp/2-.15);pier.add(l);}
+   for(const ex of [-1,1]){const g=new THREE.Group();const tk=new THREE.Mesh(new THREE.CylinderGeometry(.2,.26,.9,6),mat(0x7a5234));tk.position.y=.45;g.add(tk);[[1.5,2.1,1.7],[1.15,1.8,2.9],[.8,1.5,4]].forEach(([r,h,y],k)=>{const c=new THREE.Mesh(new THREE.ConeGeometry(r,h,8),k%2?mat(0x2c9152):G5);c.position.y=y;c.castShadow=true;g.add(c);const sn=new THREE.Mesh(new THREE.ConeGeometry(r*.6,h*.6,8),W5);sn.position.y=y+h*.22;g.add(sn);});const st=new THREE.Mesh(new THREE.OctahedronGeometry(.3),new THREE.MeshStandardMaterial({color:0xffe27a,emissive:0xffc040,emissiveIntensity:1.5}));st.position.y=5.1;g.add(st);for(let k=0;k<9;k++){const a=k*2.4,y=1.5+k*.33,r=1.3-k*.12,o=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),[R5,Y5,B5][k%3]);o.position.set(Math.cos(a)*r,y,Math.sin(a)*r);g.add(o);}g.position.set(ex*(Wd/2-1.6),Y,Dp/2-2.2);g.scale.setScalar(1.25);pier.add(g);
+    for(const dz of [-Dp/2+.6,Dp/2-.6]){const cg=new THREE.Group();for(let k=0;k<6;k++){const sg=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.4,8),k%2?R5:W5);sg.position.y=.2+k*.4;cg.add(sg);}const bl=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),new THREE.MeshStandardMaterial({color:0xfff0b0,emissive:0xffb347,emissiveIntensity:1.3}));bl.position.y=2.6;cg.add(bl);cg.position.set(ex*(Wd/2-.45),Y,dz);pier.add(cg);}}
+  }catch(e){console.log('pier5',e&&e.message);}
   /* ฟองรอบเสา */
  }
  const spotPos=i=>{const F=FAR();const n=TUNE.spots,x=F.x-TUNE.deckW/2+1.6+i*((TUNE.deckW-3.2)/(n-1));return {x,y:TUNE.deckY+.16,z:F.z-TUNE.deckD/2+.9};};
  const mySpot=()=>{let h=0;try{const u=String(C.uid&&C.uid()||'');for(let i=0;i<u.length;i++)h=(h*31+u.charCodeAt(i))>>>0;}catch(e){}return h%TUNE.spots;};
  /* ---------- น้ำกว้างขึ้นให้มีน้ำเลยท่าไป ---------- */
- function widenWater(){try{const W=sqWater();const F=FAR();W.g.geometry.dispose();W.g.geometry=new THREE.PlaneGeometry(170,110,1,1);W.g.position.set(F.x,.07,RIVER_Z-58);W.g.visible=true;(W.foams||[]).forEach(f=>f.visible=false);}catch(e){}}
+ function widenWater(){try{const W=sqWater();const F=FAR();W.g.geometry.dispose();W.g.geometry=new THREE.PlaneGeometry(760,250,1,1);W.g.position.set(0,.07,RIVER_Z-128);W.g.visible=true;(W.foams||[]).forEach(f=>f.visible=false);}catch(e){}}
  /* ---------- เงาหมึก / ทุ่น / เอ็น / "!" ---------- */
  const canvasTex=(draw,w=128,h=128)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;};
  const shadowTex=canvasTex((g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,8,w/2,h/2,w/2);r.addColorStop(0,'rgba(6,30,70,.75)');r.addColorStop(.6,'rgba(6,30,70,.45)');r.addColorStop(1,'rgba(6,30,70,0)');g.fillStyle=r;g.beginPath();g.ellipse(w/2,h/2,w*.42,h*.3,0,0,Math.PI*2);g.fill();for(let i=0;i<8;i++){g.beginPath();g.moveTo(w/2,h/2+h*.12);g.quadraticCurveTo(w/2+(i-3.5)*9,h/2+h*.33,w/2+(i-3.5)*12,h/2+h*.44);g.lineWidth=6;g.strokeStyle='rgba(6,30,70,.35)';g.stroke();}});
@@ -78,7 +86,7 @@ export function installSquid(C){
  let SPL=null;function bowSplash(B){if(!SPL){try{const t=new THREE.TextureLoader().load('../city3d/fx-splash.png');t.colorSpace=THREE.SRGBColorSpace;SPL=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,opacity:.95}));SPL.scale.set(2.2,1.7,1);SPL.renderOrder=5;}catch(e){return;}}if(SPL.parent!==B){if(SPL.parent)SPL.parent.remove(SPL);B.add(SPL);}SPL.position.set(0,.35,TUNE.bowZ);SPL.visible=true;}
  function hideSplash(){if(SPL)SPL.visible=false;}
  let boatHome=null;
- function boatMoor(){const F=FAR();return {x:F.x-TUNE.deckW/2-3.2,z:F.z+1.5};}
+ function boatMoor(){const F=FAR();return {x:F.x-TUNE.deckW/2-8,z:F.z+9};}/* S5: จอดเรือเยื้องหลังท่า ไม่บังคนตก */
  /* นั่งเรือ: on=true ออกไปท่ากลางน้ำ · false กลับฝั่ง · คืน Promise เมื่อถึง */
  function ride(out){return new Promise(res=>{const me=getMe(),B=boat();if(!me||!B){res(false);return;}
   buildPier();widenWater();if(!boatHome)boatHome={x:B.position.x,z:B.position.z,ry:B.rotation.y};
