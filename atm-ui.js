@@ -69,7 +69,7 @@ const CSS=`#atmUi .veil{position:fixed;inset:0;background:rgba(30,12,50,.55);z-i
 @media (prefers-reduced-motion:reduce){#atmUi *{animation:none!important;transition:none!important}}`;
 const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* S4 ข้อ 153–155/175: 2 ธนาคาร (ดอกบัวบาน 🪷 ชมพู / พระจันทร์ยิ้ม 🌙 ฟ้า) · บัตรใครบัตรมัน · เรท/ค่าธรรมเนียมมาจากเซิร์ฟเวอร์ (V) */
-const BK={lotus:{n:'ธนาคารดอกบัวบาน',ic:'🪷',card:'images/atm-card-lotus.webp',c1:'#F7A9BC',c2:'#E98AA2',cardName:'บัตรดอกบัวบาน',when:'06:00–18:00'},moon:{n:'ธนาคารพระจันทร์ยิ้ม',ic:'🌙',card:'images/atm-card-moon.webp',c1:'#8EC9F5',c2:'#5FA8E8',cardName:'บัตรพระจันทร์ยิ้ม',when:'18:00–06:00'}};
+const BK={lotus:{n:'ธนาคารซานต้าใจดี',ic:'🎅',card:'images/atm-card-santa.webp',c1:'#E8566B',c2:'#C42B41',cardName:'บัตรซานต้าใจดี',/* s5bank */when:'06:00–18:00'},moon:{n:'ธนาคารต้นสนนำโชค',ic:'🎄',card:'images/atm-card-pine.webp',c1:'#4FB47A',c2:'#23834C',cardName:'บัตรต้นสนนำโชค',when:'18:00–06:00'}};
 let BANK='lotus';const B=()=>BK[BANK];
 const IMG={coins:'images/atm-coins.webp',get card(){return B().card;}};
 const feeRate=()=>Number(V?.feeRate)||.12,fee=a=>Math.round(a*feeRate(a));

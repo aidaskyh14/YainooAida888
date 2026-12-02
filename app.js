@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
 import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=16537235';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=4f653fd6';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=62e4c9a6';
 import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=02b7ec59';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=656286f4';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=d2741ab5';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=8331f84a';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=e26661d1';
 import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=c96f0978';
-import './mahakusal-ui.js?v=ss3-fix18&h=df1982ce';import './atm-ui.js?v=ss3-fix24&h=2c4a2174';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=004f2bf2';
+import './mahakusal-ui.js?v=ss3-fix18&h=df1982ce';import './atm-ui.js?v=ss3-fix24&h=db7a4afe';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=ba2b21ba';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=1d921b5e';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=b4e73041';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=2cb96d5c';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -890,7 +890,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=4087d3ac'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=b942f6d4'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1294,7 +1294,7 @@ async function tabPlayers() {
     <p class="note">หน้านี้อ่านข้อมูลเฉพาะตอนกดเปิด ไม่อ่านค้าง</p></div>`;
 }
 /* S4 ข้อ 162/162b/157 🧹 เริ่มศูนย์ผู้เล่น: ดูก่อน (ขนาดก่อน→หลัง · กระเป๋าตรงทุกชิ้น) → พิมพ์ "รีเซ็ต" → ล้างจริง (สำรองก่อน) · ทั้งหมดครั้งเดียวต่อซีซั่น */
-async function tabReset(){const B=$('#aBody');B.innerHTML='<div class="box">กำลังโหลด…</div>';const call=input=>httpsCallable(functions,'adminResetCloud')({...input,session:S.sessionId}).then(r=>r.data);
+async function tabReset(){const B=$('#aBody');B.innerHTML='<div class="box">กำลังโหลด…</div>';const call=input=>httpsCallable(functions,'adminResetCloud',{timeout:540000})({...input,session:S.sessionId}).then(r=>r.data);/* s5bank: หน้าเว็บรอได้ 9 นาที เท่าเซิร์ฟเวอร์ (เดิมรอ 70 วิ แล้วขึ้นผิดพลาดทั้งที่ยังทำอยู่) */
  const kb=n=>(n/1024).toFixed(1)+'KB',when=t=>t?new Date(t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'-';
  let st;try{st=await call({type:'status'});}catch(e){B.innerHTML='<div class="box">'+esc(thaiError(e))+'</div>';return;}
  let roster=[];try{roster=((await httpsCallable(functions,'gameRoster')({})).data||[]).filter(x=>x&&x.uid).sort((a,b)=>String(a.name).localeCompare(String(b.name),'th'));}catch(e){}
@@ -1304,7 +1304,11 @@ async function tabReset(){const B=$('#aBody');B.innerHTML='<div class="box">ก�
   +(st.resetAt?'<p class="warn">✅ รีเซ็ตทั้งหมดทำไปแล้วเมื่อ '+when(st.resetAt)+' ('+st.resetCount+' คน) — ทำได้ครั้งเดียวต่อซีซั่น (รายคนยังทำได้)</p>':'<p class="note">ยังไม่เคยรีเซ็ตทั้งหมดในซีซั่นนี้</p>')
   +'<div class="row" style="gap:.4rem;flex-wrap:wrap;margin:.4rem 0"><label><input type="radio" name="rsM" value="all" '+(mode==='all'?'checked':'')+'> ทุกคน (รวมแอดมิน)</label><label><input type="radio" name="rsM" value="one" '+(mode==='one'?'checked':'')+'> รายคน</label>'
   +'<select id="rsU" '+(mode==='one'?'':'disabled')+' style="padding:.35rem;border-radius:.5rem;border:2px solid #F3E9DE;font:inherit">'+roster.map(x=>'<option value="'+esc(x.uid)+'">'+esc(x.name)+(x.admin?' 👑':'')+'</option>').join('')+'</select></div>'
-  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>';
+  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>'
+  +'<div class="box"><h3>💳 ลบบัตร ATM ซีซั่นก่อน</h3><p class="note">ลบ <b>บัตรดอกบัวบาน · บัตรพระจันทร์ยิ้ม · บัตร ATM ซีซั่น 3</b> ออกจากกระเป๋าและจดหมายที่ยังไม่รับของทุกคน · ของอย่างอื่นไม่แตะ · กุศลไม่แตะ<br>บัตรซีซั่น 5 (ซานต้าใจดี · ต้นสนนำโชค) เป็นของใหม่ ไม่ได้แปลงมาจากบัตรเก่า · คนที่ไม่มีบัตรเก่าจะไม่ถูกแตะเซฟเลย · คนที่ถูกลบบัตรต้องเข้าเกมใหม่หนึ่งครั้ง</p><div class="row" style="gap:.4rem;flex-wrap:wrap"><button class="btn sm" id="cdPv">👀 ดูก่อน (ไม่แก้อะไร)</button><input id="cdC" placeholder="พิมพ์ ลบบัตร" style="padding:.4rem .6rem;border:2px solid #F3E9DE;border-radius:.6rem;font:inherit;width:8rem"><button class="btn sm" id="cdGo" style="background:#e23c3c;color:#fff">💳 ลบจริง ทุกคน</button></div><div id="cdOut" style="margin-top:.5rem"></div></div>';
+  {const co=$('#cdOut');const tbl=(d,run)=>'<h4>'+(run?'✅ ลบแล้ว ':'จะลบ ')+d.rows.filter(r=>r.n||r.mail).length+' คน จาก '+d.total+' คน · บัตรรวม '+d.rows.reduce((a,r)=>a+r.n,0)+' ใบ'+(d.errors&&d.errors.length?' · ❌ ผิดพลาด '+d.errors.length:'')+'</h4><div style="max-height:14rem;overflow:auto"><table class="pl"><tr><th>ชื่อ</th><th>ดอกบัวบาน</th><th>พระจันทร์ยิ้ม</th><th>บัตร S3</th><th>ในจดหมาย</th><th>ของอื่น</th></tr>'+d.rows.filter(r=>r.n||r.mail||!r.ok).map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+(r.lotus||0)+'</td><td>'+(r.moon||0)+'</td><td>'+(r.old||0)+'</td><td>'+(r.mail||0)+'</td><td'+(r.ok?'>ครบ ✓':' class="warn">✗ '+esc(String(r.why||'')))+'</td></tr>').join('')+'</table></div>'+((d.errors||[]).map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join(''));
+   $('#cdPv').onclick=async()=>{co.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{co.innerHTML=tbl(await call({type:'cardPreview'}),false);}catch(e){co.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}};
+   $('#cdGo').onclick=async()=>{if($('#cdC').value.trim()!=='ลบบัตร'){toast('พิมพ์คำว่า ลบบัตร ก่อน');return;}const b=$('#cdGo');b.disabled=true;b.textContent='⏳ กำลังลบ… ห้ามปิดหน้า';try{const d=await call({type:'cardRun',confirm:'ลบบัตร'});co.innerHTML=tbl(d,true);toast('💳 ลบบัตรเก่าแล้ว '+d.rows.filter(r=>r.n||r.mail).length+' คน');}catch(e){toast(thaiError(e));}b.disabled=false;b.textContent='💳 ลบจริง ทุกคน';};}
   B.querySelectorAll('[name=rsM]').forEach(r=>r.onchange=()=>{mode=r.value;preview=null;draw();});
   $('#rsPv').onclick=async()=>{const o=$('#rsOut');o.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{preview=await call({type:'preview',all:mode==='all',uid:$('#rsU').value});result=null;drawOut();}catch(e){o.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}};
   drawOut();};

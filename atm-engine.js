@@ -9,7 +9,7 @@ export const ATM_MIN=1000000,ATM_MAX=100000000,ATM_PEOPLE=3,ATM_PER=5,ATM_PIN_TR
    · ธนาคารเด่นตามเวลา: ดอกบัวบาน 06–18 / พระจันทร์ยิ้ม 18–06 → เรทแลก +5%
    · ✨ ชั่วโมงทอง: เซิร์ฟเวอร์สุ่ม 1 ธนาคารต่อชั่วโมง → เรทแลก +10% + ค่าธรรมเนียมโอน 10% (ปกติ 12%)
    · ใช้ครบทุก 100 ครั้งต่อธนาคาร (โอน+แลก) → 100,000 กุศลเข้าไปรษณีย์ · โอนได้ 15 ครั้ง/วัน (รวมทุกธนาคาร กี่คนก็ได้) */
-export const BANKS={lotus:{n:'ธนาคารดอกบัวบาน',ic:'🪷',card:'atmlotus',cardName:'บัตรดอกบัวบาน',h0:6,h1:18},moon:{n:'ธนาคารพระจันทร์ยิ้ม',ic:'🌙',card:'atmmoon',cardName:'บัตรพระจันทร์ยิ้ม',h0:18,h1:6}};
+export const BANKS={lotus:{n:'ธนาคารซานต้าใจดี',ic:'🎅',card:'atmsanta',cardName:'บัตรซานต้าใจดี',h0:6,h1:18}/* s5bank: รหัสภายในยังเป็น lotus/moon (สถิติ/เรท/ช่วงเวลาเดิมทุกอย่าง) */,moon:{n:'ธนาคารต้นสนนำโชค',ic:'🎄',card:'atmpine',cardName:'บัตรต้นสนนำโชค',h0:18,h1:6}};
 export const ATM_CARD='atmcard';/* S3 (เลิกใช้) */
 export const ATM_PER_DAY=15,ATM_BONUS_EVERY=100,ATM_BONUS=100000;
 export const ATM_FEE=.12,ATM_FEE_GOLD=.10;

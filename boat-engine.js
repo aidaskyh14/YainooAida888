@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=b4e73041';
+import {CATALOG} from './catalog.js?h=2cb96d5c';
 import {rainLogic,rainScore,RAIN_MS,RAIN_WARN,RAIN_LEVELS,RAIN_SETTLE,RAIN_LATE,RAIN_TEAM_MIN,RAIN_TEAM_POS,RAIN_TEAM_BACK,RAIN_ANCHOR_BACK,RAIN_PLUS_CAP} from './rain-engine.js?h=2e082531';
 /* กติกาเลื่อนเป็นฟังก์ชันล้วน: ใช้กับ transaction บนคลาวด์ ไม่สร้างผู้เล่นจำลอง */
 /* fix17: กล่องการ์ดทุก 30 (30…330) + เส้น 350 เดิม · พักส่ง 7 นาที · โล่กันเตะ 30 นาที · เตะย้อนศร · วิ่งกลับเลื่อน · นางฟ้าคริสต์มาส 2 ตนแข่งส่งถาด · ฝนกุศล */
