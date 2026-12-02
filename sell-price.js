@@ -2,7 +2,7 @@
    ราคาเป็นกุศลต่อชิ้น · ไวน์ = 80% ราคาตลาดสวน (ขึ้นลงตามหุ้น) · ของปีใหม่ 8 อย่าง = ราคาร้านปีใหม่เดิม (ช่วงผีออกได้โบนัส)
    สัตว์ = ราคาเดิมจากระบบขายสัตว์ (มีของแถมทุก 100 ตัว) · ของแปรรูปอัลปาก้า = 30% ของกุศลเมนู
    💳 บัตร ATM ขายได้ใบละ 100,000,000 (ขายแล้วใช้ตู้ ATM ไม่ได้จนกว่าจะได้บัตรใหม่) */
-import {CATALOG} from './catalog.js?h=2cb96d5c';
+import {CATALOG} from './catalog.js?h=72491099';
 import {ALPACA_MENU} from './alpaca-menu.js?h=72e4981d';
 import {PET_SELL} from './pet-sell-engine.js?h=c397ae44';
 import {decorSellPrice} from './decor-prices.js?h=cebe46b6';

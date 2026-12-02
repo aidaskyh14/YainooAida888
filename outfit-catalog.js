@@ -41,6 +41,10 @@ for(const [tribe,list] of [['pink',PINK.concat(RW(''),WM(''),SEA(''))],['mint',m
 /* fix96 ชุด:catplay */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"catplay",n="แมววันนาแมววันนาแมว (ชุดเล่น)";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
 /* fix96 ชุด:catwinter */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"catwinter",n="แมววันนาแมววันนาแมว (ชุดฤดูหนาว)";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
 /* fix96 ชุด:catnight */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"catnight",n="แมววันนาแมววันนาแมว (ชุดนอน)";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
+/* fix108 ชุด:xmasswim1 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasswim1",n="คริสต์มาสA01";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
+/* fix108 ชุด:xmasswim2 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasswim2",n="คริสต์มาสA02";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
+/* fix108 ชุด:xmasa03 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasa03",n="คริสต์มาสA03";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
+/* fix108 ชุด:xmasthai4 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasthai4",n="คริสต์มาสA04";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
 export const outfitsOf=tribe=>Object.values(OUTFITS).filter(o=>o.tribe===tribe);
 export const outfitIcon=id=>id==='queen'?'outfit-queen.webp':'outfit-'+id+'.webp';
 export const canSendOutfit=id=>!!OUTFITS[id]&&OUTFITS[id].cls!=='q';
