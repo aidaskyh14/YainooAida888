@@ -107,7 +107,7 @@ const DS=Object.fromEntries(DECO.map(d=>[d[0],d]));
 // ที่นั่ง [x,z (สัดส่วนขนาด), ความสูง, หันหน้า]
 const SEATS={nb_bench:[[-.18,.05,.42,0],[.18,.05,.42,0]],nb_swing:[[0,0,.33,0]],nb_patio_set:[[-.36,0,.36,Math.PI/2],[.36,0,.36,-Math.PI/2]],nb_gazebo:[[-.2,-.1,.17,0],[.2,-.1,.17,0]]};
 const LD=new GLTFLoader(),cache={};
-async function loadJ(name){const j=JSON.parse(await (await fetch('m/'+name+'.gltf.json')).text());
+async function loadJ(name){/* s5hd */const hd=/^nb5_/.test(name)&&!(/iPhone|iPod/.test(navigator.userAgent)||(/Android/.test(navigator.userAgent)&&Math.min(screen.width,screen.height)<600));const j=JSON.parse(await (await fetch('m/'+name+(hd?'_hd':'')+'.gltf.json')).text());
   const bin=Uint8Array.from(atob(j.buffers[0].uri.split(',')[1]),c=>c.charCodeAt(0));delete j.buffers[0].uri;
   const js=new TextEncoder().encode(JSON.stringify(j));const jl=Math.ceil(js.length/4)*4,bl=Math.ceil(bin.length/4)*4;
   const out=new Uint8Array(28+jl+bl);const dv=new DataView(out.buffer);

@@ -12,7 +12,7 @@ const Q=new URLSearchParams(location.search);const IS_MOB=/iPhone|iPad|Android/i
 const post=m=>{try{parent.postMessage({mine3d:m},'*');}catch(e){}};
 const sc=new THREE.Scene();window.__mineScene=sc;sc.background=new THREE.Color(0x05060c);sc.fog=new THREE.Fog(0x05060c,9,36);
 const cam=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.3,120);
-const rd=new THREE.WebGLRenderer({antialias:!IS_MOB&&!window.S4LITE,powerPreference:'high-performance'});rd.setPixelRatio(IS_MOB||window.S4LITE?1:Math.min(devicePixelRatio,1.5));rd.setSize(innerWidth,innerHeight);rd.outputColorSpace=THREE.SRGBColorSpace;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=1.55;document.body.appendChild(rd.domElement);
+const rd=new THREE.WebGLRenderer({antialias:!IS_MOB&&!window.S4LITE,powerPreference:'high-performance'});/* s5hd */rd.setPixelRatio(window.S4LITE||(/iPhone|iPod/.test(navigator.userAgent)||(/Android/.test(navigator.userAgent)&&Math.min(screen.width,screen.height)<600))?1:Math.min(devicePixelRatio,1.5));rd.setSize(innerWidth,innerHeight);rd.outputColorSpace=THREE.SRGBColorSpace;rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=1.55;document.body.appendChild(rd.domElement);
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight);});
 /* fix31: เหมืองสว่างขึ้น (ไอโฟนเห็นมืดสนิท) · ไฟจุดน้อยลงกันร้อน */sc.add(new THREE.HemisphereLight(0x7a74a8,0x4a3a28,1.1));sc.add(new THREE.AmbientLight(0x5a5070,1.0));const KEY=new THREE.DirectionalLight(0xffe2c0,.55);KEY.position.set(4,12,6);sc.add(KEY);
 const loader=new GLTFLoader();const TL=new THREE.TextureLoader();
