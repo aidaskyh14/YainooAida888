@@ -2,7 +2,7 @@
    ห้องละ 6 คน · ครบ 6 และทุกคนกดพร้อม (จ่ายค่าเข้าตอนกดพร้อม) → นับ 10 วิ → 3 ด่าน → จัดอันดับรวม → ให้/หักกุศล
    เซิร์ฟเวอร์เป็นคนตัดสินคะแนนและเงินทั้งหมด หน้าเกมรายงานผลของตัวเองแต่ละด่าน แล้วเซิร์ฟเวอร์ตรวจว่าทำได้จริง */
 export const FR={SEATS:6,ROUNDS:3,LEN:13000,SPEED:3.3,COUNTDOWN:10000,ROUND_CD:3500,BETWEEN:8000,CUTOFF:20000,ROUND_MAX:150000,RESULTS:30000,
- MIN_MERIT:15000,FEE:{coin:20,hat:100,mb:100},MIN_TIME:40000,STALE:10*60000};
+ MIN_MERIT:.3,FEE:{coin:20,hat:100,mb:100},MIN_TIME:40000,STALE:10*60000};
 export const FR_CHARS=['pig','hedgehog','cat','alpaca','dog','dodo'];
 const fail=m=>{throw new Error(m);};
 export function rng(s){s=Math.max(1,Math.floor(s)%2147483646||1);return()=>{s=(s*16807)%2147483647;return s/2147483647;};}
@@ -21,7 +21,7 @@ export function buildCourse(seed,round){
  return {pits,plats,obs,boxes,candies,pads};
 }
 export const roundScore=rep=>{if(!rep||rep.dnf)return {time:0,heart:0,got:0,total:0};const time=rep.fin?Math.max(0,150-Math.round(rep.time/1000)):0,heart=rep.fin?rep.hp*15:0,got=rep.candy+rep.boxes*5;return {time,heart,got,total:time+heart+got};};
-export function frReward(rank,score){const q=Math.max(0,Math.min(1,score/600)),k=v=>Math.round(v/1000)*1000;
+export function frReward(rank,score){const q=Math.max(0,Math.min(1,score/600)),k=v=>Math.round(v/500)/100;/* fix114: ÷50,000 */
  return [k(50000+50000*q),k(25000+20000*q),k(10000+15000*q),0,-k(3000+5000*(1-q)),-k(8000+7000*(1-q))][rank]||0;}
 export function freshRoom(){return {status:'lobby',seats:[],game:null,seed:0,round:0,startAt:0,roundStart:0,first:0,reports:{},totals:{},results:null,doneAt:0,lastAt:0};}
 const seatOf=(r,uid)=>r.seats.findIndex(s=>s.uid===uid);
@@ -91,3 +91,5 @@ export function funrunAction(source,account,ctx,input){
  fail('คำสั่งไม่ถูกต้อง');
 }
 export function funrunPublic(r){const {seats,...rest}=r;return {...rest,seats:(seats||[]).map(({uid,name,c,ready})=>({uid,name,c,ready}))};}
+
+/* fix114 */

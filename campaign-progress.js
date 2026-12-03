@@ -1,4 +1,4 @@
-import {recordCampaign,bkkHour,dayKey,HALLOWEEN,featuredMenus,PUMP_CROP,PUMP_N} from './campaigns-engine.js?v=ss3-fix16&h=834a491d';
+import {recordCampaign,bkkHour,dayKey,HALLOWEEN,featuredMenus,PUMP_CROP,PUMP_N,CAMP_K} from './campaigns-engine.js?v=ss3-fix16&h=e62bb5e7';
 const at=(g,p)=>p.split('.').reduce((o,k)=>o?.[k],g)||0;
 const increase=(a,b,p)=>Math.max(0,at(b,p)-at(a,p));
 const values=g=>Object.values(g||{}).reduce((s,n)=>s+(Number(n)||0),0);
@@ -12,11 +12,11 @@ export function observeGameplay(before,after,source,config,now,boxes=[],rng=Math
  after.sub ||= {};after.sub.campaigns=structuredClone(before.sub?.campaigns||{});
  const featured=featuredMenus(now),hour=bkkHour(now),merit=Math.max(0,(after.merit||0)-(before.merit||0));
  if(!boxes.length&&['barn','birds','dog','alpaca','catpen'].includes(source)){
-   let pts=merit;for(const[p,w]of Object.entries(DROP_POINTS))pts+=increase(before,after,p)*w;recordCampaign(after,config,'pet',pts,now);
+   let pts=merit*CAMP_K.pet;for(const[p,w]of Object.entries(DROP_POINTS))pts+=increase(before,after,p)*w;recordCampaign(after,config,'pet',pts,now);
  }
  if(source==='birds'){const mp=increase(before,after,'sub.birds.mkpts');if(mp>0)recordCampaign(after,config,'mkd',mp,now);}/* S4 แคมเปญแม่ลิงขยันเก็บ */
  // fix16: เม่น (hedgeEarn) และแฮมสเตอร์ (ham.earn) นับเข้าแคมเปญเลี้ยงสัตว์ผ่านตัวนับกุศลจากสัตว์โดยตรง
- if(!boxes.length&&['house','backyard'].includes(source)){const pts=increase(before,after,'hedgeEarn')+increase(before,after,'ham.earn');if(pts>0)recordCampaign(after,config,'pet',pts,now);}
+ if(!boxes.length&&['house','backyard'].includes(source)){const pts=(increase(before,after,'hedgeEarn')+increase(before,after,'ham.earn'))*CAMP_K.pet;if(pts>0)recordCampaign(after,config,'pet',pts,now);}
  if(['farm','house','backyard'].includes(source)){
    let cook=0;
    FOOD_NAMES.forEach((name,i)=>cook+=increase(before,after,'bag.food.'+name)*FOOD_POINTS[i]*(featured.includes(i)?3:1)*(hour>=6&&hour<9?2:1));
@@ -28,6 +28,8 @@ export function observeGameplay(before,after,source,config,now,boxes=[],rng=Math
    if(Number.isSafeInteger(options.pumpHarvests))plots=Math.max(0,options.pumpHarvests);
    if(plots){const x=recordCampaign(after,config,'pump',0,now);if(x){const old=x.pumpPlots;x.pumpPlots+=plots;let points=0;for(let i=Math.floor(old/PUMP_N);i<Math.floor(x.pumpPlots/PUMP_N);i++){const weights=HALLOWEEN.map(v=>v[hour>=18&&hour<22?4:3]);let r=rng()*values(weights),index=weights.length-1;for(let j=0;j<weights.length;j++){r-=weights[j];if(r<0){index=j;break;}}const item=HALLOWEEN[index];x.items[item[0]]=(x.items[item[0]]||0)+1;after.bag.halloween ||= {};after.bag.halloween[item[0]]=(after.bag.halloween[item[0]]||0)+1;points+=item[2];}recordCampaign(after,config,'pump',points,now);}}
  }
- if(boxes.length){const x=recordCampaign(after,config,'box',0,now);if(x){if(x.box.day!==dayKey(now))x.box={day:dayKey(now),n:0};for(const b of boxes){const pts=b.k==='merit'?(b.q||0)/2:b.k==='salt'?-5:['cat','dog','alpaca','hamster','bird'].includes(b.k)?100:50;recordCampaign(after,config,'box',pts*(x.box.n++<100?5:1),now);}}}
+ if(boxes.length){const x=recordCampaign(after,config,'box',0,now);if(x){if(x.box.day!==dayKey(now))x.box={day:dayKey(now),n:0};for(const b of boxes){const pts=b.k==='merit'?(b.q||0)*CAMP_K.box/2:b.k==='salt'?-5:['cat','dog','alpaca','hamster','bird'].includes(b.k)?100:50;recordCampaign(after,config,'box',pts*(x.box.n++<100?5:1),now);}}}
  return after;
 }
+
+/* fix114 */

@@ -8,7 +8,7 @@ const TIER={s:['🥉','มหากุศลขนาดเล็ก'],m:['🥈'
 const PAYP=[100,80,60],FAST_Q=[1,10,100,500,1000],FAST_MIN=1;/* S4 ข้อ 21: เปิดปกติตั้งแต่ 1 กล่อง ไม่มีทายรหัส */
 const BOXES=[['dog','หมา','dog-box-dog.webp'],['cat','แมว','cat-box-cat.webp'],['hamster','แฮมสเตอร์','hamster-box-hamster.webp'],['alpaca','อัลปาก้า','boxes-box-alpaca.webp'],['ostrich','นกกระจอกเทศ','boxes-box-ostrich.webp'],['dodo','โดโด้','boxes-box-dodo.webp'],['plant','พืช','boxes-box-clover.webp'],['fruit','ผลไม้','boxes-box-berry.webp']];
 const boxImg=(id,file)=>'images/'+file;
-const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const fmt=n=>(Math.round((Number(n)||0)*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5});
 const css=document.createElement('style');css.textContent=`
 .mk-shade{position:fixed;inset:0;z-index:60;background:rgba(30,15,5,.5);opacity:0;pointer-events:none;transition:.2s}.mk-shade.on{opacity:1;pointer-events:auto}
 .mk-sheet{position:fixed;z-index:61;left:50%;bottom:0;width:min(27rem,100vw);transform:translate(-50%,105%);transition:transform .22s ease-out;background:#FFFBF5;color:#6E4B3A;border:3px solid #fff;border-bottom:0;border-radius:1.6rem 1.6rem 0 0;padding:.85rem max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 1rem) max(16px,env(safe-area-inset-left,0px));max-height:88vh;overflow:auto;box-sizing:border-box;font-family:'Mali',sans-serif}
@@ -163,3 +163,5 @@ async function doCraft(q){showPop('<div class="mk-ring" id="mkRing">'+BOXES.map(
 window.mkOpenMenu=api=>{API=api||null;V=null;openMenu();};window.mkOpenCraft=api=>{API=api||null;V=null;openCraft();};
 
 }
+
+/* fix114n */

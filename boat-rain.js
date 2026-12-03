@@ -2,7 +2,7 @@
    · ทุกคนเห็นฝนชุดเดียวกัน (seed จากเซิร์ฟเวอร์) · กดฟองเก็บไว้ในเครื่อง แล้วส่งรายการกดครั้งเดียวตอนฝนหยุด → เซิร์ฟเวอร์คิดคะแนนเอง
    · 👑 ฟองทอง: ถามเซิร์ฟเวอร์ทันที (คนแรกคนเดียว) · พลังทีมสด: ส่งคะแนนตัวเองทุก ~5 วิ และฟังกระดานทีมเฉพาะตอนฝนตก
    · ไม่มีฝน = ไม่ฟังอะไรเพิ่ม ไม่อ่านอะไรเพิ่ม */
-import {rainLogic,rainGeom,RAIN_MS,RAIN_WARN,RAIN_STORM,RAIN_PLUS,RAIN_LEVELS,RAIN_SETTLE,RAIN_FREE_MISS,RAIN_MISS,RAIN_RATE,RAIN_LAG} from './rain-engine.js?v=ss3-fix17&h=2e082531';
+import {rainLogic,rainGeom,RAIN_MS,RAIN_WARN,RAIN_STORM,RAIN_PLUS,RAIN_LEVELS,RAIN_SETTLE,RAIN_FREE_MISS,RAIN_MISS,RAIN_RATE,RAIN_LAG} from './rain-engine.js?v=ss3-fix17&h=a1f2cb7c';
 const LEVELS=[{lvl:1,e:'✨',name:'เบาๆ',est:'~5 แสน'},{lvl:2,e:'🌟',name:'คึกคัก',est:'~1 ล้าน'},{lvl:5,e:'💥',name:'มหาเทศกาล',est:'~2.5–3 ล้าน'}];
 // ลอยกระทง: แอดมินเลือกหน้าตาได้ 4 แบบ กติกาเหมือนกันทุกแบบ (บวก · ลบ · สมอ · ทองคำ)
 const THEMES={lantern:{e:'🎄',name:'ลูกบอลคริสต์มาสกุศล',thing:'ลูกบอล',img:'lantern',warn:'🎄 ลูกบอลคริสต์มาสกุศลกำลังจะลอยมา',storm:'🌬️ ลมแรง'},
@@ -87,7 +87,7 @@ const CSS=`
 .rn-th[aria-pressed="true"]{border-color:#F2B33D;background:linear-gradient(180deg,#FFF7E0,#fff);box-shadow:0 0 0 3px rgba(242,179,61,.3)}
 #rnSky.lk{background:linear-gradient(180deg,rgba(14,22,60,.55) 0%,rgba(20,30,70,.25) 40%,rgba(20,40,80,0) 100%)}#rnSky.lk i{display:none}
 @media (prefers-reduced-motion:reduce){#rnSky i{animation:none}.stage.rn-shake{animation:none}}`;
-const fmt=n=>Math.round(n).toLocaleString('en-US');
+const fmt=n=>(Math.round((n)*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5});
 const sgn=n=>(n>=0?'+':'−')+fmt(Math.abs(n));
 const short=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e6?s+(a/1e6).toFixed(1)+'M':a>=1e3?s+Math.round(a/1e3)+'k':s+Math.round(a);};
 const easeOut=t=>1-Math.pow(1-t,3);
@@ -235,3 +235,7 @@ export function mountRain(X){
     document.getElementById('rnCall').onclick=async e=>{e.currentTarget.disabled=true;const out=await X.act({type:'rainCall',lvl:pick.lvl,theme:tpick});if(out&&!out.error){X.closeAll();X.ann(THEMES[tpick].e+' เรียก'+THEMES[tpick].name+'แล้ว! เตือนทุกคน 15 วินาที');}else e.currentTarget.disabled=false;};};render();}
   return {update,openAdmin,active:()=>!!rain&&phase!=='idle'};
 }
+
+/* fix114 */
+
+/* fix114n */

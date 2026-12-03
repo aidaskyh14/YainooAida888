@@ -1,23 +1,24 @@
 import {altTake,altHave,payBroom} from './broom-pay.js?h=4bbde6fb';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* fix17 🎭 ไอเทมปีศาจ 4 ชิ้น (แกล้งสวนเพื่อน) — กติกาล้วน ใช้บนคลาวด์ (หน้าเว็บใช้ค่าคงที่/ข้อความเท่านั้น)
    🎶 กล่องดนตรีหมูปีศาจ −50,000 ทันที (fix18: เดิม −20,000)
    ⏳ นาฬิกาทรายปีศาจ ดูด −10,000 ทุก 6 นาที 1 ชม. (รวม −100,000) · เจ้าของคว่ำได้ด้วยระฆังทอง 20 · สวนหนึ่งมีพร้อมกันได้ 3 อัน
    ⛓️ หีบบัวต้องมนต์ ล็อกสวน · เจ้าของเลือกตรา 1 ใน 3 (−50,000 / −150,000 / สะท้อน −150,000 ใส่คนแกล้ง หน่วง 5–30 นาที) · ไม่เปิดใน 30 นาที = −150,000 · ทีละ 1 อัน
-   💖 หัวใจทับทิมปีศาจ คนถือมีเวลา 10 นาที (นับเมื่อออนไลน์) ส่งต่อได้ 3 ทอด ห้ามคืนคนส่ง · หมดเวลา −250,000 · ทะลุหุ่นไล่กา
+   💖 หัวใจทับทิมปีศาจ คนถือมีเวลา 10 นาที (นับเมื่อออนไลน์) ส่งต่อได้ 3 ทอด ห้ามคืนคนส่ง · หมดเวลา −2.5 · ทะลุหุ่นไล่กา
    ของในกระเป๋าต้องใช้ใน 48 ชม. ไม่งั้นระเบิดใส่ตัวเอง (≈2 เท่า) · ทิ้งลงบ่อได้ (ครึ่งหนึ่งของระเบิด)
    ไม่บอก ไม่เก็บชื่อคนแกล้งในข้อมูลที่คนโดนอ่านได้ · ส่งไม่ได้ทุกกรณี = ข้อความเดียวกัน */
 export const DEMON_KINDS=['music','hour','coffin','heart'];
 export const DEMON={
- music:{n:'กล่องดนตรีหมูจอมแสบ',e:'🎶',img:'prank-musicbox',amt:50000,boom:100000,toss:50000,cap:150,pair:50},
- hour:{n:'นาฬิกาทรายจอมแสบ',e:'⏳',img:'prank-hourglass',tick:10000,every:6*60000,ticks:10,boom:200000,toss:100000,cap:30,pair:8,max:3,flip:100},
- coffin:{n:'หีบบัวต้องมนต์',e:'⛓️',img:'prank-coffin',green:50000,red:150000,reflect:150000,time:30*60000,boom:300000,toss:150000,cap:25,pair:6,max:1},
- heart:{n:'หัวใจทับทิมจอมแสบ',e:'💖',img:'prank-heart',amt:250000,time:10*60000,passes:3,boom:500000,toss:250000,cap:25,resend:60*60000}};
+ music:{n:'กล่องดนตรีหมูจอมแสบ',e:'🎶',img:'prank-musicbox',amt:.5,boom:1,toss:.5,cap:150,pair:50},
+ hour:{n:'นาฬิกาทรายจอมแสบ',e:'⏳',img:'prank-hourglass',tick:.1,every:6*60000,ticks:10,boom:2,toss:1,cap:30,pair:8,max:3,flip:100},
+ coffin:{n:'หีบบัวต้องมนต์',e:'⛓️',img:'prank-coffin',green:.5,red:1.5,reflect:1.5,time:30*60000,boom:3,toss:1.5,cap:25,pair:6,max:1},
+ heart:{n:'หัวใจทับทิมจอมแสบ',e:'💖',img:'prank-heart',amt:2.5,time:10*60000,passes:3,boom:5,toss:2.5,cap:25,resend:60*60000}};
 export const HEART_MSG='หัวใจต้องมนต์  คุณจำเป็นที่จะจะต้องส่งต่อ  หัวใจนี้ถ้าไม่อย่างนั้น จะมีอันเป็นไป  ไม่เชื่อใช่ไหม   ก็ลองดูสิ ฮ่า ฮ่า ฮ่า';
 export const DEMON_MUSIC_BULK=50,DEMON_HEART_HOLD=10;
-/* fix23 💖 หัวใจทอดสุดท้าย (ส่งต่อไม่ได้แล้ว) แตกตอนไม่อยู่ในเกม = หักของ 1,000 ชิ้น · หัวใจทุกดวงที่อยู่ในมือ เลือกจ่ายเองได้: ของ 1,500 ชิ้น หรือหัก 250,000 (ติดลบได้) · อยู่ในเกมแต่ไม่เลือก/ไม่ส่ง = หัก 250,000 เหมือนเดิม
-   ของที่หัก: คละจาก 7 อย่างใน broom-pay.js หักจากกองที่เยอะที่สุดก่อนทีละชิ้น · ของรวมไม่พอ = หักเท่าที่มี ส่วนที่ขาดคิดชิ้นละ 250 กุศล
+/* fix23 💖 หัวใจทอดสุดท้าย (ส่งต่อไม่ได้แล้ว) แตกตอนไม่อยู่ในเกม = หักของ 1,000 ชิ้น · หัวใจทุกดวงที่อยู่ในมือ เลือกจ่ายเองได้: ของ 1,500 ชิ้น หรือหัก 2.5 (ติดลบได้) · อยู่ในเกมแต่ไม่เลือก/ไม่ส่ง = หัก 2.5 เหมือนเดิม
+   ของที่หัก: คละจาก 7 อย่างใน broom-pay.js หักจากกองที่เยอะที่สุดก่อนทีละชิ้น · ของรวมไม่พอ = หักเท่าที่มี ส่วนที่ขาดคิดชิ้นละ 0.003 กุศล
    "ไม่อยู่ในเกม" = เซิร์ฟเวอร์ตัดสินหลังหมดเวลาเกิน 2 นาที (ในเกม หน้าเว็บส่งตัดสินภายในไม่กี่วินาที) */
-export const HEART_AWAY=1000,HEART_STAY=1500,HEART_ITEM_MERIT=250,HEART_GRACE=2*60000;
+export const HEART_AWAY=1000,HEART_STAY=1500,HEART_ITEM_MERIT=.003,HEART_GRACE=2*60000;
 export const heartLast=h=>(Number(h?.passes)||0)>=DEMON.heart.passes;
 export const heartItemsHave=game=>altHave(game,'mix');
 export const heartTakeItems=(game,n)=>altTake(game,n,'mix');
@@ -26,15 +27,15 @@ export const heartTakeItems=(game,n)=>altTake(game,n,'mix');
    คนโดน: เข้ากองรอจัดการเงียบ ๆ 24 ชม. · ใช้ระฆังทอง 100/ชิ้น ลดยอดสุ่ม 20–50% หรือรับทราบหักเต็ม · ไม่จัดการ = หักเต็มอัตโนมัติ · ส่งต่อไม่ได้ */
 export const GHOST_TIME=24*3600000,GHOST_HOLD=200,GHOST_HAND=1000,GHOST_BROOM=100,GHOST_CUT=[.2,.5];
 export const DEMON_EXPIRE=48*3600000,DEMON_USER_DAY=400,DEMON_PAIR_GAP=60000,DEMON_REFLECT=[5*60000,30*60000],DEMON_NOPE='🎭 ตอนนี้ใช้กับคนนี้ไม่ได้ ลองใหม่ทีหลังนะ';
-/* ของดร็อป: ดูแลสัตว์ (ตั๋วละ 5,000 กุศลจากสัตว์ วันละไม่เกิน 40 ตั๋ว) · กล่องสุ่มสัตว์เลี้ยง (ซ่อน: เฉลี่ย 1–2 ชิ้น/500 กล่อง) */
-export const PET_TICKET=5000,PET_TICKETS_DAY=40,PET_EARN_CAP=500000;
+/* ของดร็อป: ดูแลสัตว์ (ตั๋วละ 2.5 กุศลจากสัตว์ วันละไม่เกิน 40 ตั๋ว) · กล่องสุ่มสัตว์เลี้ยง (ซ่อน: เฉลี่ย 1–2 ชิ้น/500 กล่อง) */
+export const PET_TICKET=2.5,PET_TICKETS_DAY=40,PET_EARN_CAP=250;/* fix114: กุศลดูแลสัตว์ ÷2,000 */
 export const PET_ODDS=[['music',.06],['hour',.03],['coffin',.015],['heart',.01]];
 export const BOX_ODDS=.0025,BOX_PITY=600,BOX_WEIGHTS=[['music',55],['hour',25],['coffin',13],['heart',7]];
 export const PET_BOXES=['dog','cat','hamster','alpaca','ostrich','dodo'];
 export const thaiDay=now=>new Date(now+7*3600000).toISOString().slice(0,10);
 const num=n=>Number.isSafeInteger(n)&&n>0?n:0;
 const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
-export const floorAdd=(m0,d)=>{m0=Number(m0)||0;return d<0?m0+d:m0+d;};
+export const floorAdd=(m0,d)=>{m0=Number(m0)||0;d=R2(d);return d<0?m0+d:m0+d;};
 const bagHave=(game,k)=>num(game?.bag?.demon?.[k]);
 function bagSet(game,k,n){game.bag ||= {};game.bag.demon ||= {};game.bag.demon[k]=Math.max(0,n);}
 /* ---------- กระเป๋า 48 ชม. (เก็บล็อตใน players/{uid}.x17.dm.b = [{k,n,at}]) ---------- */
@@ -75,7 +76,7 @@ export const DEMON_TOSS_FREE=3;/* fix37: ทิ้งลงบ่อฟรีว
 export function demonToss(game,x17,k,now){if(!DEMON[k])fail('ไอเทมไม่ถูกต้อง');demonTake(game,x17,k,now);const s=dmState(x17);const day=thaiDay(now);if(!s.tf||s.tf.d!==day)s.tf={d:day,n:0};const free=(Number(s.tf.n)||0)<DEMON_TOSS_FREE;const amt=free?0:DEMON[k].toss;if(free)s.tf.n=(Number(s.tf.n)||0)+1;game.merit=floorAdd(game.merit,-amt);selfLog(s,{k,n:1,amt,at:now,w:'toss',free});return {k,amt,free,freeLeft:Math.max(0,DEMON_TOSS_FREE-(Number(s.tf.n)||0))};}
 /* ---------- ดร็อปจากการดูแลสัตว์ (สุ่มบนเซิร์ฟเวอร์) ---------- */
 export function petRoll(game,x17,earned,now,rng){const s=dmState(x17),day=thaiDay(now);if(s.pet?.d!==day)s.pet={d:day,t:0,acc:0};
-  const e=Math.max(0,Math.min(PET_EARN_CAP,Math.floor(Number(earned)||0)));let acc=num(s.pet.acc)+e,t=Math.floor(acc/PET_TICKET);acc-=t*PET_TICKET;t=Math.max(0,Math.min(t,PET_TICKETS_DAY-num(s.pet.t)));
+  const e=Math.max(0,Math.min(PET_EARN_CAP,Number(earned)||0));let acc=num(s.pet.acc)+e,t=Math.floor(acc/PET_TICKET);acc-=t*PET_TICKET;t=Math.max(0,Math.min(t,PET_TICKETS_DAY-num(s.pet.t)));
   s.pet.acc=Math.min(acc,PET_TICKET);s.pet.t=num(s.pet.t)+t;const got={};
   for(let i=0;i<t;i++){let x=rng(),k=null;for(const [kk,p] of PET_ODDS){if(x<p){k=kk;break;}x-=p;}if(k)got[k]=(got[k]||0)+1;}
   for(const [k,n] of Object.entries(got))demonGive(game,x17,k,n,now);return {tickets:t,got};}
@@ -121,7 +122,7 @@ export function ghostSend({d,td,me,to,ids,now}){if(to===me)fail(DEMON_NOPE);cons
 export function ghostClear(d,game,ids,broom,now,rng,alt){const list=ids==='all'?d.gr.map(h=>h.id):(Array.isArray(ids)?ids:[ids]).map(String);if(list.length>GHOST_HOLD)fail('จัดการได้ครั้งละไม่เกิน '+GHOST_HOLD+' ชิ้น');
   const pick=d.gr.filter(h=>list.includes(h.id));if(!pick.length)fail('ไม่มีของต้องมนต์ให้จัดการ');
   const bp=broom?payBroom(game,GHOST_BROOM*pick.length,alt):{broom:0};
-  let full=0,paid=0;const rows=[];for(const h of pick){const a=num(h.amt);let cut=0;if(broom)cut=Math.round(a*(GHOST_CUT[0]+rng()*(GHOST_CUT[1]-GHOST_CUT[0]))/100)*100;full+=a;paid+=a-cut;rows.push({g:h.g,amt:a-cut,cut});}
+  let full=0,paid=0;const rows=[];for(const h of pick){const a=num(h.amt);let cut=0;if(broom)cut=R2(a*(GHOST_CUT[0]+rng()*(GHOST_CUT[1]-GHOST_CUT[0])));full+=a;paid+=a-cut;rows.push({g:h.g,amt:a-cut,cut});}
   game.merit=floorAdd(game.merit,-paid);d.gr=d.gr.filter(h=>!list.includes(h.id));vLog(d,{k:'ghost',amt:paid,n:pick.length,at:now,w:broom?'gsweep':'gaccept'});
   return {n:pick.length,full,paid,saved:full-paid,rows,broom:bp.broom,items:bp.items};}
 /* ---------- คนแกล้งใช้ไอเทมกับสวนเพื่อน ----------
@@ -154,10 +155,10 @@ export function coffinOpen(d,priv,game,id,pick,now,rng){const c=d.cf.find(x=>x.i
   return {result:r,amt,seal:[...p.seal],reflect};}
 export function hourFlip(d,game,id,now,alt){const h=d.hg.find(x=>x.id===id);if(!h)fail('นาฬิกาทรายนี้หมดแล้ว');
   victimSettle(d,game,now);const cur=d.hg.find(x=>x.id===id);if(!cur)return {flipped:false};const paid=payBroom(game,DEMON.hour.flip,alt);d.hg=d.hg.filter(x=>x.id!==id);vLog(d,{k:'hour',amt:0,at:now,w:'flip'});return {flipped:true,...paid};}
-/* fix23 💖 หัวใจในมือ (ทุกดวง · ส่งไม่ทัน/ส่งไม่ได้): เลือกเอง how='items' (ของ 1,500 ชิ้น ต้องมีพอ) | 'merit' (หัก 250,000 ติดลบได้) */
+/* fix23 💖 หัวใจในมือ (ทุกดวง · ส่งไม่ทัน/ส่งไม่ได้): เลือกเอง how='items' (ของ 1,500 ชิ้น ต้องมีพอ) | 'merit' (หัก 2.5 ติดลบได้) */
 export function heartPay(d,priv,game,id,how,now){const h=d.ht.find(x=>x.id===id);if(!h)fail('หัวใจนี้ไม่อยู่ในมือคุณแล้ว');
   let res;if(how==='items'){const have=heartItemsHave(game);if(have<HEART_STAY)fail('ของไม่พอ ต้องมี '+HEART_STAY.toLocaleString('en-US')+' ชิ้น (มี '+have.toLocaleString('en-US')+')');const t=heartTakeItems(game,HEART_STAY);vLog(d,{k:'heart',amt:0,at:now,w:'items',n:t.n,it:t.items});res={how,items:t.items,n:t.n};}
-  else if(how==='merit'){const amt=DEMON.heart.amt;game.merit=(Number(game.merit)||0)-amt;vLog(d,{k:'heart',amt,at:now,w:'pay'});res={how,amt};}
+  else if(how==='merit'){const amt=DEMON.heart.amt;game.merit=R2((Number(game.merit)||0)-amt);vLog(d,{k:'heart',amt,at:now,w:'pay'});res={how,amt};}
   else fail('เลือกวิธีก่อน');
   d.ht=d.ht.filter(x=>x.id!==id);if(priv?.ht)delete priv.ht[id];return res;}
 /* ส่งหัวใจต่อ: from = คนส่งเดิม (ห้ามคืน) · ทอดสูงสุด 3 · กติกาคู่เหมือนการส่งใหม่ */
@@ -171,3 +172,5 @@ export function heartPass({d,priv,td,tpriv,gx17,me,to,id,now,rng}){const h=d.ht.
   d.ht=d.ht.filter(x=>x.id!==id);delete priv.ht[id];vLog(d,{k:'heart',amt:0,at:now,w:'passed'});
   const nid='h'+now.toString(36)+Math.floor(rng()*1e6).toString(36);td.got.heart=num(td.got.heart)+1;td.ht.push({id:nid,at:now,seen:0,passes:num(h.passes)+1});
   tpriv.ht ||= {};tpriv.ht[nid]={from:me,chain:[...(p.chain||[]).slice(-6),me],at:now};vLog(td,{k:'heart',amt:0,at:now,w:'got'});return {id:nid,passes:num(h.passes)+1};}
+
+/* fix114 */

@@ -1,7 +1,8 @@
-import {CATALOG} from './catalog.js?h=72491099';
-import {BOXES,BOX_QUANTITIES,getBoxCount,MERIT_TABLE,SPEED_TABLE} from './loot-box-catalog.js?h=16537235';
-import {decorBoxPool} from './decor-prices.js?h=cebe46b6';
-import {OUTFITS,BOX_CLASS} from './outfit-catalog.js?h=adcf1e35';
+import {CATALOG} from './catalog.js?h=68db7868';
+import {BOXES,BOX_QUANTITIES,getBoxCount,MERIT_TABLE,SPEED_TABLE} from './loot-box-catalog.js?h=872c2831';
+import {decorBoxPool} from './decor-prices.js?h=0ce01728';
+import {OUTFITS,BOX_CLASS} from './outfit-catalog.js?h=2a42788e';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 let POOLS=null;const pools=()=>{if(POOLS)return POOLS;POOLS={};for(const c of CATALOG){if(!c.p.startsWith('decor.'))continue;const k=decorBoxPool(c.p.slice(6));if(k)(POOLS[k] ||= []).push(c);}return POOLS;};
 const fullPath=c=>/^(sub|pend)\./.test(c.p)?c.p:'bag.'+c.p;
 const error=message=>{throw Object.assign(new Error(message),{code:'invalid-argument'});};
@@ -22,7 +23,7 @@ export function openLootBoxes(game,input,rng=Math.random){
   let chance=rand()*100;const row=box.rows.find(r=>(chance-=r.weight)<0)||box.rows.at(-1);let category='item',amount=0;
   switch(row.type){
    case 'salt':salt++;category='salt';break;
-   case 'merit':amount=int(...row.value);merit+=amount;next.merit=(next.merit||0)+amount;category='merit';break;
+   case 'merit':amount=R2(row.value[0]+rand()*(row.value[1]-row.value[0]));merit=R2(merit+amount);next.merit=R2((next.merit||0)+amount);category='merit';break;
    case 'animal':{
     category=['ostrich','dodo'].includes(box.id)?'bird':box.id;
     let item;
@@ -42,7 +43,7 @@ export function openLootBoxes(game,input,rng=Math.random){
     const pool=CATALOG.filter(c=>c.p.startsWith('crop.')),n=int(2,5);
     for(let j=0;j<n;j++){const c=pool.splice(Math.floor(rand()*pool.length),1)[0],bias=rand();grant(c,bias<.8?int(30,50):bias<.95?int(10,29):int(51,150));}break;
    }
-   case 'meritT':amount=wpick(MERIT_TABLE);merit+=amount;next.merit=(next.merit||0)+amount;category='merit';break;
+   case 'meritT':amount=wpick(MERIT_TABLE);merit=R2(merit+amount);next.merit=R2((next.merit||0)+amount);category='merit';break;
    case 'speed':grant(byKey(wpick(SPEED_TABLE)),int(1,3));break;
    case 'coins':amount=int(...row.value);coins+=amount;category='coins';break;
    case 'decor':{const pool=pools()[row.value]||pools().small;grant(pick(pool),1);category='decor';break;}
@@ -59,3 +60,5 @@ export function openLootBoxes(game,input,rng=Math.random){
  const items=[...totals].map(([key,quantity])=>({key,quantity}));
  return {game:next,outcomes,receipt:{box:box.id,quantity,merit,salt,coins,items,remaining:getBoxCount(next,box)}};
 }
+
+/* fix114 */

@@ -12,7 +12,7 @@ export async function installBackupUI({db,store,$,modal,toast,thaiError,esc,toda
       ops.push(b=>b.delete(doc(db,'backups',day)));await writeOperations(ops);
     }
     /* fix35 🔍 ตรวจกุศลผู้เล่น (อ่านอย่างเดียว) */host.insertAdjacentHTML('beforeend','<div class="box"><h3>🔍 ตรวจกุศลผู้เล่น</h3><p class="note">ดูกุศลตอนนี้ เทียบกับชุดสำรองแต่ละวัน + รายการหักล่าสุดที่เซิร์ฟเวอร์จำไว้ (ตัด/ปล้น/ขวด/ปีศาจ) · อ่านอย่างเดียว</p><div class="row"><input id="mQ" placeholder="ชื่อผู้เล่น" style="flex:1"><button class="btn sm" id="mGo">ตรวจ</button></div><div id="mOut"></div><details style="margin-top:6px"><summary>🩺 ประวัติหน้าโหลดใหม่ของเครื่องนี้ (fix36)</summary><div id="mReload" style="font-size:.82rem"></div></details></div>');try{const L=JSON.parse(localStorage.getItem('s4-reloadlog')||'[]');$('#mReload').innerHTML=L.length?L.slice().reverse().map(x=>'<div>'+esc(new Date(x.t).toLocaleString('th-TH',{hour12:false}))+' · '+esc(x.s)+' · '+esc(x.w)+'</div>').join(''):'<div class="note">ยังไม่มีบันทึก</div>';}catch(e){}
-    const fmtM=n=>Math.round(Number(n)||0).toLocaleString('en-US');const tsM=v=>{try{const d=v&&v.toDate?v.toDate():v?new Date(Number(v.ms||v)):null;return d&&!isNaN(d)?d.toLocaleString('th-TH',{hour12:false}):'';}catch(e){return '';}};
+    const fmtM=n=>(Math.round((Number(n)||0)*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5});const tsM=v=>{try{const d=v&&v.toDate?v.toDate():v?new Date(Number(v.ms||v)):null;return d&&!isNaN(d)?d.toLocaleString('th-TH',{hour12:false}):'';}catch(e){return '';}};
     const wm=p=>{try{let v=JSON.parse(p);if(typeof v==='string')v=JSON.parse(v);return v&&typeof v==='object'?Number(v.merit)||0:null;}catch(e){return null;}};
     $('#mGo').onclick=async()=>{const q=($('#mQ').value||'').trim();const out=$('#mOut');if(!q)return;out.textContent='กำลังตรวจ…';
       try{const all=(await getDocs(collection(db,'players'))).docs.filter(d=>String(d.data().name||'').includes(q)).slice(0,3);if(!all.length){out.textContent='ไม่พบผู้เล่นชื่อมี "'+q+'"';return;}let html='';
@@ -75,3 +75,5 @@ let srvOK=false;try{/* fix35b: อ่านจากเซิร์ฟเวอ�
     };
   }catch(e){host.textContent=e.message||thaiError(e);}
 }
+
+/* fix114n */

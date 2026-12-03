@@ -2,7 +2,7 @@
 const OutingsHost=parent.__HOST;
 let outingBusy=false;
 async function outingAction(input){if(outingBusy)return null;outingBusy=true;try{let out;for(let a=0;;a++){try{out=await OutingsHost.cloud('outings',input);break;}catch(e){/* fix38: ระบบกำลังทำรายการอื่น (คนกดรัว/แคมเปญ) → รอให้เสร็จแล้วทำต่อเอง ไม่เด้ง error */if(a<4&&/กำลังทำรายการก่อนหน้า/.test((e&&e.message)||'')&&OutingsHost.cloudIdle){try{await OutingsHost.cloudIdle();}catch(_){}await new Promise(r=>setTimeout(r,150+a*120));continue;}throw e;}}(Object.assign(S,JSON.parse(OutingsHost.get('s3all-v1'))),window.__S4LS_sync&&window.__S4LS_sync(S),S);fuel=S.fuel;pts=S.merit;render();return out;}catch(e){toast(e.message,1);return null;}finally{outingBusy=false;}}
-const HONEY_UI={jeep:{oil:300,hat:0,wait:20,merit:[300,600],chance:20},ship:{oil:100,hat:50,wait:10,merit:[800,1500],chance:30},raft:{oil:500,hat:100,wait:5,merit:[5000,10000],chance:50}};
+const HONEY_UI={jeep:{oil:300,hat:0,wait:20,merit:[.015,.03],chance:20},ship:{oil:100,hat:50,wait:10,merit:[.04,.075],chance:30},raft:{oil:500,hat:100,wait:5,merit:[.25,.5],chance:50}};
 let honeyOffset=0;
 const honeyNow=()=>{try{const n=OutingsHost&&OutingsHost.serverNow&&OutingsHost.serverNow();if(n&&isFinite(n))return n;}catch(e){}return Date.now()+honeyOffset;};/* fix38: เวลาเซิร์ฟเวอร์ */
 const honeyHour=()=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(honeyNow()));
@@ -28,3 +28,5 @@ $('mHoney').onclick=()=>{closeAll();renderHoney();open('honeySheet');};
 $('dFuel').onclick=()=>{closeAll();callHoney('jeep');};
 setInterval(()=>{fuel=honeyFuel();},1000);
 outingAction({type:'status'});
+
+/* fix114f */

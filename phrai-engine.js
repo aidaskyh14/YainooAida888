@@ -1,5 +1,6 @@
-import {CATALOG} from './catalog.js?h=72491099';
-import {BOAT_ALPACA} from './boat-engine.js?h=0bf063ae';
+import {CATALOG} from './catalog.js?h=68db7868';
+import {BOAT_ALPACA} from './boat-engine.js?h=a3338292';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* fix50 ❄️ แข่งเอลฟ์ปีนเสาลูกกวาด — กติกาเป็นฟังก์ชันล้วน (ใช้ใน transaction บนคลาวด์ · หน้าเว็บใช้แค่ค่าคงที่)
    10 ทีม · เอลฟ์ปีนจาก 0 ถึง 200 (เส้นละ 10) ทีมแรกที่ถึง 200 = คว้าดาว ชนะ · ไม่มีการ์ด/เตะ/เผา/นางในวรรณคดี/ฝน
    ① จังหวะส่ง (fix53): ส่งได้ครั้งละ 1–3 ชิ้น แล้วต้องรอ 5 นาทีก่อนส่งครั้งถัดไป · ไม่อยากรอ = จ่ายค่าเร่ง (ไวน์ 10 ขวด หรือ หมวกกะลาสี/ปีกนางฟ้า/เค้ก/มะพร้าว 300) ส่งต่อได้ทันที · เร่งได้คนละ 10 ครั้งต่อการแข่งขัน
@@ -16,7 +17,7 @@ export const phBagGet=(g,path)=>{const [a,b]=String(path).split('.');const v=Mat
 /* จังหวะส่งของผู้เล่น: ready = ส่งได้เลย · next = เวลาที่ส่งได้ (0 = ได้เลย) · boost = เร่งไปแล้วกี่ครั้ง */
 export function phCool(r,uid,now){const at=Number(r.cd?.[uid])||0,used=Math.max(0,Math.floor(Number(r.boost?.[uid])||0));const ready=!(at>now);return {ready,next:ready?0:at,boost:used,boostLeft:Math.max(0,PH_BOOST_MAX-used)};}
 export const PH_TIDE_MIN=15,PH_TIDE_GAIN=2;
-export const PH_FOOD_MERIT=[500,2000],PH_COMBO=100000;/* กุศลต่อชิ้น 500–2,000 · คอมโบส่งครบทุกเมนู 100,000 */
+export const PH_FOOD_MERIT=[.01,.04],PH_COMBO=2;/* กุศลต่อชิ้น 500–2,000 · คอมโบส่งครบทุกเมนู 100,000 */
 export const PH_COLORS=['#ff5a7a','#ff9f2e','#e6b800','#4fb83a','#1fa99c','#2f93ec','#5b6cff','#a66bff','#f04fc4','#a07850'];
 const SUPPLY_GROUPS=['food','gfood','drink'];
 export const PH_FOOD_KEYS=new Set(CATALOG.filter(c=>SUPPLY_GROUPS.some(g=>c.p.startsWith(g+'.'))||/^(bird\.mkdish|fishing\.sqdish)/.test(c.p)).map(c=>c.k));
@@ -93,7 +94,7 @@ export function phraiAction(source,account,ctx,input,rng=Math.random){
   if(menus.length&&!r.want[t0])pickWant(r,t0,rng);
   if(menus.length&&r.want[t0]!==menuKey)fail('ตอนนี้เอลฟ์อยากกินอย่างอื่น ส่งของที่เอลฟ์ขอนะ');
   if(!Number.isSafeInteger(have)||have<qty)fail((alp?'ของแปรรูปไม่พอ':'อาหารไม่พอ')+' (มี '+(Number.isSafeInteger(have)?have:0)+' จะส่ง '+qty+')');
-  take();let gain=0;for(let i=0;i<qty;i++)gain+=PH_FOOD_MERIT[0]+Math.floor(rng()*(PH_FOOD_MERIT[1]-PH_FOOD_MERIT[0]+1));
+  take();let gain=0;for(let i=0;i<qty;i++)gain=R2(gain+PH_FOOD_MERIT[0]+rng()*(PH_FOOD_MERIT[1]-PH_FOOD_MERIT[0]));
   let c=r.combo[uid];if(!c||c.t!==t0)c=r.combo[uid]={t:t0,got:[]};let combo=0;
   if(menus.length&&!c.got.includes(menuKey)){c.got.push(menuKey);if(menus.every(m=>c.got.includes(m))){combo=PH_COMBO;c.got=[];c.n=(c.n||0)+1;log(r,'🍱 '+nameOf(r,uid)+' ส่งเสบียงครบทุกเมนู รับคอมโบ +'+PH_COMBO.toLocaleString('en-US')+' กุศล');}}
   player.merit=(Number(player.merit)||0)+gain+combo;
@@ -104,3 +105,5 @@ export function phraiAction(source,account,ctx,input,rng=Math.random){
   if(after>=phGoal(r)){r.status='finished';r.winner=t0;log(r,'🏁 เอลฟ์ทีม '+t0+' คว้าดาวที่ '+phGoal(r)+' ชนะ!');}
   return done({supply:{gain,combo,step,qty,tide:tide.on,p:after,lineUp,line:Math.floor(after/PH_STEP)*PH_STEP,win:after>=phGoal(r),want:r.want[t0]||null}});
 }
+
+/* fix114 */

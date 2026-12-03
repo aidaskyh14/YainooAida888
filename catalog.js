@@ -1571,6 +1571,10 @@ CATALOG.push({"k":"outfit-xmasthai4","n":"👗 คริสต์มาสA04 ·
 CATALOG.push({"k":"outfit-mxmasthai4","n":"👗 คริสต์มาสA04 · ยัยหนูส่งเท่านั้น","i":"outfit-mxmasthai4.webp","g":"ชุด·หัวเขียว","p":"outfit.mxmasthai4"});
 CATALOG.push({"k":"outfit-rxmasthai4","n":"👗 คริสต์มาสA04 · ยัยหนูส่งเท่านั้น","i":"outfit-rxmasthai4.webp","g":"ชุด·หัวแดง","p":"outfit.rxmasthai4"});
 CATALOG.push({"k":"outfit-bxmasthai4","n":"👗 คริสต์มาสA04 · ยัยหนูส่งเท่านั้น","i":"outfit-bxmasthai4.webp","g":"ชุด·ผมบ็อบดำ","p":"outfit.bxmasthai4"});
+CATALOG.push({"k":"outfit-xmasa05","n":"👗 คริสต์มาสA05 · ยัยหนูส่งเท่านั้น","i":"outfit-xmasa05.webp","g":"ชุด·ชมพู","p":"outfit.xmasa05"});
+CATALOG.push({"k":"outfit-mxmasa05","n":"👗 คริสต์มาสA05 · ยัยหนูส่งเท่านั้น","i":"outfit-mxmasa05.webp","g":"ชุด·หัวเขียว","p":"outfit.mxmasa05"});
+CATALOG.push({"k":"outfit-rxmasa05","n":"👗 คริสต์มาสA05 · ยัยหนูส่งเท่านั้น","i":"outfit-rxmasa05.webp","g":"ชุด·หัวแดง","p":"outfit.rxmasa05"});
+CATALOG.push({"k":"outfit-bxmasa05","n":"👗 คริสต์มาสA05 · ยัยหนูส่งเท่านั้น","i":"outfit-bxmasa05.webp","g":"ชุด·ผมบ็อบดำ","p":"outfit.bxmasa05"});
 CATALOG.push({"k":"democure","n":"🧪 ยาแก้พิษจอมแสบ (1 ขวดแก้ได้ 1 ชิ้น · ยัยหนูส่งเท่านั้น)","i":"prank-cure.webp","g":"ไอเทมจอมแสบ","p":"item.democure"});
 
 

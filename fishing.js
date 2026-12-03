@@ -29,7 +29,7 @@ const SETS=[{n:'ตู้ปลาจิ๋ว',f:['guppy','betta','seahorse','m
 const ITEM={rod:['เบ็ด (สุ่มแบบ)','rod-bamboo'],crab:['กรรไกรปูจอมแสบ','item-crabscissors'],cake:['เค้ก','item-cake'],coconut:['มะพร้าว','item-coconut'],
 wings:['ปีกนางฟ้า','item-angelwings'],fertp:['ปุ๋ยผลไม้พรีเมียม','fert-fruit-premium'],vip:['บัตร VIP','vip-card']};
 const LADDER=[10,20,30,40,50,60,70,80,90,100,110,120];
-const MERIT=[1000,2000,3000,5000,7500,10000,12500,15000,17500,20000,20000,20000];
+const MERIT=[.1,.2,.3,.5,.75,1,1.25,1.5,1.75,2,2,2];
 const SPREADS=['blue','mint','peach','gold'];
 const PONDS={n1:{k:'n',name:'บ่อทั่วไป 1',bg:'fish-pond-bg'},n2:{k:'n',name:'บ่อทั่วไป 2',bg:'fish-pond-bg'},v1:{k:'v',name:'บ่อ VIP 1',bg:'fish-vip-bg'},v2:{k:'v',name:'บ่อ VIP 2',bg:'fish-vip-bg'}};
 const SEATPOS={n:[[.115,.23,'l'],[.115,.43,'l'],[.115,.64,'l'],[.885,.23,'r'],[.885,.43,'r'],[.885,.64,'r']],
@@ -110,7 +110,7 @@ function updateLobby(){const w=$('bwrap');if(!w)return;
   const rows=boardRows();
   const html=rows.map(([n,v],i)=>`<div class="row ${i<5?'t5':''} ${n===Host.uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><b>${esc(world?.board?.[n]?.name||ME)+(n===Host.uid?' (ฉัน)':'')}</b><span class="w">${f2(v)} lb</span></div>`).join('');
   const meI=rows.findIndex(([n])=>n===Host.uid),meW=meI>=0?rows[meI][1]:0;
-  setBoard(w,`${closedNote}<div class="bnote">น้ำหนักรวมวันนี้ · ทุกบ่อรวมกัน · รีเซ็ตเที่ยงคืน · ท็อป 5 รับ 150,000–3,000,000 กุศล</div><div class="bnote" style="font-weight:800">🙋 ฉัน: อันดับ ${meI+1}/${rows.length} · ${f2(meW)} lb</div><div class="blist" id="blist" style="max-height:52vh">${html||'<div class="hint">ยังไม่มีใครตกปลาวันนี้</div>'}</div>`);
+  setBoard(w,`${closedNote}<div class="bnote">น้ำหนักรวมวันนี้ · ทุกบ่อรวมกัน · รีเซ็ตเที่ยงคืน · ท็อป 5 รับ 0.15–3 กุศล</div><div class="bnote" style="font-weight:800">🙋 ฉัน: อันดับ ${meI+1}/${rows.length} · ${f2(meW)} lb</div><div class="blist" id="blist" style="max-height:52vh">${html||'<div class="hint">ยังไม่มีใครตกปลาวันนี้</div>'}</div>`);
  }else{
   const html=[...S.hist].reverse().map(d=>`<div class="day"><h4>📅 ${esc(d.d)}</h4>${d.top.map((p,i)=>`<div class="r ${p.name===ME?'me':''}"><span>${['🥇','🥈','🥉','4','5'][i]}</span><b>${esc(p.name)}</b><span>${f2(p.w)} lb</span>${p.st>1?`<span class="s">🔥${p.st} วัน</span>`:''}<span class="m">+${nf(p.rw)}</span>${p.name===ME?(S.gifts.some(g=>g.d===d.d)?'<span class="m">🎁</span>':'<span class="m">✅</span>'):''}</div>`).join('')}</div>`).join('');
   setBoard(w,`<div class="bnote">🥇 3,000,000 · 🥈 1,000,000 · 🥉 500,000 · 4️⃣ 300,000 · 5️⃣ 150,000 · ติดต่อกันบวกวันละ 10,000 · ดูย้อนหลัง 5 วัน<br>รางวัลส่งเป็นของขวัญ 🎁 ให้เองทุกเที่ยงคืน · รับรางวัลที่ไปรษณีย์</div><div class="blist" style="max-height:52vh">${html}</div>`)}}
@@ -207,7 +207,7 @@ function tapFloatOld(i){const s=S.seats[S.pond][i];if(!s)return;if(PONDS[S.pond]
 function fishTools(i){const s=S.seats[S.pond][i],vip=PONDS[S.pond].k==='v',Q=S.eelQ||{have:0,used:0,max:20},left=Math.max(0,(Q.max||20)-(Q.used||0)),need=vip?3:1;
  sheet(`<h3>🎣 เบ็ดของ ${esc(s.who)}</h3><div class="hint">เลือกของที่จะใช้ · คนโดนจะเห็นแค่ว่า "ใครสักคน" 🤫</div>
  <button class="tool" id="useCrab" ${S.bag.crab<(vip?10:1)?'disabled':''}><img src="${IMG['item-crabscissors']}" alt=""><span><b>✂️ กรรไกรปูจอมแสบ</b><small>${vip?'ใช้ 10 อัน · เพื่อนหลุดจากห้อง VIP':'ใช้ 1 อัน · ตัดเบ็ด รอ 3 นาที · วันละ 30 ครั้ง'}</small></span><em>มี ${nf(S.bag.crab)}</em></button>
- <button class="tool eel" id="useEel" ${S.bag.eel<need||left<1?'disabled':''}><img src="${IMG['item-eel']}" alt=""><span><b>⚡ ปลาไหลไฟฟ้า</b><small>ช็อต −35,000 กุศล + ${vip?'หลุดจากห้อง VIP · ใช้ 3 ตัว':'ตัดเบ็ด 3 นาที'}</small><small>วันนี้คุณปล่อยได้อีก ${left}/${Q.max||20} ตัว · คนหนึ่งโดนได้ 50 ครั้ง/วัน</small></span><em>มี ${nf(S.bag.eel)}</em></button>
+ <button class="tool eel" id="useEel" ${S.bag.eel<need||left<1?'disabled':''}><img src="${IMG['item-eel']}" alt=""><span><b>⚡ ปลาไหลไฟฟ้า</b><small>ช็อต −3.5 กุศล + ${vip?'หลุดจากห้อง VIP · ใช้ 3 ตัว':'ตัดเบ็ด 3 นาที'}</small><small>วันนี้คุณปล่อยได้อีก ${left}/${Q.max||20} ตัว · คนหนึ่งโดนได้ 50 ครั้ง/วัน</small></span><em>มี ${nf(S.bag.eel)}</em></button>
  <div class="btns"><button class="ghost" onclick="closeSheet()">ปิด</button></div>`);
  $('useCrab').onclick=()=>{closeSheet();tapFloatOld(i);};$('useEel').onclick=async()=>{closeSheet();const at=floatXY(i);const out=await act({type:'eel',pond:S.pond,seat:i});if(out?.race)shockFx(at,s.who,out);};}
 function floatXY(i){const el=$('fl'+i);if(!el)return [innerWidth/2,innerHeight/2];const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.45];}
@@ -229,13 +229,13 @@ function shockFx([tx,ty],who,out){fxCanvas();const e=document.createElement('div
  boltFrom=()=>{const r=e.getBoundingClientRect();return [r.left+r.width*.28,r.top+r.height*.42];};boltTo=[tx,ty];boltsUntil=performance.now()+D+900;fxKick();
  function hit(){burst(tx,ty,46);const st=$('stage');st.classList.remove('shock');void st.offsetWidth;st.classList.add('shock');
   const f=document.createElement('div');f.className='redflash';f.style.setProperty('--x',tx+'px');f.style.setProperty('--y',ty+'px');document.body.appendChild(f);setTimeout(()=>f.remove(),800);
-  const t=document.createElement('div');t.className='fxt';t.style.left=tx+'px';t.style.top=(ty-20)+'px';t.textContent='⚡ −35,000';document.body.appendChild(t);setTimeout(()=>t.remove(),1700);
+  const t=document.createElement('div');t.className='fxt';t.style.left=tx+'px';t.style.top=(ty-20)+'px';t.textContent='⚡ −3.5';document.body.appendChild(t);setTimeout(()=>t.remove(),1700);
   setTimeout(()=>{e.style.transition='opacity .5s,transform .6s ease-in';e.style.opacity='0';e.style.transform+=' translateY(60px)';setTimeout(()=>e.remove(),650);},650);
-  setTimeout(()=>ann('⚡ ปล่อยปลาไหลไฟฟ้าช็อต '+who+' แล้ว! −35,000 กุศล'+(out.eelShock?.n?' · โดนวันนี้ '+out.eelShock.n+'/50':''),true),500);}}
+  setTimeout(()=>ann('⚡ ปล่อยปลาไหลไฟฟ้าช็อต '+who+' แล้ว! −3.5 กุศล'+(out.eelShock?.n?' · โดนวันนี้ '+out.eelShock.n+'/50':''),true),500);}}
 function eelVictim(m){fxCanvas();const me=Object.entries(S.seats[S.pond]||{}).find(([,x])=>x&&x.me),i=me?+me[0]:-1,[tx,ty]=i>=0?floatXY(i):[innerWidth/2,innerHeight*.55];
  burst(tx,ty,40);boltFrom=()=>[innerWidth*.5,innerHeight+40];boltTo=[tx,ty];boltsUntil=performance.now()+700;fxKick();
  const st=$('stage');st.classList.remove('shock');void st.offsetWidth;st.classList.add('shock');const v=document.createElement('div');v.className='zapvig';document.body.appendChild(v);setTimeout(()=>v.remove(),1700);
- setTimeout(()=>sheet(`<h3>⚡ ใครสักคนปล่อยปลาไหลไฟฟ้าช็อตคุณ!</h3><div class="hint">ไม่บอกว่าใคร 🤫</div><div class="eelpic"></div><div class="stats"><div class="st red">🪷 กุศล<b>−35,000</b></div><div class="st">🎣 ${m.vip?'หลุดจากห้อง VIP':'เบ็ดขาด'}<b>${m.vip?'พักก่อนนะ':'รอ 3:00'}</b></div><div class="st red">⚡ โดนวันนี้<b>${m.n||1}/50</b></div></div><div class="hint">โดนได้สูงสุดวันละ 50 ครั้ง · รีเซ็ตทุกวันพร้อมกระดานตกปลา</div><div class="btns"><button class="big" onclick="closeSheet()">😵 รับทราบ</button></div>`),900);}
+ setTimeout(()=>sheet(`<h3>⚡ ใครสักคนปล่อยปลาไหลไฟฟ้าช็อตคุณ!</h3><div class="hint">ไม่บอกว่าใคร 🤫</div><div class="eelpic"></div><div class="stats"><div class="st red">🪷 กุศล<b>−3.5</b></div><div class="st">🎣 ${m.vip?'หลุดจากห้อง VIP':'เบ็ดขาด'}<b>${m.vip?'พักก่อนนะ':'รอ 3:00'}</b></div><div class="st red">⚡ โดนวันนี้<b>${m.n||1}/50</b></div></div><div class="hint">โดนได้สูงสุดวันละ 50 ครั้ง · รีเซ็ตทุกวันพร้อมกระดานตกปลา</div><div class="btns"><button class="big" onclick="closeSheet()">😵 รับทราบ</button></div>`),900);}
 function snip(i){const fl=$('fl'+i);if(!fl)return;const im=document.createElement('img');im.className='snip';im.src=IMG['item-crabscissors'];im.style.left=fl.style.left;im.style.top=fl.style.top;$('stage').appendChild(im);setTimeout(()=>im.remove(),1200)}
 
 /* ---------- collect + minigame ---------- */
@@ -263,10 +263,10 @@ function rulesView(){sheet(`<h3>📋 กติกาตกปลา</h3><div cla
 <p>✂️ ห้อง VIP: ต้องนั่งห้องเดียวกัน ใช้กรรไกรปู 10 อัน · คนโดนตัดหลุดออกจากห้อง VIP · คนหนึ่งโดนได้ 100 ครั้ง/วัน</p>
 <p>🤫 คนโดนตัดจะเห็นแค่ว่า "ใครสักคน" ตัดเบ็ด ไม่บอกชื่อ</p>
 <p>🎣 เหยื่อวิเศษ (บ่อทั่วไป): รอปลาแค่ 5 นาที · ใช้ได้ไม่จำกัด</p>
-<p>⚡ ปลาไหลไฟฟ้า: แตะทุ่นเพื่อนในบ่อเดียวกัน ช็อต −35,000 กุศล + เบ็ดขาด 3 นาที (ห้อง VIP ใช้ 3 ตัว เพื่อนหลุดจากห้อง) · ปล่อยได้วันละ 20 ตัว · คนหนึ่งโดนได้ 50 ครั้ง/วัน · คนโดนเห็นแค่ "ใครสักคน"</p>
+<p>⚡ ปลาไหลไฟฟ้า: แตะทุ่นเพื่อนในบ่อเดียวกัน ช็อต −3.5 กุศล + เบ็ดขาด 3 นาที (ห้อง VIP ใช้ 3 ตัว เพื่อนหลุดจากห้อง) · ปล่อยได้วันละ 20 ตัว · คนหนึ่งโดนได้ 50 ครั้ง/วัน · คนโดนเห็นแค่ "ใครสักคน"</p>
 <p>⚡ ได้ปลาไหลไฟฟ้าจาก: ตกได้ปลาไหลแถม 5% (21:00–07:00 = 10%) · คราฟที่ร้าน</p>
 <p>👑 บ่อ VIP 2 บ่อ บ่อละ 8 ท่า ใช้บัตร 10 ใบ (1 ชม.) รอด่านละ 3 นาที ทำภารกิจทีละด่าน ผ่านได้ 50–100 lb ต่อด่าน · ด่านละ ❤️❤️ พลาดครบ 2 ครั้งจบรอบ · ใช้บัตรติดกันได้ 5 ใบ แล้วบ่อ VIP พัก 30 นาที (ทั้งวันกี่รอบก็ได้)</p>
-<p>⚖️ น้ำหนักทุกบ่อรวมบอร์ดเดียว รีเซ็ตเที่ยงคืน · ท็อป 5 ได้ 150,000–3,000,000 กุศล ติดต่อกัน +10,000 ทุกวัน</p>
+<p>⚖️ น้ำหนักทุกบ่อรวมบอร์ดเดียว รีเซ็ตเที่ยงคืน · ท็อป 5 ได้ 0.15–3 กุศล ติดต่อกัน +0.01 ทุกวัน</p>
 <p>📖 ปลาทุกตัวนับเข้าสมุดสะสม ครบเซ็ตรับรางวัล</p></div><div class="btns"><button class="ghost" onclick="tools()">◀ กลับ</button></div>`)}
 
 /* ---------- craft ---------- */
@@ -365,3 +365,7 @@ closeSheet();render();
 if(!Host){ann('กรุณาเปิดจากหน้าเกมหลัก',false);}else(async()=>{const result=await act({type:'status'});if(!result)return;render();stopWatch=Host.watchWorld('fishing',data=>{if(data&&(!world?.updatedAt||!data.updatedAt||data.updatedAt>=world.updatedAt)){world=data;project();if(S.screen==='pond')updatePond();else{renderLobby();updateLobby();}checkCut();}});})();
 addEventListener('pagehide',()=>{stopWatch?.();});
 
+
+/* fix114t */
+
+/* fix114f */

@@ -1,5 +1,5 @@
-import {seeded,bkkHour} from './campaigns-engine.js?h=834a491d';
-import {moleRound,moleHits,moleResult,MOLE} from './mole-engine.js?h=96f1c725';
+import {seeded,bkkHour} from './campaigns-engine.js?h=e62bb5e7';
+import {moleRound,moleHits,moleResult,MOLE} from './mole-engine.js?h=6f9747eb';
 import {basketRound,basketSend,basketResult,BASKET} from './basket-engine.js?h=6ca43a1f';
 import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=975089a9';
 import {candyStart,candyCheckpoint,candyFinish,candyAbandon} from './candy-engine.js?h=b9dd255f';

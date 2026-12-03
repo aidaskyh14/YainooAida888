@@ -1,5 +1,6 @@
 /* Bounded collection receipts. No clock writes and no writes to the visited owner. */
-import {seeded} from './campaigns-engine.js?h=834a491d';
+import {seeded} from './campaigns-engine.js?h=e62bb5e7';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* S4 รอบ 3 ข้อ 13: ไม้/หิน/หญ้าขึ้นเร็วขึ้น — ฟาร์มตัวเองทุก 10 นาที (ขึ้นแน่ 2–4 ชิ้น) · ฟาร์มเพื่อนทุก 20 นาที (2–5 ชิ้น มีไม้/หินด้วย) */
 export const DROP_OWN_MS=10*60000,DROP_FRIEND_MS=20*60000;
 export function farmDropRows(owner,farm,now,friend=false){
@@ -17,7 +18,7 @@ export function farmDropsAction(account,ctx,input){
  /* S4 ข้อ 13: กระทงรางวัล 1 ครั้งต่อช่อง 5 นาที (เวลาไทย) ผล +100/−100 สุ่มที่เซิร์ฟเวอร์ (60% ได้) */
  if(input.type==='krathong'){const slot=Math.floor((ctx.now+7*3600000)/300000);if(input.slot!=null&&Number(input.slot)!==slot)throw Error('กระทงลำนี้หมดเวลาแล้ว');
   const kk='kt-'+slot;if(state.claims[kk])throw Error('ช่วงนี้เก็บกระทงรางวัลไปแล้ว รออีกสักครู่นะ');
-  const r=seeded(ctx.uid+'|kt|'+slot)();const delta=r<.6?100:-100;game.merit=Math.max(0,(Number(game.merit)||0)+delta);state.claims[kk]={epoch:slot,ids:[],until:(slot+1)*300000-7*3600000+300000};
+  const r=seeded(ctx.uid+'|kt|'+slot)();const delta=r<.6?.05:-.05;game.merit=R2(Math.max(0,(Number(game.merit)||0)+delta));state.claims[kk]={epoch:slot,ids:[],until:(slot+1)*300000-7*3600000+300000};
   return {game,view:{...view,rows:available,owner,farm,friend},collected,krathong:{delta,slot}};}
  if(input.type==='collect'){
   if(input.epoch!==view.epoch)throw Error('ของรอบเดิมหมดเวลาแล้ว กรุณาดูรอบใหม่');
@@ -30,7 +31,7 @@ export function farmDropsAction(account,ctx,input){
 }
 
 /* fix36 🗑️ ขยะหน้าบ้านเพื่อน: ทิ้งได้ตอนเยี่ยมเท่านั้น 10 ชิ้น/ชม./คน · หน้าบ้านเก็บสูงสุด 60 ชิ้น · หายเองใน 24 ชม. · เจ้าของกวาดได้ +300/ชิ้น · ไม่บอกชื่อคนทิ้ง */
-export const TRASH_KINDS=['can','bottle','banana','paper','fishbone','box','bag','cup','apple'],TRASH_PER_HOUR=10,TRASH_MAX=60,TRASH_TTL=24*3600000,TRASH_SWEEP_MERIT=300;
+export const TRASH_KINDS=['can','bottle','banana','paper','fishbone','box','bag','cup','apple'],TRASH_PER_HOUR=10,TRASH_MAX=60,TRASH_TTL=24*3600000,TRASH_SWEEP_MERIT=.15;
 export function trashLive(view,now){const items=Array.isArray(view&&view.items)?view.items:[];return items.filter(t=>t&&typeof t==='object'&&Number.isFinite(t.at)&&now-t.at<TRASH_TTL&&now>=t.at-60000);}
 export function trashQuota(game,now){game.sub ||= {};const fd=game.sub.farmdrops ||= {claims:{}};const st=fd.trash ||= {};const h=Math.floor(now/3600000);if(st.h!==h){st.h=h;st.n=0;}return {left:Math.max(0,TRASH_PER_HOUR-(Number(st.n)||0)),st,resetAt:(h+1)*3600000};}
 export function trashThrow(game,view,{actor,owner,now,rng,kind}){if(!owner||owner===actor)throw Error('ทิ้งขยะได้เฉพาะตอนไปเยี่ยมบ้านเพื่อน');const q=trashQuota(game,now);if(q.left<=0)throw Error('ชั่วโมงนี้ทิ้งขยะครบ '+TRASH_PER_HOUR+' ชิ้นแล้ว รออีก '+Math.max(1,Math.ceil((q.resetAt-now)/60000))+' นาที');
@@ -38,3 +39,5 @@ export function trashThrow(game,view,{actor,owner,now,rng,kind}){if(!owner||owne
  const id='t'+now.toString(36)+Math.floor(rng()*46656).toString(36);items.push({id,k,at:now,by:actor,s:Math.floor(rng()*1e6)});q.st.n=(Number(q.st.n)||0)+1;return {items,left:q.left-1,id,k};}
 export function trashSweep(game,view,{owner,actor,now,id}){if(owner!==actor)throw Error('ปัดกวาดได้เฉพาะเจ้าของบ้าน');const items=trashLive(view,now);const take=id?items.filter(t=>t.id===id):items;if(!take.length)throw Error('ไม่มีขยะให้กวาดแล้ว');const gain=take.length*TRASH_SWEEP_MERIT;game.merit=(Number(game.merit)||0)+gain;return {items:items.filter(t=>!take.includes(t)),n:take.length,gain};}
 export const trashPublic=items=>items.map(t=>({id:t.id,k:t.k,at:t.at,s:t.s}));
+
+/* fix114 */

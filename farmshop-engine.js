@@ -1,4 +1,5 @@
-import {SHOP_CATALOG} from './farmshop-catalog.js?h=9d175291';
+import {SHOP_CATALOG} from './farmshop-catalog.js?h=45723f5a';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 const ITEMS=Object.fromEntries(SHOP_CATALOG.flatMap(c=>c.items.map(([key,name,price])=>[key,{name,price}])));
 const fail=m=>{throw new Error(m);};
 export const farmshopDay=now=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
@@ -32,9 +33,11 @@ export function farmshopAction(source,account,ctx,input){
    game.sub ||= {};let quota=game.sub.farmshop;if(!quota||quota.day!==day)quota=game.sub.farmshop={day,buys:{}};
    const n=quota.buys[shop.uid]||0;if(n>=30)fail('ซื้อร้านนี้ครบ 30 ครั้งวันนี้');
    if(Object.keys(quota.buys).length>=200&&!quota.buys[shop.uid])fail('จำนวนร้านวันนี้มากเกินไป');
-   const total=slot.q*slot.p;if((game.merit||0)<total)fail('กุศลไม่พอ');
-   game.merit-=total;const path=shopInventoryPath(slot.k);put(game,path,get(game,path)+slot.q);quota.buys[shop.uid]=n+1;slot.sold=true;shop.earnedToday+=total;
+   const total=R2(slot.q*slot.p);if((game.merit||0)<total)fail('กุศลไม่พอ');
+   game.merit=R2(game.merit-total);const path=shopInventoryPath(slot.k);put(game,path,get(game,path)+slot.q);quota.buys[shop.uid]=n+1;slot.sold=true;shop.earnedToday+=total;
    return {shop,game,proceeds:total,receipt:{key:slot.k,quantity:slot.q,buyer:ctx.name}};
  }
  fail('คำสั่งร้านค้าไม่ถูกต้อง');
 }
+
+/* fix114 */

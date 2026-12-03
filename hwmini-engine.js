@@ -8,17 +8,18 @@ import {payBroom,altHave,ALT_X} from './broom-pay.js?h=4bbde6fb';
    ข้อมูลผู้เล่น: game.sub.hwmini = {cd:{cup,soup}, r:{g,st,ph,at,dl,bank,plan,ans,need}, n:{cup,soup}} */
 export const HWM_GAMES=['cup','soup'];
 export const HWM_FEE={cup:{hat:20,broom:20,candy:20},soup:{cauldron:20,pumpkin:20,candle:20}};
-export const HWM_PRIZE=[[4000,6000],[10000,15000],[20000,30000]];
-export const HWM_LOSS=[500,3000];
+export const HWM_PRIZE=[[.08,.12],[.2,.3],[.4,.6]];
+export const HWM_LOSS=[.01,.06];
 export const HWM_COOLDOWN=5*60000;
 export const HWM_DEFAULT={on:true,from:10,to:18};
 export const HWM_CUP=[{swaps:12,ms:300,mix:[.7,.3,0],t:4,fake:0},{swaps:18,ms:220,mix:[.4,.35,.25],t:3,fake:.18},{swaps:24,ms:160,mix:[.25,.4,.35],t:3,fake:.18}];
 export const HWM_SOUP=[{total:6,need:6,gap:3500,pat:20000,time:75,win:3500,brew:3500},{total:8,need:8,gap:3000,pat:17000,time:80,win:2800,brew:4000},{total:10,need:10,gap:2500,pat:15000,time:85,win:2200,brew:4500}];
 const SLACK=8000;
 import {soupPlan,soupReplay} from './soup-sim.js?h=ec743e0e';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 function fail(m){const e=new Error(m);e.code='failed-precondition';throw e;}
 const int=(rng,lo,hi)=>lo+Math.floor(rng()*(hi-lo+1));
-const r100=(rng,[lo,hi])=>Math.round(int(rng,lo,hi)/100)*100;
+const r100=(rng,[lo,hi])=>R2(lo+rng()*(hi-lo));
 export const bkkHourF=now=>{const d=new Date(now+7*3600000);return d.getUTCHours()+d.getUTCMinutes()/60;};
 export function hwmConfig(world){const out={};for(const g of HWM_GAMES){const c=world?.[g]||{};const h=v=>Number.isInteger(v)&&v>=0&&v<=24;
   out[g]={on:c.on!==false,from:h(c.from)?c.from:HWM_DEFAULT.from,to:h(c.to)?c.to:HWM_DEFAULT.to};}return out;}
@@ -44,9 +45,9 @@ function newRound(m,g,stage,now,rng){
 export function hwmView(m,cfg,now,g){const r=m.r&&(!g||m.r.g===g)?m.r:null;
   return {cfg,open:Object.fromEntries(HWM_GAMES.map(k=>[k,hwmOpen(cfg[k],now)])),cd:{cup:m.cd?.cup||0,soup:m.cd?.soup||0},
     round:r?{g:r.g,st:r.st,ph:r.ph,at:r.at,dl:r.dl,bank:r.bank,...(r.plan&&r.g==='cup'?{plan:{slot:r.plan.slot,ops:r.plan.ops,ms:r.plan.ms,t:r.plan.t}}:{}),...(r.plan&&r.g==='soup'?{plan:r.plan}:{}),...(r.g==='soup'?{need:r.need}:{})}:null,serverNow:now};}
-function settleLoss(game,m,now,rng){const r=m.r;let loss=0;if(r.st===0){loss=Math.min(r100(rng,HWM_LOSS),Math.max(0,game.merit||0));game.merit=(game.merit||0)-loss;}
+function settleLoss(game,m,now,rng){const r=m.r;let loss=0;if(r.st===0){loss=Math.min(r100(rng,HWM_LOSS),Math.max(0,game.merit||0));game.merit=R2((game.merit||0)-loss);}
   m.cd ||= {};m.cd[r.g]=now+HWM_COOLDOWN;m.r=null;return loss;}
-function settleTake(game,m,now){const r=m.r,gain=r.bank||0;game.merit=(game.merit||0)+gain;m.cd ||= {};m.cd[r.g]=now+HWM_COOLDOWN;m.r=null;return gain;}
+function settleTake(game,m,now){const r=m.r,gain=r.bank||0;game.merit=R2((game.merit||0)+gain);m.cd ||= {};m.cd[r.g]=now+HWM_COOLDOWN;m.r=null;return gain;}
 /* รอบค้าง (ปิดแอป/รีเฟรช): กำลังเล่นแล้วเกินเวลา = แพ้ · รอเลือกพอ/ไปต่อเกิน 10 นาที = รับรางวัลให้อัตโนมัติ */
 export function hwmTidy(game,now,rng){const m=game.sub?.hwmini;if(!m?.r)return null;const r=m.r;
   if(r.ph==='play'&&now>r.dl){const g=r.g,stage=r.st,loss=settleLoss(game,m,now,rng);return {g,result:'lose',stage,loss,auto:true};}
@@ -92,3 +93,5 @@ export function hwmAction(account,ctx,input,world,rng=Math.random){
   if(type==='next'){if(r.ph!=='decide')fail('ยังไปต่อไม่ได้');const bank=r.bank;newRound(m,g,r.st+1,now,rng);m.r.bank=bank;return {game,view:hwmView(m,cfg,now,g)};}
   fail('รายการไม่ถูกต้อง');
 }
+
+/* fix114 */

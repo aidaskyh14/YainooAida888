@@ -2,13 +2,14 @@
    · วันละ 2 รอบ (เวลาไทย): 03:00–12:00 และ 15:00–24:00 (พัก 3 ชม.) · จบรอบ +5 นาทีเปิดการ์ด เลือกภายใน 10 นาที · ที่เหลือเป็นพักเบรก
    · แต้มจากกิจกรรม 1–10 แต้มต่อครั้ง (ไม่จำกัดต่อคน) · ต้นไม้ 12 ขั้นตามแต้มสูงสุดของบ้านในรอบ (โดนขวานต้นไม่หด)
    · บ้านชนะ: ทุกคนเลือกแผ่นป้ายกุศลคว่ำ 1 ใบ · สุ่ม 1 คนเปิดการ์ดแกล้ง 1 ใบ (ปล้นเสบียง/ตัดบ้าน/ตัดทุกบ้าน/ตัด 4 คน) */
-import {FISH} from './fishing-catalog.js?h=c3dfcbc1';
-import {FOOD_RECIPES} from './food-craft-engine.js?h=720a890e';
+import {FISH} from './fishing-catalog.js?h=c46f0b72';
+import {FOOD_RECIPES} from './food-craft-engine.js?h=2b900dc0';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const TW_TH=[0,150,400,750,1200,1800,2600,3600,4800,6200,7800,9600];
 export const TW_TREES=7,TW_PICK_OPEN=5*60000,TW_PICK_TIME=10*60000;
-export const TW_MERIT=[5e6,5e6,10e6,10e6,30e6,50e6];
-export const TW_PRANKS=['rob','cut1','cutAll','cut4'],TW_CUT={cut1:10e6,cutAll:3e6,cut4:15e6},TW_ROB=[1000,5000],TW_ROB_HOUSES=3,TW_CUT4=4;
-export const TW_SURPRISE=['supply','shield','merit'],TW_SURPRISE_MERIT=15e6,TW_SHIELD_DROP=2e6;
+export const TW_MERIT=[.5,.5,1,1,3,5];
+export const TW_PRANKS=['rob','cut1','cutAll','cut4'],TW_CUT={cut1:1,cutAll:.3,cut4:1.5},TW_ROB=[1000,5000],TW_ROB_HOUSES=3,TW_CUT4=4;
+export const TW_SURPRISE=['supply','shield','merit'],TW_SURPRISE_MERIT=1.5,TW_SHIELD_DROP=.2;
 export const TW_SUPPLY=[['box','กล่องสุ่ม',500],['item.pestle','สากกะเบือ',1000],['item.angel','ปีกนางฟ้า',999],['item.coconut','มะพร้าว',999],['item.cake','เค้ก',999],['wine','ไวน์',100],['halloween.cauldron','พลุปีใหม่ทอง',30],['item.hat','หมวกกะลาสี',999],['item.musicbox','กล่องดนตรี',999],['coins','เหรียญปีใหม่',199]];
 export const TW_AXES={w:5,s:10,g:20},TW_CATS=['veg','fish','pet','honey','cook'];
 /* ---------- เวลา ---------- */
@@ -48,7 +49,7 @@ export function twDeltas(system,before,after,input={},response={},now=Date.now()
  if(system==='craft')for(const g of ['food','gfood'])for(const [k,n]of Object.entries(after?.bag?.[g]||{})){const d=(Number(n)||0)-(Number(before?.bag?.[g]?.[k])||0);if(d>0)add('cook',d*twFoodPts(g+'.'+k));}
  /* สัตว์: นับจากตั๋วที่เซิร์ฟเวอร์ยอมรับจริง (ตั๋วละ 5,000 กุศล · วันละไม่เกิน 40 ตั๋ว) ไม่เชื่อยอดที่หน้าเว็บส่งมา */
  if(system==='demon'&&type==='petRoll'&&response?.pet?.tickets>0)add('pet',Math.min(10,Math.floor(response.pet.tickets*5000/2000)));
- if(system==='hwmini'){const g=(Number(after?.merit)||0)-(Number(before?.merit)||0);if(g>0)add('pet',Math.min(10,Math.floor(g/2000)));}
+ if(system==='hwmini'){const g=(Number(after?.merit)||0)-(Number(before?.merit)||0);if(g>0)add('pet',Math.min(10,Math.floor(g*50000/2000)));}/* fix114: กุศลมินิเกม ÷50,000 → คูณกลับ */
  return Object.keys(q).length?q:null;
 }
 /* ---------- บ้าน ---------- */
@@ -76,7 +77,7 @@ export function twRobTake(game,need,coins=0){const have=TW_ROB_PATHS.map(p=>[p,g
   for(const [p,n]of open){if(left<=0)break;const t=Math.min(share,Math.floor(n/2)-(taken[p]||0),left);if(t>0){taken[p]=(taken[p]||0)+t;left-=t;}}}
  let coinsTaken=0;for(const [p,t]of Object.entries(taken)){if(p==='coins'){coinsTaken=t;continue;}setP(game,p,getP(game,p)-t);}
  return {taken,coinsTaken,left};}
-/* fix35 💰 ขอชำระเป็นแต้ม: จ่าย 10,000,000 กุศล แล้วคืนของที่ถูกปล้นรอบนั้นทั้งหมด */export const TW_ROB_PAY=10000000;
+/* fix35 💰 ขอชำระเป็นแต้ม: จ่าย 10,000,000 กุศล แล้วคืนของที่ถูกปล้นรอบนั้นทั้งหมด */export const TW_ROB_PAY=1;
 export function twRobGive(game,taken){const back=[];for(const [p,n] of Object.entries(taken||{})){if(p==='coins'||!Number.isSafeInteger(n)||n<=0||!TW_ROB_PATHS.includes(p))continue;setP(game,p,getP(game,p)+n);back.push('+'+n.toLocaleString('en-US')+' '+(TW_ROB_NAME[p]||p));}return back;}
 /* การ์ดเติมเสบียง (สุ่ม 1 อย่าง) → ส่งเป็นจดหมาย (คีย์ของแคตตาล็อก) */
 const SUP_KEYS={box:['box-dog','box-cat','box-hamster','box-alpaca','box-plant','box-fruit','bird-box-ostrich','bird-box-dodo'],wine:['wine-moon','wine-rose','wine-blood','wine-eclipse'],
@@ -85,7 +86,7 @@ export function twSupply(rng){const [path,name,n]=TW_SUPPLY[Math.floor(rng()*TW_
  if(path==='coins')return {name,n,coins:n,items:{}};const k=SUP_KEYS[path];const key=Array.isArray(k)?k[Math.floor(rng()*k.length)]:k;return {name,n,coins:0,items:{[key]:n},key};}
 /* ---------- ✨ ค้างคาวขนลูกอม (1 นาที · ลากนิ้วฟัน) — รายการของเหมือนกันทุกเครื่องจาก seed · เซิร์ฟเวอร์คิดกุศลจากรายการที่ฟันจริง ---------- */
 export const TW_BAT_MS=60000,TW_BAT_WARN=15000,TW_BAT_LIFE=3400,TW_BAT_RATE=10,TW_BAT_SETTLE=120000,TW_BAT_LEVELS=[1,2,5],TW_BAT_MAX_HITS=600;
-export const TW_BAT_ITEMS={candyO:[3000,36],candyP:[6000,22],candyG:[30000,4],rotten:[-3000,9],poison:[-6000,6],cursed:[-8000,5],cat:[-5000,9],skull:[-10000,7],axeW:[0,4],axeS:[0,2],axeG:[0,1]};
+export const TW_BAT_ITEMS={candyO:[.003,36],candyP:[.006,22],candyG:[.03,4],rotten:[-.003,9],poison:[-.006,6],cursed:[-.008,5],cat:[-.005,9],skull:[-.01,7],axeW:[0,4],axeS:[0,2],axeG:[0,1]};
 export const TW_BAT_AXE={axeW:'w',axeS:'s',axeG:'g'};
 export function twRng(seed){let a=seed|0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 export function twBatLogic(seed){const rng=twRng(seed),keys=Object.keys(TW_BAT_ITEMS),tot=keys.reduce((a,k)=>a+TW_BAT_ITEMS[k][1],0),list=[];let t=700,id=0;
@@ -101,6 +102,8 @@ export function twBatScore(list,hits,lvl,maxT=Infinity){const m=TW_BAT_LEVELS.in
   if(e.t>maxT)continue;/* เวลาที่ยังมาไม่ถึง = ส่งล่วงหน้า ไม่นับ */const x=by.get(e.id);if(!x||used.has(e.id)||e.t<x.t0-150||e.t>x.t0+TW_BAT_LIFE+400)continue;used.add(e.id);s.n++;
   if(TW_BAT_AXE[x.k]){const a=TW_BAT_AXE[x.k];if(s.axes[a]<TW_BAT_AXE_MAX[a])s.axes[a]++;continue;}const v=x.v*m;s.merit+=v;if(v>0)s.plus+=v;else s.minus-=v;}
  /* กันสคริปต์: กุศลบวกต่อคนต่อรอบไม่เกิน 1.5 ล้าน × ระดับ */
- if(s.plus>TW_BAT_PLUS_CAP*m){s.merit-=s.plus-TW_BAT_PLUS_CAP*m;s.plus=TW_BAT_PLUS_CAP*m;}
+ if(s.plus>TW_BAT_PLUS_CAP*m){s.merit-=s.plus-TW_BAT_PLUS_CAP*m;s.plus=TW_BAT_PLUS_CAP*m;}s.merit=R2(s.merit);s.plus=R2(s.plus);s.minus=R2(s.minus);
  return s;}
-export const TW_BAT_PLUS_CAP=1500000;
+export const TW_BAT_PLUS_CAP=1.5;
+
+/* fix114 */

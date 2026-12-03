@@ -12,7 +12,8 @@ export const FISH_EVENTS=[['g','🌊 น้ำขึ้นสูง','ปลา�
 export const HALLOWEEN=[['candy','ลูกอมไม้เท้า',1,30,20],['bat','เกล็ดหิมะวิเศษ',1,25,18],['candle','เทียนคริสต์มาส',2,18,16],['web','ถุงเท้าซานตา',3,12,15],['hat','พวงหรีดคริสต์มาส',5,6,10],['broom','ระฆังทอง',5,6,10],['pumpkin','ของขวัญซานตา',10,2.5,8],['cauldron','พลุปีใหม่ทอง',20,.5,3]];
 
 /* S5 🍇 แคมเปญ pump: พืชที่นับ + กี่แปลงได้ของ 1 ชิ้น (ใช้ทั้งเซิร์ฟเวอร์และหน้าเกม) */export const PUMP_CROP='grape',PUMP_N=6;
-export const CAMPAIGN_REWARDS=[50000,100000,200000,350000,500000,750000,1000000,1500000,2500000,5000000];
+export const CAMPAIGN_REWARDS=[.05,.1,.2,.35,.5,.75,1,1.5,2.5,5];
+/* fix114: กุศลลดลงแล้ว → แต้มแคมเปญที่คิดจากกุศลคูณกลับให้เท่าเดิม (เกณฑ์แคมเปญไม่ต้องแก้) */export const CAMP_K={pet:2000,honey:20000,proc:50000,box:10000};
 export const bkkHour=now=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(now));
 export const dayKey=now=>new Date(now+7*3600e3).toISOString().slice(0,10);
 export function recordCampaign(game,config,id,points,now,extra={}){
@@ -52,3 +53,5 @@ export function buildBoards(rows,settings,keep=300){
  }
  return {boards,totals};
 }
+
+/* fix114 */

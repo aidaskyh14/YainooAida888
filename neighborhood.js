@@ -1,5 +1,5 @@
 /* fix14 เนเบอร์ฮูด — หน้าเกม (หน้าตาตามที่อนุมัติ) · ทุกอย่างที่เปลี่ยนข้อมูลทำบนเซิร์ฟเวอร์ (Host.cloud('nb',…)) */
-import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=11661143';
+import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=06cf662b';
 const H=parent.__HOST;if(!H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');
 const $=id=>document.getElementById(id),fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +28,7 @@ function fit(){const v=$('view').getBoundingClientRect();let w=v.width,h=w/AR;if
 addEventListener('resize',fit);
 function prog(){return V.nb&&V.nb.status==='active'?nbProgress(V.today||{q:{}},V.nb.members||[],V.nbId,V.day):null;}
 function render(){fit();const nb=V.nb,st=$('stage'),hud=$('hud');
- if(!nb){st.className='stage gray';st.innerHTML='';hud.innerHTML=`<div class="center"><img class="hero" src="images/nb-home.webp" alt=""><h4>ยังไม่มีเนเบอร์ฮูด</h4><span class="warn">⚠️ ทุกเที่ยงคืน −5,000 กุศล</span>
+ if(!nb){st.className='stage gray';st.innerHTML='';hud.innerHTML=`<div class="center"><img class="hero" src="images/nb-home.webp" alt=""><h4>ยังไม่มีเนเบอร์ฮูด</h4><span class="warn">⚠️ ทุกเที่ยงคืน −0.01 กุศล</span>
   <p style="font-size:.78rem;margin:.6rem 0 .2rem">🧺 เข้าเนเบอร์ฮูด รับกุศลสูงสุดวันละ <b style="color:#C47A00">1,000,000</b></p>
   <div class="row"><button class="btn r" id="bInv"><img src="images/nb-invite.webp" alt="">คำเชิญ ${V.invites.length}</button><button class="btn y" id="bCreate">🏗️ สร้าง</button></div></div>`;
   $('bInv').onclick=openInvites;$('bCreate').onclick=openCreate;return;}
@@ -181,3 +181,5 @@ window.openGiant=openGiant;
 window.__nbOpen=k=>{try{if(k==='giant')return openGiant();if(k==='invite'){if(typeof openInvitePicker==='function')openInvitePicker();return;}if(k==='invites')return openInvites();if(k==='create')return openCreate();openSheet(k);}catch(e){console.log(e);}};
 /* fix29: ปุ่มในฉาก 3D (s4view data-acts) เรียกผ่าน global eval แต่ไฟล์นี้เป็นโมดูล → ต้องประกาศให้เห็นจากข้างนอก ไม่งั้นกดแล้วเงียบ (ReferenceError) */window.openInvites=openInvites;window.openCreate=openCreate;
 window.__nbGift=u=>{try{openGift(u);}catch(e){}};
+
+/* fix114t */

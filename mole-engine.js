@@ -2,7 +2,7 @@
 const fail=m=>{throw new Error(m);};
 const int=(r,a,b)=>a+Math.floor(r()*(b-a+1)),pick=(r,a)=>a[Math.floor(r()*a.length)],uni=(r,a,b)=>a+r()*(b-a);
 export const MOLE_TYPES=['pumpkin','vampire','ghost','witch','mummy','devil'];
-export const MOLE={cost:2,minMerit:15000,cooldown:15*60000,length:60000,golds:7,goldNeed:6,win:75000,bonus:50000,lose:-15000,near:.8,easyChance:.12,holes:12};
+export const MOLE={cost:2,minMerit:.3,cooldown:15*60000,length:60000,golds:7,goldNeed:6,win:1.5,bonus:1,lose:-.3,near:.8,easyChance:.12,holes:12};
 export function moleRound(rng,now,id){
   const order=[...MOLE_TYPES];for(let i=order.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
   const values={},roles={};order.forEach((t,i)=>{const role=i===0?'gold':i<3?'cursed':'normal';roles[t]=role;values[t]=role==='gold'?int(rng,40,60)*100:role==='cursed'?-int(rng,30,50)*100:int(rng,8,20)*100;});
@@ -26,3 +26,5 @@ export function moleHits(r,hits,now){
   return r;
 }
 export function moleResult(r){const pass=r.score>=r.target,bonus=pass&&r.golds>=MOLE.goldNeed,near=!pass&&r.score>=r.target*MOLE.near;return {pass,bonus,near,merit:pass?MOLE.win+(bonus?MOLE.bonus:0):near?0:MOLE.lose};}
+
+/* fix114 */

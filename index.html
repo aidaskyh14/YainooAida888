@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
-<head><script src="pv/s4icon.js?h=37261d11"></script><script src="pv/s4boot.js?h=fa23f80c"></script>
+<head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
+<script src="pv/s4icon.js?h=37261d11"></script><script src="pv/s4boot.js?h=fa23f80c"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#FFF4EA">
@@ -14,6 +15,6 @@
 <div id="saveDot" class="savedot" hidden></div>
 <div id="modal" class="modal"><div class="card" id="mcard"></div></div>
 <div id="toast" class="toast"></div>
-<script type="module" src="app.js?v=ss4-nakorn1&h=1cceb8e4"></script>
+<script type="module" src="app.js?v=ss4-nakorn1&h=506c2847"></script>
 </body>
 </html>

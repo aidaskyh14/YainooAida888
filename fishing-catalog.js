@@ -23,9 +23,11 @@ export const SETS=[{n:'ตู้ปลาจิ๋ว',f:['guppy','betta','seaho
 export const ITEM={rod:['เบ็ด (สุ่มแบบ)','rod-bamboo'],crab:['กรรไกรปูจอมแสบ','item-crabscissors'],cake:['เค้ก','item-cake'],coconut:['มะพร้าว','item-coconut'],
 wings:['ปีกนางฟ้า','item-angelwings'],fertp:['ปุ๋ยผลไม้พรีเมียม','fert-fruit-premium'],vip:['บัตร VIP','vip-card']};
 export const LADDER=[10,20,30,40,50,60,70,80,90,100,110,120];
-export const MERIT=[1000,2000,3000,5000,7500,10000,12500,15000,17500,20000,20000,20000];
+export const MERIT=[.1,.2,.3,.5,.75,1,1.25,1.5,1.75,2,2,2];
 const SPREADS=['blue','mint','peach','gold'];
 export const PONDS={n1:{k:'n',name:'บ่อทั่วไป 1',bg:'fish-pond-bg'},n2:{k:'n',name:'บ่อทั่วไป 2',bg:'fish-pond-bg'},v1:{k:'v',name:'บ่อ VIP 1',bg:'fish-vip-bg'},v2:{k:'v',name:'บ่อ VIP 2',bg:'fish-vip-bg'}};
 const SEATPOS={n:[[.115,.23,'l'],[.115,.43,'l'],[.115,.64,'l'],[.885,.23,'r'],[.885,.43,'r'],[.885,.64,'r']],
 v:[[.15,.28,'l'],[.15,.40,'l'],[.15,.53,'l'],[.15,.67,'l'],[.86,.28,'r'],[.86,.40,'r'],[.86,.53,'r'],[.86,.67,'r']]};
 const FLX={n:{l:.34,r:.66},v:{l:.33,r:.67}};
+
+/* fix114 */

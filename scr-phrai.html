@@ -99,8 +99,9 @@ button{font:inherit;cursor:pointer}
   <div class="dock"><div class="card" id="card"></div><div class="menus" id="menus"></div></div>
 </div>
 <div class="shade" id="shade"></div><section class="sheet" id="sheet"></section><div class="notes" id="notes"></div><div class="winov" id="winov"></div>
+<script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
 <script type="module">
-import {CATALOG} from './catalog.js?h=72491099';import {PH_GOAL,PH_STEP,PH_TEAMS,PH_SEND_MAX,PH_COOLDOWN,PH_BOOST_MAX,PH_BOOSTS,PH_MENU_MAX,PH_COLORS,PH_FOOD_KEYS,phTide} from './phrai-engine.js?h=ba20f2ac';import {BOAT_ALPACA} from './boat-engine.js?h=0bf063ae';import {ALPACA_MENU} from './alpaca-menu.js?h=72e4981d';
+import {CATALOG} from './catalog.js?h=68db7868';import {PH_GOAL,PH_STEP,PH_TEAMS,PH_SEND_MAX,PH_COOLDOWN,PH_BOOST_MAX,PH_BOOSTS,PH_MENU_MAX,PH_COLORS,PH_FOOD_KEYS,phTide} from './phrai-engine.js?h=fb4bb475';import {BOAT_ALPACA} from './boat-engine.js?h=a3338292';import {ALPACA_MENU} from './alpaca-menu.js?h=99f56b75';
 const Host=parent.__HOST;if(!Host)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');const ME=Host.uid,ADMIN=!!Host.admin;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=PH_TEAMS,Y0=.86,Y1=.17,WATER=.508,KIND=i=>(i%5)+1,IMGP='images/elf/';

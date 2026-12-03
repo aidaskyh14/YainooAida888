@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="th"><head><script src="pv/s4icon.js?h=37261d11"></script><script>/* เชื่อมกับเซฟบนคลาวด์ (ไม่เก็บอะไรในเครื่อง) */
+<!DOCTYPE html><html lang="th"><head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
+<script src="pv/s4icon.js?h=37261d11"></script><script>/* เชื่อมกับเซฟบนคลาวด์ (ไม่เก็บอะไรในเครื่อง) */
 const __H=parent.__HOST;const __LS={getItem:k=>__H?__H.get(k):null,setItem:(k,v)=>{if(__H){__H.set(k,String(v));if(__H.admin){const fresh=JSON.parse(__H.get(k)||'null');if(fresh&&typeof S!=='undefined')Object.assign(S,fresh)}}},removeItem:k=>{if(__H)__H.del(k)}};
 function __fill(d,s){if(s==null)return d;if(typeof d!=='object'||d===null||Array.isArray(d))return s;for(const k in d){if(s[k]===undefined)s[k]=d[k];else if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])&&s[k]&&typeof s[k]==='object')__fill(d[k],s[k])}return s}
 </script><style>.demo{display:none!important}</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ทดลองโรงเรือนสัตว์ – ในสวนของยัยหนู</title><link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
@@ -68,7 +69,7 @@ const TYPES={chicken:{e:'🐔',n:'เล้าไก่',an:'ไก่',prod:3,l
  cow:{e:'🐄',n:'คอกวัว',an:'วัว',prod:5,life:12,p:['milk','cheese','cream'],rows:[[745,[200,465,745]],[965,[178,470,772]],[1220,[158,470,785]]],tr:[470,1432,560,110]}};
 const PN={egg:'ไข่ไก่',feather:'ขนไก่',drumstick:'น่องไก่',fishmeat:'เนื้อปลา',roe:'ไข่ปลา',scale:'เกล็ดปลาจันทร์',truffle:'เห็ดทรัฟเฟิล',pork:'เนื้อหมู',trotter:'ขาหมูทองคำ',milk:'นมวัว',cheese:'ชีส',cream:'ครีม'};
 const BOOST=[['pestle','สากกะเบือ',12,'ได้ ⭐ ธรรมดา'],['hay','ฟ่อนหญ้าหวาน',6,'ได้ ⭐ ธรรมดา หรือ ⭐⭐ พิเศษ'],['musicbox','กล่องดนตรีกล่อมสัตว์',3,'ได้ ⭐⭐ พิเศษ'],['bell','กระดิ่งทองนำโชค',1,'ได้ ⭐⭐⭐ หายาก']];
-const SELL={chicken:300,fish:300,pig:800,cow:1500},COLLECT_MER={chicken:30,fish:20,pig:70,cow:60};
+const SELL={chicken:.15,fish:.15,pig:.4,cow:.75},COLLECT_MER={chicken:.015,fish:.01,pig:.035,cow:.03};
 const ORDER=['chicken','fish','pig','cow'];const FRIENDS=['ส้มโอ','ฟ้าใส','Porpla','Kongkwan','Earn','ลุงชาวสวน'];
 let HOUR=3600000; // ทดลอง: 1 ชม.ในเกม = 10 วินาที
 const KEY='s3barn3';let S;try{S=JSON.parse(__LS.getItem(KEY)||'null')}catch(e){}
@@ -129,7 +130,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#sb [data-k]');i
 const tTot=t=>Object.values(S.trough[t]).reduce((x,y)=>x+y,0);
 function rollFrom(t,src){const p=TYPES[t].p;if(src==='bell')return p[2];if(src==='musicbox')return p[1];if(src==='hay')return Math.random()<.5?p[0]:p[1];return p[0]}
 function collect(pens){const got={};let rounds=0,cm=0;pens.forEach(t=>{Object.entries(S.trough[t]).forEach(([src,n])=>{rounds+=n;cm+=n*(COLLECT_MER[t]||0);for(let k=0;k<n;k++){const q=Math.random()<.82?2:3;const it=rollFrom(t,src);got[it]=(got[it]||0)+q}S.trough[t][src]=0})});
- if(!rounds)return ann('ยังไม่มีผลผลิตในราง',1);Object.entries(got).forEach(([k,q])=>S.bag[k]=(S.bag[k]||0)+q);if(cm>0)S.merit=(S.merit||0)+cm;save();drawTrough();closeAll();
+ if(!rounds)return ann('ยังไม่มีผลผลิตในราง',1);Object.entries(got).forEach(([k,q])=>S.bag[k]=(S.bag[k]||0)+q);cm=(Math.round((cm)*1e5)/1e5);if(cm>0)S.merit=(Math.round(((S.merit||0)+cm)*1e5)/1e5);save();drawTrough();closeAll();
  const tier=k=>ORDER.reduce((r,t)=>{const i=TYPES[t].p.indexOf(k);return i>=0?i:r},0);const list=Object.entries(got).sort((a,b)=>tier(b[0])-tier(a[0]));
  open('<h3>🧺 เก็บผลผลิตแล้ว!</h3><div class="hint">'+rounds.toLocaleString()+' รอบการผลิต • เข้ากระเป๋าแล้ว'+(cm>0?' • 🪷 +'+cm.toLocaleString()+' กุศล':'')+'</div><div class="grid">'+list.map(([k,q])=>'<div class="cell t'+tier(k)+'"><img src="'+IMG['p-'+k]+'"><b>'+'⭐'.repeat(tier(k)+1)+'<br>'+PN[k]+'</b><span>×'+q.toLocaleString()+'</span></div>').join('')+'</div><div class="row"><button class="btn g" id="okc">เยี่ยมเลย</button></div>');$('okc').onclick=closeAll}
 /* ---------- เครื่องมือ ---------- */
@@ -162,7 +163,7 @@ function placeAnimal(i){const T=TYPES[pen],n=S.stock[pen]||0;
  $('put').onclick=()=>{open('<h3>ยืนยันวาง'+T.an+'?</h3><div class="hint">นับอายุ '+T.life+' วันตั้งแต่ตอนนี้ และยกเลิกไม่ได้</div><div class="row"><button class="btn gray" id="pn">ยกเลิก</button><button class="btn g" id="py">วางเลย</button></div>');
   $('pn').onclick=closeAll;$('py').onclick=()=>{S.stock[pen]--;S.animals[pen][i]={born:Date.now(),next:Date.now()+T.prod*HOUR,sick:false};save();closeAll();draw();ann(T.e+' วาง'+T.an+'แล้ว เริ่มผลิตเลย!')}}}
 function sellAnimal(i){const T=TYPES[pen];open('<h3>💸 ขาย'+T.an+'ตัวนี้?</h3><div class="hint">ได้ '+SELL[pen]+' กุศล • ขายแล้วเอาคืนไม่ได้ • ผลผลิตในรางยังอยู่</div><div class="row"><button class="btn gray" id="sn">ไม่ขาย</button><button class="btn" id="sy">ขายออก</button></div>');
- $('sn').onclick=closeAll;$('sy').onclick=()=>{if(!S.animals[pen][i]){closeAll();return}release(pen,i);S.animals[pen][i]=null;S.merit=(S.merit||0)+SELL[pen];save();closeAll();draw();ann('💸 ขาย'+T.an+'แล้ว +'+SELL[pen]+' กุศล')}}
+ $('sn').onclick=closeAll;$('sy').onclick=()=>{if(!S.animals[pen][i]){closeAll();return}release(pen,i);S.animals[pen][i]=null;S.merit=(Math.round(((S.merit||0)+SELL[pen])*1e5)/1e5);save();closeAll();draw();ann('💸 ขาย'+T.an+'แล้ว +'+SELL[pen]+' กุศล')}}
 </script><script>/* S4HOSTONLY: ซีซัน 4 ใช้หน้าโรงเรือนเดิมเป็นเบื้องหลังของคอกสัตว์ 3D (กติกา/จำนวนของซีซัน 3 · เห็นแค่หน้าต่าง) */
 if(/s4host/.test(location.search)){document.write('<script src="pv/s4gain.js?h=b7cc3fda"><\/script><script src="pv/s4view.js?h=74884b5d"><\/script>');
  try{ann=function(m,e){if(/ยินดีต้อนรับ|ปัดซ้ายขวา|ไอคอนด้านบน/.test(String(m)))return;try{parent.toast(String(m).replace(/<[^>]+>/g,''),e);}catch(_){}};const A=document.getElementById('ann');if(A)A.style.display='none';}catch(e){}
@@ -219,3 +220,5 @@ if(/s4host/.test(location.search)){document.write('<script src="pv/s4gain.js?h=b
  window.__s4busy=busy;/* fix29: โหลด S ใหม่จากเซฟจริงก่อนทำรายการ/เมื่อหน้าอื่นเซฟ (สัตว์ที่เพิ่งรับจากไปรษณีย์ถึงจะเห็น) */window.__s4reload=()=>{try{const s=JSON.parse(__LS.getItem(KEY)||'null');if(s){S=__fill(fresh(),s);try{if(typeof draw==='function'&&$('sheet')&&!$('sheet').classList.contains('on'))draw();}catch(e){}}}catch(e){}};
  {const raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>f&&f.name==='anim'?0:raf(f);}}
 </script><script src="pv/s4cc.js?h=27404a56"></script></body></html>
+
+<!-- /* fix114 */ -->

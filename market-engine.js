@@ -1,8 +1,9 @@
-import {petSell,petBonusLeft,petHave} from './pet-sell-engine.js?h=c397ae44';
-import {SELL_BY_KEY,sellHave} from './sell-price.js?h=99c1c202';
+import {petSell,petBonusLeft,petHave} from './pet-sell-engine.js?h=97f61ba8';
+import {SELL_BY_KEY,sellHave} from './sell-price.js?h=c97aac2a';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 const TICK=15*60e3,DAY=864e5;
-const ST=[{k:'veg',n:'หุ้นผัก',b:3000,v:.014,lo:2000,hi:4500},{k:'fruit',n:'หุ้นผลไม้',b:4000,v:.02,lo:2500,hi:6500},{k:'fish',n:'หุ้นบ่อปลา',b:4500,v:.02,lo:2500,hi:7500},
-{k:'wine',n:'หุ้นไวน์',b:6000,v:.026,lo:3500,hi:10000},{k:'alpaca',n:'หุ้นอัลปาก้า',b:7500,v:.026,lo:4000,hi:12000},{k:'bee',n:'หุ้นซิ่ง',b:5000,v:.05,lo:500,hi:15000}];
+const ST=[{k:'veg',n:'หุ้นผัก',b:.3,v:.014,lo:.2,hi:.45},{k:'fruit',n:'หุ้นผลไม้',b:.4,v:.02,lo:.25,hi:.65},{k:'fish',n:'หุ้นบ่อปลา',b:.45,v:.02,lo:.25,hi:.75},
+{k:'wine',n:'หุ้นไวน์',b:.6,v:.026,lo:.35,hi:1},{k:'alpaca',n:'หุ้นอัลปาก้า',b:.75,v:.026,lo:.4,hi:1.2},{k:'bee',n:'หุ้นซิ่ง',b:.5,v:.05,lo:.05,hi:1.5}];
 const NEWS=[
 ['🌞','แดดดีทั้งสัปดาห์ ผักงามทั่วสวน!',{veg:15}],['🥬','ตลาดเช้าแย่งกันซื้อผักบุ้งยัยหนู!',{veg:12}],['🥕','เชฟดังสั่งแครอทล็อตใหญ่!',{veg:18}],['💧','ฝนตกพอดี๊พอดี ผักโตไว!',{veg:10}],
 ['🌧️','พายุเข้า ผักล้มทั้งแปลง!',{veg:-20}],['🐛','หนอนบุกแปลงผัก!',{veg:-15}],['🥵','แล้งจัด ผักเหี่ยว!',{veg:-12}],['📉','ผักล้นตลาด ราคาตก!',{veg:-18}],
@@ -20,7 +21,7 @@ const NEWS=[
 ['🏮','ข่าวลือ: พายุหิมะถล่มตลาด!',{all:-10}],['🌀','พายุใหญ่ผ่านเมือง!',{all:-12}],['🧾','สรรพากรสวนมาตรวจ!',{all:-8}],['🐷','น้องน้ำผึ้งทำแจกันแตก…ลางร้าย',{rnd:-30}],
 ['🔀','ขาใหญ่ย้ายพอร์ต!',{swap:20}],['🎰','ตลาดปั่นป่วน!!',{chaos:25}],['🎅','ซานตาเต้นรำกลางตลาด!',{chaos:20}],['🎲','ลูกเต๋ายักษ์กลิ้งผ่านตลาด!',{rnd:25}]];
 export const WINE_BAG_RATE=.8,BAG_SELL_ROWS=300;
-const WINES=[['rose','ไวน์กุหลาบคริสต์มาส',2500],['moon','ไวน์องุ่นแสงจันทร์',4000],['blood','ไวน์องุ่นทับทิม',6000],['eclipse','ไวน์ราชันสุริยคราส',10000]];
+const WINES=[['rose','ไวน์กุหลาบคริสต์มาส',.25],['moon','ไวน์องุ่นแสงจันทร์',.4],['blood','ไวน์องุ่นทับทิม',.6],['eclipse','ไวน์ราชันสุริยคราส',1]];
 
 export {ST,NEWS,WINES,TICK,DAY};
 export function marketMath(S){
@@ -56,17 +57,17 @@ return {price,newsUpTo,autoNews,modeAt,daySeed,h32,SLOT,MODES,clear(){for(const 
 }
 
 /* fix14 มุมปีใหม่: ขายของปีใหม่ (ช่วงไฟคริสต์มาส 18:00–22:00 เวลาไทย +20%) + หีบแม่มด (ชนิดละ 3 ครบ 8 ชนิด) */
-export const HW_ITEMS=[['candy','ลูกอมไม้เท้า',200],['bat','เกล็ดหิมะวิเศษ',200],['candle','เทียนคริสต์มาส',400],['web','ถุงเท้าซานตา',600],['hat','พวงหรีดคริสต์มาส',1200],['broom','ระฆังทอง',1200],['pumpkin','ของขวัญซานตา',3000],['cauldron','พลุปีใหม่ทอง',10000]];
+export const HW_ITEMS=[['candy','ลูกอมไม้เท้า',.02],['bat','เกล็ดหิมะวิเศษ',.02],['candle','เทียนคริสต์มาส',.04],['web','ถุงเท้าซานตา',.06],['hat','พวงหรีดคริสต์มาส',.12],['broom','ระฆังทอง',.12],['pumpkin','ของขวัญซานตา',.3],['cauldron','พลุปีใหม่ทอง',1]];
 export const HW_CHEST_COST=3,HW_HAUNT_BONUS=.2;
 export const hwHaunting=now=>{const h=new Date(now+7*3600000).getUTCHours();return h>=18&&h<22;};
-export const hwPrice=(k,now)=>{const it=HW_ITEMS.find(x=>x[0]===k);return it?Math.round(it[2]*(hwHaunting(now)?1+HW_HAUNT_BONUS:1)):0;};
+export const hwPrice=(k,now)=>{const it=HW_ITEMS.find(x=>x[0]===k);return it?R2(it[2]*(hwHaunting(now)?1+HW_HAUNT_BONUS:1)):0;};
 export const HW_GFOOD=['r1','r2','r3','r4','r5','r6','r7','r8','n1','n2','n3','n4','b1','b2','b3','b4','b5','b6','b7','b8'];
 // [โอกาส %, ชนิด] รวม 100
 // fix15: กุศล 25→22 แบ่ง 3% ให้ไอเทมบูสต์ (ได้ 1–3 ชิ้น ชนิดเดียวแบบสุ่ม)
 // fix15f: ยาพิษแม่มด 20% (เล็ก 10 · กลาง 6 · ใหญ่ 3 · ใหญ่สุด 1) แบ่งมาจากของเดิม
 export const HW_PRIZES=[[15,'merit'],[3,'boost'],[8,'wine'],[8,'gfood'],[8,'box'],[7,'musicbox'],[7,'hat'],[7,'cake'],[7,'wings'],[6,'coconut'],[4,'fert'],[10,'p0'],[6,'p1'],[3,'p2'],[1,'p3']];
 /* ยาพิษ: ได้แล้วต้องสาดใส่เพื่อนทันที (เลือกใน 1 นาที ไม่เลือก = ระบบสุ่มเพื่อน) · คนโดนลดกุศลผ่าน ledger · ไม่บอกชื่อคนสาด */
-export const HW_POISON=[{n:'ลูกบอลหิมะ',size:'ลูกเล็ก',d:20000},{n:'ประทัดปีใหม่',size:'ขนาดกลาง',d:50000},{n:'พลุจรวด',size:'ลูกใหญ่',d:100000},{n:'ระเบิดหิมะยักษ์',size:'ใหญ่ที่สุด',d:200000}];// fix19: ×4 (เดิม 5k/12k/25k/50k) · ขวดที่สาดไปแล้วหักตามค่าที่บันทึกตอนสาด
+export const HW_POISON=[{n:'ลูกบอลหิมะ',size:'ลูกเล็ก',d:.4},{n:'ประทัดปีใหม่',size:'ขนาดกลาง',d:1},{n:'พลุจรวด',size:'ลูกใหญ่',d:2},{n:'ระเบิดหิมะยักษ์',size:'ใหญ่ที่สุด',d:4}];// fix19: ×4 (เดิม 5k/12k/25k/50k) · ขวดที่สาดไปแล้วหักตามค่าที่บันทึกตอนสาด
 /* fix16 น้ำมนต์แก้พิษ: คู่กับยาพิษ 1:1 (a0 แก้ขวดเล็กเท่านั้น …) · คราฟสำเร็จ 100% · เก็บที่ bag.antidote.a0..a3 */
 /* fix19: ของคราฟ ×2 */
 export const HW_ANTI=[{n:'น้ำมนต์ดอกมะลิ',coin:16,items:{candy:10,bat:10},pestle:100},{n:'น้ำมนต์โบว์ฟ้า',coin:30,items:{candle:10,web:10},pestle:200},
@@ -76,7 +77,7 @@ export const antiHave=(game,k)=>{const n=Number(game.bag?.antidote?.['a'+k]);ret
 /* ตัดสินยาพิษที่โดน: ใช้น้ำมนต์คู่กัน (ไม่หัก) หรือรับทราบ (หักกุศล ไม่ต่ำกว่า 0) */
 export function poisonApply(game,hit,use){
  if(use){if(antiHave(game,hit.k)<1)throw new Error('ไม่มี'+HW_ANTI[hit.k].n);game.bag ||= {};game.bag.antidote ||= {};game.bag.antidote['a'+hit.k]=antiHave(game,hit.k)-1;return {st:'u',lost:0};}
- const before=Math.max(0,game.merit||0);game.merit=Math.max(0,before-hit.d);return {st:'h',lost:before-game.merit};}
+ const before=Math.max(0,game.merit||0);game.merit=R2(Math.max(0,before-hit.d));return {st:'h',lost:R2(before-game.merit)};}
 /* ยาพิษค้างเกินเวลา: เห็นแล้ว 10 นาที หรือยังไม่เคยเห็นเกิน 24 ชม. → นับว่ารับทราบ */
 export const poisonExpired=(h,now)=>h.st==='p'&&!!h.seen&&now>=h.seen+HW_DECIDE;
 /* fix16: เริ่มนับ 10 นาทีทีละขวด (ขวดถัดไปเริ่มนับต่อจากขวดก่อนหน้า) · onlyId = เฉพาะขวดที่เพิ่งขึ้นจอ */
@@ -86,7 +87,7 @@ export function hwRollPrize(rng){
  const pick=(n)=>Math.min(n-1,Math.floor(rng()*n));let x=rng()*100,kind='merit';for(const [w,k] of HW_PRIZES){if(x<w){kind=k;break;}x-=w;}
  if(kind[0]==='p'&&/^p[0-3]$/.test(kind)){const p=+kind[1];return {kind:'poison',p,d:HW_POISON[p].d};}
  switch(kind){
-  case 'merit':return {kind,merit:3000+pick(28)*1000};
+  case 'merit':return {kind,merit:R2(.3+pick(28)*.1)};
   case 'boost':{const k=['bait','lens','gear'][pick(3)];return {kind,path:['boost',k],key:'boost-'+k,q:1+pick(3)};}
   case 'wine':{const w=WINES[pick(WINES.length)];return {kind,path:['wine',w[0]],key:'wine-'+w[0],name:w[1],q:2+pick(9)};}
   case 'gfood':{const g=HW_GFOOD[pick(HW_GFOOD.length)];return {kind,path:['gfood',g],key:'gfood-'+g,q:2+pick(4)};}
@@ -104,22 +105,22 @@ const fail=m=>{throw new Error(m);};
 export function marketAction(account,world,ctx,input,rng=Math.random){
  const game=structuredClone(account);game.sub ||= {};const market=game.sub.market ||= {lots:[],divGot:{}};market.lots ||= [];market.divGot ||= {};game.bag ||= {};game.bag.wine ||= {};
  const config=structuredClone(world||{news:[],modes:[]});config.news ||= [];config.modes ||= [];const maths=marketMath(config),tick=Math.floor(ctx.now/TICK),day=Math.floor((ctx.now+7*3600000)/DAY),at=day*DAY+13*3600000;let dividend=0;
- if(ctx.now>=at&&!market.divGot[day]){const i=Math.floor(maths.h32(maths.daySeed(day),55,1)*6),h=market.lots.filter(l=>l.i===i&&l.t<=at).reduce((a,l)=>a+l.q,0),per=Math.round(maths.price(i,Math.floor(at/TICK))*.03);dividend=h*per;game.merit=(game.merit||0)+dividend;market.divGot={[day]:true};}
+ if(ctx.now>=at&&!market.divGot[day]){const i=Math.floor(maths.h32(maths.daySeed(day),55,1)*6),h=market.lots.filter(l=>l.i===i&&l.t<=at).reduce((a,l)=>a+l.q,0),per=R2(maths.price(i,Math.floor(at/TICK))*.03);dividend=R2(h*per);game.merit=R2((game.merit||0)+dividend);market.divGot={[day]:true};}
  const price=i=>maths.price(i,tick),result=()=>({game,config,dividend});
  if(input.type==='status'||input.type==='dividend')return result();
  if(input.type==='buy'){
- const i=input.stock,q=input.qty;if(!Number.isInteger(i)||i<0||i>=ST.length||!Number.isInteger(q)||q<1||q>100)fail('หุ้นหรือจำนวนไม่ถูกต้อง');if(market.lots.filter(l=>l.i===i).reduce((a,l)=>a+l.q,0)+q>100)fail('ถือได้ไม่เกิน 100 หุ้นต่อชนิด');const pr=price(i),cost=Math.round(pr*q)+Math.round(pr*q*.02);if((game.merit||0)<cost)fail('กุศลไม่พอ');game.merit-=cost;
+ const i=input.stock,q=input.qty;if(!Number.isInteger(i)||i<0||i>=ST.length||!Number.isInteger(q)||q<1||q>100)fail('หุ้นหรือจำนวนไม่ถูกต้อง');if(market.lots.filter(l=>l.i===i).reduce((a,l)=>a+l.q,0)+q>100)fail('ถือได้ไม่เกิน 100 หุ้นต่อชนิด');const pr=price(i),cost=R2(pr*q*1.02);if((game.merit||0)<cost)fail('กุศลไม่พอ');game.merit=R2(game.merit-cost);
  const batch=Math.floor(ctx.now/DAY),lot=market.lots.find(l=>l.i===i&&l.day===batch&&l.t+DAY>ctx.now);if(lot){lot.q+=q;lot.cost+=pr*q;lot.t=ctx.now;}else market.lots.push({i,q,cost:pr*q,t:ctx.now,day:batch});return result();
  }
  if(input.type==='sell'){
- const ix=input.index;if(!Number.isInteger(ix)||!market.lots[ix])fail('ไม่พบหุ้นก้อนนี้');const l=market.lots[ix];if(input.boughtAt!==l.t)fail('พอร์ตเปลี่ยนแล้ว กรุณาตรวจสอบใหม่');if(ctx.now<l.t+DAY)fail('ยังถือไม่ครบ 24 ชั่วโมง');game.merit=(game.merit||0)+Math.round(price(l.i)*l.q*.98);market.lots.splice(ix,1);return result();
+ const ix=input.index;if(!Number.isInteger(ix)||!market.lots[ix])fail('ไม่พบหุ้นก้อนนี้');const l=market.lots[ix];if(input.boughtAt!==l.t)fail('พอร์ตเปลี่ยนแล้ว กรุณาตรวจสอบใหม่');if(ctx.now<l.t+DAY)fail('ยังถือไม่ครบ 24 ชั่วโมง');game.merit=R2((game.merit||0)+price(l.i)*l.q*.98);market.lots.splice(ix,1);return result();
  }
  if(input.type==='wine'){
- const w=WINES.find(w=>w[0]===input.wine);if(!w||(game.bag.wine[w[0]]||0)<1)fail('ไม่มีไวน์นี้');game.bag.wine[w[0]]--;game.merit=(game.merit||0)+Math.round(w[2]*(1+Math.min(.2,Math.max(0,price(3)/ST[3].b-1))));return result();
+ const w=WINES.find(w=>w[0]===input.wine);if(!w||(game.bag.wine[w[0]]||0)<1)fail('ไม่มีไวน์นี้');game.bag.wine[w[0]]--;game.merit=R2((game.merit||0)+w[2]*(1+Math.min(.2,Math.max(0,price(3)/ST[3].b-1))));return result();
  }
  /* fix20: ขายไวน์จากกระเป๋า (80% ของราคาตลาดสวน) · ขายสัตว์ทีละหลายตัว · ใบเสนอราคา */
- const wineEach=w=>Math.round(w[2]*(1+Math.min(.2,Math.max(0,price(3)/ST[3].b-1))));
- if(input.type==='bag-quote')return {...result(),extra:{wineQuote:Object.fromEntries(WINES.map(w=>[w[0],Math.round(wineEach(w)*WINE_BAG_RATE)])),hwQuote:Object.fromEntries(HW_ITEMS.map(x=>[x[0],hwPrice(x[0],ctx.now)])),petBonusLeft:petBonusLeft(ctx.x17,ctx.now)}};
+ const wineEach=w=>R2(w[2]*(1+Math.min(.2,Math.max(0,price(3)/ST[3].b-1))));
+ if(input.type==='bag-quote')return {...result(),extra:{wineQuote:Object.fromEntries(WINES.map(w=>[w[0],R2(wineEach(w)*WINE_BAG_RATE)])),hwQuote:Object.fromEntries(HW_ITEMS.map(x=>[x[0],hwPrice(x[0],ctx.now)])),petBonusLeft:petBonusLeft(ctx.x17,ctx.now)}};
  /* fix24 💰 ขายของทุกอย่างในกระเป๋า หลายอย่างในรอบเดียว: items=[{k,q}] · q = จำนวนเต็ม หรือ 'all' · สัตว์ใช้ระบบขายสัตว์เดิม (มีของแถม) */
  if(input.type==='bag-sell'){if(!ctx.x17||typeof ctx.x17!=='object')fail('ระบบยังไม่พร้อม');
   const list=Array.isArray(input.items)?input.items:[];if(!list.length)fail('เลือกของที่จะขายก่อน');if(list.length>BAG_SELL_ROWS)fail('ขายได้ครั้งละไม่เกิน '+BAG_SELL_ROWS+' อย่าง');
@@ -129,11 +130,11 @@ export function marketAction(account,world,ctx,input,rng=Math.random){
    if(R.decor&&it.q==='all')fail('ของแต่งต้องระบุจำนวน (ขายได้เฉพาะชิ้นในกระเป๋า)');
    const have=sellHave(game,R.path),q=it.q==='all'?have:it.q;if(it.q==='all'&&!have)continue;
    if(!Number.isSafeInteger(q)||q<1)fail('จำนวนไม่ถูกต้อง');if(q>have)fail(R.n+' มีไม่พอขาย (มี '+have.toLocaleString('en-US')+')');
-   const each=R.kind==='wine'?Math.round(wineEach(WINES.find(w=>w[0]===R.w))*WINE_BAG_RATE):R.kind==='hw'?hwPrice(R.h,ctx.now):R.price;if(!Number.isSafeInteger(each)||each<1)fail(R.n+' ยังขายไม่ได้');
+   const each=R.kind==='wine'?R2(wineEach(WINES.find(w=>w[0]===R.w))*WINE_BAG_RATE):R.kind==='hw'?hwPrice(R.h,ctx.now):R.price;if(!Number.isFinite(each)||each<=0)fail(R.n+' ยังขายไม่ได้');
    const ks=R.path.split('.');let o=game;for(const x of ks.slice(0,-1))o=o[x];o[ks.at(-1)]=have-q;
-   rows.push({k:R.k,q,each,total:each*q});gain+=each*q;count+=q;}
-  game.merit=(Number(game.merit)||0)+gain;let pet=null;
-  if(pets.length){pet=petSell(game,ctx.x17,{items:pets},ctx.now,rng);for(const r of pet.rows)rows.push({k:r.k,q:r.q,each:r.each,total:r.total});gain+=pet.total;count+=pet.count;}
+   rows.push({k:R.k,q,each,total:R2(each*q)});gain=R2(gain+each*q);count+=q;}
+  game.merit=R2((Number(game.merit)||0)+gain);let pet=null;
+  if(pets.length){pet=petSell(game,ctx.x17,{items:pets},ctx.now,rng);for(const r of pet.rows)rows.push({k:r.k,q:r.q,each:r.each,total:r.total});gain=R2(gain+pet.total);count+=pet.count;}
   if(!rows.length)fail('ไม่มีของให้ขายแล้ว');
   return {...result(),extra:{bagSold:{rows,total:gain,count,bonus:pet?.bonus||{},bonusLeft:pet?pet.bonusLeft:petBonusLeft(ctx.x17,ctx.now)}}};}
  if(input.type==='wine-bag'){
@@ -178,3 +179,5 @@ export function marketAction(account,world,ctx,input,rng=Math.random){
  }
  fail('คำสั่งตลาดไม่ถูกต้อง');
 }
+
+/* fix114 */

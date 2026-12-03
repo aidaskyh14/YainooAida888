@@ -7,7 +7,7 @@
 const AURA={supply:'#4FE08A',cut:'#FF5A5A',merit:'#FFD24A',stop:'#5BC8FF',kick:'#FF4D7A',kickall:'#FF4D7A',kick2:'#FF2E63',pull:'#9B6BFF',swap:'#FF8AD0',revive:'#7FFFE0',reviveall:'#B8FFF0',ink:'#8A6AC8',freeze:'#9FE3FF',crab:'#FF7A45',gift:'#FFB3D1'};
 const CARD_LABEL={supply:'เติมเสบียง +10',cut:'ตัดเสบียง −10',merit:'กุศลทั้งทีม',stop:'หยุดเลื่อน 30 นาที',kick:'การ์ดเตะ',pull:'ดึงตัว',swap:'สลับตัว',revive:'ชุบชีวิต',ink:'พ่นหมึก',freeze:'แช่แข็ง',crab:'ปูหนีบ'};
 const CARD_ICON={supply:'🍱',cut:'🎁',merit:'🪙',stop:'🧊',kick:'🦶',kickall:'❄️',kick2:'🎯',pull:'🏴‍☠️',swap:'🔄',revive:'💫',reviveall:'😇',ink:'🐙',freeze:'🧊',crab:'🦀',gift:'🎁'};
-Object.assign(CARD_LABEL,{cut:'ตัดเสบียง 2 ทีม −20',kickall:'เตะกวาดทุกทีม',kick2:'เตะเจาะทีม 2 คน',reviveall:'ชุบชีวิตทุกทีม',gift:'กล่องของขวัญ 150,000'});
+Object.assign(CARD_LABEL,{cut:'ตัดเสบียง 2 ทีม −20',kickall:'เตะกวาดทุกทีม',kick2:'เตะเจาะทีม 2 คน',reviveall:'ชุบชีวิตทุกทีม',gift:'กล่องของขวัญ 0.3'});
 
 /* ---------- เหตุการณ์จากการเทียบข้อมูล (ฟังก์ชันล้วน ทดสอบได้ใน node) ---------- */
 function events(prev,next){
@@ -121,3 +121,5 @@ function burstIn(container,col){if(!container)return;const n=Q.reduced?4:Q.low?8
 
 root.BoatFX={AURA,CARD_LABEL,CARD_ICON,Q,events,mount,splash,sparkles,explode,coins,streaks,snow,firework,finale,floatText,boatClass,lineGlow,pumpkin,iceRing,nameFly,banner,trophy,spotlight,burstIn,toScreen};
 })(typeof window!=='undefined'?window:globalThis);
+
+/* fix114 */

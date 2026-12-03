@@ -3,7 +3,8 @@
    ทุกครั้งที่ผิดบอก ⬆️⬇️✅ รายหลัก · คำใบ้โบนัสซ่อน · 10 กล่องแรกของวันถูกแน่ 2–3 กล่อง (ซ่อน)
    เปิดด่วนทีละ ≥500 · วันละไม่เกิน 30,000 กล่อง (ทายเอง+เปิดด่วน) · เกิน 10,000 ต่อวันได้ครึ่ง (ซ่อน) · รีเซ็ตเที่ยงคืนไทย
    คราฟ: กล่องสุ่ม 8 ชนิด อย่างละ 3 → 1–4 กล่อง (40/30/20/10%) */
-import {BOXES,getBoxCount} from './loot-box-catalog.js?h=16537235';
+import {BOXES,getBoxCount} from './loot-box-catalog.js?h=872c2831';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const MK_TIERS=[{k:'s',w:50,min:1,max:9999,miss:900,fast:450},{k:'m',w:35,min:10000,max:59999,miss:3000,fast:1500},{k:'l',w:15,min:60000,max:100000,miss:7000,fast:3500}];
 /* S4 ข้อ 21: ตัดระบบทายรหัส → เปิดปกติ (fast) ตั้งแต่ 1 กล่อง · จำนวนที่เลือกได้ 1/10/100/500/1000/ทั้งหมด */export const MK_PAY=[1,.8,.6],MK_FAST_MIN=1,MK_FAST_Q=[1,10,100,500,1000,1500,2000],MK_DAY_MAX=30000,MK_HALF_AFTER=10000,MK_LUCKY_FIRST=10;
 export const MK_HINT=[.4,.2],MK_CRAFT_W=[[1,40],[2,30],[3,20],[4,10]],MK_CRAFT_EACH=3,MK_CRAFT_MAX=1000;
@@ -33,7 +34,8 @@ function newBox(s,rng,tier,now,guess){const t=tier||rollTier(rng),hk=guess&&Numb
   return {t:t.k,val:ri(rng,t.min,t.max),code:[0,1,2,3].map(()=>ri(rng,0,9)),tries:0,hist:[],lucky,hp:s.g<=MK_LUCKY_FIRST?MK_HINT[0]:MK_HINT[1]};}
 const T=k=>MK_TIERS.find(t=>t.k===k);
 /* หน้าเว็บเห็นแค่: ขนาด · ยอดลุ้น · จำนวนครั้ง · ประวัติ (ไม่มีรหัส/โอกาส/การันตี) */
-export const mkPublic=b=>b?{t:b.t,val:b.val,tries:b.tries,hist:b.hist}:null;
+const MKD=1e6;/* fix114: กุศลกล่องมหากุศล ÷1,000,000 */
+export const mkPublic=b=>b?{t:b.t,val:Math.round(b.val/MKD*1e4)/1e4,tries:b.tries,hist:b.hist}:null;
 export function mkView(game,x17,now,rng){const s=mkState(x17,now,rng);return {have:mkHave(game),left:mkLeft(s),kept:s.pl,cur:mkPublic(s.cur)};}
 const floorAdd=(m0,d)=>(Number(m0)||0)+d;// มหากุศลมีแต่ได้ ไม่มีหัก
 export function mahakusalAction(game,x17,input,now,rng){
@@ -47,10 +49,10 @@ export function mahakusalAction(game,x17,input,now,rng){
   if(type==='guess'){const b=s.cur;if(!b)fail('ยังไม่ได้เปิดกล่อง');const g=input.code;
     if(!Array.isArray(g)||g.length!==4||g.some(d=>!Number.isInteger(d)||d<0||d>9))fail('ใส่รหัสให้ครบ 4 หลัก');
     b.tries++;const ok=g.join('')===b.code.join('')||(b.lucky&&b.tries>=b.lucky);
-    if(ok){const pay=Math.round(b.val*MK_PAY[b.tries-1]);game.merit=floorAdd(game.merit,pay);const code=b.lucky&&g.join('')!==b.code.join('')?g.slice():b.code;s.cur=null;
+    if(ok){const pay=R2(Math.max(.01,b.val*MK_PAY[b.tries-1]/MKD));game.merit=R2(floorAdd(game.merit,pay));const code=b.lucky&&g.join('')!==b.code.join('')?g.slice():b.code;s.cur=null;
       return {result:{win:true,tries:b.tries,pay,code,t:b.t},view:mkView(game,x17,now,rng)};}
     const row={g:g.slice()};
-    if(b.tries>=3){const pay=T(b.t).miss;game.merit=floorAdd(game.merit,pay);s.cur=null;return {result:{win:false,pay,code:b.code,t:b.t,last:row},view:mkView(game,x17,now,rng)};}
+    if(b.tries>=3){const pay=R2(T(b.t).miss/MKD*10);game.merit=R2(floorAdd(game.merit,pay));s.cur=null;return {result:{win:false,pay,code:b.code,t:b.t,last:row},view:mkView(game,x17,now,rng)};}
     row.a=g.map((d,k)=>d===b.code[k]?0:d<b.code[k]?1:-1);// 1 = ตัวจริงมากกว่า · −1 = น้อยกว่า · 0 = ถูก
     if(rng()<b.hp){const k=ri(rng,0,3);row.b=rng()<.5?{pos:k,d:b.code[k]}:{has:b.code[k]};}
     b.hist.push(row);return {box:mkPublic(b),view:mkView(game,x17,now,rng)};}
@@ -60,7 +62,7 @@ export function mahakusalAction(game,x17,input,now,rng){
     const cnt={s:0,m:0,l:0};let total=0,kept=0,lucky=0;
     for(let i=0;i<n;i++){const b=newBox(s,rng);if(input.keep===true&&b.t==='l'){s.pl++;kept++;continue;}cnt[b.t]++;
       if(b.lucky){total+=Math.round(b.val*MK_PAY[b.lucky-1]);lucky++;}else total+=T(b.t).fast*(s.n+i<MK_HALF_AFTER?1:.5);}
-    total=Math.round(total);mkAdd(game,-n);s.n+=n;game.merit=floorAdd(game.merit,total);
+    total=R2(Math.max(.01,total/MKD));mkAdd(game,-n);s.n+=n;game.merit=R2(floorAdd(game.merit,total));
     return {fast:{n,cnt,kept,total},view:mkView(game,x17,now,rng)};/* ไม่บอกว่ากล่องไหนการันตี */}
   if(type==='craft'){const q=Number(input.quantity);if(!Number.isSafeInteger(q)||q<1||q>MK_CRAFT_MAX)fail('จำนวนไม่ถูกต้อง');
     const boxes=MK_BOXES.map(id=>BOXES.find(b=>b.id===id));const lack=boxes.filter(b=>getBoxCount(game,b)<MK_CRAFT_EACH*q);if(lack.length)fail('กล่องสุ่มไม่พอ');
@@ -70,3 +72,5 @@ export function mahakusalAction(game,x17,input,now,rng){
   fail('รายการไม่ถูกต้อง');
 }
 export const mkBoxCounts=game=>Object.fromEntries(MK_BOXES.map(id=>[id,getBoxCount(game,BOXES.find(b=>b.id===id))]));
+
+/* fix114 */

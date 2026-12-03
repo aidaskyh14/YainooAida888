@@ -42,10 +42,10 @@ const CSS=`
 @media (prefers-reduced-motion:reduce){.tw-card .in{transition:none}.tw-pill{animation:none}}`;
 const MIMG={5000000:'mBronze',10000000:'mSilver',30000000:'mGold',50000000:'mRainbow'};
 const PR={rob:['pRob','🧺 ปล้นเสบียง 3 บ้าน','ทุกคนใน 3 บ้าน โดนทิ้งของ 1,000–5,000 ชิ้น/คน'],cut1:['pCut1','🪓 ตัด 1 บ้าน','ทุกคนในบ้านนั้น −10 ล้าน'],cutAll:['pCutAll','🌕 ตัดทุกบ้านที่แพ้','ทุกคน −3 ล้าน'],cut4:['pCut4','🎯 ตัด 4 คน','เลือก 4 คนจากบ้านที่แพ้ คนละ −15 ล้าน']};
-const SU={supply:['sSupply','🎁 เติมเสบียง'],shield:['sShield','🛡️ โล่ป้องกัน'],merit:['sMerit','💰 +15,000,000']};
+const SU={supply:['sSupply','🎁 เติมเสบียง'],shield:['sShield','🛡️ โล่ป้องกัน'],merit:['sMerit','💰 +1.5']};
 export function startTreeWar({watchState,watchMine,call,now,go,screen,toast,ledger,hold}){
  if(!document.getElementById('twcss')){const s=document.createElement('style');s.id='twcss';s.textContent=CSS;document.head.appendChild(s);}
- const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=n=>(Math.round((Number(n)||0)*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  /* S4 ข้อ 80: จำว่าเห็นสรุปแล้ว ผ่าน HOST (เซฟถาวร ไม่ใช่ต่อหน้า) → ไม่เด้งซ้ำทุกหน้า */const HST=(()=>{try{return window.__HOST||(window.parent!==window&&window.parent.__HOST)||null;}catch(e){return null;}})();const ls={get:k=>{try{if(HST&&HST.get)return HST.get(k);return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{if(HST&&HST.set)HST.set(k,v);localStorage.setItem(k,v)}catch(e){}}};
  const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
  const emb=e=>'images/nb-emb-'+esc((!e||e==='pumpkin')?'lotus':e)+'.webp';
@@ -117,11 +117,15 @@ export function startTreeWar({watchState,watchMine,call,now,go,screen,toast,ledg
    try{const r=await call({type:'surprise',i:Number(c.dataset.i)});reveal(o,r.deck,r.i,k=>SU[k][0],k=>SU[k][1]);
     if(r.card!=='shield'){ovKey='done:'+key;doneKeys.add(key);}
     setTimeout(()=>{if(!o.isConnected)return;if(r.card==='shield'){shieldPick(S,key);return;}const pcx=o.querySelector('.tw-pc');
-     pcx.insertAdjacentHTML('beforeend',r.card==='supply'?'<h2 style="color:#FFD36B">🎁 '+esc(r.supply?.name||'เสบียง')+' ×'+fmt(r.supply?.n)+'</h2><p>📮 ส่งเข้าไปรษณีย์แล้ว</p>':'<h2 style="color:#FFD36B">💰 +15,000,000 กุศล</h2><p>📮 ส่งเข้าไปรษณีย์แล้ว</p>');
+     pcx.insertAdjacentHTML('beforeend',r.card==='supply'?'<h2 style="color:#FFD36B">🎁 '+esc(r.supply?.name||'เสบียง')+' ×'+fmt(r.supply?.n)+'</h2><p>📮 ส่งเข้าไปรษณีย์แล้ว</p>':'<h2 style="color:#FFD36B">💰 +1.5 กุศล</h2><p>📮 ส่งเข้าไปรษณีย์แล้ว</p>');
      pcx.insertAdjacentHTML('beforeend','<div class="tw-row"><button class="tw-big" data-x>เยี่ยม!</button></div>');o.querySelector('[data-x]').onclick=closeOv;},800);}
    catch(e){toast?.(e.message||'ลองใหม่อีกครั้ง');closeOv();}finally{busy=false;}});}
- function shieldPick(S,key){closeOv();const o=open(key,'<img src="images/tw-sShield.webp" alt="" style="width:7rem"><h2 style="color:#FFD36B">🛡️ โล่ป้องกัน</h2><p>เก็บไว้: ถ้าบ้านคุณแพ้รอบนี้ โดนปล้น/ตัดแค่ 50%<br>ทิ้ง: รับ +2,000,000 กุศลทันที (ส่งเข้าไปรษณีย์)</p><div class="tm"></div><div class="tw-row"><button class="tw-big" data-k="1">🛡️ เก็บโล่</button><button class="tw-big ghost" data-k="0">ทิ้ง รับ +2,000,000</button></div><p>ไม่เลือกใน 10 นาที = เก็บโล่ไว้</p>');
+ function shieldPick(S,key){closeOv();const o=open(key,'<img src="images/tw-sShield.webp" alt="" style="width:7rem"><h2 style="color:#FFD36B">🛡️ โล่ป้องกัน</h2><p>เก็บไว้: ถ้าบ้านคุณแพ้รอบนี้ โดนปล้น/ตัดแค่ 50%<br>ทิ้ง: รับ +0.2 กุศลทันที (ส่งเข้าไปรษณีย์)</p><div class="tm"></div><div class="tw-row"><button class="tw-big" data-k="1">🛡️ เก็บโล่</button><button class="tw-big ghost" data-k="0">ทิ้ง รับ +0.2</button></div><p>ไม่เลือกใน 10 นาที = เก็บโล่ไว้</p>');
   timer(o.querySelector('.tm'),S.until);
-  o.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;o.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);try{const r=await call({type:'shield',keep:b.dataset.k==='1'});doneKeys.add(key);closeOv();toast?.(r.keep?'🛡️ เก็บโล่แล้ว บ้านคุณปลอดภัยขึ้นครึ่งหนึ่ง':'💰 ทิ้งโล่ รับ 2,000,000 กุศลในไปรษณีย์');}catch(e){toast?.(e.message||'ลองใหม่อีกครั้ง');o.querySelectorAll('[data-k]').forEach(x=>x.disabled=false);}finally{busy=false;}});}
+  o.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;o.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);try{const r=await call({type:'shield',keep:b.dataset.k==='1'});doneKeys.add(key);closeOv();toast?.(r.keep?'🛡️ เก็บโล่แล้ว บ้านคุณปลอดภัยขึ้นครึ่งหนึ่ง':'💰 ทิ้งโล่ รับ 0.2 กุศลในไปรษณีย์');}catch(e){toast?.(e.message||'ลองใหม่อีกครั้ง');o.querySelectorAll('[data-k]').forEach(x=>x.disabled=false);}finally{busy=false;}});}
  return ()=>{clearInterval(T);stopA?.();stopB?.();closeOv();warnEl?.remove();pill?.remove();};
 }
+
+/* fix114n */
+
+/* fix114t */

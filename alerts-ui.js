@@ -107,7 +107,7 @@ export function startAlerts({watch,act,now,toast,game,go,x17,screen}){
   function swimProg(sq){if(sq.kind==='bird'){const g=game?.()||{};return Math.max(0,BIRD.reduce((a,k)=>a+(Number(g.bag?.bird?.[k])||0),0)-(Number(sq.base)||0));}return Math.max(0,Number(sq.got)||0);}
   function swimCard(){const sq=x17?.()?.sq;if(!sq||!sq.until||screen?.()==='boat'||now()>sq.until+60000){drop('swim');dropSwim();swimKey='';return;}
     const p=swimProg(sq),need=Number(sq.need)||0,done=need>0&&p>=need,key=sq.at+'|'+Math.min(p,need)+'|'+done;
-    if(done&&!swimBusy&&Date.now()-swimAsk>10000){swimAsk=Date.now();swimBusy=true;act('boat',{type:'swimDone'}).then(out=>{if(out?.swimBack){drop('swim');dropSwim();card('swimok','<div class="ax-row"><div style="font-size:2.4rem;text-align:center">🎉🚣</div><div><h3 style="color:#2F8F6C">ว่ายกลับเรือสำเร็จ!</h3><div class="d" style="color:#2F8F6C">+1,000,000 กุศล</div><p>🛡️ โล่กันเตะ 30 นาที</p></div></div>',{glow:'#7FE0B8',life:6000});}}).catch(()=>{}).finally(()=>{swimBusy=false;});}
+    if(done&&!swimBusy&&Date.now()-swimAsk>10000){swimAsk=Date.now();swimBusy=true;act('boat',{type:'swimDone'}).then(out=>{if(out?.swimBack){drop('swim');dropSwim();card('swimok','<div class="ax-row"><div style="font-size:2.4rem;text-align:center">🎉🚣</div><div><h3 style="color:#2F8F6C">ว่ายกลับเรือสำเร็จ!</h3><div class="d" style="color:#2F8F6C">+2 กุศล</div><p>🛡️ โล่กันเตะ 30 นาที</p></div></div>',{glow:'#7FE0B8',life:6000});}}).catch(()=>{}).finally(()=>{swimBusy=false;});}
     /* fix17e: ป้ายเล็กชิดขอบซ้าย (ไม่ทับแถบบน/ปุ่มของหน้า) · แตะเพื่อดูรายละเอียด */
     let pill=document.getElementById('axSwim');if(!pill){pill=document.createElement('button');pill.id='axSwim';pill.type='button';pill.className='ax-swim';pill.onclick=()=>{pill.classList.toggle('open');};document.body.appendChild(pill);}
     pill.innerHTML='<span class="i">🏊</span><b>'+Math.min(p,need).toLocaleString('en-US')+'/'+need.toLocaleString('en-US')+'</b><span class="t">'+(done?'✅':'⏳ '+fmt(sq.until-now()))+'</span><span class="more">'+ICON[sq.kind]+' '+TXT[sq.kind]+' ('+UNIT[sq.kind]+') · ทำครบแล้วกลับเรือให้เอง</span>';
@@ -133,3 +133,5 @@ export function startAlerts({watch,act,now,toast,game,go,x17,screen}){
   /* S4: ปิดแจ้งเตือนเรือทุกหน้า (ออกจากเรือ/โดนเตะ/ข้อเสนออยู่ต่อ) — เป็นของซีซันก่อน */const stopOff=()=>{};
   return ()=>{clearInterval(offT);dropOff();stopOff?.();clearInterval(pzRe);clearInterval(swimT);dropSwim();clearInterval(rainT);stopPoison?.();stopMm?.();clearTimeout(tCheck);for(const id of [...cards.keys()])drop(id);wrap.remove();};
 }
+
+/* fix114t */

@@ -1,14 +1,15 @@
-import {FISH_EVENTS} from './campaigns-engine.js?h=834a491d';
-import {FISH,RODS,RK,VIPL,SETS,LADDER,MERIT,PONDS} from './fishing-catalog.js?h=c3dfcbc1';
+import {FISH_EVENTS} from './campaigns-engine.js?h=e62bb5e7';
+import {FISH,RODS,RK,VIPL,SETS,LADDER,MERIT,PONDS} from './fishing-catalog.js?h=c46f0b72';
 import {useBoost,boostUsed,boostHave,BOOST_LIMIT,BOOST_CUT} from './boost-engine.js?h=4e7979ab';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* fix15: ตัดเบ็ดห้อง VIP (กรรไกรปู 10 อัน ต้องนั่งห้อง VIP เดียวกัน · คนหนึ่งโดนได้ 3 ครั้ง/วัน · โดนแล้วหลุดจากห้อง)
    ทุกบ่อแจ้งคนโดนตัดว่า "ใครสักคน" ไม่บอกชื่อ · เหยื่อวิเศษลดเวลารอปลา 30% (บ่อทั่วไป) */
 /* fix16 รางวัลท็อป 5 รายวัน: อันดับ 1–5 · ติดท็อปติดกัน +10,000/วัน */
-export const FISH_TOP=[3000000,1000000,500000,300000,150000],FISH_STREAK=10000;
+export const FISH_TOP=[3,1,.5,.3,.15],FISH_STREAK=.01;
 export const VIP_CUT_COST=10,VIP_CUT_MAX=100,CUT_MSG_TTL=15*60000;
 /* fix17 ⚡🏮 ปลาไหลไฟฟ้าผี: ช็อตเพื่อนในบ่อเดียวกัน −35,000 + เบ็ดขาด 3 นาที (VIP ใช้ 3 ตัว หลุดจากห้อง) · ไม่บอกชื่อ
    คนหนึ่งโดนได้ 50 ครั้ง/วัน · ปล่อยได้ 20 ตัว/วัน · ได้จาก: ตกได้ปลาไหลแถม 5% (21:00–07:00 = 10%) · คราฟ (กรรไกรปู 20 + เทียนคริสต์มาส 10 + เกล็ดหิมะวิเศษ 10 + เหล็ก 5) สำเร็จ 50% */
-export const EEL_MERIT=35000,EEL_VICTIM_MAX=50,EEL_USER_MAX=20,EEL_VIP_COST=3,EEL_DROP=.05,EEL_DROP_NIGHT=.10,EEL_CRAFT=.5;
+export const EEL_MERIT=3.5,EEL_VICTIM_MAX=50,EEL_USER_MAX=20,EEL_VIP_COST=3,EEL_DROP=.05,EEL_DROP_NIGHT=.10,EEL_CRAFT=.5;
 export const EEL_RECIPE=[['fishing','crab',20],['halloween','candle',10],['halloween','bat',10],['forest','steel',5]];
 export const fishNight=now=>{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(now));return h>=21||h<7;};
 /* fix17 เหยื่อวิเศษ (ใช้ได้ไม่จำกัด) · fix18: รอปลา 10 → 3 นาที */
@@ -57,7 +58,7 @@ export function fishingAction(source,account,ctx,input,rng=Math.random){
  if(input.type==='claimSet'){
   const index=input.set;if(!Number.isInteger(index)||index<0||index>=8)fail('เซ็ตไม่ถูกต้อง');const st=SETS[index],count=Math.min(...st.f.map(k=>f.cat[k].n));let gain=0,q=0;
   while(f.claimed[index]<LADDER.length&&count>=LADDER[f.claimed[index]]){gain+=MERIT[f.claimed[index]]*st.m;q+=st.q;f.claimed[index]++;}
-  if(!q)fail('ยังไม่มีขั้นที่รับได้');game.merit=(game.merit||0)+gain;
+  if(!q)fail('ยังไม่มีขั้นที่รับได้');gain=R2(gain);game.merit=R2((game.merit||0)+gain);
   if(st.it==='rod'){for(let i=0;i<q;i++){const k=pick(rng,RK);game.bag.rod[k]=(game.bag.rod[k]||0)+1;}}
   else {const group=['crab','vip'].includes(st.it)?game.bag.fishing:game.bag.item,key={wings:'angel',fertp:'fertfruitP'}[st.it]||st.it;group[key]=(group[key]||0)+q;}
   return result({reward:{merit:gain,quantity:q,item:st.it},mine:found});
@@ -134,3 +135,5 @@ export function fishingAction(source,account,ctx,input,rng=Math.random){
  }
  fail('คำสั่งตกปลาไม่ถูกต้อง');
 }
+
+/* fix114 */

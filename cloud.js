@@ -1,40 +1,41 @@
-import {rumorAction,RUMOR_GOOD,RUMOR_BAD,RUMOR_TIME} from './rumor-engine.js?h=b997f99d';
-import {foodCraftAction,luxFeedAction} from './food-craft-engine.js?h=720a890e';
-import {safariAction} from './safari-engine.js?h=e590b6b9';
-import {adminCenter} from './admin-center-engine.js?h=e9335534';
+import {rumorAction,RUMOR_GOOD,RUMOR_BAD,RUMOR_TIME} from './rumor-engine.js?h=770797bc';
+import {foodCraftAction,luxFeedAction} from './food-craft-engine.js?h=2b900dc0';
+import {safariAction} from './safari-engine.js?h=3b0cee03';
+import {adminCenter} from './admin-center-engine.js?h=5097a73a';
 import {adminReset} from './admin-reset.js?h=3d706e5e';
-import {openLootBoxes} from './loot-box-engine.js?h=4b448ba8';
-import {farmDropsAction} from './farm-drops-engine.js?h=4e2a2a55';
+import {openLootBoxes} from './loot-box-engine.js?h=74cbbae9';
+import {farmDropsAction} from './farm-drops-engine.js?h=bb425f22';
 import {onSchedule} from 'firebase-functions/v2/scheduler';
-import {farmAction,friendAction} from './farm-engine.js?h=065c70b0';
+import {farmAction,friendAction} from './farm-engine.js?h=ef825d59';
 import {splitGame,joinGame} from './save-schema.js?h=eef4832b';
-import {observeGameplay} from './campaign-progress.js?h=02b7ec59';
-import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=107687e8';
-import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=278400f2';
+import {observeGameplay} from './campaign-progress.js?h=8936d38a';
+import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=1a2b5b7d';
+import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=dd505d99';
 import {kangAction,freshKang,kangPublic,kangFeePaid,kangItemsPaid,kangClear} from './kang-engine.js?h=82312623';
-import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=834a491d';
+import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=e62bb5e7';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
-import {ATM_CARD,BANKS,bankOk,bankPrime,bankGold,bankBonus,atmFeeRate,atmUses,atmUse,atmSentN,ATM_PER_DAY,ATM_BONUS_EVERY,ATM_BONUS,atmHasCard,atmToday,atmCanSend,atmCheckAmount,atmPinOk,atmCheckPin,atmRecord,atmPushHist,atmDay,FX_PER_DAY,FX_MAX,fxRateCents,fxPay,fxToday,fxCheck,fxRecord} from './atm-engine.js?h=f898fefd';
-import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=04d78768';
-import {outingsAction} from './outings-engine.js?h=974c9d8a';
-import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=3c98b432';
-import {CATALOG as CATALOG_ALL} from './catalog.js?h=72491099';
-import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=11661143';
-import {nbDay} from './nb-quest.js?h=39a4e23f';
-import {funrunAction,funrunPublic} from './funrun-engine.js?h=e2d97b72';
+import {ATM_CARD,BANKS,bankOk,bankPrime,bankGold,bankBonus,atmFeeRate,atmUses,atmUse,atmSentN,ATM_PER_DAY,ATM_BONUS_EVERY,ATM_BONUS,atmHasCard,atmToday,atmCanSend,atmCheckAmount,atmPinOk,atmCheckPin,atmRecord,atmPushHist,atmDay,FX_PER_DAY,FX_MAX,fxRateCents,fxPay,fxToday,fxCheck,fxRecord} from './atm-engine.js?h=4aa709b6';
+import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=ac05a9b9';
+import {outingsAction} from './outings-engine.js?h=724f951a';
+import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=7168a332';
+import {CATALOG as CATALOG_ALL} from './catalog.js?h=68db7868';
+import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=06cf662b';
+import {nbDay} from './nb-quest.js?h=04d58b39';
+import {funrunAction,funrunPublic} from './funrun-engine.js?h=1b7cf80b';
 import {initializeApp} from 'firebase-admin/app';
 import {getFirestore,FieldValue,FieldPath,Timestamp} from 'firebase-admin/firestore';
 import {onCall,HttpsError} from 'firebase-functions/v2/https';
-import {createCloudCore,refuse} from './cloud-core.js?h=1ae167ea';
-import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=0bf063ae';
-import {rainLogic,rainGoldOpen,RAIN_MS,RAIN_GOLD_MAX} from './rain-engine.js?h=2e082531';
-import {TW_TH,TW_TREES,TW_PICK_OPEN,TW_PICK_TIME,TW_MERIT,TW_PRANKS,TW_CUT,TW_ROB,TW_ROB_HOUSES,TW_CUT4,TW_SURPRISE,TW_SURPRISE_MERIT,TW_SHIELD_DROP,TW_AXES,TW_CATS,TW_BAT_MS,TW_BAT_WARN,TW_BAT_SETTLE,TW_BAT_LEVELS,twRoundAt,twNextRound,twHouseScore,twRank,twShuffle,twSupply,twBatLogic,twBatScore,TW_ROB_PAY,twRobGive} from './tree-engine.js?h=170d1725';
-import {hwmAction} from './hwmini-engine.js?h=520e7bcd';
-import {mahakusalAction,mkBoxCounts,MK_FISH_DROP} from './mahakusal-engine.js?h=8ec34f52';
-import {DEMON,DEMON_NOPE,PET_BOXES,dmView,dmActive,demonSync,demonSend,demonToss,petRoll,boxRoll,victimSettle,coffinOpen,hourFlip,heartPass,heartPay,ghostGive,ghostSend,ghostClear} from './demon-engine.js?h=8ad76a32';
-import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=cf35d9a8';
-import {charAction,charAdminSet,charOf} from './char-engine.js?h=58e64440';import {TRIBES,TRIBE_IDS} from './outfit-catalog.js?h=adcf1e35';
+import {createCloudCore,refuse} from './cloud-core.js?h=2cc70be6';
+import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=a3338292';
+import {rainLogic,rainGoldOpen,RAIN_MS,RAIN_GOLD_MAX} from './rain-engine.js?h=a1f2cb7c';
+import {TW_TH,TW_TREES,TW_PICK_OPEN,TW_PICK_TIME,TW_MERIT,TW_PRANKS,TW_CUT,TW_ROB,TW_ROB_HOUSES,TW_CUT4,TW_SURPRISE,TW_SURPRISE_MERIT,TW_SHIELD_DROP,TW_AXES,TW_CATS,TW_BAT_MS,TW_BAT_WARN,TW_BAT_SETTLE,TW_BAT_LEVELS,twRoundAt,twNextRound,twHouseScore,twRank,twShuffle,twSupply,twBatLogic,twBatScore,TW_ROB_PAY,twRobGive} from './tree-engine.js?h=b6044b97';
+import {hwmAction} from './hwmini-engine.js?h=d7d917c3';
+import {mahakusalAction,mkBoxCounts,MK_FISH_DROP} from './mahakusal-engine.js?h=a202bba3';
+import {DEMON,DEMON_NOPE,PET_BOXES,dmView,dmActive,demonSync,demonSend,demonToss,petRoll,boxRoll,victimSettle,coffinOpen,hourFlip,heartPass,heartPay,ghostGive,ghostSend,ghostClear} from './demon-engine.js?h=2cc59dec';
+import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=b70d329b';
+import {charAction,charAdminSet,charOf} from './char-engine.js?h=575702ec';import {TRIBES,TRIBE_IDS} from './outfit-catalog.js?h=2a42788e';
 import {cityAction,cityAdmin,cityView,publicWorld,manState} from './city-engine.js?h=44c22f95';import {pageantAdmin,pageantAction,pageantView,garland,questionDoc} from './pageant-engine.js?h=57a4a41c';import {YAINOO_QUESTIONS,GENERAL_QUESTIONS} from './city-questions.js?h=10246fe6';import {MAX_IN_CITY,MAN} from './city-catalog.js?h=d68f3e58';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 initializeApp();
 const db=getFirestore(),core=createCloudCore(db,()=>FieldValue.serverTimestamp());
 const options={region:'us-central1',minInstances:0,maxInstances:3,memory:'512MiB',timeoutSeconds:60};
@@ -125,7 +126,7 @@ export const boatActionCloud=callable(async req=>{
    } else {delete input.roster;delete input.names;}
    if(input.type==='supply'&&input.group!=='alpaca') {
      const path=(input.group==='food'?'food.':input.group==='drink'?'drink.':'gfood.')+input.food;
-     const {CATALOG}=await import('./catalog.js?h=72491099');
+     const {CATALOG}=await import('./catalog.js?h=68db7868');
      if(!CATALOG.some(c=>c.p===path))refuse('อาหารไม่ถูกต้อง','invalid-argument');
    }
    if(input.type==='card'){const box=(current.boxes||[]).find(b=>b.id===input.box);if(box){const card=box.deck?.[input.index];input.target=['cut','cut1','burn','ink','crab'].includes(card)?input.targetBoat:input.targetPerson;}}
@@ -179,7 +180,7 @@ export const farmshopActionCloud=callable(async req=>{
  }});
 });
 
-export const outingsActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'outings',partIds:['inventory','wallet','outings','house','animals-alpaca','animals-campaigns'],worldIds:['world/campaigns'],apply:async(game,worlds,ctx)=>{const out=outingsAction(game,ctx,req.data?.input||{});Object.assign(game,out.game);if(out.gain)recordCampaign(game,worlds['world/campaigns'],'honey',out.gain*honeyMultiplier(ctx.now),ctx.now);const coinGain=Number.isSafeInteger(out.coins)&&out.coins>0?out.coins:0;return {...(coinGain?{coins:ctx.coins+coinGain}:{}),response:{gain:out.gain||0,items:out.items||{},coinGain,crafted:out.crafted??null,quantity:out.quantity??null,results:out.results||[],outputs:out.outputs||[],consumed:out.consumed||[],...(out.used?{used:out.used}:{})}};}}));
+export const outingsActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'outings',partIds:['inventory','wallet','outings','house','animals-alpaca','animals-campaigns'],worldIds:['world/campaigns'],apply:async(game,worlds,ctx)=>{const out=outingsAction(game,ctx,req.data?.input||{});Object.assign(game,out.game);if(out.gain)recordCampaign(game,worlds['world/campaigns'],'honey',out.gain*20000*honeyMultiplier(ctx.now),ctx.now);const coinGain=Number.isSafeInteger(out.coins)&&out.coins>0?out.coins:0;return {...(coinGain?{coins:ctx.coins+coinGain}:{}),response:{gain:out.gain||0,items:out.items||{},coinGain,crafted:out.crafted??null,quantity:out.quantity??null,results:out.results||[],outputs:out.outputs||[],consumed:out.consumed||[],...(out.used?{used:out.used}:{})}};}}));
 
 // fix13: 'status' is read-only (no transaction, no writes). Other actions write privateWorld/fishing only when it changes and
 // world/fishing (read by every listener in the pond) only when the public view changes. Cast results stay private.
@@ -201,7 +202,7 @@ export const fishingActionCloud=callable(async req=>core.action({uid:req.auth.ui
 }}));
 
 export const eventsActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'events',worldIds:['world/topspenders'],apply:async(game,worlds,ctx,tx)=>{
- const {rollGacha,topSpenders}=await import('./events-engine.js?h=eee1c64a');const input=req.data?.input||{},writes={},updates={};
+ const {rollGacha,topSpenders}=await import('./events-engine.js?h=47e5ff7f');const input=req.data?.input||{},writes={},updates={};
  if(input.type==='spin'){
    /* S4 ข้อ 47: หมุนละ 10 เหรียญ */if(ctx.coins<10)refuse('ต้องใช้เหรียญปีใหม่ 10 เหรียญ');const reward=rollGacha();
    if(reward.type!=='none'){const ref=db.doc('mail/'+ctx.uid+'/items/gacha-rewards'),prior=await tx.get(ref),old=prior.exists?prior.data():{},items={...(old.items||{})};for(const[k,n]of Object.entries(reward.items||{}))items[k]=(items[k]||0)+n;writes[ref.path]={title:'รางวัลลัคกี้กาชาปองสะสม',msg:reward.extra||'จากตู้กาชาปอง',icon:'🎁',kusal:(old.kusal||0)+(reward.k||0),coins:0,items,createdAt:FieldValue.serverTimestamp(),from:'กาชาปอง'};if(!prior.exists)updates['players/'+ctx.uid]={mailCount:FieldValue.increment(1)};reward.mailNew=!prior.exists;}
@@ -230,7 +231,7 @@ export const campaignsActionCloud=callable(async req=>{
  const rebuild=['start','stop'].includes(input.type)||!prior.exists||Date.now()-(prior.data().updatedAt||0)>=RANK_STALE;
  const scores=rebuild?await collectCampaignScores():null;
  return core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'campaigns',partIds:['wallet','animals-campaigns'],worldIds:['world/campaigns','world/campaign-ranks'],apply:async(game,worlds,ctx,tx)=>{
- const {campaignControl,claimCampaign,buildBoards}=await import('./campaigns-engine.js?h=834a491d'),config=worlds['world/campaigns']||{},writes={};let reward=0;
+ const {campaignControl,claimCampaign,buildBoards}=await import('./campaigns-engine.js?h=e62bb5e7'),config=worlds['world/campaigns']||{},writes={};let reward=0;
  if(['start','stop','news'].includes(input.type))writes['world/campaigns']=campaignControl(config,input,ctx);
  else if(input.type==='claim')reward=claimCampaign(game,config,input);
  else if(input.type!=='status')refuse('รายการไม่ถูกต้อง');
@@ -470,7 +471,7 @@ export const hwminiActionCloud=callable(async req=>core.action({uid:req.auth.uid
  const input=req.data?.input||{},rng=()=>randomInt(4294967296)/4294967296,out=hwmAction(game,ctx,input,worlds['world/hwmini'],rng);
  if(out.world)return {writes:{'world/hwmini':out.world},response:{view:out.view}};
  Object.assign(game,out.game);
- const gain=(out.gain||0)+(out.tidy?.gain||0);if(gain>0)recordCampaign(game,worlds['world/campaigns']||{},'pet',gain,ctx.now);
+ const gain=(out.gain||0)+(out.tidy?.gain||0);if(gain>0)recordCampaign(game,worlds['world/campaigns']||{},'pet',gain*50000,ctx.now);
  return {response:{view:out.view,result:out.result||null,tidy:out.tidy||null}};}}));
 
 export const inventoryRepairReportCloud=callable(async req=>{if(!(await db.doc('admins/'+req.auth.uid).get()).exists)throw new HttpsError('permission-denied','เฉพาะแอดมิน');const uid=req.data?.uid;if(typeof uid!=='string'||!/^[-a-zA-Z0-9_]{1,128}$/.test(uid))throw new HttpsError('invalid-argument','เลือกสมาชิกก่อน');const rows=await db.collection('players/'+uid+'/inventoryRepairs').limit(100).get();return {rows:rows.docs.map(d=>({id:d.id,system:d.data().system,at:d.data().createdAt?.toMillis?.()||0,issues:JSON.parse(d.data().issues||'[]')})).sort((a,b)=>b.at-a.at)};});
@@ -682,7 +683,7 @@ async function nbMidnightRun(now=Date.now()){
   await db.runTransaction(async tx=>{
    const dref=nbDayRef(d.id,day),ds=await tx.get(dref),dd=ds.exists?ds.data():{q:{}};if(dd.paid)return;
    const prog=nbProgress(dd,nb.members||[],d.id,day),roots=await Promise.all((nb.members||[]).map(u=>tx.get(db.doc('players/'+u))));
-   /* เก็บตก 12: บ้านเลเวลสูงได้กุศลตะกร้ามากขึ้น Lv1 ×1 · Lv2 ×1.2 · Lv3 ×1.5 */(nb.members||[]).forEach((u,i)=>{if(!roots[i].exists||prog.net<=0)return;const hl=nbHouseOf(nb,u,Date.now()).lv,mul=hl>=3?1.5:hl===2?1.2:1,net=Math.round(prog.net*mul);tx.set(db.doc('mail/'+u+'/items/nb-basket-'+day),{title:'🧺 ตะกร้าเนเบอร์ฮูด '+day,msg:'เควสต์สำเร็จ '+prog.done+'/'+prog.rows.length+' · ตะกร้า '+prog.base.toLocaleString('en-US')+(prog.cut?' · หัก '+Math.round(prog.cut*100)+'%':'')+(mul>1?' · บ้าน Lv'+hl+' ×'+mul:''),icon:'🧺',kusal:net,coins:0,items:{},createdAt:FieldValue.serverTimestamp(),from:'เนเบอร์ฮูด'});tx.update(db.doc('players/'+u),{mailCount:FieldValue.increment(1)});});
+   /* เก็บตก 12: บ้านเลเวลสูงได้กุศลตะกร้ามากขึ้น Lv1 ×1 · Lv2 ×1.2 · Lv3 ×1.5 */(nb.members||[]).forEach((u,i)=>{if(!roots[i].exists||prog.net<=0)return;const hl=nbHouseOf(nb,u,Date.now()).lv,mul=hl>=3?1.5:hl===2?1.2:1,net=R2(prog.net*mul);tx.set(db.doc('mail/'+u+'/items/nb-basket-'+day),{title:'🧺 ตะกร้าเนเบอร์ฮูด '+day,msg:'เควสต์สำเร็จ '+prog.done+'/'+prog.rows.length+' · ตะกร้า '+prog.base.toLocaleString('en-US')+(prog.cut?' · หัก '+Math.round(prog.cut*100)+'%':'')+(mul>1?' · บ้าน Lv'+hl+' ×'+mul:''),icon:'🧺',kusal:net,coins:0,items:{},createdAt:FieldValue.serverTimestamp(),from:'เนเบอร์ฮูด'});tx.update(db.doc('players/'+u),{mailCount:FieldValue.increment(1)});});
    tx.set(dref,{...dd,paid:true,result:{done:prog.done,base:prog.base,cut:prog.cut,net:prog.net,members:(nb.members||[]).length}});summary.paid++;
   });
  }
@@ -694,7 +695,7 @@ async function nbMidnightRun(now=Date.now()){
    const lref=db.doc('players/'+p.id+'/ledger/nb-fine-'+day),mref=db.doc('mail/'+p.id+'/items/nb-fine-'+day);
    await db.runTransaction(async tx=>{const prior=await tx.get(mref);if(prior.exists)return;
     tx.set(lref,{merit:-NB_FINE,title:'🏘️ ยังไม่มีเนเบอร์ฮูด',msg:'หักกุศลเที่ยงคืน '+NB_FINE.toLocaleString('en-US'),at:FieldValue.serverTimestamp(),source:'nb'});
-    tx.set(mref,{title:'🏘️ ยังไม่มีเนเบอร์ฮูด −'+NB_FINE.toLocaleString('en-US')+' กุศล',msg:'ระบบหักกุศลเที่ยงคืน เพราะยังไม่มีเนเบอร์ฮูด · เข้าเนเบอร์ฮูดรับสูงสุดวันละ 1,000,000',icon:'🏘️',kusal:0,coins:0,items:{},createdAt:FieldValue.serverTimestamp(),from:'เนเบอร์ฮูด'});
+    tx.set(mref,{title:'🏘️ ยังไม่มีเนเบอร์ฮูด −'+NB_FINE.toLocaleString('en-US')+' กุศล',msg:'ระบบหักกุศลเที่ยงคืน เพราะยังไม่มีเนเบอร์ฮูด · เข้าเนเบอร์ฮูดรับสูงสุดวันละ 2',icon:'🏘️',kusal:0,coins:0,items:{},createdAt:FieldValue.serverTimestamp(),from:'เนเบอร์ฮูด'});
     tx.update(db.doc('players/'+p.id),{ledgerPending:true,mailCount:FieldValue.increment(1)});summary.fined++;});
   }
   if(snap.docs.length<200)break;last=snap.docs.at(-1);
@@ -740,7 +741,7 @@ export const rumorAdminCloud=callable(async req=>{
  if(input.type!=='send')refuse('คำสั่งไม่ถูกต้อง','invalid-argument');
  const k=input.k==='B'?'B':'G',list=k==='G'?RUMOR_GOOD:RUMOR_BAD;let i=input.i,c=null;
  /* S4 ข้อ 173: ข่าวที่แอดมินพิมพ์เอง */
- if(input.custom&&typeof input.custom.t==='string'){const t=input.custom.t.trim().slice(0,300),n=Math.round(+input.custom.n||0);if(t.length<5)refuse('พิมพ์ข่าวอย่างน้อย 5 ตัวอักษร','invalid-argument');if(!(n>=1&&n<=1000000000))refuse('ใส่จำนวนกุศล 1–1,000,000,000','invalid-argument');c={t,n};i=-1;}
+ if(input.custom&&typeof input.custom.t==='string'){const t=input.custom.t.trim().slice(0,300),n=Math.round((+input.custom.n||0)*1000)/1000;if(t.length<5)refuse('พิมพ์ข่าวอย่างน้อย 5 ตัวอักษร','invalid-argument');if(!(n>=.001&&n<=1000000000))refuse('ใส่จำนวนกุศล 0.001–1,000,000,000','invalid-argument');c={t,n};i=-1;}
  else if(!Number.isInteger(i)||!list[i])refuse('เลือกข่าวลือ','invalid-argument');
  let uids=[];
  if(input.all===true){const ps=await db.collection('players').get();uids=ps.docs.filter(d=>(!d.data().approval||d.data().approval==='approved')&&d.data().storageVersion===2).map(d=>d.id);}
@@ -823,7 +824,7 @@ export const alpacaActionCloud=callable(async req=>{
   const writes={},updates={},now=ctx.now,res={serverNow:now};
   if(type==='order')res.order=factoryOrder(game,ctx.x17,input,now,dmRng);
   else if(type==='battery')res.battery=factoryBattery(game,ctx.x17,now,dmRng);
-  else{const box=ctx.admin?null:await dmLoad(tx,ctx.uid,now);const prior=structuredClone(game),out=factoryClaim(game,ctx.x17,now,ctx.admin?()=>.999999:dmRng);/* แอดมินไม่โดนผีสิง */observeGameplay(prior,game,'alpaca',worlds['world/campaigns']||{},now);/* fix22d: กุศลจากโรงงานนับเข้าแคมเปญเลี้ยงสัตว์เหมือนเดิม */{const {ALPACA_MENU:AM}=await import('./alpaca-menu.js?h=72e4981d');let pp=0;for(const[k,q]of Object.entries(out.got||{})){const m=AM.find(v=>v.id===k);if(m)pp+=Math.round((m.merit||0)/100)*q;}if(pp>0)recordCampaign(game,worlds['world/campaigns']||{},'proc',pp,now);}/* S4: แคมเปญโรงงานนี้หนูคุม */
+  else{const box=ctx.admin?null:await dmLoad(tx,ctx.uid,now);const prior=structuredClone(game),out=factoryClaim(game,ctx.x17,now,ctx.admin?()=>.999999:dmRng);/* แอดมินไม่โดนผีสิง */observeGameplay(prior,game,'alpaca',worlds['world/campaigns']||{},now);/* fix22d: กุศลจากโรงงานนับเข้าแคมเปญเลี้ยงสัตว์เหมือนเดิม */{const {ALPACA_MENU:AM}=await import('./alpaca-menu.js?h=99f56b75');let pp=0;for(const[k,q]of Object.entries(out.got||{})){const m=AM.find(v=>v.id===k);if(m)pp+=Math.round((m.merit||0)*50000/100)*q;}if(pp>0)recordCampaign(game,worlds['world/campaigns']||{},'proc',pp,now);}/* S4: แคมเปญโรงงานนี้หนูคุม */
    if(out.ghosts.length){victimSettle(box.d,game,now);ghostGive(box.d,box.priv,ctx.uid,out.ghosts,now,dmRng,game);const lock=box.d.cf.length?Math.max(...box.d.cf.map(c=>c.until)):0;dmSave(writes,updates,ctx.uid,box,now,{dmc:lock});res.view=box.d;
     dmLog(writes,now,{w:'ghost',k:'ghost',n:out.ghosts.length,from:ctx.uid,fn:String(ctx.name||'').slice(0,40),to:ctx.uid,tn:String(ctx.name||'').slice(0,40)});}
    res.claim={got:out.got,merit:out.merit,ghosts:out.ghosts.map(x=>({g:x.g,amt:x.amt})),n:out.n,stale:out.stale||0};}
@@ -923,7 +924,7 @@ export const atmActionCloud=callable(async req=>{
   const why=atmCanSend(priv,to,now);if(why)refuse(why);
   const {fee,total,rate}=atmCheckAmount(amount,game.merit,bank,now);
   if(!atmCheckPin(priv,input.pin,now,atmHash)){writes[pref.path]=priv;return {writes,response:{pinWrong:true,atm:atmView(game,priv,open,now,ctx.coins,bank),serverNow:now}};}
-  game.merit=(game.merit||0)-total;atmRecord(priv,now,to);
+  game.merit=R2((game.merit||0)-total);atmRecord(priv,now,to);
   const id='ATM-'+atmDay(now).replace(/-/g,'').slice(2)+'-'+randomUUID().slice(0,6).toUpperCase(),fn=String(ctx.name||'ผู้เล่น').slice(0,40),tn=String(tdoc.data().name||'ผู้เล่น').slice(0,40);
   const receipt={id,bank,at:now,from:uid,fn,to,tn,amount,fee,rate,total};
   atmPushHist(priv,{...receipt,dir:'out'});const hit=atmUse(priv,bank);writes[pref.path]=priv;
@@ -1117,7 +1118,7 @@ export const treeWarActionCloud=callable(async req=>{
    const ref=db.doc('players/'+uid+'/twrob/'+key);const s=await tx.get(ref);if(!s.exists)refuse('ไม่พบรายการปล้นเสบียงรอบนี้ (หมดเวลา หรือชำระไปแล้ว)');const rc=s.data()||{};
    if((rc.until||0)<=ctx.now)refuse('เลยกำหนดชำระแล้ว (ชำระได้ภายใน 3 วันหลังโดนปล้น)');
    const m0=Number(game.merit)||0;if(m0<TW_ROB_PAY)refuse('กุศลไม่พอ ต้องมี '+TW_ROB_PAY.toLocaleString('en-US')+' กุศล (มี '+m0.toLocaleString('en-US')+')');
-   game.merit=m0-TW_ROB_PAY;const back=twRobGive(game,rc.taken||{});const coinsBack=Number.isSafeInteger(rc.coinsTaken)&&rc.coinsTaken>0?rc.coinsTaken:0;if(coinsBack)back.push('+'+coinsBack.toLocaleString('en-US')+' เหรียญปีใหม่');
+   game.merit=R2(m0-TW_ROB_PAY);const back=twRobGive(game,rc.taken||{});const coinsBack=Number.isSafeInteger(rc.coinsTaken)&&rc.coinsTaken>0?rc.coinsTaken:0;if(coinsBack)back.push('+'+coinsBack.toLocaleString('en-US')+' เหรียญปีใหม่');
    const writes={};writes[ref.path]=null;writes['players/'+uid+'/ledger/'+key]=null;
    return {writes,updates:{},coins:ctx.coins+coinsBack,response:{ok:true,paid:TW_ROB_PAY,back,merit:game.merit}};}});}
  if(type==='batEnd'){
@@ -1126,7 +1127,7 @@ export const treeWarActionCloud=callable(async req=>{
    const st=worlds[TW_STATE],bat=st?.bat;
    if(!bat||bat.id!==input.bat||bat.settled||ctx.now<bat.start||ctx.now>bat.end+TW_BAT_SETTLE-3000)refuse('หิ่งห้อยรอบนี้จบไปแล้ว');
    if(ctx.x17.twb===bat.id)refuse('ส่งผลหิ่งห้อยรอบนี้ไปแล้ว');
-   const sc=twBatScore(twBatLogic(bat.seed),input.hits,bat.lvl,ctx.now-bat.start+1500),m0=game.merit||0;game.merit=sc.merit<0?m0+sc.merit:m0+sc.merit;ctx.x17.twb=bat.id;
+   const sc=twBatScore(twBatLogic(bat.seed),input.hits,bat.lvl,ctx.now-bat.start+1500),m0=game.merit||0;game.merit=R2(m0+sc.merit);ctx.x17.twb=bat.id;
    const merges={[TW_BATDOC]:{s:{[ctx.uid]:sc.merit},n:{[ctx.uid]:String(ctx.name||'ผู้เล่น').slice(0,40)}}},axes=sc.axes;
    if(st.round?.id===bat.round&&(axes.w||axes.s||axes.g))merges[TW_AXESDOC]={a:{[ctx.uid]:Object.fromEntries(['w','s','g'].filter(k=>axes[k]).map(k=>[k,FieldValue.increment(axes[k])]))}};
    return {merges,response:{bat:{merit:sc.merit,plus:sc.plus,minus:sc.minus,n:sc.n,axes},serverNow:ctx.now}};}});}
@@ -1175,3 +1176,5 @@ export const treeWarActionCloud=callable(async req=>{
    tx.set(db.doc('world/tw-'+to),house);tx.set(db.doc(TW_AXESDOC),{round:rd.id,a:{...(ax.a||{}),[uid]:mine}},{merge:true});return {ok:true,cut:real,axes:mine};});}
  refuse('รายการไม่ถูกต้อง','invalid-argument');
 });
+
+/* fix114 */

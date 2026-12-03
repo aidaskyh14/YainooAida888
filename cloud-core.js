@@ -2,11 +2,11 @@ import {repairInventory,assertInventory} from './inventory-integrity.js?h=3eda51
 /* Transaction adapter shared by callable handlers and emulator tests. */
 import {splitGame,joinGame,bytes} from './save-schema.js?h=eef4832b';
 import {refillAdminInventory} from './admin-inventory.js?h=6c90d59e';
-import {CATALOG} from './catalog.js?h=72491099';
-import {questDeltas,nbDay} from './nb-quest.js?h=39a4e23f';
+import {CATALOG} from './catalog.js?h=68db7868';
+import {questDeltas,nbDay} from './nb-quest.js?h=04d58b39';
 import {swimHook} from './swim-quest.js?h=c301332f';
-import {twDeltas,twAddPts,twRobTake,TW_ROB_NAME,TW_ROB_PAY} from './tree-engine.js?h=170d1725';
-import {honeyMultiplier} from './campaigns-engine.js?h=834a491d';
+import {twDeltas,twAddPts,twRobTake,TW_ROB_NAME,TW_ROB_PAY} from './tree-engine.js?h=b6044b97';
+import {honeyMultiplier} from './campaigns-engine.js?h=e62bb5e7';
 /* fix17: x17 = ข้อมูลส่วนตัวฝั่งเซิร์ฟเวอร์เล็ก ๆ บนเอกสาร players/{uid} (อ่านอยู่แล้วทุกรายการ ไม่เพิ่มการอ่าน)
    เช่น ภารกิจว่ายกลับ (sq) · เวลาจิ้มนางเงือก · ยอดเปิดกล่องมหากุศลรายวัน · ของแกล้งที่ถืออยู่ */
 const x17Of=root=>{const v=root.data().x17;return v&&typeof v==='object'&&!Array.isArray(v)?structuredClone(v):{};};
@@ -86,12 +86,12 @@ export function createCloudCore(db,timestamp) {
               if(r.left>0)ledgerKeep.push([d.ref,{...row,rob:r.left,seen:true,nextAt:ctx.now+6*3600000}]);else ledgerDone.push(d.ref);
               /* fix35 💰 ใบเสร็จของที่ถูกปล้น (รวมทุกครั้งของรอบนี้) → ผู้เล่นขอชำระ 10 ล้านกุศลเพื่อรับคืนได้ภายในกำหนด */let payKey=null;try{const rp='players/'+uid+'/twrob/'+d.ref.id;const rs=await tx.get(db.doc(rp));const rc=rs.exists?rs.data():{taken:{},coinsTaken:0};const tk={...(rc.taken||{})};for(const [p,n] of Object.entries(r.taken)){if(p==='coins')continue;tk[p]=(tk[p]||0)+n;}const total=Object.values(tk).reduce((a,b)=>a+b,0)+(rc.coinsTaken||0)+r.coinsTaken;if(total>0){robReceipts.push([rp,{taken:tk,coinsTaken:(rc.coinsTaken||0)+r.coinsTaken,until:row.until||0,at:rc.at||ctx.now,round:String(row.round||d.ref.id)}]);payKey=d.ref.id;}}catch(e){}
               if(lines.length||!row.seen)ledgerApplied.push({merit:0,tw:'rob',title:String(row.title||''),msg:String(row.msg||''),lines:lines.length?lines:['(ตอนนี้ไม่มีของให้ปล้น)'],...(payKey?{payKey,payMerit:TW_ROB_PAY,payUntil:row.until||0}:{})});continue;}
-            ledgerDone.push(d.ref);if(!Number.isSafeInteger(row.merit)||!row.merit)continue;
+            ledgerDone.push(d.ref);if(!Number.isFinite(row.merit)||!row.merit)continue;
             {const m0=game.merit||0;game.merit=row.merit<0?m0+row.merit:m0+row.merit;}ledgerApplied.push({merit:row.merit,title:String(row.title||''),msg:String(row.msg||''),...(row.source==='funrun'?{source:'funrun'}:{}),...(row.tw?{tw:String(row.tw)}:{})});}
         }
         // apply may read additional documents, but all reads must precede writes.
         const priorInventoryIssues=repairInventory(game);
-        const beforeAction=structuredClone(game);const result=await apply(game,worlds,ctx,tx);assertInventory(game,beforeAction);
+        const beforeAction=structuredClone(game);const result=await apply(game,worlds,ctx,tx);/* fix114: กุศลทศนิยม 5 ตำแหน่ง */if(typeof game.merit==='number'&&Number.isFinite(game.merit)){/* ยอดค้างจากมาตราเก่า (หลักแสน/ล้าน) ที่หลุดมาในรายการเดียว → ย่อเป็นมาตราใหม่ ไม่ให้มีก้อนใหญ่ (ไม่แตะแอดมิน · ATM · ข่าวลือที่ยัยหนูพิมพ์เอง) */const m0=Number(beforeAction.merit)||0,d=game.merit-m0;if(!ctx.admin&&!['atm','rumor'].includes(String(system))&&Math.abs(d)>150){const nd=Math.sign(d)*Math.min(5,Math.abs(d)/1e5);console.warn('fix114 old-scale merit',system,d,'→',nd);game.merit=m0+nd;}game.merit=Math.round(game.merit*1e5)/1e5;}assertInventory(game,beforeAction);
         swimHook(ctx.x17,system,beforeAction,game,result.response||{},ctx.now);
         const x17Changed=!sameJson(ctx.x17,x17Before);
         // fix13: every ledger entry this action writes raises the receiver's flag in the same transaction (receiver must exist).
@@ -156,3 +156,5 @@ export function createCloudCore(db,timestamp) {
     }
   };
 }
+
+/* fix114 */

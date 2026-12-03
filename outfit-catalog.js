@@ -3,11 +3,11 @@
    ไฟล์โมเดล: ch/<file>.glb (กระดูกชุดเดียวกัน 78 ชิ้น · ท่าทาง 38 ท่าอยู่ใน pink-punk.glb) · ไอคอน: images/outfit-<id>.webp */
 export const TRIBES={pink:{n:'💗 ชมพู',short:'ชมพู',start:'punk',col:'#f06ba8'},mint:{n:'💚 หัวเขียว',short:'หัวเขียว',start:'m01',col:'#5cc9a0'},red:{n:'❤️ หัวแดง',short:'หัวแดง',start:'r01',col:'#e0554f'},bob:{n:'🖤 ผมบ็อบดำ',short:'ผมบ็อบดำ',start:'b01',col:'#5d5d7a'}};
 export const TRIBE_IDS=['pink','mint','red','bob'];
-export const CLASS={s:{n:'เริ่มต้น',sell:0},c0:{n:'ธรรมดา',sell:100000},c1:{n:'หายาก',sell:500000},c2:{n:'หายากมาก',sell:2000000},c3:{n:'ตำนาน',sell:10000000},c4:{n:'ยัยหนูส่งเท่านั้น',sell:0},r:{n:'🚣 รางวัลแข่งเลื่อน',sell:0},q:{n:'👑 ราชินียัยหนู',sell:0}};/* fix34 */
+export const CLASS={s:{n:'เริ่มต้น',sell:0},c0:{n:'ธรรมดา',sell:.1},c1:{n:'หายาก',sell:.5},c2:{n:'หายากมาก',sell:2},c3:{n:'ตำนาน',sell:5},c4:{n:'ยัยหนูส่งเท่านั้น',sell:0},r:{n:'🚣 รางวัลแข่งเลื่อน',sell:0},q:{n:'👑 ราชินียัยหนู',sell:0}};/* fix34 */
 /* กล่องสุ่มเสื้อผ้า: ออกเฉพาะคลาสนี้ (สัดส่วน 80 / 16 / 3.5 / 0.5) */
 export const BOX_CLASS=[['c0',80],['c1',16],['c2',3.5],['c3',.5]];
 /* ศัลยกรรม: ชุดเดิมขายคืน 20% ของราคาคลาส · c4 คืน 2,000,000 */
-export const SURGERY_REFUND={c0:20000,c1:100000,c2:400000,c3:2000000,c4:2000000,s:0,q:0,r:0};
+export const SURGERY_REFUND={c0:.02,c1:.1,c2:.4,c3:1,c4:1,s:0,q:0,r:0};
 const MC=['s','c0','c0','c0','c0','c0','c1','c1','c1','c1','c1','c2','c2','c2','c2','c3','c3','c4','c4','c4'];
 const PINK=[['queen','ชุดราชินียัยหนู','q','pink-queen'],['punk','Punk','s','pink-punk'],
  ['figure','ลายทาง','c0','pink-figure'],['cute','เอี๊ยม','c0','pink-cute'],['play','ชุดเล่นลายจุด','c0','pink-play'],['swim','ชุดว่ายน้ำ','c0','pink-swim'],['n4','เชฟขนม','c0','pink-n4'],
@@ -45,6 +45,9 @@ for(const [tribe,list] of [['pink',PINK.concat(RW(''),WM(''),SEA(''))],['mint',m
 /* fix108 ชุด:xmasswim2 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasswim2",n="คริสต์มาสA02";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
 /* fix108 ชุด:xmasa03 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasa03",n="คริสต์มาสA03";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
 /* fix108 ชุด:xmasthai4 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasthai4",n="คริสต์มาสA04";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
+/* fix113 ชุด:xmasa05 */for(const [tribe,pre] of [['pink',''],['mint','m'],['red','r'],['bob','b']]){const id=pre+"xmasa05",n="คริสต์มาสA05";OUTFITS[id]={id,n,cls:'c4',tribe,file:id,swim:/ว่ายน้ำ|swim/.test(n+id),thai:/ไทย|thai|ล้านนา|girl/.test(n+id)};}
 export const outfitsOf=tribe=>Object.values(OUTFITS).filter(o=>o.tribe===tribe);
 export const outfitIcon=id=>id==='queen'?'outfit-queen.webp':'outfit-'+id+'.webp';
 export const canSendOutfit=id=>!!OUTFITS[id]&&OUTFITS[id].cls!=='q';
+
+/* fix114 */

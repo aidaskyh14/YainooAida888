@@ -1,5 +1,6 @@
-import {CATALOG} from './catalog.js?h=72491099';
-import {rainLogic,rainScore,RAIN_MS,RAIN_WARN,RAIN_LEVELS,RAIN_SETTLE,RAIN_LATE,RAIN_TEAM_MIN,RAIN_TEAM_POS,RAIN_TEAM_BACK,RAIN_ANCHOR_BACK,RAIN_PLUS_CAP} from './rain-engine.js?h=2e082531';
+import {CATALOG} from './catalog.js?h=68db7868';
+import {rainLogic,rainScore,RAIN_MS,RAIN_WARN,RAIN_LEVELS,RAIN_SETTLE,RAIN_LATE,RAIN_TEAM_MIN,RAIN_TEAM_POS,RAIN_TEAM_BACK,RAIN_ANCHOR_BACK,RAIN_PLUS_CAP} from './rain-engine.js?h=a1f2cb7c';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* กติกาเลื่อนเป็นฟังก์ชันล้วน: ใช้กับ transaction บนคลาวด์ ไม่สร้างผู้เล่นจำลอง */
 /* fix17: กล่องการ์ดทุก 30 (30…330) + เส้น 350 เดิม · พักส่ง 7 นาที · โล่กันเตะ 30 นาที · เตะย้อนศร · วิ่งกลับเลื่อน · นางฟ้าคริสต์มาส 2 ตนแข่งส่งถาด · ฝนกุศล */
 export const BOAT_LINES=[30,60,90,120,150,180,210,240,270,300,330,350];
@@ -7,8 +8,8 @@ export const BOAT_GOAL=400;
 export const BOAT_COOLDOWN=7*60000;
 export const BOAT_CARD_TIME=30000;        // การ์ดที่หยิบแล้ว ใช้เองอัตโนมัติเมื่อครบ 30 วิ (เวลาเซิร์ฟเวอร์)
 export const BOAT_TARGET_TIME=10*60000;   // การ์ดที่ต้องเลือกเป้า ถ้าไม่เลือกใน 10 นาที ระบบสุ่มเป้าให้
-export const BOAT_MERIT=100000;          // fix14: การ์ดกุศล ลูกทีมคนละ 100,000
-export const BOAT_FIRE_MERIT=100000;     // fix14: ลูกทีมที่ "ถูกจ้างออก" (ดึงตัวเกินโควตา) ได้ 100,000
+export const BOAT_MERIT=.2;          // fix14: การ์ดกุศล ลูกทีมคนละ 0.2
+export const BOAT_FIRE_MERIT=.2;     // fix14: ลูกทีมที่ "ถูกจ้างออก" (ดึงตัวเกินโควตา) ได้ 0.2
 export const BOAT_REVIVE_MAX=3;          // fix17: นับเป็นจำนวนการ์ดชุบชีวิต (แผนมี 3 ใบ ใช้ได้ครบทุกใบ)
 export const BOAT_FREEZE=60*60000,BOAT_CRAB=30*60000,BOAT_INK=5*60000;
 export const BOAT_MENU_MAX=8;
@@ -28,31 +29,31 @@ export const BOAT_CARD_TABLES={
  200:[['supply',25],['merit',25],['debt',20],['revive',10],['reviveall',5],['stop',5],['ink',5],['crab',5]],
  250:[['supply',25],['merit',25],['debt',20],['revive',10],['reviveall',5],['stop',5],['ink',5],['crab',5]],
  300:[['merit',35],['supply',30],['debt',20],['ink',5],['crab',5],['stop',5]]};
-export const BOAT_DEBT=10000000;
-export const BOAT_GIFT=150000,BOAT_CUT=20;
-export const BOAT_STAY_TIME=10*60000/* fix18: 2 → 10 นาที (ย่อหน้าต่างไปหาของได้) */,BOAT_AWAY_GRACE=60000/* fix18: เกินเวลา+1 นาทีแล้วยังไม่ตอบ (ไม่อยู่ในเกม) = เซิร์ฟเวอร์ตัดสินให้ออก */,BOAT_STAY_GAIN=50000,BOAT_STAY_COST={merit:10000,hat:1000,mb:1000,wool:200,pestle:2000,coin:100};
-export const BOAT_COMBO=20000,BOAT_SEND=[1,3];
+export const BOAT_DEBT=5;
+export const BOAT_GIFT=.3,BOAT_CUT=20;
+export const BOAT_STAY_TIME=10*60000/* fix18: 2 → 10 นาที (ย่อหน้าต่างไปหาของได้) */,BOAT_AWAY_GRACE=60000/* fix18: เกินเวลา+1 นาทีแล้วยังไม่ตอบ (ไม่อยู่ในเกม) = เซิร์ฟเวอร์ตัดสินให้ออก */,BOAT_STAY_GAIN=.1,BOAT_STAY_COST={merit:.02,hat:1000,mb:1000,wool:200,pestle:2000,coin:100};
+export const BOAT_COMBO=.04,BOAT_SEND=[1,3];
 export const BOAT_STAY_MULT=[1,4];         // ค่าอยู่ต่อ ครั้งที่ 1/2 · fix17: ครั้งที่ 3 = วิ่งกลับเลื่อน
-export const BOAT_BURN_TIME=10*60000,BOAT_BURN_NEED={merit:500000,hat:5000,mb:5000,wool:3000,pestle:10000,coin:1000},BOAT_BURN_BACK=30;
-export const BOAT_CUT1=30,BOAT_FIRE350=2000000,BOAT_FIRE350_TIME=10*60000,BOAT_FIRE350_N=2,BOAT_FIRE_KEEP=3;/* fix38: จ้างออกแล้วต้องเหลือ ≥3 คน */
-const BURN_OLD={merit:500000,hat:5000,mb:5000,wool:3000};
+export const BOAT_BURN_TIME=10*60000,BOAT_BURN_NEED={merit:1,hat:5000,mb:5000,wool:3000,pestle:10000,coin:1000},BOAT_BURN_BACK=30;
+export const BOAT_CUT1=30,BOAT_FIRE350=4,BOAT_FIRE350_TIME=10*60000,BOAT_FIRE350_N=2,BOAT_FIRE_KEEP=3;/* fix38: จ้างออกแล้วต้องเหลือ ≥3 คน */
+const BURN_OLD={merit:1,hat:5000,mb:5000,wool:3000};
 export const burnNeed=st=>st?.need||BURN_OLD;
 /* fix17 โล่ · เตะย้อนศร · วิ่งกลับ */
-export const BOAT_SHIELD=30*60000,BOAT_BACKFIRE=500000;
-export const BOAT_SWIM_TIME=10*60000,BOAT_SWIM_GAIN=1000000,BOAT_SWIM_FAIL=300000,BOAT_SWIM_GRACE=60000,BOAT_SWIM_LINE=350;
+export const BOAT_SHIELD=30*60000,BOAT_BACKFIRE=1;
+export const BOAT_SWIM_TIME=10*60000,BOAT_SWIM_GAIN=2,BOAT_SWIM_FAIL=.6,BOAT_SWIM_GRACE=60000,BOAT_SWIM_LINE=350;
 export const BOAT_SWIM_KINDS=['cook','bird','box'];/* S5: ไม่มีมินิเกมแล้ว */
 export const BOAT_BIRD_ITEMS=['ostrich-egg','ostrich-feather','dodo-egg','dodo-feather','dodo-pebble'];
 /* เมนูภารกิจคราฟ: เมนูในบ้าน/สวนหลังบ้านที่โอกาสสำเร็จ 40% ขึ้นไป (ไม่ใช่เมนูรอบดึก) */
 export const BOAT_COOK_POOL=['food.ออมเล็ตโรซี่','gfood.r1','gfood.r2','gfood.r3','gfood.r4','gfood.r5','gfood.r6','gfood.b1','gfood.b2','gfood.b3','gfood.b4','gfood.b5','gfood.b6','gfood.b7','gfood.b8'];
 /* fix17 นางฟ้าคริสต์มาส 2 ตน */
 export const BOAT_MM_SPELL=10; // ❄️ คลื่นมนต์ทวนกระแส: เลื่อนที่นำ ถอย 10 ครั้งเดียวต่อการแข่ง
-export const BOAT_MM_SHARE=.4,BOAT_MM_NEED=1,BOAT_MM_N=3,BOAT_MM_LINE=90,BOAT_MM_WAIT=12*60000,BOAT_MM_TEAMS=2,BOAT_MM_FAR=200,/* fix38 *//* fix35/fix36 */BOAT_MM_GOAL=100,BOAT_MM_STEP=20,BOAT_MM_BONUS=300000,BOAT_MM_LOSE=500000,BOAT_MM_LATE=300000,BOAT_MM_CD=5*60000,BOAT_MM_SEND=[1,2,3];
-export const BOAT_MM_POKE=5000,BOAT_MM_POKE_BOXES=10,BOAT_MM_POKE_CD=15*60000;
+export const BOAT_MM_SHARE=.4,BOAT_MM_NEED=1,BOAT_MM_N=3,BOAT_MM_LINE=90,BOAT_MM_WAIT=12*60000,BOAT_MM_TEAMS=2,BOAT_MM_FAR=200,/* fix38 *//* fix35/fix36 */BOAT_MM_GOAL=100,BOAT_MM_STEP=20,BOAT_MM_BONUS=.6,BOAT_MM_LOSE=1,BOAT_MM_LATE=300000,BOAT_MM_CD=5*60000,BOAT_MM_SEND=[1,2,3];
+export const BOAT_MM_POKE=.01,BOAT_MM_POKE_BOXES=10,BOAT_MM_POKE_CD=15*60000;
 export const BOAT_MM_MENUS=['food-01','food-02','food-03','food-04','food-05','food-06','food-07','food-08','food-09','food-10','food-11','food-12','gfood-r1','gfood-r2','gfood-r3','gfood-r4','gfood-r5','gfood-r6','gfood-r7','gfood-r8','gfood-b1','gfood-b2','gfood-b3','gfood-b4','gfood-b5','gfood-b6','gfood-b7','gfood-b8'];
 /* กล่องสุ่มจากการจิ้มนางฟ้าคริสต์มาส (อยู่ในกระเป๋าหลัก · กล่องอัลปาก้าอยู่หน้าฟาร์มจึงไม่รวม) */
 export const BOAT_POKE_BOXES=[['item','boxdog'],['box','cat'],['box','hamster'],['birdbox','ostrich'],['birdbox','dodo'],['box','plant'],['box','fruit']];
-export const BOAT_FOOD_MERIT=[100,200];
-export const BOAT_STAR_MERIT={1:200,2:300,3:500,4:700,5:1000,6:1000};
+export const BOAT_FOOD_MERIT=[.001,.002];
+export const BOAT_STAR_MERIT={1:.002,2:.003,3:.005,4:.007,5:.01,6:.01};
 export const BOAT_ALPACA={'wool-yarn':[1,'ไหมพรม'],'wool-mittens':[2,'ถุงมือขนฟู'],'wool-beanie':[2,'หมวกบีนนี่'],'wool-bag':[2,'กระเป๋าพาสเทล'],'wool-scarf':[3,'ผ้าพันคอสายรุ้ง'],'wool-blanket':[3,'ผ้าห่มนุ่มฟู'],'wool-plush':[4,'ตุ๊กตาอัลปาก้า'],'wool-goldbag':[4,'กระเป๋าหรูขนทอง'],'wool-cloak':[5,'เสื้อคลุมราชวงศ์ทอง'],'wool-rug':[6,'พรมขนทองยัยหนู'],
  'meat-skewer':[1,'ลูกชิ้นปิ้ง'],'meat-sausage':[1,'ไส้กรอกสมุนไพร'],'meat-steak':[2,'สเต็ก'],'meat-burger':[2,'เบอร์เกอร์ชีส'],'meat-smoked':[2,'รมควัน'],'meat-massaman':[3,'มัสมั่น'],'meat-ghostsoup':[3,'ต้มข่าหม้อไฟ'],'meat-winestew':[4,'ตุ๋นไวน์แดง'],'meat-royal':[5,'ชุดเนื้อราชวงศ์'],'meat-buffet':[6,'บุฟเฟต์ทองคำ']};
 export const stayCost=n=>{const m=BOAT_STAY_MULT[Math.max(1,n)-1]??BOAT_STAY_MULT[BOAT_STAY_MULT.length-1];return Object.fromEntries(Object.entries(BOAT_STAY_COST).map(([k,v])=>[k,v*m]));};
@@ -70,7 +71,7 @@ const kickable=(r,b,now)=>open(r,b).filter(u=>!shielded(r,u,now));
 const log=(r,m)=>{r.log.unshift(m);r.log=r.log.slice(0,40);};
 const nameOf=(r,u)=>r.names?.[u]||'ลูกทีม';
 const pickOne=(list,rng)=>list[Math.min(list.length-1,Math.floor(rng()*list.length))];
-const floorAdd=(m0,d)=>{m0=m0||0;return d<0?m0+d:m0+d;};
+const floorAdd=(m0,d)=>{m0=m0||0;d=R2(d);return d<0?m0+d:m0+d;};
 export function seededRng(seed) {
   let h=2166136261>>>0;for(const ch of String(seed)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0;}
   return ()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
@@ -143,7 +144,7 @@ function useCard(r,box,choice,ctx,rng,player,auto) {
     if(!Array.isArray(targets))fail('เลือกสมาชิกคู่แข่ง');
     const can=b=>kickable(r,b,now),live=rivals.filter(b=>can(b).length),shieldBlocked=rivals.some(b=>open(r,b).some(u=>shielded(r,u,now)));
     if(!live.length&&shieldBlocked){
-      // fix17 เตะย้อนศร: คู่แข่งมีโล่ทุกคน → เตะเพื่อนร่วมทีม 1 คน (ผู้เปิดเลือก) → ไม่มี = ผู้เปิดเอง → ไม่ได้ = ผู้เปิด −500,000
+      // fix17 เตะย้อนศร: คู่แข่งมีโล่ทุกคน → เตะเพื่อนร่วมทีม 1 คน (ผู้เปิดเลือก) → ไม่มี = ผู้เปิดเอง → ไม่ได้ = ผู้เปิด −1
       const opener=box.pickedBy||uid,own=can(boat).filter(u=>u!==opener),want=targets[0];
       if(targets.length>1)fail('คู่แข่งมีโล่ทั้งหมด เลือกเพื่อนร่วมทีมได้ 1 คน');
       let v=null;
@@ -206,7 +207,7 @@ function useCard(r,box,choice,ctx,rng,player,auto) {
       ledger.push({uid:m,id,boat,merit:amt,...(card==='gift'?{title:'กล่องของขวัญเส้น 300',msg:'ทีมเลื่อน '+boat+' ถึงเส้น 300 ก่อน'}:{})});
     }
     box.meritTo=members(r,boat);box.meritAmt=amt;
-    log(r,card==='gift'?'🎁 เลื่อน '+boat+' เปิดกล่องของขวัญ ลูกทีมคนละ 150,000'+tag:'เลื่อน '+boat+' ได้การ์ดกุศล ลูกทีมคนละ 100,000'+tag);
+    log(r,card==='gift'?'🎁 เลื่อน '+boat+' เปิดกล่องของขวัญ ลูกทีมคนละ 0.3'+tag:'เลื่อน '+boat+' ได้การ์ดกุศล ลูกทีมคนละ 0.2'+tag);
   }
   if(card==='cut1'){box.target=target;if(target===null)log(r,'เลื่อน '+boat+' ใช้การ์ดตัดเสบียง แต่ไม่มีเลื่อนคู่แข่ง'+tag);else{log(r,'เลื่อน '+boat+' ใช้การ์ดตัดเสบียง เลื่อน '+target+' ถอย '+BOAT_CUT1+tag);boatProgress(r,target,-BOAT_CUT1,rng);}}
   if(card==='burn'){box.target=target;if(target===null)log(r,'เลื่อน '+boat+' ใช้การ์ดเผาเลื่อน แต่ไม่มีเลื่อนให้เผา'+tag);else{r.burns ||= {};r.burns[target]={by:boat,at:now,until:now+BOAT_BURN_TIME,need:{...BOAT_BURN_NEED},got:Object.fromEntries(Object.keys(BOAT_BURN_NEED).map(k=>[k,0])),paid:{}};log(r,'🔥 เลื่อน '+boat+' เผาเลื่อน '+target+'! ลูกทีมต้องช่วยกันกอบกู้ใน 10 นาที'+tag);}}
@@ -218,7 +219,7 @@ function useCard(r,box,choice,ctx,rng,player,auto) {
       if(backfire.pen){const id='boat-backfire-'+box.id+'-'+(box.pickedAt||now);
         if(backfire.uid===uid){player.merit=floorAdd(player.merit,-backfire.pen);ledger.push({uid,id,boat,merit:-backfire.pen,self:true,title:'🦶 เตะย้อนศร'});}
         else ledger.push({uid:backfire.uid,id,boat,merit:-backfire.pen,title:'🦶 เตะย้อนศร',msg:'คู่แข่งมีโล่ทั้งหมด และไม่มีใครในเลื่อนให้เตะ'});
-        log(r,'🛡️ คู่แข่งเลื่อน '+boat+' มีโล่ทั้งหมด! ไม่มีใครให้เตะ ผู้เปิดการ์ดเสีย 500,000 กุศล'+tag);}
+        log(r,'🛡️ คู่แข่งเลื่อน '+boat+' มีโล่ทั้งหมด! ไม่มีใครให้เตะ ผู้เปิดการ์ดเสีย 1 กุศล'+tag);}
       else log(r,'🛡️ คู่แข่งมีโล่ทั้งหมด! เลื่อน '+boat+' เตะย้อนศร '+nameOf(r,backfire.v)+tag);}
     else log(r,victims.length?'เลื่อน '+boat+' ใช้การ์ดเตะ '+victims.map(id=>nameOf(r,id)).join(', ')+(victims.some(id=>r.offers[id])?' (รอตัดสินใจ 2 นาที)':'')+tag:'เลื่อน '+boat+' ใช้การ์ดเตะ แต่ไม่มีคู่แข่งให้เตะ'+tag);
   }
@@ -231,8 +232,8 @@ function useCard(r,box,choice,ctx,rng,player,auto) {
         keepLast(r,fired);r.fired[fired]=true;r.noSwim[fired]=true;box.fired=fired;
         const id='boat-fire-'+box.id+'-'+(box.pickedAt||now);
         if(fired===uid){player.merit=(player.merit||0)+BOAT_FIRE_MERIT;ledger.push({uid:fired,id,boat,merit:BOAT_FIRE_MERIT,self:true});}
-        else ledger.push({uid:fired,id,boat,merit:BOAT_FIRE_MERIT,title:'ถูกจ้างออกจากเลื่อน',msg:'ทีมเลื่อน '+boat+' เต็มโควตา ได้ค่าชดเชย 100,000 กุศล'});
-        log(r,nameOf(r,fired)+' ถูกจ้างออกจากเลื่อน '+boat+' (ทีมเต็มโควตา) ได้ค่าชดเชย 100,000 กุศล');
+        else ledger.push({uid:fired,id,boat,merit:BOAT_FIRE_MERIT,title:'ถูกจ้างออกจากเลื่อน',msg:'ทีมเลื่อน '+boat+' เต็มโควตา ได้ค่าชดเชย 0.2 กุศล'});
+        log(r,nameOf(r,fired)+' ถูกจ้างออกจากเลื่อน '+boat+' (ทีมเต็มโควตา) ได้ค่าชดเชย 0.2 กุศล');
       }
     }
   }
@@ -254,7 +255,7 @@ function useCard(r,box,choice,ctx,rng,player,auto) {
     box.revivedAll=revivedAll;
     log(r,revivedAll.length?'เลื่อน '+boat+' ชุบชีวิตทุกทีม: '+revivedAll.map(u=>nameOf(r,u)+' → เลื่อน '+r.team[u]).join(', ')+tag:'เลื่อน '+boat+' ใช้การ์ดชุบชีวิตทุกทีม แต่ไม่มีใครให้ชุบ'+tag);
   }
-  if(card==='debt'){box.target=target;const vs=members(r,target);for(const u of vs)ledgerOut(r,u,-BOAT_DEBT,'💸 โดนการ์ดหักกุศล','เลื่อน '+boat+' ใช้การ์ดหักกุศลใส่ทีมเลื่อน '+target+' คนละ −10,000,000','boat-debt-'+box.id+'-'+u);log(r,'💸 เลื่อน '+boat+' ใช้การ์ดหักกุศลใส่เลื่อน '+target+' · ลูกทีม '+vs.length+' คน คนละ −10,000,000'+tag);}
+  if(card==='debt'){box.target=target;const vs=members(r,target);for(const u of vs)ledgerOut(r,u,-BOAT_DEBT,'💸 โดนการ์ดหักกุศล','เลื่อน '+boat+' ใช้การ์ดหักกุศลใส่ทีมเลื่อน '+target+' คนละ −5','boat-debt-'+box.id+'-'+u);log(r,'💸 เลื่อน '+boat+' ใช้การ์ดหักกุศลใส่เลื่อน '+target+' · ลูกทีม '+vs.length+' คน คนละ −5'+tag);}
   if(card==='ink'){box.target=target;box.inkUntil=now+BOAT_INK;log(r,'เลื่อน '+boat+' พ่นหมึกใส่เลื่อน '+target+' 5 นาที'+tag);}
   if(card==='freeze') {
     if(frozen===null)log(r,'เลื่อน '+boat+' ใช้การ์ดแช่แข็ง แต่ไม่มีคู่แข่ง'+tag);
@@ -336,9 +337,9 @@ const dLeft=d=>Number.isInteger(d?.left)?d.left:1;
 /* ---------- fix17 นางฟ้าคริสต์มาส 2 ตน ----------
    r.mm={since,menus:[k1,k2],a:[{uid,t,cd,earn,at},{…}],ms:{20:i,…},win:null|i,lose:null|i,late:false,done:false}
    · แต่งตั้งพร้อมกัน 2 ตน (คนหลุดจริงอย่างน้อย 2 คน) ครั้งเดียวต่อการแข่ง ไม่มีตัวแทน · ถูกจองจำ (ชุบ/ดึง/วิ่งกลับไม่ได้)
-   · ส่งถาดเมนูเดียวกัน 1–3 ถาด พัก 5 นาที · ทุก 20 ถาด ถึงก่อน +300,000 อีกตน −300,000
-   · ครบ 100 ก่อน = นางฟ้าคริสต์มาสตัวจริง (มีอำนาจจ้างออกเส้น 350) · อีกตนสลาย −500,000
-   · เลื่อนถึง 350 ก่อนมีใครครบ 100 → ทั้งคู่ −300,000 · ถาดมากกว่าชนะ (เท่ากัน = ถึงจำนวนนั้นก่อน) */
+   · ส่งถาดเมนูเดียวกัน 1–3 ถาด พัก 5 นาที · ทุก 20 ถาด ถึงก่อน +0.6 อีกตน −0.6
+   · ครบ 100 ก่อน = นางฟ้าคริสต์มาสตัวจริง (มีอำนาจจ้างออกเส้น 350) · อีกตนสลาย −1
+   · เลื่อนถึง 350 ก่อนมีใครครบ 100 → ทั้งคู่ −0.6 · ถาดมากกว่าชนะ (เท่ากัน = ถึงจำนวนนั้นก่อน) */
 const mmOn=r=>!!(r.mm&&Array.isArray(r.mm.a)&&!r.mm.done);
 export const mmIndex=(r,uid)=>mmOn(r)?r.mm.a.findIndex(x=>x.uid===uid):-1;
 /* fix35: คลังนาง 10 ตน · รอบละ 3 ตน (mm.k = คีย์นางของแต่ละที่นั่ง) · ผู้แพ้หลายคน (mm.lost = รายการที่นั่งที่สลาย · mm.lose = คนแรกเพื่อหน้าเก่า) */
@@ -383,15 +384,15 @@ function mmSpell(r,win){const mm=r.mm;if(mm.spell||r.status!=='running')return;c
 function mmLate(r,now){const mm=r.mm;if(!mmOn(r)||mm.win!==null)return;mm.late=true;
   for(const x of mm.a)ledgerOut(r,x.uid,-BOAT_MM_LATE,'👸 ส่งถาดไม่ครบ 100','เลื่อนถึงเส้น 350 ก่อนนางฟ้าคริสต์มาสส่งถาดครบ 100','boat-mm-late-'+(r.round||0)+'-'+x.uid);
   let win=0;mm.a.forEach((x,i)=>{const w=mm.a[win];if(mmLost(mm,i))return;if(mmLost(mm,win)||x.t>w.t||(x.t===w.t&&(x.at||Infinity)<(w.at||Infinity)))win=i;});/* fix35: ถาดมากสุด (เท่ากัน=ถึงก่อน) */
-  log(r,'⏰ เลื่อนถึงเส้น 350 ก่อนนางฟ้าคริสต์มาสส่งครบ 100 · ทุกตน −300,000 · 👑 '+nameOf(r,mm.a[win].uid)+' ถาดมากกว่า เป็นนางฟ้าคริสต์มาสตัวจริง');
+  log(r,'⏰ เลื่อนถึงเส้น 350 ก่อนนางฟ้าคริสต์มาสส่งครบ 100 · ทุกตน −0.6 · 👑 '+nameOf(r,mm.a[win].uid)+' ถาดมากกว่า เป็นนางฟ้าคริสต์มาสตัวจริง');
   mmResolve(r,win,'การแข่งส่งถาดจบที่เส้น 350 ขอบคุณที่ทำหน้าที่');}
 function fireOut(r,b,u,ctx,player,ledger,auto){
   keepLast(r,u);r.fired ||= {};r.fired[u]=true;r.noSwim ||= {};r.noSwim[u]=true;delete r.offers?.[u];
   const d=r.dismiss[b];if(d){d.left=dLeft(d)-1;if(d.left<=0||members(r,b).length<=BOAT_FIRE_KEEP)delete r.dismiss[b];}
   const id='boat-mm-'+(r.round||0)+'-'+b+'-'+u;
   if(u===ctx.uid){player.merit=(player.merit||0)+BOAT_FIRE350;ledger.push({uid:u,id,boat:b,merit:BOAT_FIRE350,self:true,title:'👸 นางฟ้าคริสต์มาสจ้างออก'});}
-  else ledger.push({uid:u,id,boat:b,merit:BOAT_FIRE350,title:'👸 นางฟ้าคริสต์มาสจ้างออก',msg:'ได้ค่าจ้างออกจากเลื่อน '+b+' 2,000,000 กุศล'});
-  log(r,'👸 '+(auto?'ระบบ':'นางฟ้าคริสต์มาส')+'จ้าง '+nameOf(r,u)+' ออกจากเลื่อน '+b+' ได้ 2,000,000 กุศล');}
+  else ledger.push({uid:u,id,boat:b,merit:BOAT_FIRE350,title:'👸 นางฟ้าคริสต์มาสจ้างออก',msg:'ได้ค่าจ้างออกจากเลื่อน '+b+' 4 กุศล'});
+  log(r,'👸 '+(auto?'ระบบ':'นางฟ้าคริสต์มาส')+'จ้าง '+nameOf(r,u)+' ออกจากเลื่อน '+b+' ได้ 4 กุศล');}
 /* ---------- ⛈️ ฝนกุศล: ตัดสินทีม (ต้องมีลูกทีมอย่างน้อย 3 คนที่กดฟองบวก ≥3 ลูก ไม่งั้นเลื่อน −10) ---------- */
 function rainSettle(r,now){const rain=r.rain;if(!rain||rain.done||now<rain.end+RAIN_SETTLE)return;rain.done=true;
   const res=r.rainRes||{},back=[];
@@ -549,10 +550,10 @@ export function boatAction(source,account,ctx,input,rng=Math.random) {
     for(let s=BOAT_MM_STEP;s<BOAT_MM_GOAL;s+=BOAT_MM_STEP)if(before<s&&a.t>=s&&mm.ms[s]===undefined){mm.ms[s]=i;steps.push(s);
       player.merit=(player.merit||0)+BOAT_MM_BONUS;ledger.push({uid,id:'boat-mm-step-'+(r.round||0)+'-'+s,merit:BOAT_MM_BONUS,self:true,title:'🎯 ถาดครบ '+s+' ก่อน'});
       for(const o of others)ledgerOut(r,mm.a[o].uid,-BOAT_MM_BONUS,'🎯 นางฟ้าคริสต์มาสอีกตนถึง '+s+' ถาดก่อน','นางฟ้าคริสต์มาสอีกตนส่งถาดครบ '+s+' ก่อน','boat-mm-step-'+(r.round||0)+'-'+s+'-x'+o);
-      log(r,'🎯 นางฟ้าคริสต์มาส '+nameOf(r,uid)+' ถึง '+s+' ถาดก่อน! +300,000 · '+others.map(o=>nameOf(r,mm.a[o].uid)).join(', ')+' −300,000');}
+      log(r,'🎯 นางฟ้าคริสต์มาส '+nameOf(r,uid)+' ถึง '+s+' ถาดก่อน! +0.6 · '+others.map(o=>nameOf(r,mm.a[o].uid)).join(', ')+' −0.6');}
     let won=false;
     if(a.t>=BOAT_MM_GOAL&&mm.win===null){won=true;for(const o of others)ledgerOut(r,mm.a[o].uid,-BOAT_MM_LOSE,'💔 นางฟ้าคริสต์มาสสลาย','นางฟ้าคริสต์มาสอีกตนส่งถาดครบ 100 ก่อน','boat-mm-lose-'+(r.round||0)+'-'+mm.a[o].uid);
-      log(r,'👑 '+nameOf(r,uid)+' ส่งถาดครบ 100 เป็นนางฟ้าคริสต์มาสตัวจริง! · 💔 '+others.map(o=>nameOf(r,mm.a[o].uid)).join(', ')+' สลาย −500,000');mmResolve(r,i,'นางฟ้าคริสต์มาสอีกตนส่งถาดครบ 100 ก่อน ขอบคุณที่ทำหน้าที่');}
+      log(r,'👑 '+nameOf(r,uid)+' ส่งถาดครบ 100 เป็นนางฟ้าคริสต์มาสตัวจริง! · 💔 '+others.map(o=>nameOf(r,mm.a[o].uid)).join(', ')+' สลาย −1');mmResolve(r,i,'นางฟ้าคริสต์มาสอีกตนส่งถาดครบ 100 ก่อน ขอบคุณที่ทำหน้าที่');}
     return done({mmSend:{t:a.t,steps,won,cd:a.cd}});
   }
   if(type==='mmFire'){
@@ -594,7 +595,7 @@ export function boatAction(source,account,ctx,input,rng=Math.random) {
     if(!inTime)fail('หมดเวลาวิ่งกลับแล้ว');
     delete r.kicked[uid];delete r.swim[uid];r.swam[uid]='ok';r.shield[uid]=now+BOAT_SHIELD;delete ctx.x17.sq;
     player.merit=(player.merit||0)+BOAT_SWIM_GAIN;ledger.push({uid,id:'boat-swim-ok-'+(r.round||0)+'-'+uid,merit:BOAT_SWIM_GAIN,self:true,title:'🏃 วิ่งกลับเลื่อนสำเร็จ'});
-    log(r,'🏃 '+nameOf(r,uid)+' วิ่งกลับเลื่อน '+r.team[uid]+' สำเร็จ! +1,000,000 🛡️');
+    log(r,'🏃 '+nameOf(r,uid)+' วิ่งกลับเลื่อน '+r.team[uid]+' สำเร็จ! +2 🛡️');
     return done({swimBack:{boat:r.team[uid],gain:BOAT_SWIM_GAIN,shield:now+BOAT_SHIELD}});
   }
   if(!boat||r.kicked[uid])fail('คุณยังไม่มีทีม หรือถูกคัดออกแล้ว');
@@ -616,11 +617,11 @@ export function boatAction(source,account,ctx,input,rng=Math.random) {
     if(r.menus[boat]?.length&&(!menuKey||!r.menus[boat].includes(menuKey)))fail('อาหารนี้ไม่อยู่ในเสบียงของทีม');
     if(have<qty)fail(alp?'ของแปรรูปไม่พอ':'อาหารสวนไม่พอ');
     take();let gain=0;
-    for(let i=0;i<qty;i++)gain+=alp?BOAT_STAR_MERIT[BOAT_ALPACA[k][0]]:BOAT_FOOD_MERIT[0]+Math.floor(rng()*(BOAT_FOOD_MERIT[1]-BOAT_FOOD_MERIT[0]+1));
+    for(let i=0;i<qty;i++)gain+=alp?BOAT_STAR_MERIT[BOAT_ALPACA[k][0]]:BOAT_FOOD_MERIT[0]+(rng()<.5?0:BOAT_FOOD_MERIT[1]-BOAT_FOOD_MERIT[0]);
     r.combo ||= {};let c=r.combo[uid];if(!c||c.b!==boat)c=r.combo[uid]={b:boat,got:[]};let combo=0;
-    const menus=r.menus[boat]||[];if(menus.length&&!c.got.includes(menuKey)){c.got.push(menuKey);if(menus.every(m=>c.got.includes(m))){combo=BOAT_COMBO;c.got=[];c.n=(c.n||0)+1;log(r,'🍱 '+nameOf(r,uid)+' ส่งเสบียงครบทุกเมนู รับคอมโบ +20,000 กุศล');
-      if(mmOn(r))r.mm.a.forEach((x,i)=>{if(!mmLost(r.mm,i))x.earn+=Math.round(BOAT_COMBO*BOAT_MM_SHARE);});}}
-    player.merit=(player.merit||0)+gain+combo;
+    const menus=r.menus[boat]||[];if(menus.length&&!c.got.includes(menuKey)){c.got.push(menuKey);if(menus.every(m=>c.got.includes(m))){combo=BOAT_COMBO;c.got=[];c.n=(c.n||0)+1;log(r,'🍱 '+nameOf(r,uid)+' ส่งเสบียงครบทุกเมนู รับคอมโบ +0.04 กุศล');
+      if(mmOn(r))r.mm.a.forEach((x,i)=>{if(!mmLost(r.mm,i))x.earn=R2(x.earn+BOAT_COMBO*BOAT_MM_SHARE);});}}
+    gain=R2(gain);player.merit=R2((player.merit||0)+gain+combo);
     r.cd[uid]=now+BOAT_COOLDOWN;r.sent[uid]=(r.sent[uid]||0)+qty;if(menuKey){r.items ||= {};r.items[menuKey]=(r.items[menuKey]||0)+qty;}/* fix38 📊 */
     log(r,nameOf(r,uid)+' ส่งเสบียงเลื่อน '+boat+(qty>1?' ×'+qty:''));boatProgress(r,boat,qty,rng);return done({supply:{qty,gain,combo}});
   }
@@ -647,3 +648,5 @@ export function publicBoat(r) {const out=structuredClone(r);delete out.away;dele
   return out;}
 /* กล่องการ์ดที่ฉันเปิดค้างไว้ (ส่งให้เจ้าตัวเท่านั้น) */
 export const myPicks=(r,uid)=>(r.boxes||[]).filter(b=>!b.opened&&b.picked!==undefined&&b.pickedBy===uid).map(b=>b.id);
+
+/* fix114 */

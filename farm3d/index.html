@@ -1,4 +1,5 @@
-<!doctype html><html><head><script src="../pv/s4icon.js?h=37261d11"></script><script src="../pv/s4lite.js"></script><script src="../pv/s4loop.js?h=1d122e4f"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../pv/s4fit.js?h=7d03d256"></script></head><body>
+<!doctype html><html><head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
+<script src="../pv/s4icon.js?h=37261d11"></script><script src="../pv/s4lite.js"></script><script src="../pv/s4loop.js?h=1d122e4f"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../pv/s4fit.js?h=7d03d256"></script></head><body>
 <meta charset="utf-8">
 <title>ฟาร์ม 3D</title><script src="../pv/s4store.js?h=0b626848"></script><script src="../pv/s4own.js?h=c1348811"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -316,8 +317,8 @@ body.roomedit #rbag.mini{display:none}
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import {loadCharacter,charInfo,rememberChar,auraBurst,MOVES as S4MOVES} from '../pv/s4char.js?h=2bef9bb3';
-import {openWardrobe,closeWardrobe,wardrobeOpen} from '../pv/s4wardrobe.js?h=a481d430';
+import {loadCharacter,charInfo,rememberChar,auraBurst,MOVES as S4MOVES} from '../pv/s4char.js?h=fa116ef7';
+import {openWardrobe,closeWardrobe,wardrobeOpen} from '../pv/s4wardrobe.js?h=87ee4d0f';
 import {mergeVertices,mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const ICON_BACK="<svg viewBox=\"0 0 24 24\" class=\"ln\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5.5 9.5V20h13V9.5\"/></svg>",ICON_CAM="<svg viewBox=\"0 0 24 24\" class=\"ln\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M8.5 7l1.5-2.5h4L15.5 7\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.6\"/></svg>",ICON_CHECK="<svg viewBox=\"0 0 24 24\" class=\"ln\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>",ICON_MENU="<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"2.2\"/><circle cx=\"12\" cy=\"6\" r=\"2.2\"/><circle cx=\"18\" cy=\"6\" r=\"2.2\"/><circle cx=\"6\" cy=\"12\" r=\"2.2\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><circle cx=\"18\" cy=\"12\" r=\"2.2\"/><circle cx=\"6\" cy=\"18\" r=\"2.2\"/><circle cx=\"12\" cy=\"18\" r=\"2.2\"/><circle cx=\"18\" cy=\"18\" r=\"2.2\"/></svg>";
 function say(t){if(now.dataset.t===t)return;now.dataset.t=t;now.textContent=t;now.style.opacity=1;clearTimeout(say.h);say.h=setTimeout(()=>{now.style.opacity=0;},2600);}
@@ -1068,9 +1069,77 @@ for(const [k,name,w,d,h,glow,blk] of [['tree_round_1','🌳 ต้นไม้�
   T['s5d_'+k]={w,d,must:1,adm:1,icon:name.split(' ')[0],block:blk,name,make:()=>S5MMAKE('s5d_'+k,w,d,h,0,glow,0,0,1)};
 T.s5d_bench_wood.seats=[[-.45,.1,.6,0],[.45,.1,.6,0]];/* ม้านั่งนคร: นั่งได้ 2 ที่ */
 /* ตู้ ATM: แอดมินย้าย/เก็บ/วางเองได้ (บันทึกไปกับเลย์เอาต์) */for(const k of ['atm_lotus','atm_moon'])if(T[k]){delete T[k].fix;T[k].must=1;T[k].adm=1;T[k].icon='🏧';}
+/* s5home 🏡 ฟาร์มหลักหน้าบ้านยัยหนู (ตามแบบคริสต์มาส): ศาลา ต้นคริสต์มาส ต้นหิมะ พุ่มหิมะ ไม้เท้าลูกกวาด สะพาน + พื้นทางเดินหิน/ลานเกล็ดหิมะ + บ่อน้ำแข็ง · ทุกชิ้นย้าย/เก็บ/วางใหม่ได้ (เฉพาะแอดมิน) */
+for(const [k,f,name,w,d,h,glow,blk,ry] of [['gazebo','s5c_hgazebo','⛲ ศาลาคริสต์มาส (มีโซฟา)',3,3,4.0,2.3,1,0],['xtree','s5c_hxtree','🎄 ต้นคริสต์มาสโบว์แดง',2,2,6.2,2.6,1,0],['tree','s5c_htree','🌳 ต้นไม้หิมะขาว',2,2,5.4,0,1,0],['ptree','s5t_purple','🌳 ต้นไม้หิมะม่วง',2,2,5.6,0,1,0],['bush','s5c_hbush','❄️ พุ่มไม้หิมะ (ใหญ่)',2,2,1.35,0,0,0],['bush_s','s5c_hbush','❄️ พุ่มไม้หิมะ (เล็ก)',1,1,.85,0,0,0],['candy','s5c_hcandy','🍭 ไม้เท้าลูกกวาด',1,1,1.7,0,0,0],['bridge','s5c_hbridge','🌉 สะพานไม้หิมะ',4,3,2.4,0,0,0],['lamp','s5c_lamp','🏮 เสาโคมหน้าบ้าน',1,1,2.2,2,0,0],['snowman','s5c_snowman','⛄ ตุ๊กตาหิมะหน้าบ้าน',2,2,2.8,0,0,0]])
+  T['s5h_'+k]={w,d,must:1,adm:1,icon:name.split(' ')[0],block:blk,name,make:()=>S5MMAKE(f,w,d,h,ry,glow,0,0,1)};
+T.s5h_gazebo.seats=[[-.5,.15,.8,0],[.5,.15,.8,0]];
+T.s5m_floorH={w:1,d:1,must:1,adm:1,ghost:1,icon:'📌',block:0,name:'📌 ทางเดินหิน + ลานเกล็ดหิมะหน้าบ้าน (ทั้งผืน)',make:()=>S5PIN(0xe9b949)};
+T.s5m_pondH={w:1,d:1,must:1,adm:1,ghost:1,icon:'📌',block:0,name:'📌 บ่อน้ำแข็งหน้าบ้าน (ทั้งบ่อ)',make:()=>S5PIN(0x58b6e8)};
 /* 🎒 กระเป๋าตกแต่งของแอดมิน: หมวด "คริสต์มาส (แอดมิน)" เห็นเฉพาะยัยหนู · หยิบวางได้ไม่จำกัด เก็บเข้าถุงได้ · คนอื่นไม่มีหมวดนี้ */
 const S5ADMCAT={id:'s5adm',name:'คริสต์มาส (แอดมิน)',icon:'🎄',items:(()=>{const seen=new Set(),out=[];for(const t of Object.keys(T)){if(!T[t].adm)continue;const k=T[t].name+'|'+T[t].w+'x'+T[t].d;if(seen.has(k))continue;seen.add(k);out.push(t);}return out;})()};
 /* ครั้งเดียว · ฟาร์มยัยหนูเอง (ยัยหนูสั่งให้จัดใหม่): เคลียร์พื้นที่หน้าคอก (ต้นไม้/ของตกแต่งที่ย้ายได้ → กลับเข้ากระเป๋า ไม่ลบ · คอก ศูนย์ดูแลสัตว์ บ้าน แปลง ไม่แตะ) แล้วขยับบ่อปลา 2 บ่อมาด้านหน้า · จดรายการที่เก็บไว้ใน farm1-farm5 */
+/* s5home 🏡 พื้นฟาร์มหลัก: ลานหิมะ + ทางเดินหินรูปตัว Y + ลานกลมเกล็ดหิมะ (ผืนเดียว ตามหมุด s5m_floorH) · บ่อน้ำแข็ง (ตามหมุด s5m_pondH) */
+S5O.h=[0,0,1];S5O.p=[0,0,1];
+const S5HB=[0,-7.5],S5HW=40,S5HD=27,S5PB=[13.5,-4.5],S5PW=12,S5PD=12;
+/* เส้นทางเดิน (หน่วยโลก): แกนกลางจากบันไดขึ้นไปลานกลม → หน้าบ้าน แล้วแยกซ้าย-ขวา */
+const S5HPATH=[[[0,6.2],[0,-9.6]],[[-1.2,-8.9],[-3.6,-8.7],[-5.4,-8.2],[-6.6,-7.6]],[[1.2,-8.9],[4.8,-9.3],[7.6,-10.4],[9.6,-12.2],[10.4,-14.2]]],S5HPL=[0,-2.6,3.7];
+const s5hOnPath=(x,z)=>{if(Math.hypot(x-S5HPL[0],z-S5HPL[1])<S5HPL[2]+.3)return true;for(const L of S5HPATH)for(let i=0;i<L.length-1;i++){const [ax,az]=L[i],[bx,bz]=L[i+1],dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(x-ax-dx*t,z-az-dz*t)<1.75)return true;}return false;};
+const s5hPondIn=(lx,lz,grow)=>{const g=grow||0;return Math.pow((lx-1.1)/(3.9+g),2)+Math.pow((lz+2.9)/(2.7+g),2)<1||Math.pow((lx+.6)/(4.4+g),2)+Math.pow((lz-2.7)/(3.0+g),2)<1||(Math.abs(lx-.2)<2.2+g&&Math.abs(lz+.1)<1.6+g);};
+const s5hWrap=()=>{if(window.__s5hW)return;window.__s5hW=1;const _c=window.__s5cNoGrass;window.__s5cNoGrass=(x,z)=>{try{if(S5AG&&S5O.h[2]){const X=x-S5O.h[0],Z=z-S5O.h[1];if(X>S5HB[0]-S5HW/2&&X<S5HB[0]+S5HW/2&&Z>S5HB[1]-S5HD/2&&Z<S5HB[1]+S5HD/2)return true;}if(S5AG&&S5O.p[2]&&s5hPondIn(x-S5O.p[0]-S5PB[0],z-S5O.p[1]-S5PB[1],.9))return true;}catch(e){}return _c(x,z);};};
+function s5hGroundTex(){const PX=(MOBILE||GFXLOW)?26:51,W=Math.round(S5HW*PX),H=Math.round(S5HD*PX),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  let sd=77;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const X=x=>(x-S5HB[0]+S5HW/2)*PX,Z=z=>(z-S5HB[1]+S5HD/2)*PX;
+  /* หิมะ */c.fillStyle='#eef3fb';c.fillRect(0,0,W,H);for(let i=0;i<260;i++){const x=rnd()*W,y=rnd()*H,r=(.6+rnd()*2.2)*PX;const g=c.createRadialGradient(x,y,0,x,y,r);const sh=rnd()<.5;g.addColorStop(0,sh?'rgba(205,220,243,.5)':'rgba(255,255,255,.75)');g.addColorStop(1,sh?'rgba(205,220,243,0)':'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
+  const trace=(q,lw)=>{q.lineCap='round';q.lineJoin='round';q.lineWidth=lw*PX;for(const L of S5HPATH){q.beginPath();q.moveTo(X(L[0][0]),Z(L[0][1]));if(L.length===2)q.lineTo(X(L[1][0]),Z(L[1][1]));else{for(let i=1;i<L.length-1;i++){const mx=(L[i][0]+L[i+1][0])/2,mz=(L[i][1]+L[i+1][1])/2;q.quadraticCurveTo(X(L[i][0]),Z(L[i][1]),X(mx),Z(mz));}q.lineTo(X(L[L.length-1][0]),Z(L[L.length-1][1]));}q.stroke();}q.beginPath();q.arc(X(S5HPL[0]),Z(S5HPL[1]),(S5HPL[2]+(lw-3)/2)*PX,0,7);q.fill();};
+  /* เงานุ่มใต้ทาง + ขอบทอง */c.save();c.shadowColor='rgba(120,140,180,.45)';c.shadowBlur=.5*PX;c.strokeStyle='#b98a3e';c.fillStyle='#b98a3e';trace(c,3.75);c.restore();
+  c.strokeStyle='#f0c56f';c.fillStyle='#f0c56f';trace(c,3.6);c.strokeStyle='#fbe3a4';c.fillStyle='#fbe3a4';trace(c,3.38);c.strokeStyle='#c99a52';c.fillStyle='#c99a52';trace(c,3.12);
+  /* แผ่นหิน: วาดเต็มผืนแล้วตัดด้วยหน้ากากทาง */const st=document.createElement('canvas');st.width=W;st.height=H;const s=st.getContext('2d');s.fillStyle='#b3a092';s.fillRect(0,0,W,H);
+  const rr=(q,x,y,w,h,r)=>{q.beginPath();q.moveTo(x+r,y);q.arcTo(x+w,y,x+w,y+h,r);q.arcTo(x+w,y+h,x,y+h,r);q.arcTo(x,y+h,x,y,r);q.arcTo(x,y,x+w,y,r);q.closePath();};
+  const COL=['#e6dcd2','#ddd1c6','#d5c8bc','#ece3da','#d9cdc4','#e2d6ca','#cfc2b6'];const rh=.62*PX;for(let y=0,row=0;y<H;y+=rh,row++){let x=-(row%2)*.45*PX-rnd()*.2*PX;while(x<W){const w=(.7+rnd()*.55)*PX,g=.045*PX;const col=COL[Math.floor(rnd()*COL.length)];rr(s,x+g,y+g,w-g*2,rh-g*2,.12*PX);s.fillStyle=col;s.fill();const lg=s.createLinearGradient(0,y,0,y+rh);lg.addColorStop(0,'rgba(255,255,255,.38)');lg.addColorStop(.45,'rgba(255,255,255,0)');lg.addColorStop(1,'rgba(90,70,60,.22)');s.fillStyle=lg;s.fill();if(rnd()<.35){s.fillStyle='rgba(255,255,255,.55)';s.beginPath();s.ellipse(x+w*(.25+rnd()*.5),y+rh*(.3+rnd()*.4),w*.16,rh*.12,rnd()*3,0,7);s.fill();}x+=w;}}
+  const mk=document.createElement('canvas');mk.width=W;mk.height=H;const m=mk.getContext('2d');m.strokeStyle='#fff';m.fillStyle='#fff';trace(m,3);s.globalCompositeOperation='destination-in';s.drawImage(mk,0,0);c.drawImage(st,0,0);
+  /* ลานกลม: วงหินรัศมี + แผ่นกลางเกล็ดหิมะ */const cx=X(S5HPL[0]),cy=Z(S5HPL[1]),R=S5HPL[2]*PX;
+  for(const [r0,r1,n] of [[.985,.8,34],[.8,.63,26]]){for(let i=0;i<n;i++){const a0=i/n*Math.PI*2+(r0<.9?.09:0),a1=a0+Math.PI*2/n-.035;c.beginPath();c.arc(cx,cy,R*r0-.03*PX,a0,a1);c.arc(cx,cy,R*r1+.03*PX,a1,a0,true);c.closePath();c.fillStyle=COL[Math.floor(rnd()*COL.length)];c.fill();c.strokeStyle='rgba(150,128,112,.75)';c.lineWidth=.05*PX;c.stroke();}}
+  c.beginPath();c.arc(cx,cy,R*.63,0,7);c.fillStyle='#c99a52';c.fill();c.beginPath();c.arc(cx,cy,R*.6,0,7);c.fillStyle='#f6dfa6';c.fill();c.beginPath();c.arc(cx,cy,R*.565,0,7);const dg=c.createRadialGradient(cx,cy-R*.1,R*.05,cx,cy,R*.57);dg.addColorStop(0,'#d9c8ba');dg.addColorStop(1,'#bfa998');c.fillStyle=dg;c.fill();
+  const flake=(col,lw,blur,oy)=>{c.save();c.translate(cx,cy+(oy||0));c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.lineJoin='round';if(blur){c.shadowColor='rgba(90,70,60,.5)';c.shadowBlur=blur;}const L=R*.44;for(let i=0;i<6;i++){c.save();c.rotate(i*Math.PI/3);c.beginPath();c.moveTo(0,0);c.lineTo(0,-L);for(const [d,l] of [[-.42,.3],[-.7,.22]]){c.moveTo(0,d*L);c.lineTo(-l*L*.87,d*L-l*L*.5);c.moveTo(0,d*L);c.lineTo(l*L*.87,d*L-l*L*.5);}c.stroke();c.restore();}c.restore();};
+  flake('rgba(120,96,80,.55)',R*.13,0,R*.03);flake('#fffdf8',R*.105,R*.04,0);c.fillStyle='#fffdf8';c.beginPath();c.arc(cx,cy,R*.085,0,7);c.fill();
+  /* หิมะโรยบนทาง + หิมะเกาะขอบ */for(let i=0;i<1500;i++){const x=rnd()*S5HW-S5HW/2+S5HB[0],z=rnd()*S5HD-S5HD/2+S5HB[1];if(!s5hOnPath(x,z))continue;c.fillStyle='rgba(255,255,255,'+(.35+rnd()*.5).toFixed(2)+')';c.beginPath();c.arc(X(x),Z(z),(.03+rnd()*.07)*PX,0,7);c.fill();}
+  /* ขอบผืนจางหายเข้ากับพื้นรอบ ๆ */c.globalCompositeOperation='destination-in';const eg=document.createElement('canvas');eg.width=W;eg.height=H;const e=eg.getContext('2d');e.filter='blur('+Math.round(.9*PX)+'px)';e.fillStyle='#fff';rr(e,1.3*PX,1.3*PX,W-2.6*PX,H-2.6*PX,2.5*PX);e.fill();c.drawImage(eg,0,0);c.globalCompositeOperation='source-over';
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;return tx;}
+function s5hPondTex(){const PX=(MOBILE||GFXLOW)?32:64,W=S5PW*PX,H=S5PD*PX,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');let sd=991;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const shape=(q,g)=>{q.beginPath();const E=(x,z,a,b)=>{q.moveTo((x+a+g+S5PW/2)*PX,(z+S5PD/2)*PX);q.ellipse((x+S5PW/2)*PX,(z+S5PD/2)*PX,(a+g)*PX,(b+g)*PX,0,0,7);};E(1.1,-2.9,3.9,2.7);E(-.6,2.7,4.4,3.0);q.rect((.2-2.2-g+S5PW/2)*PX,(-.1-1.6-g+S5PD/2)*PX,(4.4+g*2)*PX,(3.2+g*2)*PX);};
+  /* ขอบหิมะฟู */c.save();c.filter='blur('+Math.round(.22*PX)+'px)';c.fillStyle='#ffffff';shape(c,.95);c.fill();c.restore();c.fillStyle='#f4f8ff';shape(c,.72);c.fill();
+  /* ขอบหิน */c.fillStyle='#aebdd4';shape(c,.3);c.fill();c.fillStyle='#d5e0f0';shape(c,.2);c.fill();c.fillStyle='#8fb6d8';shape(c,.04);c.fill();
+  /* น้ำ */c.save();shape(c,0);c.clip();const wg=c.createLinearGradient(0,0,W,H);wg.addColorStop(0,'#9fdcf7');wg.addColorStop(.5,'#5fbdea');wg.addColorStop(1,'#3f9fd6');c.fillStyle=wg;c.fillRect(0,0,W,H);
+  for(let i=0;i<90;i++){const x=rnd()*W,y=rnd()*H,r=(.3+rnd()*1.1)*PX;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(210,244,255,.38)');g.addColorStop(1,'rgba(210,244,255,0)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
+  c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.035*PX;c.lineCap='round';for(let i=0;i<70;i++){const x=rnd()*W,y=rnd()*H,l=(.25+rnd()*.6)*PX;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l/2,y-.06*PX,x+l,y);c.stroke();}
+  /* เงาขอบในน้ำ */c.strokeStyle='rgba(30,90,150,.35)';c.lineWidth=.35*PX;shape(c,0);c.stroke();
+  /* แผ่นน้ำแข็ง */for(const [x,z,r] of [[2.2,-3.6,.75],[-.9,3.1,.95],[-2.6,1.9,.5],[2.9,-1.9,.42],[1.4,3.8,.4]]){c.beginPath();const n=7;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.78+rnd()*.3)*PX,px=(x+S5PW/2)*PX+Math.cos(a)*rr,py=(z+S5PD/2)*PX+Math.sin(a)*rr*.8;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();c.fillStyle='rgba(30,90,150,.3)';c.save();c.translate(0,.06*PX);c.fill();c.restore();c.fillStyle='#f7fbff';c.fill();c.strokeStyle='#cfe6f7';c.lineWidth=.05*PX;c.stroke();}
+  for(let i=0;i<34;i++){const x=rnd()*W,y=rnd()*H,r=(.04+rnd()*.06)*PX;c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(x,y-r*2.4);c.lineTo(x+r*.5,y-r*.5);c.lineTo(x+r*2.4,y);c.lineTo(x+r*.5,y+r*.5);c.lineTo(x,y+r*2.4);c.lineTo(x-r*.5,y+r*.5);c.lineTo(x-r*2.4,y);c.lineTo(x-r*.5,y-r*.5);c.closePath();c.fill();}c.restore();
+  const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;return tx;}
+/* ของประดับที่วางให้ครั้งแรก: [ชนิด, กลาง x, กลาง z, หมุน] */
+const S5HLAY=[['s5h_gazebo',-5.6,-2.6,0],['s5h_gazebo',5.6,-2.6,0],['s5h_xtree',-6.2,-13.6,0],['s5h_xtree',6.2,-13.6,0],
+ ['s5h_ptree',-4.4,-18,0],['s5h_ptree',4.4,-18,0],['s5h_ptree',-9,-17.4,0],['s5h_ptree',8.6,-17.2,0],['s5h_tree',-13,-17.6,0],
+ ['s5h_bush',-5.2,-10.2,0],['s5h_bush',5.2,-10.6,0],['s5h_bush',-4.4,2.2,0],['s5h_bush',4.4,2.2,0],['s5h_bush',-5.4,4.9,0],['s5h_bush',5.4,4.9,0],['s5h_bush_s',-3.1,.2,0],['s5h_bush_s',3.1,.2,0],['s5h_bush_s',-3.1,3.6,0],['s5h_bush_s',3.1,3.6,0],
+ ['s5h_lamp',-2.6,-8.2,0],['s5h_lamp',2.6,-8.2,0],['s5h_lamp',-2.5,1.6,0],['s5h_lamp',2.5,1.6,0],['s5h_lamp',-2.5,5.2,0],['s5h_lamp',2.5,5.2,0],['s5h_lamp',-6.4,-10.4,0],['s5h_lamp',8.2,-5.4,0],['s5h_lamp',18.6,-3,0],
+ ['s5a_deer',-7.6,2.4,0],['s5a_deer',7.6,2.4,0],['s5a_gift',-9.2,3.6,0],['s5a_gift',9.2,3.6,0],['s5h_candy',-6.2,4.2,0],['s5h_candy',6.2,4.2,0],
+ ['s5h_bridge',13.7,-4.6,0],['s5h_bush',10.2,-9.6,0],['s5h_bush',17.6,-9.4,0],['s5h_bush',12.6,1.4,0],['s5h_bush_s',8.6,-2.2,0],['s5h_bush_s',18.8,-6.4,0],
+ ['s5h_snowman',16.4,3.4,0],['s5a_gift',14.2,4.2,0],['s5h_bush',18.6,3.9,0],['s5a_gift',16.6,-13.2,0],['s5a_gift',18,-12.2,0],['s5h_bush',14.4,-12.6,0]];
+/* ครั้งเดียว · ฟาร์มยัยหนูเอง (ยัยหนูสั่งจัดตามแบบ): ของตกแต่งเดิมหน้าบ้านกลับเข้ากระเป๋า (ไม่ลบ) · แปลงผัก 12 แปลงย้ายไปฝั่งซ้าย · กรีนเฮาส์อยู่ที่เดิม · แผงขายของไปมุมซ้ายล่าง · บ้าน/โรงนา/คอก ไม่แตะ */
+function s5hSeed(vis){try{if(vis||items.some(q=>q.key==='s5h-seed'))return;const A=[-20,-21,20,6],moved=[];
+  for(const it of items.slice()){const D=T[it.t];if(!D||D.must||D.fix||D.pen||D.adm||it.ghk||/^(house|ghouse|fspot|plot|bcc|stall|mstall|mailbox|barn|s5seed)$/.test(it.t)||/^s5/.test(it.t))continue;const [w,d]=dims(it);if(it.x<A[2]&&it.x+w>A[0]&&it.z<A[3]&&it.z+d>A[1]){moved.push([it.t,it.x,it.z]);sc.remove(it.obj);items.splice(items.indexOf(it),1);}}
+  const mv=(list,targets)=>{const old=list.map(it=>[it.x,it.z]);list.forEach(it=>{it.z=-999;});list.forEach((it,i)=>{const t=targets[i];if(t&&fits(it,t[0],t[1],it.rot)){it.x=t[0];it.z=t[1];}else{it.x=old[i][0];it.z=old[i][1];}posObj(it);});};
+  const inA=it=>it.z<A[3]&&it.z>=A[1]-14&&it.x<A[2];
+  const ghs=items.filter(i=>T[i.t]&&T[i.t].gh),inGH=p=>!!p.ghk||ghs.some(g=>{const [w,d]=dims(g);return p.x>=g.x&&p.z>=g.z&&p.x+3<=g.x+w&&p.z+3<=g.z+d;});
+  mv(items.filter(it=>it.t==='stall'&&inA(it)).slice(0,1),[[-19,3]]);
+  mv(items.filter(it=>it.t==='plot'&&inA(it)&&!inGH(it)).sort((a,b)=>a.z-b.z||a.x-b.x).slice(0,12),[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>[-19+(i%4)*3,-15+Math.floor(i/4)*3]));
+  mv(items.filter(it=>it.t==='mailbox'&&inA(it)).slice(0,1),[[4,5]]);
+  let n=0;S5HLAY.forEach(([t,cx,cz,r],i)=>{if(!T[t]||items.some(q=>q.key==='s5h-'+i))return;const x0=Math.round(cx-T[t].w/2),z0=Math.round(cz-T[t].d/2);const it=addItem(t,x0,z0,r||0,'s5h-'+i);it.obj.userData.item=it;let ok=false;it.z=-999;for(const [dx,dz] of [[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1],[2,0],[-2,0],[0,2],[0,-2]]){if(fits(it,x0+dx,z0+dz,it.rot)){it.x=x0+dx;it.z=z0+dz;ok=true;break;}}if(!ok){sc.remove(it.obj);items.splice(items.indexOf(it),1);return;}posObj(it);n++;});
+  for(const [t,cx,cz,k] of [['s5m_floorH',S5HB[0],S5HB[1]+10.5,'s5fl-h'],['s5m_pondH',S5PB[0]+4.6,S5PB[1]+4.4,'s5fl-p']]){if(items.some(q=>q.key===k))continue;const it=addItem(t,cx-.5,cz-.5,0,k);it.obj.userData.item=it;}
+  const mk=addItem('s5seed',-991,-990,0,'s5h-seed');mk.obj.userData.item=mk;save();try{localStorage.setItem('farm1-home5',JSON.stringify(moved).slice(0,60000));}catch(e){}
+  try{say('🏡 จัดหน้าบ้านแบบคริสต์มาสแล้ว · ของตกแต่งเดิม '+moved.length+' ชิ้นกลับเข้ากระเป๋า');}catch(e){}}catch(e){console.log('s5home seed',e&&e.message);}}
+function s5hBuild(G,vis){s5hWrap();s5hSeed(vis);
+  {const PG=new THREE.Group();G.add(PG);s5Follow(PG,'h','s5m_floorH',[S5HB[0],S5HB[1]+10.5]);const fl=new THREE.Mesh(new THREE.PlaneGeometry(S5HW,S5HD),new THREE.MeshLambertMaterial({map:s5hGroundTex(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));fl.rotation.x=-Math.PI/2;fl.position.set(S5HB[0],.03,S5HB[1]);fl.receiveShadow=true;fl.renderOrder=1;fl.raycast=()=>{};PG.add(fl);}
+  {const PG=new THREE.Group();G.add(PG);s5Follow(PG,'p','s5m_pondH',[S5PB[0]+4.6,S5PB[1]+4.4]);const fl=new THREE.Mesh(new THREE.PlaneGeometry(S5PW,S5PD),new THREE.MeshLambertMaterial({map:s5hPondTex(),emissive:0x2a4a66,emissiveIntensity:.25,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));fl.rotation.x=-Math.PI/2;fl.position.set(S5PB[0],.036,S5PB[1]);fl.receiveShadow=true;fl.renderOrder=2;fl.raycast=()=>{};PG.add(fl);}
+  try{lawnSoon();}catch(e){}}
 function s5cPonds(vis){try{if(vis||localStorage.getItem('farm1-farm5'))return;const A=[20,-13.6,56,3.6],moved=[];
   for(const it of items.slice()){const D=T[it.t];if(!D||D.must||D.fix||D.pen||/^(house|ghouse|fspot|plot|bcc|penfish|stall|mstall|mailbox|barn)$/.test(it.t)||it.ghk)continue;const [w,d]=dims(it);if(it.x<A[2]&&it.x+w>A[0]&&it.z<A[3]&&it.z+d>A[1]){moved.push([it.t,it.x,it.z]);sc.remove(it.obj);items.splice(items.indexOf(it),1);}}
   for(const [x0,x1] of [[30,29],[40,40]]){const it=items.find(i=>i.t==='penfish'&&i.x===x0&&i.z===-9);if(!it)continue;const ox=it.x;it.z=-999;if(fits(it,x1,-3,0)){it.x=x1;it.z=-3;}else{it.x=ox;it.z=-9;}posObj(it);}
@@ -1118,6 +1187,7 @@ function s5aZone(on,vis){
   s5aGround(G);
   try{s5bBuild(G);}catch(e){console.log('s5plaza',e&&e.message);}
   try{s5cZone(true,G);}catch(e){console.log('s5farm',e&&e.message);}
+  try{s5hBuild(G,vis);}catch(e){console.log('s5home',e&&e.message);}
   try{addGold(G,14,S5AH+.4,35.5,3.4,2.4,8,.3);}catch(e){}
   /* 🎆 พลุปีใหม่ (เฉพาะกลางคืน) · 3 ลูก ลูกละ 40 จุด */
   try{const N=40,COL=[0xff6fa8,0xffd76a,0x7fd4ff,0xb9ff8a,0xff9a5a];const FW=[[8,30.5],[14,29.5],[20,30.5]].map(([x,z],i)=>{const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
@@ -1157,7 +1227,7 @@ function ATMSIGN(){const g=new THREE.Group();const wood=new THREE.MeshLambertMat
     rows.forEach(([n,b],i)=>{const y=110+i*62;c.fillStyle='#4a3326';c.fillText(n,26,y);if(!b){c.fillStyle='#9a8a7a';c.fillText('กำลังโหลด…',250,y);return;}
       c.fillStyle='#b02a44';c.font='700 30px Mali,Itim,system-ui,sans-serif';c.textAlign='right';c.fillText((b.rate/100).toLocaleString('en-US',{maximumFractionDigits:0}),486,y);c.textAlign='left';c.font='26px Mali,Itim,system-ui,sans-serif';
       c.fillStyle='#2e7d4f';c.font='20px Mali,Itim,system-ui,sans-serif';const tags=[];if(b.gold)tags.push('✨ ชั่วโมงทอง +10% · ค่าธรรมเนียม 10%');if(b.prime)tags.push('เด่นช่วงนี้ +5%');if(!tags.length)tags.push('ค่าธรรมเนียม 12%');c.fillText(tags.join(' · '),46,y+26);c.font='26px Mali,Itim,system-ui,sans-serif';});
-    c.fillStyle='#9a8a7a';c.font='18px Mali,Itim,system-ui,sans-serif';c.textAlign='center';c.fillText('เรทเปลี่ยนทุกชั่วโมง · ใช้ครบ 100 ครั้ง รับ 100,000 กุศล',256,238);tex.needsUpdate=true;};
+    c.fillStyle='#9a8a7a';c.font='18px Mali,Itim,system-ui,sans-serif';c.textAlign='center';c.fillText('เรทเปลี่ยนทุกชั่วโมง · ใช้ครบ 100 ครั้ง รับ 0.1 กุศล',256,238);tex.needsUpdate=true;};
   draw(null);g.userData.sign=draw;let last=0;const tick=()=>{try{const b=S4B();if(!b||!b.atmBoard)return;b.atmBoard().then(v=>{if(v)draw(v);}).catch(()=>{});}catch(e){}};
   setTimeout(tick,1500);S4LOOP.every(600000,tick);return g;}
 const atmTap=k=>(it)=>{const b=S4B();if(!b||!b.atm)return false;if(s4Far(it)){s4Near(it).then(ok=>{if(ok)b.atm(k);});return;}b.atm(k);};
@@ -3726,3 +3796,4 @@ window.__dbg={shot:async id=>{const R=new THREE.WebGLRenderer({antialias:true,al
 </script>
 
 </body></html>
+<!-- /* fix114t */ -->

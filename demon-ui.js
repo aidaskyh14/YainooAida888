@@ -1,5 +1,5 @@
-import {ALPACA_MB} from './alpaca-menu.js?v=ss3-fix22&h=72e4981d';
-import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=4bbde6fb';import {demonTossLeft,DEMON_TOSS_FREE} from './demon-engine.js?h=8ad76a32';/* fix37 🗑️ */
+import {ALPACA_MB} from './alpaca-menu.js?v=ss3-fix22&h=99f56b75';
+import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=4bbde6fb';import {demonTossLeft,DEMON_TOSS_FREE} from './demon-engine.js?h=2cc59dec';/* fix37 🗑️ */
 /* fix17 🎭 ไอเทมปีศาจ — ฝั่งเปลือกเกม (ทุกหน้า): ฝั่งคนโดน + กระเป๋า 48 ชม.
    อ่าน players/{uid}/gameViews/demon ของตัวเองเท่านั้น (ไม่มีชื่อคนแกล้ง) · หักอัตโนมัติตามเวลาจริง (ส่ง settle เมื่อถึงกำหนด)
    วิดเจ็ตเล็กชิดขอบขวา (หัวใจ · หีบบัว · นาฬิกาทราย · กระเป๋า) · แจ้งเตือนเป็นแคปซูลเล็กมุมซ้ายบน · ฉากสวนวาดโดย prank-ui (อ่าน window.__DEMON) */
@@ -88,7 +88,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
   const el=(cls,parent=document.body)=>{const d=document.createElement('div');d.className=cls;parent.appendChild(d);return d;};
   const tst=el('dm-tst'),col=el('dm-col'),shade=el('dm-shade'),sheet=el('dm-sheet');sheet.setAttribute('role','dialog');
   const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-  const fmt=n=>Math.round(Math.abs(n)).toLocaleString('en-US');
+  const fmt=n=>(Math.round((Math.abs(n))*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5});
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const hms=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),s=Math.floor(ms%60e3/1e3);return h?h+':'+String(m).padStart(2,'0')+' ชม.':m+':'+String(s).padStart(2,'0');};
   let view=null,lock=false,busy=false,stopped=false;
@@ -318,3 +318,5 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
   paint();
   return ()=>{stopped=true;clearInterval(timer);stop?.();col.remove();tst.remove();shade.remove();sheet.remove();vig?.remove();delete window.__DEMON;};
 }
+
+/* fix114n */

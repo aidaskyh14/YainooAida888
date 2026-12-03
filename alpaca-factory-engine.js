@@ -1,8 +1,9 @@
 /* fix21 🏭 โรงงานแปรรูปอัลปาก้า — คิดบนเซิร์ฟเวอร์ (สั่งงาน / รับของ) · ไฟล์นี้อยู่ฝั่งเซิร์ฟเวอร์เท่านั้น (โอกาสผีสิงไม่ส่งไปหน้าเว็บ)
    ของในเกม: คีย์แคตตาล็อก → ที่เก็บจริง (bag.* / sub.*) · คีย์ที่ไม่อยู่ในแคตตาล็อก (ของที่แปรรูปได้) = sub.alpaca.bag.<คีย์>
    'wine' = ไวน์ทุกชนิดรวมกัน (หักกองใหญ่ก่อน) · 'anyflower' = ดอกไม้กองที่มากที่สุดกองเดียว — เหมือนหน้าโรงงานเดิมทุกอย่าง */
-import {CATALOG} from './catalog.js?h=72491099';
-import {ALPACA_MB} from './alpaca-menu.js?h=72e4981d';
+import {CATALOG} from './catalog.js?h=68db7868';
+import {ALPACA_MB} from './alpaca-menu.js?h=99f56b75';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const GHOST_ODDS={old:.5,hw:.5},JOBS_MAX=100,ORDER_MAX=10,HOUR=3600e3,GEAR_KEY='boost-gear',GEAR_CUT=.7,CLAIM_BONUS=1.2;
 const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
 const num=v=>{const n=Number(v);return Number.isSafeInteger(n)&&n>0?n:0;};
@@ -16,7 +17,7 @@ export function have(g,k){const st=stacks(g,k);if(!st)return getQ(g,k);return k=
 function take(g,k,n){if(have(g,k)<n)fail('วัตถุดิบไม่พอ');const st=stacks(g,k);if(!st){setQ(g,k,getQ(g,k)-n);return;}
   if(k==='anyflower'){setQ(g,st[0][0],st[0][1]-n);return;}let left=n;for(const [x,c] of st){if(!left)break;const d=Math.min(c,left);setQ(g,x,c-d);left-=d;}}
 const alp=g=>{const a=g.sub?.alpaca;if(!a||typeof a!=='object')fail('ยังไม่ได้เปิดฟาร์มอัลปาก้า');a.jobs=Array.isArray(a.jobs)?a.jobs.filter(j=>j&&typeof j==='object'):[];return a;};
-const menu=id=>typeof id==='string'&&Object.hasOwn(ALPACA_MB,id)&&Number.isSafeInteger(ALPACA_MB[id].merit)?ALPACA_MB[id]:null;
+const menu=id=>typeof id==='string'&&Object.hasOwn(ALPACA_MB,id)&&Number.isFinite(ALPACA_MB[id].merit)?ALPACA_MB[id]:null;
 /* งานที่เซิร์ฟเวอร์สร้าง: ทะเบียนจริงอยู่ใน x17.af (ผู้เล่นแก้ไม่ได้) = [{s:รหัส, id:เมนู, m:เครื่อง, st, e}] · งานในเซฟต้องมี sk ตรงกับทะเบียน
    งานเก่าก่อน fix21 (ไม่มี sk): รายการแรกบนเซิร์ฟเวอร์รับเข้าทะเบียนครั้งเดียว (x17.afm) → ลุ้นผีสิงเหมือนงานใหม่ · หลังจากนั้นงานไม่มี sk = ปลอม ไม่นับ
    เวลาเสร็จของงานจากทะเบียนใช้เวลาเซิร์ฟเวอร์เท่านั้น */
@@ -49,7 +50,9 @@ export function factoryClaim(game,x17,now,rng){const a=alp(game),af=reg(x17);ado
   const done=a.jobs.filter(j=>af.find(r=>r.s===j.sk)?.e<=now);if(!done.length){if(stale>0)return {got:{},merit:0,ghosts:[],n:0,stale};fail('ยังไม่มีงานที่เสร็จ');}
   const got={},ghosts=[];let merit=0;
   for(const j of done){const x=menu(j.id);if(!x)continue;
-    if(rng()<(x.hw?GHOST_ODDS.hw:GHOST_ODDS.old)){ghosts.push({g:x.id,amt:x.merit*2});continue;}
-    setQ(game,x.id,getQ(game,x.id)+1);got[x.id]=(got[x.id]||0)+1;merit+=Math.round(x.merit*CLAIM_BONUS);}
-  const ds=new Set(done.map(j=>j.sk).filter(Boolean));x17.af=af.filter(r=>!ds.has(r.s));a.jobs=a.jobs.filter(j=>!done.includes(j));game.merit=(Number(game.merit)||0)+merit;
+    if(rng()<(x.hw?GHOST_ODDS.hw:GHOST_ODDS.old)){ghosts.push({g:x.id,amt:R2(x.merit*2)});continue;}
+    setQ(game,x.id,getQ(game,x.id)+1);got[x.id]=(got[x.id]||0)+1;merit=R2(merit+x.merit*CLAIM_BONUS);}
+  const ds=new Set(done.map(j=>j.sk).filter(Boolean));x17.af=af.filter(r=>!ds.has(r.s));a.jobs=a.jobs.filter(j=>!done.includes(j));game.merit=R2((Number(game.merit)||0)+merit);
   return {got,merit,ghosts,n:done.length};}
+
+/* fix114 */

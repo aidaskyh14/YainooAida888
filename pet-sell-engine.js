@@ -1,12 +1,13 @@
 /* fix20: ขายสัตว์จากกระเป๋าทีละหลายตัว (ปลายซีซั่น) — คำนวณฝั่งเซิร์ฟเวอร์เท่านั้น
    ราคา/ตัว ตามตาราง · ทุก ๆ 100 ตัวที่ขายในวัน (นับเฉพาะ 2,000 ตัวแรกของวัน) ได้ของแถมสุ่ม 1 อย่าง 20–40 ชิ้น */
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const PET_SELL=[
- ['an-chicken','sub.barn.stock.chicken',2000],['an-fish','sub.barn.stock.fish',2000],['an-pig','sub.barn.stock.pig',3000],['an-cow','sub.barn.stock.cow',4000],
- ['bird-ostrich','sub.birds.vault.ostrich',20000],['bird-dodo','sub.birds.vault.dodo',30000],
- ['al-green','sub.alpaca.bag.al-green',5000],['al-lavender','sub.alpaca.bag.al-lavender',5000],['al-blue','sub.alpaca.bag.al-blue',5000],['al-yellow','sub.alpaca.bag.al-yellow',5000],['al-cream','sub.alpaca.bag.al-cream',5000],['al-gold','sub.alpaca.bag.al-cream-gold',50000],
- ...['husky','dalmatian','poodle','bichon','dachshund','pomeranian'].map(k=>['dog-'+k,'sub.dog.bag.dog.'+k,4000]),
- ...['calico','cream','explorer','ginger','gray'].map(k=>['cat-'+k,'bag.cat.'+k,4000]),
- ...['gardener','baker','explorer','scholar','wizard','sailor'].map(k=>['hamster-'+k,'bag.hamster.'+k,3000])];
+ ['an-chicken','sub.barn.stock.chicken',.02],['an-fish','sub.barn.stock.fish',.02],['an-pig','sub.barn.stock.pig',.03],['an-cow','sub.barn.stock.cow',.04],
+ ['bird-ostrich','sub.birds.vault.ostrich',.2],['bird-dodo','sub.birds.vault.dodo',.3],
+ ['al-green','sub.alpaca.bag.al-green',.05],['al-lavender','sub.alpaca.bag.al-lavender',.05],['al-blue','sub.alpaca.bag.al-blue',.05],['al-yellow','sub.alpaca.bag.al-yellow',.05],['al-cream','sub.alpaca.bag.al-cream',.05],['al-gold','sub.alpaca.bag.al-cream-gold',.5],
+ ...['husky','dalmatian','poodle','bichon','dachshund','pomeranian'].map(k=>['dog-'+k,'sub.dog.bag.dog.'+k,.04]),
+ ...['calico','cream','explorer','ginger','gray'].map(k=>['cat-'+k,'bag.cat.'+k,.04]),
+ ...['gardener','baker','explorer','scholar','wizard','sailor'].map(k=>['hamster-'+k,'bag.hamster.'+k,.03])];
 export const PET_BONUS=[['angel','ปีกนางฟ้า'],['pestle','สากกะเบือ'],['cake','เค้ก'],['coconut','มะพร้าว']];
 export const PET_BONUS_EVERY=100,PET_BONUS_DAY=2000,PET_BONUS_MIN=20,PET_BONUS_MAX=40,PET_MAX_ONCE=100000;
 const fail=m=>{throw new Error(m);};
@@ -21,10 +22,10 @@ export function petSell(game,x17,input,now,rng=Math.random){
  const seen=new Set(),rows=[];let total=0,count=0;
  for(const it of list){const P=PET_SELL.find(p=>p[0]===it?.k);if(!P||seen.has(P[0]))fail('สัตว์ไม่ถูกต้อง');seen.add(P[0]);
   const have=petHave(game,P[1]),q=it.q==='all'?have:it.q;if(it.q==='all'&&!have)continue;if(!Number.isSafeInteger(q)||q<1)fail('จำนวนไม่ถูกต้อง');if(q>have)fail('มีไม่พอขาย ('+have+')');
-  rows.push({k:P[0],path:P[1],q,each:P[2],total:P[2]*q});count+=q;total+=P[2]*q;}
+  rows.push({k:P[0],path:P[1],q,each:P[2],total:R2(P[2]*q)});count+=q;total=R2(total+P[2]*q);}
  if(!rows.length)fail('ไม่มีสัตว์ให้ขายแล้ว');if(count>PET_MAX_ONCE)fail('ขายได้ครั้งละไม่เกิน '+PET_MAX_ONCE.toLocaleString('en-US')+' ตัว');
  for(const r of rows)setP(game,r.path,petHave(game,r.path)-r.q);
- game.merit=(Number(game.merit)||0)+total;
+ game.merit=R2((Number(game.merit)||0)+total);
  const d=dayKey(now),s=x17.ps&&x17.ps.d===d?x17.ps:{d,n:0},n0=Number(s.n)||0,counted=Math.min(count,Math.max(0,PET_BONUS_DAY-n0)),rolls=Math.floor((n0+counted)/PET_BONUS_EVERY)-Math.floor(n0/PET_BONUS_EVERY);
  x17.ps={d,n:n0+counted};
  const bonus={};game.bag ||= {};game.bag.item ||= {};
@@ -32,3 +33,5 @@ export function petSell(game,x17,input,now,rng=Math.random){
   bonus[b]=(bonus[b]||0)+q;const cur=Number(game.bag.item[b]);game.bag.item[b]=(Number.isSafeInteger(cur)&&cur>0?cur:0)+q;}
  return {rows:rows.map(({path,...r})=>r),count,total,bonus,bonusLeft:Math.max(0,PET_BONUS_DAY-x17.ps.n),toNext:x17.ps.n>=PET_BONUS_DAY?0:PET_BONUS_EVERY-(x17.ps.n%PET_BONUS_EVERY)};
 }
+
+/* fix114 */

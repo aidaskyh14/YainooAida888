@@ -1,5 +1,6 @@
-import {CATALOG} from './catalog.js?h=72491099';
-export const VEHICLES={jeep:{trays:[3,6],menus:[1,2],wait:20,merit:[300,600],chance:.2,oil:300,hat:0},ship:{trays:[7,12],menus:[2,3],wait:10,merit:[800,1500],chance:.3,oil:100,hat:50},raft:{trays:[13,20],menus:[3,4],wait:5,merit:[5000,10000],chance:.5,oil:500,hat:100}};
+import {CATALOG} from './catalog.js?h=68db7868';
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
+export const VEHICLES={jeep:{trays:[3,6],menus:[1,2],wait:20,merit:[.015,.03],chance:.2,oil:300,hat:0},ship:{trays:[7,12],menus:[2,3],wait:10,merit:[.04,.075],chance:.3,oil:100,hat:50},raft:{trays:[13,20],menus:[3,4],wait:5,merit:[.25,.5],chance:.5,oil:500,hat:100}};
 const int=(rng,a,b)=>a+Math.floor(rng()*(b-a+1));
 const fail=m=>{throw new Error(m);};
 export const thaiHour=now=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(now));
@@ -52,7 +53,7 @@ export function outingsAction(account,ctx,input,rng=Math.random){
   for(const[k,id,q]of h.req)if((game.bag[k==='h'?'food':'gfood']?.[id]||0)<q)fail('อาหารไม่ครบ');for(const[k,id,q]of h.req)game.bag[k==='h'?'food':'gfood'][id]-=q;
   const v=VEHICLES[h.v];let gain=0;const items={};
   let coins=0;
-  if(rng()<v.chance){gain=int(rng,...v.merit)*(game.fortune?.i===3&&game.fortune.day===day(ctx.now)?2:1);game.merit=(game.merit||0)+gain;}
+  if(rng()<v.chance){gain=R2((v.merit[0]+rng()*(v.merit[1]-v.merit[0]))*(game.fortune?.i===3&&game.fortune.day===day(ctx.now)?2:1));game.merit=R2((game.merit||0)+gain);}
   else if(h.v==='ship'||h.v==='raft'){
    const [pick,amounts]=SEA_TABLE[int(rng,0,SEA_TABLE.length-1)],n=amounts[h.v==='ship'?0:1];
    if(pick==='coins')coins=n;
@@ -71,3 +72,5 @@ export function outingsAction(account,ctx,input,rng=Math.random){
  }
  fail('คำสั่งน้ำผึ้งไม่ถูกต้อง');
 }
+
+/* fix114 */

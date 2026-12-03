@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="th"><head><script src="../pv/s4lite.js"></script><script src="../pv/s4loop.js?h=1d122e4f"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
+<!DOCTYPE html><html lang="th"><head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
+<script src="../pv/s4lite.js"></script><script src="../pv/s4loop.js?h=1d122e4f"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>โซน 3D</title>
 <style>
@@ -22,7 +23,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
 import {makeTreeKit} from '../pv/s4tree.js?h=1280726f';
-import {loadCharacter} from '../pv/s4char.js?h=2bef9bb3';
+import {loadCharacter} from '../pv/s4char.js?h=fa116ef7';
 const Z=new URLSearchParams(location.search).get('z')||'alpaca';const WINTER=['alpaca','dog','cat','hamster'].includes(Z);/* s5zw ❄️ ฉากหิมะเฉพาะ 3 โซนนี้ */
 const P=(()=>{try{return parent!==window?parent:null;}catch(e){return null;}})();
 const send=(a,id)=>{try{P&&P.postMessage({s4z:a,id:id||''},'*');}catch(e){}};

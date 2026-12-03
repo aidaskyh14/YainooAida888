@@ -5,10 +5,11 @@
    กติกา: ฟองบวก 3,000–10,000 ×ระดับ · ฟองลบ 1,000–5,000 ×ระดับ · ⚓ สมอ = เรือทีมตัวเอง −2 · 👑 ทอง 100,000 ×ระดับ (คนแรกคนเดียว)
           คอมโบ 5/10/20 = ×1.5/×2/×3 · จิ้มน้ำเปล่า 2 ครั้งแรกฟรี ต่อไป −1,000 ×ระดับ · กดเกิน 10 ครั้ง/วินาที = นับเป็นพลาด
           15 วินาทีสุดท้าย = พายุ ค่าฟอง ×2 (รวมในค่าฟองแล้ว) */
-export const RAIN_MS=60000,RAIN_WARN=15000,RAIN_STORM=15000,RAIN_GOLD=100000,RAIN_GOLD_LIFE=1000,RAIN_LEVELS=[1,2,5];
+const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
+export const RAIN_MS=60000,RAIN_WARN=15000,RAIN_STORM=15000,RAIN_GOLD=.2,RAIN_GOLD_LIFE=1000,RAIN_LEVELS=[1,2,5];
 export const RAIN_SETTLE=120000,RAIN_LATE=10*60000,RAIN_TEAM_MIN=3,RAIN_TEAM_POS=3,RAIN_TEAM_BACK=10,RAIN_ANCHOR_BACK=2;
-export const RAIN_MAX_TAPS=1500,RAIN_FREE_MISS=2,RAIN_MISS=1000,RAIN_RATE=10,RAIN_EARLY=60,RAIN_LAG=300;
-export const RAIN_TYPES={small:{r:38,c:[3000,5000]},big:{r:54,c:[6000,9000]},rainbow:{r:46,c:[10000,10000]},neg:{r:[38,54],c:[1000,5000]},anchor:{r:44,c:[0,0]},gold:{r:54,c:[RAIN_GOLD,RAIN_GOLD]}};
+export const RAIN_MAX_TAPS=1500,RAIN_FREE_MISS=2,RAIN_MISS=.002,RAIN_RATE=10,RAIN_EARLY=60,RAIN_LAG=300;
+export const RAIN_TYPES={small:{r:38,c:[.006,.01]},big:{r:54,c:[.012,.018]},rainbow:{r:46,c:[.02,.02]},neg:{r:[38,54],c:[.002,.01]},anchor:{r:44,c:[0,0]},gold:{r:54,c:[RAIN_GOLD,RAIN_GOLD]}};
 export const RAIN_PLUS=new Set(['small','big','rainbow']);
 /* mulberry32 — จำนวนเต็ม 32 บิตล้วน ผลตรงกันทุกเครื่อง */
 export function rainRng(seed){let a=seed|0;return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -20,7 +21,7 @@ export function rainLogic(seed){
     const n=burst?10+Math.floor(rng()*3):storm?6+Math.floor(rng()*3):4+Math.floor(rng()*3);
     for(let k=0;k<n;k++){
       const type=burst&&k%2?'neg':pickType(rng,storm||burst),T=RAIN_TYPES[type];
-      let v=Math.round((T.c[0]+rng()*(T.c[1]-T.c[0]))/100)*100;if(storm)v*=2;
+      let v=R2(T.c[0]+rng()*(T.c[1]-T.c[0]));if(storm)v*=2;
       list.push({id:id++,type,t0:t+k*(burst?25:45),life:storm?1500:burst?1700:1900,v,c:cluster,k,burst:burst?1:0});
     }
     cluster++;t+=storm?480:820+Math.floor(rng()*220);
@@ -66,11 +67,13 @@ export function rainScore(list,taps,miss,lvl,goldsMine=[]){
     if(b.type==='neg'){s.minus+=b.v*m;s.combo=0;continue;}
     if(b.type==='anchor'){s.anc++;s.combo=0;continue;}
     s.combo++;s.best=Math.max(s.best,s.combo);const mult=s.combo>=20?3:s.combo>=10?2:s.combo>=5?1.5:1;
-    s.plus+=Math.round(b.v*m*mult);s.pos++;
+    s.plus=R2(s.plus+b.v*m*mult);s.pos++;
   }
   /* ทองที่ได้แต่หน้าเว็บส่งรายการไม่ทัน (เช่น ปิดจอกลางฝน) ยังได้เต็ม */
   for(const id of mine)if(!used.has(id)){const b=byId.get(id);if(b&&b.type==='gold'){const v=b.v*m;s.plus+=v;s.pos++;s.gold++;s.goldV+=v;}}
-  s.net=s.plus-s.minus;return s;
+  s.plus=R2(s.plus);s.minus=R2(s.minus);s.missPen=R2(s.missPen);s.goldV=R2(s.goldV);s.net=R2(s.plus-s.minus);return s;
 }
 export const rainGoldOpen=(b,elapsed)=>b&&b.type==='gold'&&elapsed>=b.t0&&elapsed<=b.t0+b.life+2500;/* เปิดให้คว้าตอนฟองโผล่ (ไม่ก่อน) */
-export const RAIN_GOLD_MAX=3,RAIN_PLUS_CAP=3000000;/* กันสคริปต์: ทองต่อคนต่อฝน · ยอดฟองบวก (ไม่รวมทอง) ต่อระดับ */
+export const RAIN_GOLD_MAX=3,RAIN_PLUS_CAP=6;/* กันสคริปต์: ทองต่อคนต่อฝน · ยอดฟองบวก (ไม่รวมทอง) ต่อระดับ */
+
+/* fix114 */
