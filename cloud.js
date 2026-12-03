@@ -19,7 +19,7 @@ import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=ac
 import {outingsAction} from './outings-engine.js?h=724f951a';
 import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=7168a332';
 import {CATALOG as CATALOG_ALL} from './catalog.js?h=68db7868';
-import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=06cf662b';
+import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=08494df8';
 import {nbDay} from './nb-quest.js?h=04d58b39';
 import {funrunAction,funrunPublic} from './funrun-engine.js?h=1b7cf80b';
 import {initializeApp} from 'firebase-admin/app';

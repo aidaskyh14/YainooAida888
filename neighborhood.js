@@ -1,9 +1,9 @@
 /* fix14 เนเบอร์ฮูด — หน้าเกม (หน้าตาตามที่อนุมัติ) · ทุกอย่างที่เปลี่ยนข้อมูลทำบนเซิร์ฟเวอร์ (Host.cloud('nb',…)) */
-import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=06cf662b';
+import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=08494df8';
 const H=parent.__HOST;if(!H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');
 const $=id=>document.getElementById(id),fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ME=H.uid,COL=['#F2A23A','#5BB6D4','#B07CC6','#6CC9A8','#F27E9B','#E07A5F'],SLOTS=[[15,29],[40,33.5],[76,30],[89,39],[28,60],[72,60]];/* S4 ข้อ 107: 6 ช่อง */
+const ME=H.uid,COL=['#F2A23A','#5BB6D4','#B07CC6','#6CC9A8','#F27E9B','#E07A5F'],SLOTS=[[15,29],[40,33.5],[76,30],[89,39],[28,60],[72,60],[10,48],[50,50],[90,56],[20,74],[50,72],[80,74],[8,18],[30,16],[62,16],[92,20],[12,62],[38,46],[62,44],[86,66],[35,82],[65,82],[6,84],[94,84]];/* fix117cap *//* S4 ข้อ 107: 6 ช่อง */
 const CAT=H.catalog||[],catBy=k=>CAT.find(c=>c.k===k);
 let V={nbId:null,nb:null,invites:[],today:null,day:'',serverNow:Date.now()},off=0,busy=false,stopNb=null,stopDay=null,watchKey='';
 const SNow=()=>Date.now()+off;
@@ -49,8 +49,8 @@ function render(){fit();const nb=V.nb,st=$('stage'),hud=$('hud');
   return;}
  // active
  const p=prog(),done=p.done,cut=p.cut;st.className='stage';
- st.innerHTML=nb.members.slice(0,6).map((u,i)=>{const [x,y]=SLOTS[i];return `<button class="tagm${u===ME?' me':''}" style="left:${x}%;top:${y}%" ${u===ME?'':`data-gift="${esc(u)}"`} aria-label="${esc(nameOf(u))}"><span class="bub"><span class="av" style="background:${colOf(u)}">${ini(u)}${u===nb.leader?'<img src="images/nb-crown.webp" alt="">':''}</span>${esc(nameOf(u))}${u===ME?'':'<img class="gf" src="images/nb-gift.webp" alt="">'}</span><span class="pin"></span></button>`;}).join('')
-  +(nb.members.length<NB_MAX?SLOTS.slice(nb.members.length,NB_MAX).map(([x,y],k)=>{const w=(nb.invites||[])[k];return `<button class="tagm empty" style="left:${x}%;top:${y}%" data-invite="1" aria-label="เชิญเพื่อนบ้าน"><span class="bub"><span class="av">${w?'⏳':'➕'}</span>${w?esc(nameOf(w))+' · รอตอบ':'ว่าง · เชิญ'}</span><span class="pin"></span></button>`;}).join(''):'')
+ st.innerHTML=nb.members.slice(0,SLOTS.length).map((u,i)=>{const [x,y]=SLOTS[i];return `<button class="tagm${u===ME?' me':''}" style="left:${x}%;top:${y}%" ${u===ME?'':`data-gift="${esc(u)}"`} aria-label="${esc(nameOf(u))}"><span class="bub"><span class="av" style="background:${colOf(u)}">${ini(u)}${u===nb.leader?'<img src="images/nb-crown.webp" alt="">':''}</span>${esc(nameOf(u))}${u===ME?'':'<img class="gf" src="images/nb-gift.webp" alt="">'}</span><span class="pin"></span></button>`;}).join('')
+  +(nb.members.length<NB_MAX?SLOTS.slice(nb.members.length,Math.min(NB_MAX,nb.members.length+2)).map(([x,y],k)=>{const w=(nb.invites||[])[k];return `<button class="tagm empty" style="left:${x}%;top:${y}%" data-invite="1" aria-label="เชิญเพื่อนบ้าน"><span class="bub"><span class="av">${w?'⏳':'➕'}</span>${w?esc(nameOf(w))+' · รอตอบ':'ว่าง · เชิญ'}</span><span class="pin"></span></button>`;}).join(''):'')
   +`<button class="hot" style="left:14%;top:53%" data-open="quest"><span class="lab"><img src="images/nb-q-harvest.webp" alt="">${done}/${p.rows.length}</span></button>`
   +`<button class="hot" style="left:62%;top:51%" data-open="basket"><span class="glow"></span><span class="lab"><img src="images/nb-basket.webp" alt="">${fmt(p.base)}</span>${cut?`<span class="cut">⏰ −${Math.round(cut*100)}% → ${fmt(p.net)}</span>`:''}</button>`
   +[[55,58],[70,56],[60,62],[67,61.5]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.6}s">✨</span>`).join('');
