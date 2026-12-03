@@ -1,0 +1,63 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>สวนสัตว์เลี้ยง – ในสวนของยัยหนู</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe6a0;font-family:Mali,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#zone{z-index:0}#ctl{z-index:5;background:transparent;pointer-events:none}#ctl.on{pointer-events:auto}
+#pbar{position:fixed;z-index:8;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:8px;align-items:flex-end;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;padding:4px 2px}
+#pbar::-webkit-scrollbar{display:none}
+#pbar button{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 auto;width:56px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#pbar button i{width:50px;height:50px;border-radius:15px;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.18),0 6px 12px rgba(40,20,0,.25);background:linear-gradient(180deg,#8fd0ff,#3f94e4)}
+#pbar button span{font:800 10px Mali,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;max-width:62px;overflow:hidden;text-overflow:ellipsis}
+#pbar button:active i{transform:translateY(3px)}
+#pbar .sp i{background:linear-gradient(180deg,#fff7e6,#ffe1b0);border-color:#fff}#pbar .sp.on i{background:linear-gradient(180deg,#ffd76a,#f39a1e);box-shadow:0 0 0 3px #fff,0 4px 0 rgba(0,0,0,.18)}
+#pbar .sep{flex:0 0 2px;height:44px;background:rgba(255,255,255,.7);border-radius:2px;margin:0 2px 14px}
+#pbar .d1 i{background:linear-gradient(180deg,#ffd76a,#f39a1e)}#pbar .d2 i{background:linear-gradient(180deg,#9fe38a,#4bb04a)}#pbar .d3 i{background:linear-gradient(180deg,#ff9fc0,#e8578a)}#pbar .d4 i{background:linear-gradient(180deg,#d2b4ff,#8a5ce0)}
+body.sheet #pbar,body.dedit #pbar{display:none}
+#pwait{position:fixed;z-index:9;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);transform:translateX(-50%);background:rgba(60,40,20,.78);color:#fff;font:800 12px Mali,sans-serif;padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .15s;pointer-events:none}#pwait.on{opacity:1}
+</style></head><body>
+<iframe id="zone" title="สวนสัตว์เลี้ยง 3D" allow="accelerometer; gyroscope"></iframe>
+<iframe id="ctl" title="แผงควบคุม"></iframe>
+<div id="pbar"></div><div id="pwait">กำลังเปิด…</div>
+<script>
+/* 🐾 หน้ารวมสัตว์เลี้ยง: ฉาก 3D เดียว (อยู่ตลอด) + แผงควบคุมของ หมา/แมว/แฮมสเตอร์ (หน้าเดิมทั้งหน้า กติกาเดิม เซฟเดิม) เปิดทีละชนิด
+   เปิดทีละชนิด = บันทึกเซฟทีละระบบเหมือนเดิม ไม่มีสองระบบเขียนทับกัน */
+(()=>{
+ Object.defineProperty(window,'__HOST',{get(){try{return parent.__HOST;}catch(e){return null;}}});
+ window.toast=(...a)=>{try{return parent.toast&&parent.toast(...a);}catch(e){}};
+ const $=id=>document.getElementById(id),zone=$('zone'),ctl=$('ctl'),bar=$('pbar'),wait=$('pwait');
+ const SP={dog:{page:'scr-dog.html?h=5293dc75',src:'dog',e:'🐶',n:'หมา'},cat:{page:'scr-catpen.html?h=7a88a8e4',src:'catpen',e:'🐱',n:'แมว'},ham:{page:'scr-backyard.html?h=e495717a',src:'backyard',e:'🐹',n:'แฮมสเตอร์'}};
+ let active=null,ready=false,dock=[],queue=[],last={dog:{list:[]},cat:{list:[]},ham:{list:[]}},loadSeq=0;
+ const Q=new URLSearchParams(location.search),HQ=(Q.get('h')?'&h='+encodeURIComponent(Q.get('h')):'')+(Q.get('v')?'&v='+encodeURIComponent(Q.get('v')):'');
+ const cw=()=>{try{return ctl.contentWindow;}catch(e){return null;}};
+ const cS=()=>{try{return ready?cw().eval('typeof S==="object"&&S?S:null'):null;}catch(e){return null;}};
+ /* รายชื่อสัตว์ให้ฉาก 3D: ชนิดที่แผงเปิดอยู่ = ค่าสดจากแผง · ชนิดอื่น = ค่าล่าสุดที่รู้ (ไม่อ่านเซฟซ้ำระหว่างทาง) */
+ const snap=()=>{const s=cS();if(!s)return;try{if(active==='dog'){if(s.dog)last.dog={list:(typeof cw().penDogs==='function'?cw().penDogs():s.dog.list)||[]};}else{if(s.cat)last.cat={list:s.cat.list||[]};if(s.ham)last.ham={list:s.ham.list||[]};const d=s.sub&&s.sub.dog&&s.sub.dog.dog;if(d&&active!=='dog')last.dog={list:(d.list||[]).filter(x=>(x.pen||0)===(d.cur||0))};}}catch(e){}};
+ try{const g=JSON.parse(parent.__HOST.get('s3all-v1')||'null');if(g){last.cat={list:(g.cat&&g.cat.list)||[]};last.ham={list:(g.ham&&g.ham.list)||[]};const d=g.sub&&g.sub.dog&&g.sub.dog.dog;if(d)last.dog={list:(d.list||[]).filter(x=>(x.pen||0)===(d.cur||0))};}}catch(e){}
+ const SV={};for(const k of ['dog','cat','ham'])Object.defineProperty(SV,k,{get(){snap();return JSON.parse(JSON.stringify(last[k]));}});
+ /* หน้าเกมหลักปรับกุศลในหน้าที่เปิดอยู่ผ่าน S.merit → ส่งต่อให้แผงที่เปิดอยู่ */
+ Object.defineProperty(SV,'merit',{get(){const s=cS();return s?s.merit:undefined;},set(v){const s=cS();if(!s||typeof s.merit!=='number')return;const d=Number(v)-s.merit;if(!d)return;
+  try{cw().eval('(function(d){S.merit=S.merit+d;try{if(typeof pts==="number")pts=Math.max(0,pts+d);}catch(e){}try{var el=document.getElementById("ptsv");if(el)el.textContent=(Math.round(S.merit*1e5)/1e5).toLocaleString("en-US",{maximumFractionDigits:5});}catch(e){}})('+d+')');}catch(e){s.merit=v;}}});
+ window.S=SV;
+ window.save=()=>{try{const w=cw();if(w&&ready)w.eval('if(typeof save==="function")save()');}catch(e){}};
+ window.__s4reload=()=>{if(active)open(active,true);};
+ function draw(){const tabs=Object.entries(SP).map(([k,v])=>`<button class="sp${k===active?' on':''}" data-sp="${k}"><i>${v.e}</i><span>${v.n}</span></button>`).join('');
+  bar.innerHTML=tabs+(dock.length?'<div class="sep"></div>'+dock.map(([e,t],i)=>`<button class="d${i%5}" data-i="${i}"><i>${e}</i><span>${t}</span></button>`).join(''):'');}
+ /* เปิดแผงของชนิดนั้น (ปิดแผงเดิมให้เรียบร้อยก่อน: บันทึก → ล้างหน้า → โหลดหน้าใหม่) */
+ function open(sp,force){if(!SP[sp])return;if(sp===active&&!force)return;const seq=++loadSeq;snap();try{window.save();}catch(e){}
+  ready=false;dock=[];active=sp;ctl.classList.remove('on');document.body.classList.remove('sheet');draw();wait.textContent='กำลังเปิดแผง'+SP[sp].n+'…';wait.classList.add('on');
+  let went=false;const go=()=>{if(seq!==loadSeq||went)return;went=true;/* หน้าเดิมปิดสนิทแล้ว → บอกหน้าเกมหลักว่าต่อไปเป็นแผงของชนิดไหน (ขอบเขตบันทึก) */try{parent.__petsSrc=SP[sp].src;}catch(e){}try{parent.postMessage({petsSrc:SP[sp].src},'*');}catch(e){}ctl.src=SP[sp].page+'&hosted=1';};
+  let cur='';try{cur=cw().location.href;}catch(e){}
+  if(!cur||cur==='about:blank')go();else{const on=()=>{ctl.removeEventListener('load',on);go();};ctl.addEventListener('load',on);try{cw().location.replace('about:blank');}catch(e){ctl.src='about:blank';}setTimeout(()=>{ctl.removeEventListener('load',on);go();},1500);}}
+ function act(sp,a,id){if(sp!==active||!ready){if(SP[sp]){queue=[[a,id]];open(sp);}return;}try{cw().postMessage({s4z:a,id:id||''},'*');}catch(e){}}
+ addEventListener('message',e=>{const d=e.data||{};
+  if(e.source===zone.contentWindow){if('s4dedit' in d){document.body.classList.toggle('dedit',!!d.s4dedit);try{cw()&&cw().postMessage({s4dedit:d.s4dedit},'*');}catch(_){}return;}if(d.s4z){const sp=SP[d.sp]?d.sp:(active||'dog');act(sp,d.s4z,d.id);}return;}
+  if(e.source===cw()){if(d.s4ctl==='ready'){ready=true;dock=d.dock||[];wait.classList.remove('on');draw();const q=queue;queue=[];for(const [a,id] of q)act(active,a,id);return;}
+   if(d.s4ctl==='sheet'){ctl.classList.toggle('on',!!d.on);document.body.classList.toggle('sheet',!!d.on);return;}
+   if(d.s4up){const m=d.s4up;if(m.s4fx)m.k=active==='ham'?'':active;try{zone.contentWindow.postMessage(m,'*');}catch(_){}return;}
+   if(d.go){try{parent.postMessage(d,'*');}catch(_){}return;}}});
+ bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sp){open(b.dataset.sp);return;}if(b.dataset.i!=null&&ready){try{cw().postMessage({s4run:+b.dataset.i},'*');}catch(_){}}};
+ zone.src='zone3d/index.html?h=dd7737a6&z=pets';
+ draw();let sp0=Q.get('sp');try{sp0=sp0||sessionStorage.getItem('petsSp');sessionStorage.removeItem('petsSp');}catch(e){}open(SP[sp0]?sp0:'dog');
+ window.__pets={open,act,get active(){return active;},get ready(){return ready;},get dock(){return dock;},last};
+})();
+</script></body></html>

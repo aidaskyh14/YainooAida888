@@ -5,8 +5,8 @@
    data-sync  : นิพจน์ที่ส่งสถานะให้ฉาก 3D ทุก 1 วินาที
    data-dock  : [[อีโมจิ, ชื่อสั้น, โค้ด], ...] แถบปุ่มเล็กสไตล์ซีซัน 4 */
 (()=>{
- const me=document.currentScript||[...document.querySelectorAll('script[src*="s4view.js?h=9b080ebd"]')].pop();if(!me||!me.dataset)return;const src=me.dataset.src;let ACTS={},DOCK=[];
- try{ACTS=JSON.parse(me.dataset.acts||'{}');}catch(e){}try{DOCK=JSON.parse(me.dataset.dock||'[]');}catch(e){}
+ const me=document.currentScript||[...document.querySelectorAll('script[src*="s4view.js?h=9b080ebd"]')].pop();if(!me||!me.dataset)return;/* fix119host */const HOSTED=/[?&]hosted=1/.test(location.search);const src=HOSTED?'':me.dataset.src;let ACTS={},DOCK=[];
+ try{ACTS=JSON.parse(me.dataset.acts||'{}');}catch(e){}try{DOCK=JSON.parse(me.dataset.dock||'[]');}catch(e){}/* หลังบ้าน = ทำอาหารอย่างเดียว (แฮมสเตอร์ย้ายไปสวนสัตว์เลี้ยง) */const BYARD=/scr-backyard/.test(location.pathname),GOPETS="try{sessionStorage.setItem('petsSp','ham')}catch(e){}parent.postMessage({go:'pets'},'*')";if(BYARD&&!HOSTED){DOCK=DOCK.filter(d=>/ทำอาหาร|กระเป๋า/.test(d[1]));DOCK.push(['🐾','สัตว์เลี้ยง',GOPETS]);ACTS.pen=GOPETS;}if(BYARD&&HOSTED)DOCK=DOCK.map(d=>/ทำอาหาร/.test(d[1])?[d[0],'ไปทำอาหาร',"parent.postMessage({go:'backyard'},'*')"]:d);const DOCK0=DOCK;if(HOSTED)DOCK=[];const up=m=>{try{parent.postMessage(m,'*');}catch(e){}};
  const css=document.createElement('style');css.textContent=`
 html.s4emb,html.s4emb body{background:transparent!important}
 html.s4emb body{visibility:hidden!important}
@@ -35,9 +35,10 @@ body.s4dedit #s4dbar,body.s4sheet #s4dbar,body.s4photo #s4dbar,body.s4pmode #s4d
 #s4ring .t:active i{transform:translateY(2px)}
 #s4dveil{position:fixed;inset:0;z-index:29;display:none}#s4dveil.on{display:block}`;
  document.head.appendChild(css);document.documentElement.classList.add('s4emb');
- const f=document.createElement(src?'iframe':'i');f.id='s4f';if(src)f.src=src;else f.style.display='none';f.title='ฉาก 3D';f.allow='accelerometer; gyroscope';window.__s4f=f;
+ const f=document.createElement(src?'iframe':'i');f.id='s4f';if(src)f.src=src;else f.style.display='none';f.title='ฉาก 3D';f.allow='accelerometer; gyroscope';window.__s4f=HOSTED?{contentWindow:{postMessage:m=>up({s4up:m})}}:f;
  const run=(code,id)=>{if(!code)return;code=code.split('__ID').join(JSON.stringify(id||''));setTimeout(()=>{try{(0,eval)(code);}catch(err){console.error(err);}},40);};
- addEventListener('message',e=>{if(e.data&&'s4dedit' in e.data&&e.source===f.contentWindow){document.body.classList.toggle('s4dedit',!!e.data.s4dedit);return;}if(!e.data||!e.data.s4z||!src||e.source!==f.contentWindow)return;let code=ACTS[e.data.s4z];if(code&&e.data.s4z==='pet'&&!e.data.id)code='';run(code,e.data.id);});
+ if(HOSTED)addEventListener('message',e=>{if(e.source!==parent||!e.data)return;if('s4dedit' in e.data){document.body.classList.toggle('s4dedit',!!e.data.s4dedit);return;}if(e.data.s4z){let code=ACTS[e.data.s4z];if(code&&e.data.s4z==='pet'&&!e.data.id)code='';run(code,e.data.id);}else if('s4run' in e.data){const d=DOCK0[+e.data.s4run];if(d)run(d[2]);}});
+ addEventListener('message',e=>{if(HOSTED)return;if(e.data&&'s4dedit' in e.data&&e.source===f.contentWindow){document.body.classList.toggle('s4dedit',!!e.data.s4dedit);return;}if(!e.data||!e.data.s4z||!src||e.source!==f.contentWindow)return;let code=ACTS[e.data.s4z];if(code&&e.data.s4z==='pet'&&!e.data.id)code='';run(code,e.data.id);});
  const SY=me.dataset.sync;if(SY&&src)setInterval(()=>{if(!f.contentWindow)return;let v=null;try{v=(0,eval)(SY);}catch(e){return;}try{f.contentWindow.postMessage({s4sync:JSON.parse(JSON.stringify(v))},'*');}catch(e){}},1000);
  // หน้าต่างที่ซ่อนอยู่ตอนเริ่ม (sheet/popup/toast) = ส่วนที่ให้เห็นได้ · ฉากหลังซีซัน 3 ซ่อนทั้งหมด
  const OVRX=/sheet|shade|modal|pop|toast|ann|dialog|dlg|card|book|fx|mini|tip|overlay|result|confetti|mk-|lx|craft|catch|cr-|win|lose|eel|snip|fly|burst|drawer|picker/i;
@@ -52,11 +53,12 @@ body.s4dedit #s4dbar,body.s4sheet #s4dbar,body.s4photo #s4dbar,body.s4pmode #s4d
    o.onclick=()=>{rg.classList.add('on');o.classList.add('on');vl.classList.add('on');};
    rg.onclick=ev=>{if(ev.target.closest('[data-x]'))return close();const b=ev.target.closest('[data-i]');if(!b)return;close();run(DOCK[+b.dataset.i][2]);};
    const bar=document.createElement('div');bar.id='s4dbar';bar.innerHTML=DOCK.slice(0,4).map(([e,t],i)=>`<button type="button" data-i="${i}"><i style="background:${C[i%C.length]}">${e}</i><span>${t}</span></button>`).join('');document.body.appendChild(bar);bar.onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;run(DOCK[+b.dataset.i][2]);};}
+  if(HOSTED)up({s4ctl:'ready',dock:DOCK0.map(d=>[d[0],d[1]])});
   scan();setTimeout(scan,600);setTimeout(scan,1800);
   new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.parentNode===document.body&&n instanceof HTMLElement&&n!==f&&!/^s4(dock|ring|dveil)$/.test(n.id)){const cs=getComputedStyle(n);if(cs.position==='fixed'||cs.position==='absolute')n.classList.add('s4ov');}}).observe(document.body,{childList:true});};
  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
  /* เก็บตก 6: มีหน้าต่าง (คราฟ/ให้อาหาร/ยืนยัน) เปิดอยู่ → ปุ่มโซนพับเก็บ ไม่บังหน้าต่าง */
- setInterval(()=>{let on=false;try{on=!!document.querySelector('.sheet.on,.shade.on,#modal.on,.modal.on,#mini.on,.craft-result.on,#craftReceipt');if(!on){for(const el of document.querySelectorAll('.s4ov')){if(el.id==='toast'||/toast/.test(el.className))continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;const r=el.getBoundingClientRect();if(r.width>120&&r.height>120&&r.bottom>innerHeight*.45&&el.querySelector('button,.opt,input')){on=true;break;}}}}catch(e){}document.body.classList.toggle('s4sheet',on);},200);
+ setInterval(()=>{let on=false;try{on=!!document.querySelector('.sheet.on,.shade.on,#modal.on,.modal.on,#mini.on,.craft-result.on,#craftReceipt');if(!on){for(const el of document.querySelectorAll('.s4ov')){if(el.id==='toast'||/toast/.test(el.className))continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;const r=el.getBoundingClientRect();if(r.width>120&&r.height>120&&r.bottom>innerHeight*.45&&el.querySelector('button,.opt,input')){on=true;break;}}}}catch(e){}document.body.classList.toggle('s4sheet',on);},200);/* โหมดแผง: มีอะไรให้แตะอยู่บนจอไหม (วัดจากจุดจริงบนจอ ไม่เดาจากชื่อคลาส) → บอกหน้ารวมให้เปิด/ปิดการรับนิ้ว */if(HOSTED){const hit=()=>{const W=innerWidth,Hh=innerHeight,st=Math.max(36,Math.min(W,Hh)/14),de=document.documentElement,bd=document.body;for(let y=st/2;y<Hh;y+=st)for(let x=st/2;x<W;x+=st){const el=document.elementFromPoint(x,y);if(el&&el!==de&&el!==bd)return true;}return false;};setInterval(()=>{let on=false;try{on=hit();}catch(e){}if(on!==window.__s4shOn){window.__s4shOn=on;up({s4ctl:'sheet',on});}},130);}
  window.__s4show3d=()=>{};
 })();
 
