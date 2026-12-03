@@ -27,12 +27,12 @@
 #s4trip .tt small{display:block;font-size:.6em;color:#ffc9de;margin-top:4px;text-shadow:none}
 #s4trip .rv{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#3b6fb8 0%,#24468a 40%,#152a5c 100%)}
 #s4trip .pig{position:absolute;bottom:14%;width:min(34vw,180px);aspect-ratio:1;background-repeat:no-repeat;background-size:400% 400%;animation:s4tripSail 3.2s linear infinite}
-#s4trip .ln{position:absolute;width:26px;height:34px;border-radius:40% 40% 30% 30%;background:linear-gradient(#ffe7a0,#ff9e3d);box-shadow:0 0 16px rgba(255,170,60,.8);animation:s4tripUp 6s linear infinite;opacity:.9}
-@keyframes s4tripSail{from{left:-30%}to{left:105%}}@keyframes s4tripUp{from{transform:translateY(0)}to{transform:translateY(-110vh)}}`;
+#s4trip .ln{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.9);animation:s4tripUp 6s linear infinite;opacity:.9}
+@keyframes s4tripSail{from{left:-30%}to{left:105%}}@keyframes s4tripUp{from{transform:translateY(-125vh)}to{transform:translateY(0)}}`;
   const show=(txt,sub)=>{if(!el){let Dc=document;try{if(window.top&&window.top.document&&window.top.document.body)Dc=window.top.document;}catch(e){}W=Dc.defaultView||window;const st=Dc.createElement('style');st.textContent=css;Dc.head.appendChild(st);el=Dc.createElement('div');el.id='s4trip';Dc.body.appendChild(el);}
    let ln='';for(let k=0;k<7;k++)ln+='<i class="ln" style="left:'+(6+k*14)+'%;bottom:'+(-10-k*9)+'%;animation-delay:'+(-k*.9)+'s"></i>';
    const base=new URL('images/s5-load-pig-toss-4x4.webp',location.href).href;
-   el.innerHTML=ln+'<div class="mn"></div><div class="tt"><span></span><small></small></div><div class="rv"></div><div class="pig" style="background-image:url('+base+')"></div>';el.querySelector('.tt span').textContent=txt;el.querySelector('.tt small').textContent=sub||'น้องผึ้งพายกระทงพาไปอยู่จ้า';
+   el.innerHTML=ln+'<div class="mn"></div><div class="tt"><span></span><small></small></div><div class="rv"></div><div class="pig" style="background-image:url('+base+')"></div>';el.querySelector('.tt span').textContent=txt;el.querySelector('.tt small').textContent=sub||'น้องผึ้งกำลังพาไปเยี่ยมบ้านเพื่อนจ้า'/* fix120f */;
    const pg=el.querySelector('.pig');let f=0;W.clearInterval(iv);iv=W.setInterval(()=>{f=(f+1)%16;pg.style.backgroundPosition=(f%4)*33.333+'% '+Math.floor(f/4)*33.333+'%';},90);
    el.style.display='block';el.offsetWidth;el.classList.add('on');t0=Date.now();W.clearTimeout(el._t);el._t=W.setTimeout(()=>hide(),15000);};
   const hide=(extra=0)=>{if(!el)return;const wait=Math.max(0,1300-(Date.now()-t0))+extra;W.clearTimeout(el._h);el._h=W.setTimeout(()=>{el.classList.remove('on');W.setTimeout(()=>{if(!el.classList.contains('on')){el.style.display='none';W.clearInterval(iv);}},320);},wait);};
@@ -41,7 +41,7 @@
  const oldGo=go;go=function(d,to){if(!visiting)return oldGo(d,to);farm=Math.max(1,Math.min(4,to||farm+d));friend('visit');};
  friendPlot=function(i){const p=window.friendFarm?.plots[i],k=!p?'empty':p.magicUntil>Date.now()?'magic':p.angel?'angel':p.ph,acts=[];if(p&&!['magic','angel'].includes(k)){if(k==='ready')acts.push(['🧤 ขโมย','steal']);if(k==='water')acts.push(['💧 รดน้ำ','water']);if(k==='worm')acts.push(['🪱 กำจัดหนอน','worm']);acts.push(['🔮 ร่ายมนต์จันทร์ 3 ชั่วโมง','magic']);}$('pmTitle').textContent='แปลงที่ '+(i+1)+' ของ '+visiting;$('pmMsg').textContent=!p?'แปลงว่าง':k==='magic'?'มนต์จันทร์เหลือ '+Math.ceil((p.magicUntil-Date.now())/60000)+' นาที':k==='angel'?'นางฟ้าปกป้องแปลงนี้':(CN[p.c]||p.c);$('pmActs').innerHTML=acts.map(([label,type])=>'<button data-a="'+type+'" data-i="'+i+'">'+label+'</button>').join('')+'<button data-a="close">ปิด</button>';open('plotModal');};
  $('pmActs').onclick=e=>{const b=e.target.closest('button');if(!b)return;closeAll();if(b.dataset.a!=='close')friend(b.dataset.a,{index:+b.dataset.i});};
- $('vHome').onclick=async()=>{try{trip.show('กำลังกลับบ้าน…','น้องผึ้งพายกระทงพากลับสวนของเรา');}catch(e){}try{visiting=null;owner=null;window.friendFarm=null;$('visit').classList.remove('on');await act('status');}finally{try{trip.hide(1200);}catch(e){}}};
+ $('vHome').onclick=async()=>{try{trip.show('กำลังกลับบ้าน…','น้องผึ้งกำลังพากลับสวนของเรา');}catch(e){}try{visiting=null;owner=null;window.friendFarm=null;$('visit').classList.remove('on');await act('status');}finally{try{trip.hide(1200);}catch(e){}}};
  // Refresh once on entry, not on the animation clock.
  act('status');
 })();

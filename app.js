@@ -9,7 +9,7 @@ import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v
 import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=8b28ecf8';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=60845e4e';
-import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=2aeb71c3';
+import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=5d2b3c41';
 import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=4e2f30df';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
 import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=770797bc';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
@@ -808,7 +808,7 @@ function hostSet(k, v, scope) {
 }
 /* fix36 🔔 กระดิ่งกุศลลด · fix37: การ์ดแจ้งเตือนน่ารัก มีรูปไอเทม/ไอคอน เด้งใต้กระดิ่ง ไม่บังจอ · แตะ = รายการย้อนหลัง (มีรูป) */
 window.__s4bell=(()=>{const PIC=w=>/กล่องดนตรี/.test(w)?'images/prank-musicbox.webp':/นาฬิกา/.test(w)?'images/prank-hourglass.webp':/หีบ/.test(w)?'images/prank-coffin.webp':/หัวใจ/.test(w)?'images/prank-heart.webp':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'images/s5mk-poison-1.webp':/แกล้ง|ปีศาจ|จอมแสบ/.test(w)?'images/prank-bat.webp':null;
- const ICON=w=>/ระเบิด/.test(w)?'💥':/ปีศาจ|จอมแสบ|หีบบัว|กล่องดนตรี|นาฬิกาทราย|หัวใจทับทิม|แกล้ง/.test(w)?'😈':/ปล้น/.test(w)?'🏴‍☠️':/ตัด/.test(w)?'🪓':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'❄️':/โคม|ศึก/.test(w)?'🏮':/นคร|ของขวัญ|แต่งงาน/.test(w)?'🏙️':/เรือ|แข่ง/.test(w)?'🚣':'📉';
+ const ICON=w=>/ระเบิด/.test(w)?'💥':/ปีศาจ|จอมแสบ|หีบของขวัญ|กล่องดนตรี|นาฬิกาทราย|หัวใจทับทิม|แกล้ง/.test(w)?'😈':/ปล้น/.test(w)?'🏴‍☠️':/ตัด/.test(w)?'🪓':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'❄️':/โคม|ศึก/.test(w)?'🏮':/นคร|ของขวัญ|แต่งงาน/.test(w)?'🏙️':/เรือ|แข่ง/.test(w)?'🚣':'📉';
  const TITLE=w=>/ระเบิดคาตัว/.test(w)?'ระเบิดคาตัว!':/โดนแกล้ง/.test(w)?'โดนแกล้งแล้ว!':/ปล้น/.test(w)?'โดนปล้น!':/ตัด/.test(w)?'โดนตัดต้นไม้!':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'โดนของแกล้ง!':'กุศลถูกหัก';
  const seenKey=()=>'s4bell-seen-'+(S.user&&S.user.uid||'');let rows=[],lastAt=0;
  const label=x=>{let txt='',d=x.delta;if(x.note)txt=x.note;else if(x.why&&x.why.length){const w=x.why[0];txt=w.t+' '+(w.msg||'');d=w.m||x.delta;}else txt=x.src==='client'?'กุศลลดจากเครื่องผู้เล่น ('+(x.system||'หน้าเกม')+')':'ระบบ '+(x.system||'')+' '+(x.type||'');
@@ -823,7 +823,7 @@ window.__s4bell=(()=>{const PIC=w=>/กล่องดนตรี/.test(w)?'ima
  const open=()=>{try{localStorage.setItem(seenKey(),String(Date.now()));}catch(e){}draw();css();const html='<h2>🔔 กุศลที่ถูกหัก</h2><p class="note" style="font-size:.82rem">โดนแกล้ง · ระเบิดคาตัวจากไอเทมจอมแสบที่ถือเกิน 48 ชม. · โดนตัด/ปล้น · อื่น ๆ (ย้อนหลัง 30 รายการ)</p>'+(rows.length?rows.slice(0,30).map(x=>{const L=label(x);return '<div class="s4brow">'+pic(L)+'<div class="tx"><b>'+esc(L.t)+'</b> <span class="amt">'+(L.d>0?'+':'')+fmt(L.d)+'</span><small>'+esc(L.sub.slice(0,90))+'</small><small>'+esc(new Date(x.ms).toLocaleString('th-TH',{hour12:false,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+' · กุศล '+fmt(x.from)+' → '+fmt(x.to)+'</small></div></div>';}).join(''):'<p style="text-align:center">ยังไม่มีรายการ 🎉</p>');modal(html);};
  const card=(L,x,i)=>{css();const c=document.createElement('div');c.className='s4bcard';c.style.top='calc(env(safe-area-inset-top,0px) + '+(5.4+i*3.6)+'rem)';c.innerHTML=pic(L)+'<div style="min-width:0"><b>'+L.i+' '+esc(L.t)+' <span class="amt">'+(L.d>0?'+':'')+fmt(L.d)+'</span></b><small>'+esc(L.sub.slice(0,60))+'</small></div>';c.onclick=()=>{c.remove();open();};document.body.appendChild(c);requestAnimationFrame(()=>c.classList.add('on'));setTimeout(()=>{c.classList.remove('on');setTimeout(()=>c.remove(),400);},5200+i*400);};
  const notify=u=>{/* การ์ดเล็กน่ารัก ไม่บังวิว: ไม่เกิน 3 ใบ เรียงใต้กระดิ่ง */const top=u.slice(0,3);top.forEach((x,i)=>setTimeout(()=>{try{const b=el();b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');card(label(x),x,i);}catch(e){}},700+i*450));};
- const refresh=async(force)=>{try{if(!S.user||!window.__call)return;const now=Date.now();if(!force&&now-lastAt<5*60000)return;lastAt=now;const r=await window.__call('meritHistoryCloud',{});const had=new Set(rows.map(x=>x.ms));rows=(r&&r.rows)||[];draw();const fresh=unseen().filter(x=>!had.has(x.ms));if(fresh.length&&(force!=='quiet'))notify(fresh);}catch(e){}};
+ const refresh=async(force)=>{try{if(!S.user||!window.__call)return;const now=Date.now();if(!force&&now-lastAt<5*60000)return;lastAt=now;const r=await window.__call('meritHistoryCloud',{});const had=new Set(rows.map(x=>x.ms));rows=((r&&r.rows)||[]).filter(x=>x&&x.ms>=1796339763000/* fix120s5 */);draw();const fresh=unseen().filter(x=>!had.has(x.ms));if(fresh.length&&(force!=='quiet'))notify(fresh);}catch(e){}};
  window.__s4bellDemo=()=>{rows=[{ms:Date.now(),delta:-123456,from:9000000,to:8876544,note:'😈 โดนแกล้ง: ไอเทมจอมแสบในสวน −123,456'},{ms:Date.now()-1,delta:-100000,from:9100000,to:9000000,note:'💥 ระเบิดคาตัว: กล่องดนตรีหมู ×1 (ถือไว้เกิน 48 ชม. ไม่ส่งออก)'},{ms:Date.now()-2,delta:-50000,from:9150000,to:9100000,why:[{t:'🏴‍☠️ โดนปล้นเสบียง',msg:'ศึกโคมลอย บ้านดอกบัว',m:-50000}]}];draw();notify(rows);};
  return {refresh,open,rows:()=>rows,draw,label};})();
 function renderGame(screen) {
@@ -895,7 +895,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=007a5f3a'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=209fa044'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;

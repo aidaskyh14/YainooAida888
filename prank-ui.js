@@ -1,7 +1,7 @@
 /* fix15 หน้าสวน: เยี่ยมสวนเพื่อนเห็นผักจริง + ระบบแกล้งเพื่อน (ค้างคาว ป้ายแซว แกล้งแปลง หุ่นไล่กา)
    ใช้ตัวแปรของหน้าสวน (S, farm, visiting, IMG, CN, P1, P2, W, H, box, toast, $, open, closeAll, render, plotEls, tapPlot, friendPlot)
    คำสั่งที่เปลี่ยนข้อมูลส่งผ่านคลาวด์ทั้งหมด (window.cloudFriend / window.cloudFarm จาก farm-cloud.js) */
-import {PRANKS,PRANK_MSGS,PRANK_DAY,SIGN_MAX,SCARE_COST,HW_NAMES} from './prank-engine.js?v=ss3-fix23&h=59c33d4f';
+import {PRANKS,PRANK_MSGS,PRANK_DAY,SIGN_MAX,SCARE_COST,HW_NAMES} from './prank-engine.js?v=ss3-fix23&h=e6244d47';
 import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=4bbde6fb';
 const HWI=k=>'images/s5ny-'+k+'.webp';
 const PIMG=k=>'images/'+PRANKS[k].img+'.webp';
@@ -160,12 +160,12 @@ friendPlot=function(i){const p=window.friendFarm?.plots?.[i];if(!p||!p.c)return 
  sheetEl.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{closeAll();window.cloudFriend(b.dataset.a,{index:i});});
  sheetEl.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;closeAll();const out=await window.cloudFriend('prank',{prank:k,index:i});if(out?.prank)toast('🎭 '+PRANKS[k].n+'แล้ว! เจ้าของสวนจะเห็นแค่ว่า "ใครสักคน"');});};
 function gardenPrank(k){const st=window.friendFarm?.prankState||{},mine=myPranks(),P=PRANKS[k];
- const full=k==='bat'?st.bat:(st.signs||0)>=SIGN_MAX,lock=scareOn()?'🛡️ หุ่นไล่กาเฝ้าสวนนี้อยู่':mine>=PRANK_DAY?'วันนี้แกล้งครบ '+PRANK_DAY+' ครั้งแล้ว':full?(k==='bat'?'สวนนี้มีหิ่งห้อยอยู่แล้ว':'สวนนี้มีป้ายครบ '+SIGN_MAX+' ป้ายแล้ว'):!canPay(k)?HW_NAMES[P.pay[0]]+'ไม่พอ':'';
+ const full=k==='bat'?st.bat:(st.signs||0)>=SIGN_MAX,lock=scareOn()?'🛡️ หุ่นไล่กาเฝ้าสวนนี้อยู่':mine>=PRANK_DAY?'วันนี้แกล้งครบ '+PRANK_DAY+' ครั้งแล้ว':full?(k==='bat'?'สวนนี้มีพายุหิมะอยู่แล้ว':'สวนนี้มีป้ายครบ '+SIGN_MAX+' ป้ายแล้ว'):!canPay(k)?HW_NAMES[P.pay[0]]+'ไม่พอ':'';
  pkOpen('<div class="ph"><img src="'+PIMG(k)+'" alt=""><div><b>'+P.n+'</b><small>'+P.desc+' · แกล้งทั้งสวน · วันนี้ '+mine+'/'+PRANK_DAY+'</small></div><button class="x" data-x aria-label="ปิด">✕</button></div><div class="lbl">จ่าย '+prankCost(k)+'</div>'+(lock?'<div class="note">'+lock+'</div>':'')
   +(k==='sign'?'<div class="lbl">🪧 เลือกข้อความบนป้าย · ในสวนนี้ '+(st.signs||0)+'/'+SIGN_MAX+'</div><div class="msgs">'+PRANK_MSGS.map((m,j)=>'<button data-m="'+j+'" '+(lock?'disabled':'')+'>'+esc(m)+'</button>').join('')+'</div>'
-   :'<button class="act gold" id="pkGo" style="width:100%" '+(lock?'disabled':'')+'>✨ ปล่อยหิ่งห้อย!</button>'));
+   :'<button class="act gold" id="pkGo" style="width:100%" '+(lock?'disabled':'')+'>🌨️ ปล่อยพายุหิมะ!</button>'));
  sheetEl.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{closeAll();const out=await window.cloudFriend('prank',{prank:'sign',msg:+b.dataset.m});if(out?.prank)toast('🪧 ปักป้ายแล้ว! เจ้าของสวนจะเห็นแค่ว่า "ใครสักคน"');});
- sheetEl.querySelector('#pkGo')?.addEventListener('click',async()=>{closeAll();const out=await window.cloudFriend('prank',{prank:'bat'});if(out?.prank)toast('✨ ปล่อยหิ่งห้อยแล้ว! สวนมืดครึ้ม');});}
+ sheetEl.querySelector('#pkGo')?.addEventListener('click',async()=>{closeAll();const out=await window.cloudFriend('prank',{prank:'bat'});if(out?.prank)toast('🌨️ ปล่อยพายุหิมะแล้ว! สวนมืดครึ้ม');});}
 /* ---------- เจ้าของสวน: แก้การแกล้ง ---------- */
 const myPrank=()=>S.sub?.prank||{};
 function fixSheet(kind,opt={}){const k=kind==='plot'?opt.k:kind,P=PRANKS[k],n=opt.n||1,merit=P.merit*n,broom=P.broom*n,have=hw('broom'),after=(Number(S.merit)||0)-merit;
@@ -189,14 +189,14 @@ function scareSheet(){const st=myPrank(),on=(st.scareUntil||0)>Date.now(),[sk,sk
  sheetEl.querySelector('#pkScare')?.addEventListener('click',async()=>{const alt=await altPick(document,{n:SCARE_COST.broom*mult,broom:hw('broom'),game:S,title:'🛡️ ส่วนระฆังทองของหุ่นไล่กา'});if(!alt)return;closeAll();const out=await window.cloudFarm('prank-fix',{kind:'scare',alt,sk});if(out?.prank)toast('🛡️ ตั้ง'+skn+'แล้ว กันแกล้ง '+sdur+(out.prank.items?' · จ่ายแทนระฆังทอง: '+altText(out.prank.items):''));});}
 function readSigns(first){const st=myPrank(),signs=st.signs||[],plots=[1,2,3].reduce((a,f)=>a+(S.farms?.[f]||[]).filter(p=>p?.pk).length,0);
  const nn=document.createElement('div');nn.className='pknote';
- nn.innerHTML='<div class="paper" role="dialog"><img src="images/prank-sign.webp" alt="">'+(first?'<div class="sum">😱 ระหว่างที่คุณไม่อยู่ ใครสักคนแกล้งสวนคุณ!<br>'+[signs.length?'🪧 ป้าย '+signs.length:'',plots?'🌱 แปลง '+plots:'',st.bat?'✨ หิ่งห้อย 1':''].filter(Boolean).join(' · ')+'</div>':'')
+ nn.innerHTML='<div class="paper" role="dialog"><img src="images/prank-sign.webp" alt="">'+(first?'<div class="sum">😱 ระหว่างที่คุณไม่อยู่ ใครสักคนแกล้งสวนคุณ!<br>'+[signs.length?'🪧 ป้าย '+signs.length:'',plots?'🌱 แปลง '+plots:'',st.bat?'🌨️ พายุหิมะ 1':''].filter(Boolean).join(' · ')+'</div>':'')
   +(signs.length?'<div class="list">'+signs.map(g=>'<div>“'+esc(PRANK_MSGS[g.m]||'')+'”</div>').join('')+'</div>':'')
   +'<div class="row2"><button id="pnOk">👀 อ่านแล้ว</button><button class="main" id="pnFix" '+(signs.length?'':'disabled')+'>🍃 ถอน'+(signs.length>1?'ทั้งหมด '+signs.length+' ป้าย':'ป้าย')+'</button></div></div>';
  document.body.appendChild(nn);const done=()=>{nn.remove();if(first)window.cloudFarm('prank-fix',{kind:'seen'}).catch?.(()=>{});};
  nn.querySelector('#pnOk').onclick=done;nn.querySelector('#pnFix').onclick=()=>{nn.remove();if(first)window.cloudFarm('prank-fix',{kind:'seen'});setTimeout(()=>fixSheet('sign',{n:signs.length,input:{all:true}}),first?600:0);};}
 
 /* ---------- fix17 🎭 ไอเทมปีศาจ ---------- */
-const DM={music:['กล่องดนตรีหมูจอมแสบ','🎶','prank-musicbox','หักทันที −50,000'],hour:['นาฬิกาทรายจอมแสบ','⏳','prank-hourglass','ดูด −10,000 ทุก 6 นาที · 1 ชม.'],coffin:['หีบบัวต้องมนต์','⛓️','prank-coffin','ล็อกสวน · เจ้าของเสี่ยงดวงเปิดหีบ'],heart:['หัวใจทับทิมจอมแสบ','💖','prank-heart','ส่งต่อใน 10 นาที ไม่งั้น −250,000 หรือเสียของ 1,500 ชิ้น']};
+const DM={music:['กล่องดนตรีหมูจอมแสบ','🎶','prank-musicbox','หักทันที −50,000'],hour:['นาฬิกาทรายจอมแสบ','⏳','prank-hourglass','ดูด −10,000 ทุก 6 นาที · 1 ชม.'],coffin:['หีบของขวัญต้องมนต์','⛓️','prank-coffin','ล็อกสวน · เจ้าของเสี่ยงดวงเปิดหีบ'],heart:['หัวใจทับทิมจอมแสบ','💖','prank-heart','ส่งต่อใน 10 นาที ไม่งั้น −250,000 หรือเสียของ 1,500 ชิ้น']};
 const dmHms=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),s=Math.floor(ms%60e3/1e3);return h?h+':'+String(m).padStart(2,'0')+' ชม.':m+':'+String(s).padStart(2,'0');};
 function demonSheet(){const bag=S.bag?.demon||{},lots=(()=>{try{return parent.__HOST?.x17?.()?.dm?.b||[];}catch(e){return [];}})(),now=Date.now();
  pkOpen('<div class="ph"><img src="images/prank-heart.webp" alt=""><div><b>🎭 แกล้งสวนของ '+esc(visiting||'')+'</b><small>ไม่บอกชื่อคนแกล้ง · คนโดนสืบไม่ได้ · ใช้ชิ้นที่ใกล้หมดเวลาก่อน</small></div><button class="x" data-x aria-label="ปิด">✕</button></div>'
@@ -208,7 +208,7 @@ function demonSheet(){const bag=S.bag?.demon||{},lots=(()=>{try{return parent.__
   const [cx,cy]=[innerWidth/2,innerHeight*.5],f=document.createElement('img');f.className='dmfly';f.src='images/'+DM[k][2]+'.webp';f.style.left=(cx-32)+'px';f.style.top=(innerHeight-120)+'px';document.body.appendChild(f);
   requestAnimationFrame(()=>{f.style.transform='translate(0,'+(cy-innerHeight+90)+'px) scale(1.4)';});
   setTimeout(()=>{f.style.opacity='0';const bm=document.createElement('div');bm.className='dmboom';bm.style.left=cx+'px';bm.style.top=cy+'px';document.body.appendChild(bm);setTimeout(()=>{bm.remove();f.remove();},600);const st=$('stage');st.classList.remove('pkshake');void st.offsetWidth;st.classList.add('pkshake');
-   toast('🎭 '+({music:'ส่งกล่องดนตรี'+(out.sent.n>1?' ×'+out.sent.n:'')+' ให้ ',hour:'วางนาฬิกาทรายในสวน ',coffin:'วางหีบบัวในสวน ',heart:'ส่งหัวใจให้ '}[k])+esc(out.sent.name)+' แล้ว! เจ้าของสวนจะไม่รู้ว่าใคร');},900);});}
+   toast('🎭 '+({music:'ส่งกล่องดนตรี'+(out.sent.n>1?' ×'+out.sent.n:'')+' ให้ ',hour:'วางนาฬิกาทรายในสวน ',coffin:'วางหีบของขวัญในสวน ',heart:'ส่งหัวใจให้ '}[k])+esc(out.sent.name)+' แล้ว! เจ้าของสวนจะไม่รู้ว่าใคร');},900);});}
 /* fix21 🏮 ของผีสิงจากโรงงานอัลปาก้า: ส่งให้เจ้าของสวนนี้ (ส่งชิ้นที่ใกล้หมดเวลาก่อน) */
 const ghostHeld=()=>{try{return (parent.__DEMON?.view?.gh||[]).slice().sort((a,b)=>a.until-b.until);}catch(e){return [];}};
 function ghostRow(){const g=ghostHeld();if(!g.length)return '';const left=g[0].until-Date.now(),qs=[...new Set([1,5,10,g.length].filter(q=>q<=g.length))];
@@ -217,7 +217,7 @@ const HG_SPOT=[[80,30],[66,27],[90,46]];
 function demonGarden(s){if(visiting)return;let D=null;try{D=parent.__DEMON;}catch(e){}const v=D?.view;if(!v)return;const now=Date.now();
  (v.hg||[]).slice(0,3).forEach((h,j)=>{const [x,y]=HG_SPOT[j],o=document.createElement('div');o.className='dmobj dmhg';o.style.left=x+'%';o.style.top=y+'%';const paid=Math.min(10,Math.floor((now-h.at)/360000));
   o.innerHTML='<span class="rune"></span><span class="aura"></span><img src="images/prank-hourglass.webp" alt="นาฬิกาทรายจอมแสบ"><span class="neck"></span><span class="dmtag">⏳ '+dmHms(h.end-now)+' · −'+(paid*10000).toLocaleString('en-US')+'</span>';s.appendChild(o);});
- const c=(v.cf||[])[0];if(c){const l=document.createElement('div');l.className='dmlock';s.appendChild(l);const o=document.createElement('div');o.className='dmobj dmcf'+(window.__dmCf===c.id?'':' drop');window.__dmCf=c.id;o.style.left='52%';o.style.top='54%';o.setAttribute('role','button');o.setAttribute('aria-label','เปิดหีบบัว');
+ const c=(v.cf||[])[0];if(c){const l=document.createElement('div');l.className='dmlock';s.appendChild(l);const o=document.createElement('div');o.className='dmobj dmcf'+(window.__dmCf===c.id?'':' drop');window.__dmCf=c.id;o.style.left='52%';o.style.top='54%';o.setAttribute('role','button');o.setAttribute('aria-label','เปิดหีบของขวัญ');
   o.innerHTML='<img src="images/prank-coffin.webp" alt=""><span class="dmtag">⛓️ แตะเพื่อเปิด · '+dmHms(c.until-now)+'</span>';o.onclick=e=>{e.stopPropagation();try{parent.__DEMON?.openSeal?.();}catch(err){}};s.appendChild(o);}}
 try{parent.__demonHook=()=>{try{render();}catch(e){}};}catch(e){}
 /* ---------- ฉาก: ค้างคาว ป้าย หุ่นไล่กา (ทั้งเจ้าของและคนเยี่ยม) ---------- */
@@ -254,8 +254,8 @@ window.prankDecorate=function(s){stopBats();dock?.remove();alert?.remove();dock=
  if(st.scareUntil>now&&farm===1){const im=document.createElement('img');im.className='pkscare';im.src='images/prank-scarecrow.webp';im.alt='';s.appendChild(im);const t=document.createElement('span');t.className='pkshield';t.textContent='🛡️ กันแกล้ง '+left(st.scareUntil-now);s.appendChild(t);}
  if(st.bat){const c=document.createElement('canvas');c.className='pkbat';s.appendChild(c);const b=document.createElement('img');b.className='pkbatfly';b.src='images/prank-bat.webp';b.alt='';s.appendChild(b);requestAnimationFrame(()=>startBats(c));}
  dock=document.createElement('div');dock.className='pkdock';
- if(visiting)dock.innerHTML='<button class="dv" data-dm><img src="images/prank-heart.webp" alt="">จอมแสบ</button><button data-p="bat"><img src="images/prank-bat.webp" alt="">หิ่งห้อย</button><button data-p="sign"><img src="images/prank-sign.webp" alt="">ปักป้าย</button>';
- else dock.innerHTML=(st.bat?'<button data-f="bat"><img src="images/prank-bat.webp" alt="">ไล่หิ่งห้อย</button>':'')+(st.signs.length?'<button data-f="sign"><img src="images/prank-sign.webp" alt="">ป้าย '+st.signs.length+'</button>':'')+'<button class="gold" data-f="scare"><img src="images/prank-scarecrow.webp" alt="">'+(st.scareUntil>now?'เฝ้าอยู่':'หุ่นไล่กา')+'</button>';
+ if(visiting)dock.innerHTML='<button class="dv" data-dm><img src="images/prank-heart.webp" alt="">จอมแสบ</button><button data-p="bat"><img src="images/prank-bat.webp" alt="">พายุหิมะ</button><button data-p="sign"><img src="images/prank-sign.webp" alt="">ปักป้าย</button>';
+ else dock.innerHTML=(st.bat?'<button data-f="bat"><img src="images/prank-bat.webp" alt="">ไล่พายุหิมะ</button>':'')+(st.signs.length?'<button data-f="sign"><img src="images/prank-sign.webp" alt="">ป้าย '+st.signs.length+'</button>':'')+'<button class="gold" data-f="scare"><img src="images/prank-scarecrow.webp" alt="">'+(st.scareUntil>now?'เฝ้าอยู่':'หุ่นไล่กา')+'</button>';
  document.body.appendChild(dock);
  dock.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>gardenPrank(b.dataset.p));
  dock.querySelector('[data-dm]')?.addEventListener('click',demonSheet);demonGarden(s);

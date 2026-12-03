@@ -1,6 +1,6 @@
 import {seeded,bkkHour} from './campaigns-engine.js?h=e62bb5e7';
 import {moleRound,moleHits,moleResult,MOLE} from './mole-engine.js?h=6f9747eb';
-import {basketRound,basketSend,basketResult,BASKET} from './basket-engine.js?h=6ca43a1f';
+import {basketRound,basketSend,basketResult,BASKET} from './basket-engine.js?h=a3cb21d0';
 import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=975089a9';
 import {candyStart,candyCheckpoint,candyFinish,candyAbandon} from './candy-engine.js?h=b9dd255f';
 const fail=m=>{throw new Error(m);},choose=(r,a)=>a[Math.floor(r()*a.length)],int=(r,a,b)=>a+Math.floor(r()*(b-a+1));
@@ -134,7 +134,7 @@ export function soloAction(source,account,ctx,input,rng=Math.random){const state
   if(state.pk?.phase==='active')return result();const fee=checkStart('pk',inHours(hours,rules.hours.pk));const angels=int(rng,5,10);state.pk={id:nonce,phase:'active',start:ctx.now,paidAt:ctx.now,fee,kind:shuffle(rng,Array.from({length:16},(_,i)=>i<angels?'angel':'devil'))};return result();
  }
  if(input.type==='pk-finish'){
-  const r=state.pk;if(!r||r.phase!=='active'||r.id!==input.round)fail('รอบจิ้มกระทงไม่ถูกต้อง');const picks=input.picks;if(!Array.isArray(picks)||picks.length!==4||new Set(picks).size!==4||picks.some(i=>!Number.isInteger(i)||i<0||i>15))fail('เลือกกระทง 4 ลูกที่ต่างกัน');r.picks=picks;r.angels=picks.filter(i=>r.kind[i]==='angel').length;r.phase='done';progress.cd.pk=ctx.now+MG_CD.pk*60000;const merit={4:100000,3:20000,2:0,1:-5000,0:-15000}[r.angels];
+  const r=state.pk;if(!r||r.phase!=='active'||r.id!==input.round)fail('รอบจิ้มกระทงไม่ถูกต้อง');const picks=input.picks;if(!Array.isArray(picks)||picks.length!==4||new Set(picks).size!==4||picks.some(i=>!Number.isInteger(i)||i<0||i>15))fail('เลือกกระทง 4 ลูกที่ต่างกัน');r.picks=picks;r.angels=picks.filter(i=>r.kind[i]==='angel').length;r.phase='done';progress.cd.pk=ctx.now+MG_CD.pk*60000;const merit=/* fix120 */{4:2,3:.4,2:0,1:-.1,0:-.3}[r.angels];
   if(merit>0)reward('pk','🪷','จิ้มกระทง +'+num(merit)+' กุศล',merit);else if(r.angels===2)reward('pk','📦','รางวัลปลอบใจจิ้มกระทง',0,{'bird-box-ostrich':10,'bird-box-dodo':10});else game.merit=(game.merit||0)+merit;r.gain=merit;return result();
  }
  if(input.type==='bs-start'){

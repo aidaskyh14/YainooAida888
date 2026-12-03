@@ -1,12 +1,12 @@
 import {ALPACA_MB} from './alpaca-menu.js?v=ss3-fix22&h=99f56b75';
-import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=4bbde6fb';import {demonTossLeft,DEMON_TOSS_FREE} from './demon-engine.js?h=2cc59dec';/* fix37 🗑️ */
+import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=4bbde6fb';import {demonTossLeft,DEMON_TOSS_FREE} from './demon-engine.js?h=4fe41e60';/* fix37 🗑️ */
 /* fix17 🎭 ไอเทมปีศาจ — ฝั่งเปลือกเกม (ทุกหน้า): ฝั่งคนโดน + กระเป๋า 48 ชม.
    อ่าน players/{uid}/gameViews/demon ของตัวเองเท่านั้น (ไม่มีชื่อคนแกล้ง) · หักอัตโนมัติตามเวลาจริง (ส่ง settle เมื่อถึงกำหนด)
-   วิดเจ็ตเล็กชิดขอบขวา (หัวใจ · หีบบัว · นาฬิกาทราย · กระเป๋า) · แจ้งเตือนเป็นแคปซูลเล็กมุมซ้ายบน · ฉากสวนวาดโดย prank-ui (อ่าน window.__DEMON) */
+   วิดเจ็ตเล็กชิดขอบขวา (หัวใจ · หีบของขวัญ · นาฬิกาทราย · กระเป๋า) · แจ้งเตือนเป็นแคปซูลเล็กมุมซ้ายบน · ฉากสวนวาดโดย prank-ui (อ่าน window.__DEMON) */
 const IT={
  music:{n:'กล่องดนตรีหมูจอมแสบ',img:'images/prank-musicbox.webp',e:'🎶',boom:100000,toss:50000},
  hour:{n:'นาฬิกาทรายจอมแสบ',img:'images/prank-hourglass.webp',e:'⏳',boom:200000,toss:100000},
- coffin:{n:'หีบบัวต้องมนต์',img:'images/prank-coffin.webp',e:'⛓️',boom:300000,toss:150000},
+ coffin:{n:'หีบของขวัญต้องมนต์',img:'images/prank-coffin.webp',e:'⛓️',boom:300000,toss:150000},
  heart:{n:'หัวใจทับทิมจอมแสบ',img:'images/prank-heart.webp',e:'💖',boom:500000,toss:250000},
  ghost:{n:'ของต้องมนต์',img:'images/alpaca-hw-ghost.webp',e:'🏮'}};/* fix21 🏮 ไม่ใช่ของในกระเป๋า (bag.demon ไม่มี ghost) */
 const GHOST_BROOM=100,MB=k=>ALPACA_MB[k]||{n:'ของแปรรูป',img:'images/alpaca-hw-ghost.webp',merit:0};
@@ -139,7 +139,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
   /* ---------- ฝั่งคนโดน ---------- */
   const seenKey='dmSeen:'+uid;let seenAt=Number(ls.get(seenKey)||0),firstView=true;
   const rowKey=r=>r.at+'|'+r.k+'|'+r.w+'|'+(r.n||0)+'|'+(r.amt||0);
-  const WHY={made:r=>'แปรรูปพลาด! ได้ของต้องมนต์ ×'+(r.n||1)+' ต้องส่งให้เพื่อนใน 24 ชม.',gsent:r=>'ส่งของต้องมนต์แล้ว ×'+(r.n||1),gsweep:r=>'🍃 ปัดกวาดของต้องมนต์ ×'+(r.n||1),gaccept:r=>'รับทราบของต้องมนต์ ×'+(r.n||1),gauto:r=>'ของต้องมนต์ครบ 24 ชม. หักอัตโนมัติ ×'+(r.n||1),hit:(r)=>IT.music.n+(r.n>1?' ×'+r.n:''),placed:r=>r.k==='hour'?'ใครสักคนวางนาฬิกาทรายจอมแสบในสวนคุณ':'ใครสักคนวางหีบบัวต้องมนต์ สวนถูกล็อก',tick:r=>'ทรายดูดกุศล'+(r.n>1?' ×'+r.n:''),timeout:r=>r.k==='coffin'?'ไม่เปิดหีบบัวใน 30 นาที':r.k==='ghost'?'ไม่ได้ส่งต่อ ของต้องมนต์ระเบิดในมือคุณ':'หัวใจต้องมนต์แตกในมือคุณ',flip:()=>'คว่ำนาฬิกาทรายแล้ว ทรายหยุด',green:()=>'เปิดหีบบัว หลุดมนต์',red:()=>'เปิดหีบบัว โดนมนต์เต็ม',reflect:()=>'มนต์สะท้อนกลับใส่คนแกล้ง คุณไม่เสียอะไร 😎',got:()=>'ใครสักคนส่งหัวใจทับทิมจอมแสบมาให้คุณ',passed:()=>'ส่งหัวใจต่อแล้ว 💌',items:r=>'หัวใจแตก หักของแทน '+fmt(r.n||0)+' ชิ้น',pay:()=>'จ่ายแทนหัวใจ'};
+  const WHY={made:r=>'แปรรูปพลาด! ได้ของต้องมนต์ ×'+(r.n||1)+' ต้องส่งให้เพื่อนใน 24 ชม.',gsent:r=>'ส่งของต้องมนต์แล้ว ×'+(r.n||1),gsweep:r=>'🍃 ปัดกวาดของต้องมนต์ ×'+(r.n||1),gaccept:r=>'รับทราบของต้องมนต์ ×'+(r.n||1),gauto:r=>'ของต้องมนต์ครบ 24 ชม. หักอัตโนมัติ ×'+(r.n||1),hit:(r)=>IT.music.n+(r.n>1?' ×'+r.n:''),placed:r=>r.k==='hour'?'ใครสักคนวางนาฬิกาทรายจอมแสบในสวนคุณ':'ใครสักคนวางหีบของขวัญต้องมนต์ สวนถูกล็อก',tick:r=>'ทรายดูดกุศล'+(r.n>1?' ×'+r.n:''),timeout:r=>r.k==='coffin'?'ไม่เปิดหีบของขวัญใน 30 นาที':r.k==='ghost'?'ไม่ได้ส่งต่อ ของต้องมนต์ระเบิดในมือคุณ':'หัวใจต้องมนต์แตกในมือคุณ',flip:()=>'คว่ำนาฬิกาทรายแล้ว ทรายหยุด',green:()=>'เปิดหีบของขวัญ หลุดมนต์',red:()=>'เปิดหีบของขวัญ โดนมนต์เต็ม',reflect:()=>'มนต์สะท้อนกลับใส่คนแกล้ง คุณไม่เสียอะไร 😎',got:()=>'ใครสักคนส่งหัวใจทับทิมจอมแสบมาให้คุณ',passed:()=>'ส่งหัวใจต่อแล้ว 💌',items:r=>'หัวใจแตก หักของแทน '+fmt(r.n||0)+' ชิ้น',pay:()=>'จ่ายแทนหัวใจ'};
   let selfPaid=0;/* fix23b: จ่ายแทนหัวใจเอง ไม่ต้องเล่นเอฟเฟกต์/นับซ้ำ */
   function logs(){const L=(view?.log||[]).slice().sort((a,b)=>a.at-b.at).filter(r=>!(r.k==='heart'&&(r.w==='pay'||(r.w==='items'&&r.at<=selfPaid))));const fresh=L.filter(r=>r.at>seenAt);if(L.length)seenAt=Math.max(seenAt,L.at(-1).at);ls.set(seenKey,String(seenAt));
     if(!fresh.length){firstView=false;return;}
@@ -152,12 +152,12 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
       if(r.w==='reflect')fxt(cx,cy,'🔁 สะท้อนกลับ!',true);if(r.w==='items'&&r.n)fxt(cx,cy,'💔 −'+fmt(r.n)+' ชิ้น');
     }paint();}
   function awaySum(rows){const g={};for(const r of rows){const k=r.k+'|'+(r.w==='timeout'?'t':r.w);(g[k] ||= {k:r.k,w:r.w,n:0,amt:0}).n+=r.n||1;g[k].amt+=r.amt;}
-    const list=Object.values(g),tot=list.reduce((a,x)=>a+x.amt,0);const label={hit:'กล่องดนตรีหมูจอมแสบ',tick:'นาฬิกาทรายดูดกุศล',timeout:'',green:'เปิดหีบบัว (หลุดมนต์)',red:'เปิดหีบบัว (โดนมนต์เต็ม)'};
-    open('<h3>🎭 ระหว่างที่คุณไม่อยู่…</h3><div class="dm-hint">ใครสักคนแกล้งคุณ · หักไปแล้วตามเวลาจริง · ไม่มีใครรู้ว่าใครแกล้ง</div><div class="dm-sum">'+list.map(x=>'<div><img src="'+IT[x.k].img+'" alt=""><span>'+(x.w==='timeout'?(x.k==='coffin'?'หีบบัวหมดเวลา':'หัวใจแตกในมือ'):(label[x.w]||IT[x.k].n))+' ×'+x.n+'</span><b>−'+fmt(x.amt)+'</b></div>').join('')+'<div class="tot"><span>💸</span><span>รวม</span><b>−'+fmt(tot)+'</b></div></div><div class="dm-row"><button class="dm-big" id="dmOkA">😤 รับทราบ</button></div>');
+    const list=Object.values(g),tot=list.reduce((a,x)=>a+x.amt,0);const label={hit:'กล่องดนตรีหมูจอมแสบ',tick:'นาฬิกาทรายดูดกุศล',timeout:'',green:'เปิดหีบของขวัญ (หลุดมนต์)',red:'เปิดหีบของขวัญ (โดนมนต์เต็ม)'};
+    open('<h3>🎭 ระหว่างที่คุณไม่อยู่…</h3><div class="dm-hint">ใครสักคนแกล้งคุณ · หักไปแล้วตามเวลาจริง · ไม่มีใครรู้ว่าใครแกล้ง</div><div class="dm-sum">'+list.map(x=>'<div><img src="'+IT[x.k].img+'" alt=""><span>'+(x.w==='timeout'?(x.k==='coffin'?'หีบของขวัญหมดเวลา':'หัวใจแตกในมือ'):(label[x.w]||IT[x.k].n))+' ×'+x.n+'</span><b>−'+fmt(x.amt)+'</b></div>').join('')+'<div class="tot"><span>💸</span><span>รวม</span><b>−'+fmt(tot)+'</b></div></div><div class="dm-row"><button class="dm-big" id="dmOkA">😤 รับทราบ</button></div>');
     sheet.querySelector('#dmOkA').onclick=close;}
   function todaySheet(){const L=(view?.log||[]).filter(r=>r.amt>0).slice(0,14);
     open('<h3>🎭 วันนี้โดนแกล้ง</h3><div class="dm-hint">ไม่มีใครรู้ว่าใครแกล้ง · ระบบไม่เก็บชื่อให้ดู</div>'+(L.length?'<div class="dm-sum">'+L.map(r=>'<div><img src="'+IT[r.k].img+'" alt=""><span>'+esc((WHY[r.w]||(()=>IT[r.k].n))(r))+'<br><small style="color:#9A7A68">'+new Date(r.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+'</small></span><b>−'+fmt(r.amt)+'</b></div>').join('')+'<div class="tot"><span>🎭</span><span>รวมวันนี้</span><b>−'+fmt(view?.tot?.n||0)+'</b></div></div>':'<div class="dm-fine">วันนี้ยังไม่โดนแกล้ง 🎉</div>'));}
-  /* หีบบัว: เลือกตรา 1 ดวง (ผลสุ่มไว้ตั้งแต่วาง) */
+  /* หีบของขวัญ: เลือกตรา 1 ดวง (ผลสุ่มไว้ตั้งแต่วาง) */
   function sealSheet(){const c=view?.cf?.[0];if(!c)return;
     open('<img class="dm-bigimg" src="'+IT.coffin.img+'" alt=""><h3>⛓️ เลือกตราผนึก 1 ดวง</h3><div class="dm-hint">⏳ <b class="dmcd">'+hms(c.until-now())+'</b> · ไม่เปิดในเวลา = −150,000 · ระหว่างนี้สวนถูกล็อก</div><div class="dm-seals">'+[0,1,2].map(i=>'<button class="dm-seal" data-s="'+i+'" aria-label="ตราผนึก '+(i+1)+'">🔮</button>').join('')+'</div><div class="dm-fine">🟢 หลุดมนต์ −50,000 · 🔴 โดนมนต์เต็ม −150,000 · 🔁 สะท้อนกลับใส่คนแกล้ง</div>',true);
     const cd=setInterval(()=>{const e=sheet.querySelector('.dmcd');if(!e||!sheet.classList.contains('on'))return clearInterval(cd);e.textContent=hms(c.until-now());},1000);
@@ -219,11 +219,11 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
     sheet.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>go([b.dataset.sw],true));sheet.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>go([b.dataset.ok],false));}
   /* fix22 📋 ศูนย์สรุปโดนแกล้ง (ไม่เด้งรัว): ต้องจัดการอะไร · ใช้อะไรแก้ · วันนี้โดนอะไรไปเท่าไหร่ */
   let unseen=Number(ls.get('dmUnseen:'+uid)||0);const setUnseen=n=>{unseen=n;ls.set('dmUnseen:'+uid,String(n));};
-  const LBL={hit:'กล่องดนตรีหมูจอมแสบ',tick:'นาฬิกาทรายดูดกุศล',timeout:'',green:'เปิดหีบบัว (หลุดมนต์)',red:'เปิดหีบบัว (โดนมนต์เต็ม)',gauto:'ของต้องมนต์ครบ 24 ชม.',gaccept:'รับทราบของต้องมนต์',gsweep:'ปัดกวาดของต้องมนต์ (ลดแล้ว)',items:'หัวใจ (หักของไม่พอ ส่วนที่ขาด)',pay:'จ่ายแทนหัวใจด้วยกุศล'};
+  const LBL={hit:'กล่องดนตรีหมูจอมแสบ',tick:'นาฬิกาทรายดูดกุศล',timeout:'',green:'เปิดหีบของขวัญ (หลุดมนต์)',red:'เปิดหีบของขวัญ (โดนมนต์เต็ม)',gauto:'ของต้องมนต์ครบ 24 ชม.',gaccept:'รับทราบของต้องมนต์',gsweep:'ปัดกวาดของต้องมนต์ (ลดแล้ว)',items:'หัวใจ (หักของไม่พอ ส่วนที่ขาด)',pay:'จ่ายแทนหัวใจด้วยกุศล'};
   function summarySheet(){setUnseen(0);paint();const v=view||{},t=now(),br=broom(),todo=[];
     const btn=(id,txt,dis)=>'<button class="dm-mini2 sw" data-do="'+id+'"'+(dis?' disabled':'')+'>'+txt+'</button>';
     if(v.ht?.length){const h=v.ht[0],l=h.seen?h.seen+HEART_TIME-t:HEART_TIME;todo.push(['heart','💖 หัวใจทับทิมจอมแสบ ×'+v.ht.length,'ต้องส่งต่อใน '+hms(l)+' · ไม่ส่ง −250,000/ดวง','ไม่ต้องใช้ของ · แค่เลือกเพื่อนส่งต่อ',btn('ht','💌 ส่งต่อ')]);}
-    if(v.cf?.length){const c=v.cf[0];todo.push(['coffin','⛓️ หีบบัวต้องมนต์ (สวนถูกล็อก)','ต้องเปิดใน '+hms(c.until-t)+' · ไม่เปิด −150,000','ไม่ต้องใช้ของ · เลือกตราผนึก 1 ใน 3',btn('cf','🔮 เลือกตรา')]);}
+    if(v.cf?.length){const c=v.cf[0];todo.push(['coffin','⛓️ หีบของขวัญต้องมนต์ (สวนถูกล็อก)','ต้องเปิดใน '+hms(c.until-t)+' · ไม่เปิด −150,000','ไม่ต้องใช้ของ · เลือกตราผนึก 1 ใน 3',btn('cf','🔮 เลือกตรา')]);}
     if(v.hg?.length)todo.push(['hour','⏳ นาฬิกาทรายจอมแสบ ×'+v.hg.length,'ดูด −10,000 ทุก 6 นาที','🔔 ระฆังทอง '+FLIP+' อัน/อัน (มี '+fmt(br)+')',btn('hg','🔄 คว่ำ',br<FLIP)]);
     if(v.gr?.length){const tot=v.gr.reduce((a,h)=>a+(Number(h.amt)||0),0),u=Math.min(...v.gr.map(h=>Number(h.until)||Infinity));todo.push(['ghost','🏮 ของต้องมนต์ที่มีคนส่งมา ×'+v.gr.length,'รวม −'+fmt(tot)+' · หักเต็มอัตโนมัติในอีก '+hms(u-t),'🔔 ระฆังทอง '+GHOST_BROOM+' อัน/ชิ้น ลด 20–50% (มี '+fmt(br)+')',btn('gr','🍃 จัดการ')]);}
     if(v.gh?.length){const u=Math.min(...v.gh.map(h=>Number(h.until)||Infinity));todo.push(['ghost','🏮 ของต้องมนต์ในมือคุณ ×'+v.gh.length,'ต้องส่งให้เพื่อนใน '+hms(u-t)+' ไม่งั้นระเบิดใส่ตัวเอง','ไม่ต้องใช้ของ · เลือกเพื่อนส่ง',btn('gh','💌 ส่ง')]);}
@@ -232,7 +232,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
     const rows=Object.values(g).sort((a,b)=>b.amt-a.amt),tot=rows.reduce((a,x)=>a+x.amt,0);
     open('<h3>📋 สรุปการโดนแกล้ง</h3><div class="dm-hint">ไม่มีใครรู้ว่าใครแกล้ง · ดูทีเดียวตรงนี้ได้ ไม่ต้องกดทีละอัน</div>'
       +'<div class="dm-sec">⚠️ ต้องจัดการตอนนี้</div>'+(todo.length?todo.map(([k,a,b2,need,act])=>'<div class="dm-gl"><span class="pic"><img src="'+IT[k].img+'" alt=""></span><div><b>'+a+'</b><small>'+b2+'</small><small class="nd">🧰 '+need+'</small></div><div class="r">'+act+'</div></div>').join(''):'<div class="dm-fine">ไม่มีอะไรค้าง 🎉</div>')
-      +'<div class="dm-sec">🎭 วันนี้โดนอะไรไปบ้าง</div>'+(rows.length?'<div class="dm-sum">'+rows.map(x=>'<div><img src="'+IT[x.k].img+'" alt=""><span>'+esc(x.w==='timeout'?(x.k==='coffin'?'หีบบัวหมดเวลา':x.k==='ghost'?'ของต้องมนต์ระเบิดในมือ':'หัวใจแตกในมือ'):(LBL[x.w]||IT[x.k].n))+' ×'+x.n+'</span><b>−'+fmt(x.amt)+'</b></div>').join('')+'<div class="tot"><span>💸</span><span>รวมวันนี้</span><b>−'+fmt(tot)+'</b></div></div>':'<div class="dm-fine">วันนี้ยังไม่เสียอะไร 🎉</div>')
+      +'<div class="dm-sec">🎭 วันนี้โดนอะไรไปบ้าง</div>'+(rows.length?'<div class="dm-sum">'+rows.map(x=>'<div><img src="'+IT[x.k].img+'" alt=""><span>'+esc(x.w==='timeout'?(x.k==='coffin'?'หีบของขวัญหมดเวลา':x.k==='ghost'?'ของต้องมนต์ระเบิดในมือ':'หัวใจแตกในมือ'):(LBL[x.w]||IT[x.k].n))+' ×'+x.n+'</span><b>−'+fmt(x.amt)+'</b></div>').join('')+'<div class="tot"><span>💸</span><span>รวมวันนี้</span><b>−'+fmt(tot)+'</b></div></div>':'<div class="dm-fine">วันนี้ยังไม่เสียอะไร 🎉</div>')
       +'<div class="dm-fine">🛡️ หุ่นไล่กากัน 🎶 ⏳ ⛓️ ได้ (💖 🏮 ทะลุ) · 🔔 ระฆังทองคราฟได้ที่ร้านปีใหม่</div>');
     sheet.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>({ht:passSheet,cf:sealSheet,hg:flipSheet,gr:ghostPileSheet,gh:ghostHoldSheet})[b.dataset.do]?.());}
   /* fix23 💌 ส่งหัวใจหลายดวงทีเดียว: เลือกเพื่อนได้หลายคน (คนละ 1 ดวง) · ส่งดวงที่ใกล้หมดเวลาก่อน */
@@ -267,7 +267,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
     let H='';
     const ht=(v.ht||[]).slice().sort((a,c)=>(a.seen?a.seen:t)-(c.seen?c.seen:t));
     if(ht.length)H+='<div class="dm-sec">💖 หัวใจทับทิมจอมแสบ ×'+ht.length+' <small>ส่งต่อไม่ทัน = −250,000/ดวง · หรือกด 🎁 จ่ายด้วยของ '+fmt(HEART_STAY)+' ชิ้นแทน</small></div>'+(ht.filter(h=>(h.passes||0)<3).length>1?'<div class="dm-gb"><button data-mp="1" class="on">💌 ส่งหลายดวงทีเดียว (เลือกหลายคน)</button></div>':'')+ht.map((h,i)=>{const last=(h.passes||0)>=3;return row(IT.heart.img,'หัวใจดวงที่ '+(i+1)+(last?' <span class="dm-last">ทอดสุดท้าย</span>':''),(h.seen?'⏳ '+(last?'แตกใน ':'ส่งต่อภายใน ')+cd(h.seen+HEART_TIME):'⏳ เริ่มนับเมื่อเข้าเกม')+(last?' · ส่งต่อไม่ได้แล้ว':''),(last?'':btn('data-ph="'+esc(h.id)+'"','💌 ส่งต่อ'))+btn('data-hp="'+esc(h.id)+'"','🎁 จ่าย'),last?'':'ส่งได้อีก '+(3-(h.passes||0))+' ทอด');}).join('');
-    if(v.cf?.length)H+='<div class="dm-sec">⛓️ หีบบัวต้องมนต์ <small>สวนถูกล็อกจนกว่าจะเปิด</small></div>'+v.cf.map(c=>row(IT.coffin.img,'หีบบัวในสวนคุณ','⏳ ต้องเปิดภายใน '+cd(c.until)+' · ไม่เปิด −150,000',btn('data-do="cf"','🔮 เลือกตรา'))).join('');
+    if(v.cf?.length)H+='<div class="dm-sec">⛓️ หีบของขวัญต้องมนต์ <small>สวนถูกล็อกจนกว่าจะเปิด</small></div>'+v.cf.map(c=>row(IT.coffin.img,'หีบของขวัญในสวนคุณ','⏳ ต้องเปิดภายใน '+cd(c.until)+' · ไม่เปิด −150,000',btn('data-do="cf"','🔮 เลือกตรา'))).join('');
     if(v.hg?.length)H+='<div class="dm-sec">⏳ นาฬิกาทรายจอมแสบ ×'+v.hg.length+' <small>ดูด −10,000 ทุก 6 นาที</small></div>'+v.hg.map(h=>row(IT.hour.img,'นาฬิกาทรายในสวน','⏳ หมดใน '+cd(h.end)+' · 🍃 คว่ำใช้ระฆังทอง '+FLIP+' (มี '+fmt(br)+') หรือของ '+fmt(FLIP*ALT_X)+' ชิ้น',btn('data-do="hg"','🔄 คว่ำ'))).join('');
     if(v.gh?.length){const g=groupBy(v.gh);H+='<div class="dm-sec">🏮 ของต้องมนต์ในมือคุณ ×'+v.gh.length+' <small>ต้องส่งให้เพื่อน ไม่งั้นระเบิดใส่ตัวเอง</small></div>'+g.map(x=>'<div class="dm-gl">'+ghostPic(x.g)+'<div><b>'+esc(MB(x.g).n)+'ต้องมนต์ ×'+x.n+'</b><small>⏳ ส่งภายใน '+cd(x.until)+'</small></div><div class="r"><span class="dm-amt">−'+fmt(x.amt)+'</span>'+btn('data-do="gh"','💌 ส่ง')+'</div></div>').join('');}
     if(v.gr?.length){H+='<div class="dm-sec">🏮 ของต้องมนต์ที่มีคนส่งมา ×'+v.gr.length+' <small>🔔 ระฆังทอง '+GHOST_BROOM+'/ชิ้น (หรือของ '+fmt(GHOST_BROOM*ALT_X)+') ลด 20–50% · ไม่จัดการ = หักเต็ม</small></div>'+v.gr.slice().sort((a,c)=>a.until-c.until).map(h=>'<div class="dm-gl">'+ghostPic(h.g)+'<div><b>'+esc(MB(h.g).n)+'ต้องมนต์</b><small>⏳ หักอัตโนมัติใน '+cd(h.until)+'</small></div><div class="r"><span class="dm-amt">−'+fmt(h.amt)+'</span>'+btn('data-do="gr"','🍃 จัดการ')+'</div></div>').join('');}
@@ -278,7 +278,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
     const g={};for(const r of (v.log||[]).filter(r=>r.amt>0&&isToday(r))){const key=r.k+'|'+r.w;(g[key] ||= {k:r.k,w:r.w,n:0,amt:0}).n+=r.n||1;g[key].amt+=r.amt;}
     const rows=Object.values(g).sort((a,c)=>c.amt-a.amt),tot=rows.reduce((a,x)=>a+x.amt,0);
     open('<h3>🎭 ศูนย์จอมแสบ</h3><div class="dm-hint">ทุกอย่างที่โดน/ที่ถืออยู่ รวมไว้ตรงนี้ · ไม่มีใครรู้ว่าใครแกล้ง</div><div class="dm-scroll">'+H
-      +'<div class="dm-sec">📉 วันนี้เสียไปแล้ว</div>'+(rows.length?'<div class="dm-sum">'+rows.map(x=>'<div><img src="'+IT[x.k].img+'" alt=""><span>'+esc(x.w==='timeout'?(x.k==='coffin'?'หีบบัวหมดเวลา':x.k==='ghost'?'ของต้องมนต์ระเบิดในมือ':'หัวใจแตกในมือ'):(LBL[x.w]||IT[x.k].n))+' ×'+x.n+'</span><b>−'+fmt(x.amt)+'</b></div>').join('')+'<div class="tot"><span>💸</span><span>รวมวันนี้</span><b>−'+fmt(tot)+'</b></div></div>':'<div class="dm-fine">วันนี้ยังไม่เสียอะไร 🎉</div>')
+      +'<div class="dm-sec">📉 วันนี้เสียไปแล้ว</div>'+(rows.length?'<div class="dm-sum">'+rows.map(x=>'<div><img src="'+IT[x.k].img+'" alt=""><span>'+esc(x.w==='timeout'?(x.k==='coffin'?'หีบของขวัญหมดเวลา':x.k==='ghost'?'ของต้องมนต์ระเบิดในมือ':'หัวใจแตกในมือ'):(LBL[x.w]||IT[x.k].n))+' ×'+x.n+'</span><b>−'+fmt(x.amt)+'</b></div>').join('')+'<div class="tot"><span>💸</span><span>รวมวันนี้</span><b>−'+fmt(tot)+'</b></div></div>':'<div class="dm-fine">วันนี้ยังไม่เสียอะไร 🎉</div>')
       +itemsLost(v.log,isToday)+'</div><div class="dm-fine">🛡️ หุ่นไล่กากัน 🎶 ⏳ ⛓️ ได้ (💖 🏮 ทะลุ) · 🔔 ระฆังทองคราฟได้ที่ร้านปีใหม่</div><div class="dm-row"><button class="dm-big dark" id="dmCClose">ปิด</button></div>');
     sheet.querySelector('#dmCClose').onclick=close;
     sheet.querySelectorAll('[data-ph]').forEach(x=>x.onclick=()=>passSheet(x.dataset.ph));sheet.querySelectorAll('[data-hp]').forEach(x=>x.onclick=()=>heartPaySheet(x.dataset.hp));sheet.querySelector('[data-mp]')?.addEventListener('click',multiPassSheet);
@@ -291,7 +291,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
   function paint(){if(stopped)return;const t=now(),v=view||{},b=bag(),parts=[];
     prevBag=b;
     const farm=(screen?.()||'farm')==='farm',pill=(w,img,txt,extra='')=>'<div class="dm-p '+w+extra+'" data-w="'+w+'" role="button" tabindex="0"><img src="'+img+'" alt="">'+txt+'</div>';
-    /* fix23: ปุ่มเดียว 🎭 + ตัวเลขของที่ค้าง (หัวใจ/หีบบัว/นาฬิกาทราย/ผีสิง) · เนื้อหาเปลี่ยนเฉพาะตอนจำนวนเปลี่ยน → กดได้ทุกครั้ง */
+    /* fix23: ปุ่มเดียว 🎭 + ตัวเลขของที่ค้าง (หัวใจ/หีบของขวัญ/นาฬิกาทราย/ผีสิง) · เนื้อหาเปลี่ยนเฉพาะตอนจำนวนเปลี่ยน → กดได้ทุกครั้ง */
     {const n=(v.ht?.length||0)+(v.cf?.length||0)+(v.hg?.length||0)+(v.gh?.length||0)+(v.gr?.length||0),mine=Object.values(b).reduce((a,x)=>a+x,0);
      const hot=(v.ht||[]).some(h=>h.seen&&h.seen+HEART_TIME-t<5*60000)||(v.cf||[]).length>0||(v.gh||[]).some(h=>h.until-t<3600e3);
      if(n||mine||unseen)parts.push('<div class="dm-p dm-one'+(hot?' hot':'')+(n?' has':'')+'" data-w="center" role="button" tabindex="0"><img src="'+IT.heart.img+'" alt="">🎭'+(n?'<b class="dm-badge">'+(n>99?'99+':n)+'</b>':(unseen?'<b class="dm-badge dot">•</b>':''))+'</div>');}

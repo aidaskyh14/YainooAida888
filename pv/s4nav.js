@@ -12,10 +12,10 @@
  const SYS=[
   ['farm','🌾 ฟาร์ม','ปลูก · แต่งสวน',farmGo,'home'],
   ['house','🏠 บ้าน','ห้องนอน · ครัว · ใต้ดิน',()=>{closeAll();window.__S4B&&window.__S4B.house();},'home'],
-  ['backyard','🍳 หลังบ้าน','ทำอาหาร · แฮมสเตอร์',G('backyard'),'home'],
+  ['backyard','🍳 หลังบ้าน','ครัวกลางแจ้ง · ทำอาหาร',G('backyard'),'home'],
   ['barn','🐔 โรงเรือนสัตว์','ไก่ วัว หมู ปลา เม่น',()=>{closeAll();window.__S4B&&window.__S4B.zone('barn');},'ani'],
   ['safari','🦒 ซาฟารี','นกกระจอกเทศ · โดโด้',G('birds'),'ani'],
-  ['petcare','🐾 Pet Care','สวนหมา · สวนแมว',pet,'ani'],
+  ['petcare','🐾 Pet Care','หมา · แมว · แฮมสเตอร์',G('pets')/* fix120b */,'ani'],
   ['alpaca','🦙 ทุ่งอัลปาก้า','ตัดขน · โรงงาน 2 แห่ง',G('alpaca'),'ani'],
   ['fishing','🎣 ตกปลา','20 แท่น · VIP',G('fishing'),'place'],
   ['shop','📈 ตลาดสวน','หุ้น · รับซื้อ',G('shop'),'place'],

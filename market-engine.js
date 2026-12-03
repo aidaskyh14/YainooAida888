@@ -77,7 +77,7 @@ export const antiHave=(game,k)=>{const n=Number(game.bag?.antidote?.['a'+k]);ret
 /* ตัดสินยาพิษที่โดน: ใช้น้ำมนต์คู่กัน (ไม่หัก) หรือรับทราบ (หักกุศล ไม่ต่ำกว่า 0) */
 export function poisonApply(game,hit,use){
  if(use){if(antiHave(game,hit.k)<1)throw new Error('ไม่มี'+HW_ANTI[hit.k].n);game.bag ||= {};game.bag.antidote ||= {};game.bag.antidote['a'+hit.k]=antiHave(game,hit.k)-1;return {st:'u',lost:0};}
- const before=Math.max(0,game.merit||0);game.merit=R2(Math.max(0,before-hit.d));return {st:'h',lost:R2(before-game.merit)};}
+ /* fix120s5 */if(!(Number(hit.at)>=1796339763000)||!(Number(hit.d)<=10))return {st:'h',lost:0};/* ของปาที่ค้างจากซีซั่นก่อน/สเกลเก่า ไม่หัก */const before=Math.max(0,game.merit||0);game.merit=R2(Math.max(0,before-hit.d));return {st:'h',lost:R2(before-game.merit)};}
 /* ยาพิษค้างเกินเวลา: เห็นแล้ว 10 นาที หรือยังไม่เคยเห็นเกิน 24 ชม. → นับว่ารับทราบ */
 export const poisonExpired=(h,now)=>h.st==='p'&&!!h.seen&&now>=h.seen+HW_DECIDE;
 /* fix16: เริ่มนับ 10 นาทีทีละขวด (ขวดถัดไปเริ่มนับต่อจากขวดก่อนหน้า) · onlyId = เฉพาะขวดที่เพิ่งขึ้นจอ */

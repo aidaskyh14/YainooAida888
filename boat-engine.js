@@ -47,7 +47,7 @@ export const BOAT_BIRD_ITEMS=['ostrich-egg','ostrich-feather','dodo-egg','dodo-f
 export const BOAT_COOK_POOL=['food.ออมเล็ตโรซี่','gfood.r1','gfood.r2','gfood.r3','gfood.r4','gfood.r5','gfood.r6','gfood.b1','gfood.b2','gfood.b3','gfood.b4','gfood.b5','gfood.b6','gfood.b7','gfood.b8'];
 /* fix17 นางฟ้าคริสต์มาส 2 ตน */
 export const BOAT_MM_SPELL=10; // ❄️ คลื่นมนต์ทวนกระแส: เลื่อนที่นำ ถอย 10 ครั้งเดียวต่อการแข่ง
-export const BOAT_MM_SHARE=.4,BOAT_MM_NEED=1,BOAT_MM_N=3,BOAT_MM_LINE=90,BOAT_MM_WAIT=12*60000,BOAT_MM_TEAMS=2,BOAT_MM_FAR=200,/* fix38 *//* fix35/fix36 */BOAT_MM_GOAL=100,BOAT_MM_STEP=20,BOAT_MM_BONUS=.6,BOAT_MM_LOSE=1,BOAT_MM_LATE=300000,BOAT_MM_CD=5*60000,BOAT_MM_SEND=[1,2,3];
+export const BOAT_MM_SHARE=.4,BOAT_MM_NEED=1,BOAT_MM_N=3,BOAT_MM_LINE=90,BOAT_MM_WAIT=12*60000,BOAT_MM_TEAMS=2,BOAT_MM_FAR=200,/* fix38 *//* fix35/fix36 */BOAT_MM_GOAL=100,BOAT_MM_STEP=20,BOAT_MM_BONUS=.6,BOAT_MM_LOSE=1,BOAT_MM_LATE=.6/* fix120 */,BOAT_MM_CD=5*60000,BOAT_MM_SEND=[1,2,3];
 export const BOAT_MM_POKE=.01,BOAT_MM_POKE_BOXES=10,BOAT_MM_POKE_CD=15*60000;
 export const BOAT_MM_MENUS=['food-01','food-02','food-03','food-04','food-05','food-06','food-07','food-08','food-09','food-10','food-11','food-12','gfood-r1','gfood-r2','gfood-r3','gfood-r4','gfood-r5','gfood-r6','gfood-r7','gfood-r8','gfood-b1','gfood-b2','gfood-b3','gfood-b4','gfood-b5','gfood-b6','gfood-b7','gfood-b8'];
 /* กล่องสุ่มจากการจิ้มนางฟ้าคริสต์มาส (อยู่ในกระเป๋าหลัก · กล่องอัลปาก้าอยู่หน้าฟาร์มจึงไม่รวม) */

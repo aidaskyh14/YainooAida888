@@ -3,7 +3,7 @@ const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศล�
 /* fix17 🎭 ไอเทมปีศาจ 4 ชิ้น (แกล้งสวนเพื่อน) — กติกาล้วน ใช้บนคลาวด์ (หน้าเว็บใช้ค่าคงที่/ข้อความเท่านั้น)
    🎶 กล่องดนตรีหมูปีศาจ −50,000 ทันที (fix18: เดิม −20,000)
    ⏳ นาฬิกาทรายปีศาจ ดูด −10,000 ทุก 6 นาที 1 ชม. (รวม −100,000) · เจ้าของคว่ำได้ด้วยระฆังทอง 20 · สวนหนึ่งมีพร้อมกันได้ 3 อัน
-   ⛓️ หีบบัวต้องมนต์ ล็อกสวน · เจ้าของเลือกตรา 1 ใน 3 (−50,000 / −150,000 / สะท้อน −150,000 ใส่คนแกล้ง หน่วง 5–30 นาที) · ไม่เปิดใน 30 นาที = −150,000 · ทีละ 1 อัน
+   ⛓️ หีบของขวัญต้องมนต์ ล็อกสวน · เจ้าของเลือกตรา 1 ใน 3 (−50,000 / −150,000 / สะท้อน −150,000 ใส่คนแกล้ง หน่วง 5–30 นาที) · ไม่เปิดใน 30 นาที = −150,000 · ทีละ 1 อัน
    💖 หัวใจทับทิมปีศาจ คนถือมีเวลา 10 นาที (นับเมื่อออนไลน์) ส่งต่อได้ 3 ทอด ห้ามคืนคนส่ง · หมดเวลา −2.5 · ทะลุหุ่นไล่กา
    ของในกระเป๋าต้องใช้ใน 48 ชม. ไม่งั้นระเบิดใส่ตัวเอง (≈2 เท่า) · ทิ้งลงบ่อได้ (ครึ่งหนึ่งของระเบิด)
    ไม่บอก ไม่เก็บชื่อคนแกล้งในข้อมูลที่คนโดนอ่านได้ · ส่งไม่ได้ทุกกรณี = ข้อความเดียวกัน */
@@ -11,7 +11,7 @@ export const DEMON_KINDS=['music','hour','coffin','heart'];
 export const DEMON={
  music:{n:'กล่องดนตรีหมูจอมแสบ',e:'🎶',img:'prank-musicbox',amt:.5,boom:1,toss:.5,cap:150,pair:50},
  hour:{n:'นาฬิกาทรายจอมแสบ',e:'⏳',img:'prank-hourglass',tick:.1,every:6*60000,ticks:10,boom:2,toss:1,cap:30,pair:8,max:3,flip:100},
- coffin:{n:'หีบบัวต้องมนต์',e:'⛓️',img:'prank-coffin',green:.5,red:1.5,reflect:1.5,time:30*60000,boom:3,toss:1.5,cap:25,pair:6,max:1},
+ coffin:{n:'หีบของขวัญต้องมนต์',e:'⛓️',img:'prank-coffin',green:.5,red:1.5,reflect:1.5,time:30*60000,boom:3,toss:1.5,cap:25,pair:6,max:1},
  heart:{n:'หัวใจทับทิมจอมแสบ',e:'💖',img:'prank-heart',amt:2.5,time:10*60000,passes:3,boom:5,toss:2.5,cap:25,resend:60*60000}};
 export const HEART_MSG='หัวใจต้องมนต์  คุณจำเป็นที่จะจะต้องส่งต่อ  หัวใจนี้ถ้าไม่อย่างนั้น จะมีอันเป็นไป  ไม่เชื่อใช่ไหม   ก็ลองดูสิ ฮ่า ฮ่า ฮ่า';
 export const DEMON_MUSIC_BULK=50,DEMON_HEART_HOLD=10;
@@ -90,7 +90,7 @@ export function boxRoll(game,x17,box,quantity,now,rng,pity={}){if(!PET_BOXES.inc
 export const freshDm=now=>({v:1,day:thaiDay(now),got:{music:0,hour:0,coffin:0,heart:0},hg:[],cf:[],ht:[],gh:[],gr:[],log:[],tot:{d:thaiDay(now),n:0}});
 export function dmView(v,now){const d=v&&typeof v==='object'?structuredClone(v):freshDm(now);const day=thaiDay(now);
   if(d.day!==day){d.day=day;d.got={music:0,hour:0,coffin:0,heart:0};}
-  for(const k of ['hg','cf','ht','gh','gr','log'])d[k]=Array.isArray(d[k])?d[k]:[];d.got ||= {music:0,hour:0,coffin:0,heart:0};if(d.tot?.d!==day)d.tot={d:day,n:0};return d;}
+  for(const k of ['hg','cf','ht','gh','gr','log'])d[k]=Array.isArray(d[k])?d[k]:[];/* fix120s5 *//* ของจอมแสบ/ประวัติที่ค้างมาก่อนเปิดซีซั่น 5 = เคลียร์ทิ้ง ไม่หักกุศล */for(const k of ['hg','cf','ht','gh','gr','log'])d[k]=d[k].filter(x=>x&&Number(x.at)>=1796339763000);if(!(d.s5>=1796339763000)){d.mu=0;d.s5=1796339763000;}d.got ||= {music:0,hour:0,coffin:0,heart:0};if(d.tot?.d!==day)d.tot={d:day,n:0};return d;}
 export const dmActive=d=>!!(d&&(d.mu>0||d.hg?.length||d.cf?.length||d.ht?.length||d.gh?.length||d.gr?.length));
 const vLog=(d,row)=>{d.log.unshift(row);d.log=d.log.slice(0,40);if(row.amt>0)d.tot.n+=row.amt;};
 const hgDue=(h,now)=>Math.min(DEMON.hour.ticks,Math.floor((Math.min(now,h.flip||Infinity)-h.at)/DEMON.hour.every));
@@ -134,7 +134,7 @@ export function demonSend({game,ax17,d,priv,actor,victim,kind,now,scare,rng,n=1}
   for(const [u,p] of Object.entries(s.p))if(p.d!==day&&!(p.lh>now-DEMON.heart.resend))delete s.p[u];
   const pair=s.p[victim]&&s.p[victim].d===day?s.p[victim]:(s.p[victim]={d:day,m:0,h:0,c:0,last:0,lh:s.p[victim]?.lh||0});
   const nope=()=>fail(DEMON_NOPE);
-  /* fix20: ไม่จำกัดการแกล้งแล้ว (ไม่มีเพดานต่อวันของคนแกล้ง/คนโดน/คู่เดิม) · เหลือเฉพาะกลไกของไอเทม: หุ่นไล่กา · นาฬิกาทราย 3 อัน/สวน · หีบบัวทีละ 1 · หัวใจค้างพร้อมกัน 3 · กล่องดนตรีส่งทีละหลายกล่องได้ */
+  /* fix20: ไม่จำกัดการแกล้งแล้ว (ไม่มีเพดานต่อวันของคนแกล้ง/คนโดน/คู่เดิม) · เหลือเฉพาะกลไกของไอเทม: หุ่นไล่กา · นาฬิกาทราย 3 อัน/สวน · หีบของขวัญทีละ 1 · หัวใจค้างพร้อมกัน 3 · กล่องดนตรีส่งทีละหลายกล่องได้ */
   if(kind!=='heart'&&(scare||0)>now)nope();
   if(kind==='hour'&&d.hg.length>=D.max)nope();if(kind==='coffin'&&d.cf.length>=D.max)nope();
   if(kind==='heart'&&d.ht.length>=DEMON_HEART_HOLD)nope();
@@ -147,7 +147,7 @@ export function demonSend({game,ax17,d,priv,actor,victim,kind,now,scare,rng,n=1}
     d.cf.push({id,at:now,until:now+D.time});priv.cf ||= {};priv.cf[id]={by:actor,seal:perm,at:now};out.dmc=now+D.time;vLog(d,{k:'coffin',amt:0,at:now,w:'placed'});}
   if(kind==='heart'){d.ht.push({id,at:now,seen:0,passes:0});priv.ht ||= {};priv.ht[id]={from:actor,chain:[actor],at:now};vLog(d,{k:'heart',amt:0,at:now,w:'got'});}
   return out;}
-/* เปิดหีบบัว: ผลสุ่มไว้ตั้งแต่วาง · สะท้อน = คนแกล้งเสีย (หน่วง 5–30 นาที) */
+/* เปิดหีบของขวัญ: ผลสุ่มไว้ตั้งแต่วาง · สะท้อน = คนแกล้งเสีย (หน่วง 5–30 นาที) */
 export function coffinOpen(d,priv,game,id,pick,now,rng){const c=d.cf.find(x=>x.id===id),p=priv.cf?.[id];if(!c||!p)fail('หีบนี้เปิดไปแล้ว');if(!Number.isInteger(pick)||pick<0||pick>2)fail('เลือกตราผนึก 1 ดวง');
   const r=p.seal[pick],D=DEMON.coffin;let amt=0,reflect=null;
   if(r==='g')amt=D.green;else if(r==='r')amt=D.red;else reflect={to:p.by,merit:-D.reflect,after:now+DEMON_REFLECT[0]+Math.floor(rng()*(DEMON_REFLECT[1]-DEMON_REFLECT[0]))};

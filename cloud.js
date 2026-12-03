@@ -6,18 +6,18 @@ import {adminReset} from './admin-reset.js?h=3d706e5e';
 import {openLootBoxes} from './loot-box-engine.js?h=74cbbae9';
 import {farmDropsAction} from './farm-drops-engine.js?h=bb425f22';
 import {onSchedule} from 'firebase-functions/v2/scheduler';
-import {farmAction,friendAction} from './farm-engine.js?h=ef825d59';
+import {farmAction,friendAction} from './farm-engine.js?h=2fdfe0da';
 import {splitGame,joinGame} from './save-schema.js?h=eef4832b';
 import {observeGameplay} from './campaign-progress.js?h=8936d38a';
-import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=1a2b5b7d';
-import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=dd505d99';
+import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=51d68cb1';
+import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=492bab14';
 import {kangAction,freshKang,kangPublic,kangFeePaid,kangItemsPaid,kangClear} from './kang-engine.js?h=82312623';
 import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=e62bb5e7';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {ATM_CARD,BANKS,bankOk,bankPrime,bankGold,bankBonus,atmFeeRate,atmUses,atmUse,atmSentN,ATM_PER_DAY,ATM_BONUS_EVERY,ATM_BONUS,atmHasCard,atmToday,atmCanSend,atmCheckAmount,atmPinOk,atmCheckPin,atmRecord,atmPushHist,atmDay,FX_PER_DAY,FX_MAX,fxRateCents,fxPay,fxToday,fxCheck,fxRecord} from './atm-engine.js?h=4aa709b6';
 import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=ac05a9b9';
 import {outingsAction} from './outings-engine.js?h=724f951a';
-import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=7168a332';
+import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=828d58da';
 import {CATALOG as CATALOG_ALL} from './catalog.js?h=68db7868';
 import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=08494df8';
 import {nbDay} from './nb-quest.js?h=04d58b39';
@@ -26,12 +26,12 @@ import {initializeApp} from 'firebase-admin/app';
 import {getFirestore,FieldValue,FieldPath,Timestamp} from 'firebase-admin/firestore';
 import {onCall,HttpsError} from 'firebase-functions/v2/https';
 import {createCloudCore,refuse} from './cloud-core.js?h=2cc70be6';
-import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=a3338292';
+import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=cab31f5f';
 import {rainLogic,rainGoldOpen,RAIN_MS,RAIN_GOLD_MAX} from './rain-engine.js?h=a1f2cb7c';
 import {TW_TH,TW_TREES,TW_PICK_OPEN,TW_PICK_TIME,TW_MERIT,TW_PRANKS,TW_CUT,TW_ROB,TW_ROB_HOUSES,TW_CUT4,TW_SURPRISE,TW_SURPRISE_MERIT,TW_SHIELD_DROP,TW_AXES,TW_CATS,TW_BAT_MS,TW_BAT_WARN,TW_BAT_SETTLE,TW_BAT_LEVELS,twRoundAt,twNextRound,twHouseScore,twRank,twShuffle,twSupply,twBatLogic,twBatScore,TW_ROB_PAY,twRobGive} from './tree-engine.js?h=b6044b97';
 import {hwmAction} from './hwmini-engine.js?h=d7d917c3';
 import {mahakusalAction,mkBoxCounts,MK_FISH_DROP} from './mahakusal-engine.js?h=a202bba3';
-import {DEMON,DEMON_NOPE,PET_BOXES,dmView,dmActive,demonSync,demonSend,demonToss,petRoll,boxRoll,victimSettle,coffinOpen,hourFlip,heartPass,heartPay,ghostGive,ghostSend,ghostClear} from './demon-engine.js?h=2cc59dec';
+import {DEMON,DEMON_NOPE,PET_BOXES,dmView,dmActive,demonSync,demonSend,demonToss,petRoll,boxRoll,victimSettle,coffinOpen,hourFlip,heartPass,heartPay,ghostGive,ghostSend,ghostClear} from './demon-engine.js?h=4fe41e60';
 import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=b70d329b';
 import {charAction,charAdminSet,charOf} from './char-engine.js?h=575702ec';import {TRIBES,TRIBE_IDS} from './outfit-catalog.js?h=2a42788e';
 import {cityAction,cityAdmin,cityView,publicWorld,manState} from './city-engine.js?h=44c22f95';import {pageantAdmin,pageantAction,pageantView,garland,questionDoc} from './pageant-engine.js?h=57a4a41c';import {YAINOO_QUESTIONS,GENERAL_QUESTIONS} from './city-questions.js?h=10246fe6';import {MAX_IN_CITY,MAN} from './city-catalog.js?h=d68f3e58';
@@ -418,7 +418,7 @@ export const marketActionCloud=callable(async req=>core.action({uid:req.auth.uid
  const coins=out.coinsUsed?ctx.coins-out.coinsUsed:undefined;
  return {writes,...(coins!==undefined?{coins}:{}),response:{config:out.config,dividend:out.dividend,gain:(game.merit||0)-(prior.merit||0),serverNow:ctx.now,poison:Array.isArray(market.poison)?market.poison:[],antidote:game.bag?.antidote||{},...(out.sold?{sold:out.sold}:{}),...(out.prizes?{prizes:out.prizes}:{}),...(out.crafted?{crafted:out.crafted}:{}),...(out.extra||{}),...(thrown?{thrown}:{})}};}}));
 
-export const farmActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'farm',partIds:['inventory','wallet','house','farm-settings','farm-1','farm-2','farm-3','farm-4','animals-alpaca','animals-campaigns','animals-prank'],worldIds:['world/campaigns'],apply:async(game,worlds,ctx)=>{if(ctx.dmc>ctx.now&&(req.data?.input?.type||'status')!=='status')refuse('⛓️ สวนถูกหีบบัวต้องมนต์ล็อกอยู่ เปิดตราผนึกก่อนนะ');Object.assign(game,farmAction(game,ctx,{type:'status',farm:req.data?.input?.farm??1}).game);recordCampaign(game,worlds['world/campaigns']||{},'pump',0,ctx.now);const prior=structuredClone(game),out=farmAction(game,ctx,req.data?.input||{},()=>randomInt(4294967296)/4294967296);Object.assign(game,out.game);observeGameplay(prior,game,'farm',worlds['world/campaigns']||{},ctx.now,[],()=>randomInt(4294967296)/4294967296,{pumpHarvests:out.pump||0});const halloween=Object.entries(game.bag?.halloween||{}).flatMap(([k,q])=>q>(prior.bag?.halloween?.[k]||0)?[{path:'halloween.'+k,quantity:q-(prior.bag?.halloween?.[k]||0)}]:[]);return {response:{count:out.count,items:out.items,harvested:out.harvested||[],results:out.results||[],outputs:out.outputs||[],consumed:out.consumed||[],...(out.prank?{prank:out.prank}:{}),halloween,pumpPlots:game.sub?.campaigns?.pump?.pumpPlots||0,pumpActive:!!worlds['world/campaigns']?.pump?.start&&worlds['world/campaigns'].pump.start<=ctx.now&&worlds['world/campaigns'].pump.end>ctx.now,serverNow:ctx.now}};}}));
+export const farmActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'farm',partIds:['inventory','wallet','house','farm-settings','farm-1','farm-2','farm-3','farm-4','animals-alpaca','animals-campaigns','animals-prank'],worldIds:['world/campaigns'],apply:async(game,worlds,ctx)=>{if(ctx.dmc>ctx.now&&(req.data?.input?.type||'status')!=='status')refuse('⛓️ สวนถูกหีบของขวัญต้องมนต์ล็อกอยู่ เปิดตราผนึกก่อนนะ');Object.assign(game,farmAction(game,ctx,{type:'status',farm:req.data?.input?.farm??1}).game);recordCampaign(game,worlds['world/campaigns']||{},'pump',0,ctx.now);const prior=structuredClone(game),out=farmAction(game,ctx,req.data?.input||{},()=>randomInt(4294967296)/4294967296);Object.assign(game,out.game);observeGameplay(prior,game,'farm',worlds['world/campaigns']||{},ctx.now,[],()=>randomInt(4294967296)/4294967296,{pumpHarvests:out.pump||0});const halloween=Object.entries(game.bag?.halloween||{}).flatMap(([k,q])=>q>(prior.bag?.halloween?.[k]||0)?[{path:'halloween.'+k,quantity:q-(prior.bag?.halloween?.[k]||0)}]:[]);return {response:{count:out.count,items:out.items,harvested:out.harvested||[],results:out.results||[],outputs:out.outputs||[],consumed:out.consumed||[],...(out.prank?{prank:out.prank}:{}),halloween,pumpPlots:game.sub?.campaigns?.pump?.pumpPlots||0,pumpActive:!!worlds['world/campaigns']?.pump?.start&&worlds['world/campaigns'].pump.start<=ctx.now&&worlds['world/campaigns'].pump.end>ctx.now,serverNow:ctx.now}};}}));
 export const friendsActionCloud=callable(async req=>{
  const input=req.data?.input||{},owner=input.owner;if(typeof owner!=='string'||!/^[-a-zA-Z0-9_]{1,128}$/.test(owner)||owner===req.auth.uid)refuse('สวนไม่ถูกต้อง');const farm=input.farm??1;if(!Number.isInteger(farm)||farm<1||farm>4)refuse('ฟาร์มไม่ถูกต้อง');
  return core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'friends',partIds:['inventory','wallet','animals-friends'],apply:async(game,worlds,ctx,tx)=>{
@@ -763,7 +763,7 @@ export const rumorAdminCloud=callable(async req=>{
 });
 
 /* fix17 🎭 ไอเทมปีศาจ: players/{uid}/gameViews/demon = สิ่งที่คนโดนเห็น (ไม่มีชื่อคนแกล้ง) · privateDemon/{uid} = ใครวาง (เซิร์ฟเวอร์เท่านั้น)
-   root.dmp = มีของค้างให้ตัดสิน (เข้าเกมแล้วตัดสินทันที) · root.dmc = สวนถูกหีบบัวล็อกถึงเวลา · demonLog/{วัน}/e/* = บันทึกเฉพาะแอดมิน */
+   root.dmp = มีของค้างให้ตัดสิน (เข้าเกมแล้วตัดสินทันที) · root.dmc = สวนถูกหีบของขวัญล็อกถึงเวลา · demonLog/{วัน}/e/* = บันทึกเฉพาะแอดมิน */
 const DM_VIEW=u=>'players/'+u+'/gameViews/demon',DM_PRIV=u=>'privateDemon/'+u,dmRng=()=>randomInt(4294967296)/4294967296;
 const dmOkPlayer=d=>d.exists&&d.data().storageVersion===2&&(!d.data().approval||d.data().approval==='approved');
 async function dmLoad(tx,u,now){const [v,p]=await Promise.all([tx.get(db.doc(DM_VIEW(u))),tx.get(db.doc(DM_PRIV(u)))]);const v0=v.exists?v.data():null;return {d:dmView(v0,now),priv:p.exists?structuredClone(p.data()):{},v0,p0:p.exists?p.data():null};}
@@ -802,7 +802,7 @@ export const demonActionCloud=callable(async req=>{
    const tbox=t?await dmLoad(tx,input.to,now):null;
    const r=victimSettle(box.d,game,now);res.lost=r.lost;
    if(type==='seal'){const o=coffinOpen(box.d,box.priv,game,String(input.id||''),input.pick,now,dmRng);res.seal={result:o.result,amt:o.amt,seal:o.seal};
-    if(o.reflect)writes['players/'+o.reflect.to+'/ledger/zz-dm-'+String(input.id).slice(0,40)]={merit:o.reflect.merit,title:'⛓️ มนต์หีบบัวสะท้อนกลับ',msg:'มนต์ที่คุณส่งไป ย้อนกลับมาหาคุณ',after:o.reflect.after,at:FieldValue.serverTimestamp(),source:'demon'};
+    if(o.reflect)writes['players/'+o.reflect.to+'/ledger/zz-dm-'+String(input.id).slice(0,40)]={merit:o.reflect.merit,title:'⛓️ มนต์หีบของขวัญสะท้อนกลับ',msg:'มนต์ที่คุณส่งไป ย้อนกลับมาหาคุณ',after:o.reflect.after,at:FieldValue.serverTimestamp(),source:'demon'};
     dmLog(writes,now,{w:'seal',k:'coffin',r:o.result,from:o.reflect?.to||null,to:ctx.uid,tn:String(ctx.name||'').slice(0,40)});}
    if(type==='flip')res.flip=hourFlip(box.d,game,String(input.id||''),now,input.alt);
    if(type==='hpay')res.hpay=heartPay(box.d,box.priv,game,String(input.id||''),input.how,now);

@@ -2,7 +2,7 @@
 const fail=m=>{throw new Error(m);};
 const int=(r,a,b)=>a+Math.floor(r()*(b-a+1)),pick=(r,a)=>a[Math.floor(r()*a.length)],uni=(r,a,b)=>a+r()*(b-a);
 const shuffle=(r,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-export const BASKET={cost:6,minMerit:20000,cooldown:15*60000,length:30000,grace:2500,items:30,slots:30,maxPieces:18,
+export const BASKET={cost:6,minMerit:.4/* fix120 */,cooldown:15*60000,length:30000,grace:2500,items:30,slots:30,maxPieces:18,
   all:{base:30000,perSecond:1500,cap:50000,jackpot:100000,jackpotSeconds:{easy:25,mid:21,hard:17}},
   two:{'1,2':15000,'0,2':8000,'0,1':3000},one:{2:-10000,1:-12000,0:-15000},none:-20000};
 export function basketRound(rng,now,id){
