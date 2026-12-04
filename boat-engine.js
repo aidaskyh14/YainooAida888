@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=68db7868';
+import {CATALOG} from './catalog.js?h=0f09df13';
 import {rainLogic,rainScore,RAIN_MS,RAIN_WARN,RAIN_LEVELS,RAIN_SETTLE,RAIN_LATE,RAIN_TEAM_MIN,RAIN_TEAM_POS,RAIN_TEAM_BACK,RAIN_ANCHOR_BACK,RAIN_PLUS_CAP} from './rain-engine.js?h=a1f2cb7c';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* กติกาเลื่อนเป็นฟังก์ชันล้วน: ใช้กับ transaction บนคลาวด์ ไม่สร้างผู้เล่นจำลอง */
@@ -54,7 +54,7 @@ export const BOAT_MM_MENUS=['food-01','food-02','food-03','food-04','food-05','f
 export const BOAT_POKE_BOXES=[['item','boxdog'],['box','cat'],['box','hamster'],['birdbox','ostrich'],['birdbox','dodo'],['box','plant'],['box','fruit']];
 export const BOAT_FOOD_MERIT=[.001,.002];
 export const BOAT_STAR_MERIT={1:.002,2:.003,3:.005,4:.007,5:.01,6:.01};
-export const BOAT_ALPACA={'wool-yarn':[1,'ไหมพรม'],'wool-mittens':[2,'ถุงมือขนฟู'],'wool-beanie':[2,'หมวกบีนนี่'],'wool-bag':[2,'กระเป๋าพาสเทล'],'wool-scarf':[3,'ผ้าพันคอสายรุ้ง'],'wool-blanket':[3,'ผ้าห่มนุ่มฟู'],'wool-plush':[4,'ตุ๊กตาอัลปาก้า'],'wool-goldbag':[4,'กระเป๋าหรูขนทอง'],'wool-cloak':[5,'เสื้อคลุมราชวงศ์ทอง'],'wool-rug':[6,'พรมขนทองยัยหนู'],
+export const BOAT_ALPACA={/* fix122 *//* 🦌 เมนูกวาง: ใช้เป็นเสบียงแข่งรถเลื่อนหิมะ + เอลฟ์ชิงธงได้ */'rdfood-skewer':[4,'กวางเสียบไม้'],'rdfood-sausage':[4,'ไส้กรอกกวาง'],'rdfood-jerky':[4,'เนื้อกวางแดดเดียว'],'rdfood-dumpling':[5,'ซาลาเปากวาง'],'rdfood-burger':[5,'เบอร์เกอร์กวาง'],'rdfood-curry':[5,'ข้าวแกงกะหรี่กวาง'],'rdfood-stew':[6,'สตูว์กวาง'],'rdfood-pie':[6,'พายเนื้อกวาง'],'rdfood-steak':[6,'สเต๊กกวางย่าง'],'rdfood-roast':[6,'ขากวางอบ'],'wool-yarn':[1,'ไหมพรม'],'wool-mittens':[2,'ถุงมือขนฟู'],'wool-beanie':[2,'หมวกบีนนี่'],'wool-bag':[2,'กระเป๋าพาสเทล'],'wool-scarf':[3,'ผ้าพันคอสายรุ้ง'],'wool-blanket':[3,'ผ้าห่มนุ่มฟู'],'wool-plush':[4,'ตุ๊กตาอัลปาก้า'],'wool-goldbag':[4,'กระเป๋าหรูขนทอง'],'wool-cloak':[5,'เสื้อคลุมราชวงศ์ทอง'],'wool-rug':[6,'พรมขนทองยัยหนู'],
  'meat-skewer':[1,'ลูกชิ้นปิ้ง'],'meat-sausage':[1,'ไส้กรอกสมุนไพร'],'meat-steak':[2,'สเต็ก'],'meat-burger':[2,'เบอร์เกอร์ชีส'],'meat-smoked':[2,'รมควัน'],'meat-massaman':[3,'มัสมั่น'],'meat-ghostsoup':[3,'ต้มข่าหม้อไฟ'],'meat-winestew':[4,'ตุ๋นไวน์แดง'],'meat-royal':[5,'ชุดเนื้อราชวงศ์'],'meat-buffet':[6,'บุฟเฟต์ทองคำ']};
 export const stayCost=n=>{const m=BOAT_STAY_MULT[Math.max(1,n)-1]??BOAT_STAY_MULT[BOAT_STAY_MULT.length-1];return Object.fromEntries(Object.entries(BOAT_STAY_COST).map(([k,v])=>[k,v*m]));};
 const isKick=c=>c==='kick'||c==='kickall'||c==='kick2';

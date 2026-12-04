@@ -1,6 +1,6 @@
-import {CATALOG} from './catalog.js?h=68db7868';
+import {CATALOG} from './catalog.js?h=0f09df13';
 import {BOXES,BOX_QUANTITIES,getBoxCount,MERIT_TABLE,SPEED_TABLE} from './loot-box-catalog.js?h=872c2831';
-import {decorBoxPool} from './decor-prices.js?h=0ce01728';
+import {decorBoxPool} from './decor-prices.js?h=9ce0e0b5';
 import {OUTFITS,BOX_CLASS} from './outfit-catalog.js?h=2a42788e';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 let POOLS=null;const pools=()=>{if(POOLS)return POOLS;POOLS={};for(const c of CATALOG){if(!c.p.startsWith('decor.'))continue;const k=decorBoxPool(c.p.slice(6));if(k)(POOLS[k] ||= []).push(c);}return POOLS;};

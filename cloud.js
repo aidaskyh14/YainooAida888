@@ -1,38 +1,38 @@
-import {rumorAction,RUMOR_GOOD,RUMOR_BAD,RUMOR_TIME} from './rumor-engine.js?h=770797bc';
+import {rumorAction,RUMOR_GOOD,RUMOR_BAD,RUMOR_TIME} from './rumor-engine.js?h=be09d4be';
 import {foodCraftAction,luxFeedAction} from './food-craft-engine.js?h=2b900dc0';
 import {safariAction} from './safari-engine.js?h=3b0cee03';
-import {adminCenter} from './admin-center-engine.js?h=5097a73a';
+import {adminCenter} from './admin-center-engine.js?h=701f4478';
 import {adminReset} from './admin-reset.js?h=3d706e5e';
-import {openLootBoxes} from './loot-box-engine.js?h=74cbbae9';
-import {farmDropsAction} from './farm-drops-engine.js?h=bb425f22';
+import {openLootBoxes} from './loot-box-engine.js?h=99681e44';
+import {farmDropsAction} from './farm-drops-engine.js?h=039c06ea';
 import {onSchedule} from 'firebase-functions/v2/scheduler';
-import {farmAction,friendAction} from './farm-engine.js?h=2fdfe0da';
+import {farmAction,friendAction} from './farm-engine.js?h=4e63f777';
 import {splitGame,joinGame} from './save-schema.js?h=eef4832b';
-import {observeGameplay} from './campaign-progress.js?h=8936d38a';
-import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=51d68cb1';
-import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=492bab14';
+import {observeGameplay} from './campaign-progress.js?h=74520aa3';
+import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=3fe6a7e1';
+import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=6caa0318';
 import {kangAction,freshKang,kangPublic,kangFeePaid,kangItemsPaid,kangClear} from './kang-engine.js?h=82312623';
-import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=e62bb5e7';
+import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=d74e1371';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {ATM_CARD,BANKS,bankOk,bankPrime,bankGold,bankBonus,atmFeeRate,atmUses,atmUse,atmSentN,ATM_PER_DAY,ATM_BONUS_EVERY,ATM_BONUS,atmHasCard,atmToday,atmCanSend,atmCheckAmount,atmPinOk,atmCheckPin,atmRecord,atmPushHist,atmDay,FX_PER_DAY,FX_MAX,fxRateCents,fxPay,fxToday,fxCheck,fxRecord} from './atm-engine.js?h=4aa709b6';
-import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=ac05a9b9';
-import {outingsAction} from './outings-engine.js?h=724f951a';
+import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=ae2d1533';
+import {outingsAction} from './outings-engine.js?h=8bc38adb';
 import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=828d58da';
-import {CATALOG as CATALOG_ALL} from './catalog.js?h=68db7868';
-import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=08494df8';
-import {nbDay} from './nb-quest.js?h=04d58b39';
+import {CATALOG as CATALOG_ALL} from './catalog.js?h=0f09df13';
+import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=dba4c2c2';
+import {nbDay} from './nb-quest.js?h=a31be50b';
 import {funrunAction,funrunPublic} from './funrun-engine.js?h=1b7cf80b';
 import {initializeApp} from 'firebase-admin/app';
 import {getFirestore,FieldValue,FieldPath,Timestamp} from 'firebase-admin/firestore';
 import {onCall,HttpsError} from 'firebase-functions/v2/https';
-import {createCloudCore,refuse} from './cloud-core.js?h=2cc70be6';
-import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=cab31f5f';
+import {createCloudCore,refuse} from './cloud-core.js?h=73e77f76';
+import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=729eafa1';
 import {rainLogic,rainGoldOpen,RAIN_MS,RAIN_GOLD_MAX} from './rain-engine.js?h=a1f2cb7c';
 import {TW_TH,TW_TREES,TW_PICK_OPEN,TW_PICK_TIME,TW_MERIT,TW_PRANKS,TW_CUT,TW_ROB,TW_ROB_HOUSES,TW_CUT4,TW_SURPRISE,TW_SURPRISE_MERIT,TW_SHIELD_DROP,TW_AXES,TW_CATS,TW_BAT_MS,TW_BAT_WARN,TW_BAT_SETTLE,TW_BAT_LEVELS,twRoundAt,twNextRound,twHouseScore,twRank,twShuffle,twSupply,twBatLogic,twBatScore,TW_ROB_PAY,twRobGive} from './tree-engine.js?h=b6044b97';
 import {hwmAction} from './hwmini-engine.js?h=d7d917c3';
 import {mahakusalAction,mkBoxCounts,MK_FISH_DROP} from './mahakusal-engine.js?h=a202bba3';
 import {DEMON,DEMON_NOPE,PET_BOXES,dmView,dmActive,demonSync,demonSend,demonToss,petRoll,boxRoll,victimSettle,coffinOpen,hourFlip,heartPass,heartPay,ghostGive,ghostSend,ghostClear} from './demon-engine.js?h=4fe41e60';
-import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=b70d329b';
+import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=42b2fc66';
 import {charAction,charAdminSet,charOf} from './char-engine.js?h=575702ec';import {TRIBES,TRIBE_IDS} from './outfit-catalog.js?h=2a42788e';
 import {cityAction,cityAdmin,cityView,publicWorld,manState} from './city-engine.js?h=44c22f95';import {pageantAdmin,pageantAction,pageantView,garland,questionDoc} from './pageant-engine.js?h=57a4a41c';import {YAINOO_QUESTIONS,GENERAL_QUESTIONS} from './city-questions.js?h=10246fe6';import {MAX_IN_CITY,MAN} from './city-catalog.js?h=d68f3e58';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
@@ -126,7 +126,7 @@ export const boatActionCloud=callable(async req=>{
    } else {delete input.roster;delete input.names;}
    if(input.type==='supply'&&input.group!=='alpaca') {
      const path=(input.group==='food'?'food.':input.group==='drink'?'drink.':'gfood.')+input.food;
-     const {CATALOG}=await import('./catalog.js?h=68db7868');
+     const {CATALOG}=await import('./catalog.js?h=0f09df13');
      if(!CATALOG.some(c=>c.p===path))refuse('อาหารไม่ถูกต้อง','invalid-argument');
    }
    if(input.type==='card'){const box=(current.boxes||[]).find(b=>b.id===input.box);if(box){const card=box.deck?.[input.index];input.target=['cut','cut1','burn','ink','crab'].includes(card)?input.targetBoat:input.targetPerson;}}
@@ -202,7 +202,7 @@ export const fishingActionCloud=callable(async req=>core.action({uid:req.auth.ui
 }}));
 
 export const eventsActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'events',worldIds:['world/topspenders'],apply:async(game,worlds,ctx,tx)=>{
- const {rollGacha,topSpenders}=await import('./events-engine.js?h=47e5ff7f');const input=req.data?.input||{},writes={},updates={};
+ const {rollGacha,topSpenders}=await import('./events-engine.js?h=cc26159b');const input=req.data?.input||{},writes={},updates={};
  if(input.type==='spin'){
    /* S4 ข้อ 47: หมุนละ 10 เหรียญ */if(ctx.coins<10)refuse('ต้องใช้เหรียญปีใหม่ 10 เหรียญ');const reward=rollGacha();
    if(reward.type!=='none'){const ref=db.doc('mail/'+ctx.uid+'/items/gacha-rewards'),prior=await tx.get(ref),old=prior.exists?prior.data():{},items={...(old.items||{})};for(const[k,n]of Object.entries(reward.items||{}))items[k]=(items[k]||0)+n;writes[ref.path]={title:'รางวัลลัคกี้กาชาปองสะสม',msg:reward.extra||'จากตู้กาชาปอง',icon:'🎁',kusal:(old.kusal||0)+(reward.k||0),coins:0,items,createdAt:FieldValue.serverTimestamp(),from:'กาชาปอง'};if(!prior.exists)updates['players/'+ctx.uid]={mailCount:FieldValue.increment(1)};reward.mailNew=!prior.exists;}
@@ -231,7 +231,7 @@ export const campaignsActionCloud=callable(async req=>{
  const rebuild=['start','stop'].includes(input.type)||!prior.exists||Date.now()-(prior.data().updatedAt||0)>=RANK_STALE;
  const scores=rebuild?await collectCampaignScores():null;
  return core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'campaigns',partIds:['wallet','animals-campaigns'],worldIds:['world/campaigns','world/campaign-ranks'],apply:async(game,worlds,ctx,tx)=>{
- const {campaignControl,claimCampaign,buildBoards}=await import('./campaigns-engine.js?h=e62bb5e7'),config=worlds['world/campaigns']||{},writes={};let reward=0;
+ const {campaignControl,claimCampaign,buildBoards}=await import('./campaigns-engine.js?h=d74e1371'),config=worlds['world/campaigns']||{},writes={};let reward=0;
  if(['start','stop','news'].includes(input.type))writes['world/campaigns']=campaignControl(config,input,ctx);
  else if(input.type==='claim')reward=claimCampaign(game,config,input);
  else if(input.type!=='status')refuse('รายการไม่ถูกต้อง');
@@ -824,7 +824,7 @@ export const alpacaActionCloud=callable(async req=>{
   const writes={},updates={},now=ctx.now,res={serverNow:now};
   if(type==='order')res.order=factoryOrder(game,ctx.x17,input,now,dmRng);
   else if(type==='battery')res.battery=factoryBattery(game,ctx.x17,now,dmRng);
-  else{const box=ctx.admin?null:await dmLoad(tx,ctx.uid,now);const prior=structuredClone(game),out=factoryClaim(game,ctx.x17,now,ctx.admin?()=>.999999:dmRng);/* แอดมินไม่โดนผีสิง */observeGameplay(prior,game,'alpaca',worlds['world/campaigns']||{},now);/* fix22d: กุศลจากโรงงานนับเข้าแคมเปญเลี้ยงสัตว์เหมือนเดิม */{const {ALPACA_MENU:AM}=await import('./alpaca-menu.js?h=99f56b75');let pp=0;for(const[k,q]of Object.entries(out.got||{})){const m=AM.find(v=>v.id===k);if(m)pp+=Math.round((m.merit||0)*50000/100)*q;}if(pp>0)recordCampaign(game,worlds['world/campaigns']||{},'proc',pp,now);}/* S4: แคมเปญโรงงานนี้หนูคุม */
+  else{const box=ctx.admin?null:await dmLoad(tx,ctx.uid,now);const prior=structuredClone(game),out=factoryClaim(game,ctx.x17,now,ctx.admin?()=>.999999:dmRng);/* แอดมินไม่โดนผีสิง */observeGameplay(prior,game,'alpaca',worlds['world/campaigns']||{},now);/* fix22d: กุศลจากโรงงานนับเข้าแคมเปญเลี้ยงสัตว์เหมือนเดิม */{const {ALPACA_MENU:AM}=await import('./alpaca-menu.js?h=65d96f7e');let pp=0;for(const[k,q]of Object.entries(out.got||{})){const m=AM.find(v=>v.id===k);if(m)pp+=Math.round((m.merit||0)*50000/100)*q;}if(pp>0)recordCampaign(game,worlds['world/campaigns']||{},'proc',pp,now);}/* S4: แคมเปญโรงงานนี้หนูคุม */
    if(out.ghosts.length){victimSettle(box.d,game,now);ghostGive(box.d,box.priv,ctx.uid,out.ghosts,now,dmRng,game);const lock=box.d.cf.length?Math.max(...box.d.cf.map(c=>c.until)):0;dmSave(writes,updates,ctx.uid,box,now,{dmc:lock});res.view=box.d;
     dmLog(writes,now,{w:'ghost',k:'ghost',n:out.ghosts.length,from:ctx.uid,fn:String(ctx.name||'').slice(0,40),to:ctx.uid,tn:String(ctx.name||'').slice(0,40)});}
    res.claim={got:out.got,merit:out.merit,ghosts:out.ghosts.map(x=>({g:x.g,amt:x.amt})),n:out.n,stale:out.stale||0};}

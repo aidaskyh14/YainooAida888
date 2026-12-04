@@ -56,7 +56,7 @@ body.sheet #pbar,body.dedit #pbar{display:none}
    if(d.s4up){const m=d.s4up;if(m.s4fx)m.k=active==='ham'?'':active;try{zone.contentWindow.postMessage(m,'*');}catch(_){}return;}
    if(d.go){try{parent.postMessage(d,'*');}catch(_){}return;}}});
  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sp){open(b.dataset.sp);return;}if(b.dataset.i!=null&&ready){try{cw().postMessage({s4run:+b.dataset.i},'*');}catch(_){}}};
- zone.src='zone3d/index.html?h=66f2db3f&z=pets';
+ zone.src='zone3d/index.html?h=743cd79a&z=pets';
  draw();let sp0=Q.get('sp');try{sp0=sp0||sessionStorage.getItem('petsSp');sessionStorage.removeItem('petsSp');}catch(e){}open(SP[sp0]?sp0:'dog');
  window.__pets={open,act,get active(){return active;},get ready(){return ready;},get dock(){return dock;},last};
 })();

@@ -6,6 +6,7 @@ export const CAMPAIGNS=[
  {id:'cook',ic:'👩‍🍳',bg:'#FFE3EC',n:'เสน่ห์ปลายจวัก',d:'คราฟอาหารบ้าน/สวน หมักไวน์ เก็บดอกไม้ เก็บของเม่น • มีช่วงเวลาพิเศษ + เมนูเด่นรายวัน ×3',th:[4200,10200,21000,34000,51000,72000,98000,128000,170000,220000]},
  {id:'pump',ic:'🍇',bg:'#EFE4FF',n:'องุ่น 12 ลูกต้อนรับปีใหม่',d:'ทุก 6 แปลงองุ่นที่เก็บ = ของปีใหม่ 1 ชิ้น • นับเป็นแปลง • คืนไฟคริสต์มาส 18:00–22:00 ได้ของหายากง่ายสุด',th:[850,2100,4200,6800,10200,14400,19600,26000,32000,42000]},
  {id:'proc',ic:'🏭',bg:'#E4ECFF',n:'โรงงานนี้หนูคุม',d:'รับของจากโรงงานแปรรูปอัลปาก้า • ของ 1 ชิ้น = กุศลของเมนูนั้น ÷ 100 แต้ม • ผีสิงไม่นับ',th:[300,800,1600,2700,4000,5600,7500,9800,12500,16000]},
+ {id:'deer',ic:'🦌',bg:'#FFE8E0',n:'ครัวกวางดาวเหนือ',d:'ทำเมนูกวางสำเร็จที่โรงงานแปรรูป • 1 จาน = แต้มเท่าจำนวนเนื้อกวางของเมนูนั้น (10–30) • จานที่ไม่สำเร็จไม่นับ',th:[10,30,60,100,160,240,340,460,600,800],rw:[.1,.2,.4,.7,1,1.5,2,3,5,10]},
  {id:'mkd',ic:'🐒',bg:'#FFF0C2',n:'แม่ลิงขยันเก็บ',d:'เก็บผ้าอ้อมลิงที่หล่นบนพื้นซาฟารี • ขาว 1 • กล้วย 3 • ดาว 8 • ทอง 25 แต้ม • ผ้าอ้อมจากไอเท็มเร่ง นับครึ่ง',th:[30,80,160,280,430,620,850,1120,1450,1850]}];
 export const FISH_EVENTS=[['g','🌊 น้ำขึ้นสูง','ปลาตำนานออกง่าย ×2',{legend:2}],['g','🌈 รุ้งกินน้ำ','ยูนิคอร์น/แกะทอง ×3',{uni:3}],['g','✨ จันทร์เต็มดวง','แกะทอง ×5',{gold:5}],['g','🦈 ฉลามว่ายเข้าบ่อ','ฉลาม 4 ตัว ×2',{shark:2}],['g','🍀 ลมเย็นนำโชค','คะแนน ×1.5',{pts:1.5}],['g','🎣 ปลากินเหยื่อดี','ได้ 2 ตัวต่อตา',{two:1}],
  ['b','🏜️ น้ำลด','ปลาตำนาน ×0.5',{legend:.5}],['b','🌫️ หมอกลง','ปลาหายาก ×0.5',{rare:.5}],['b','🌧️ พายุเข้า','รอนานขึ้น 2 เท่า',{slow:1}],['b','🐊 จระเข้ป่วน','คะแนนฉลาม ×0.5',{sharkpts:.5}],['b','🪣 บ่อขุ่น','คะแนน ×0.7',{pts:.7}],['b','🐙 หมึกยักษ์ขโมยเหยื่อ','30% ตกได้ปลาว่าง',{miss:.3}]];
@@ -36,7 +37,7 @@ export function campaignControl(config,input,ctx){
 }
 export function claimCampaign(game,config,input){
  const c=CAMPAIGNS.find(c=>c.id===input.campaign),current=config?.[input.campaign],x=game.sub?.campaigns?.[input.campaign],step=input.step;
- if(!c||!current||x?.round!==current.round||!Number.isInteger(step)||step<0||step>=10||x.score<c.th[step])throw new Error('คะแนนยังไม่ถึงขั้นนี้');if(x.claimed.includes(step))throw new Error('รับรางวัลแล้ว');x.claimed.push(step);game.merit=(game.merit||0)+CAMPAIGN_REWARDS[step];return CAMPAIGN_REWARDS[step];
+ if(!c||!current||x?.round!==current.round||!Number.isInteger(step)||step<0||step>=10||x.score<c.th[step])throw new Error('คะแนนยังไม่ถึงขั้นนี้');if(x.claimed.includes(step))throw new Error('รับรางวัลแล้ว');x.claimed.push(step);const rw=(c.rw||CAMPAIGN_REWARDS)[step];game.merit=(game.merit||0)+rw;return rw;
 }
 
 export function seeded(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000;};}
@@ -55,3 +56,5 @@ export function buildBoards(rows,settings,keep=300){
 }
 
 /* fix114 */
+
+/* fix122 *//* 🦌 แต้มแคมเปญครัวกวาง: จานที่ทำสำเร็จ × จำนวนเนื้อกวางของเมนู */export function deerCampaignPoints(got,menu){let p=0;for(const[k,q]of Object.entries(got||{})){const m=menu.find(v=>v.id===k);if(m&&m.deer)p+=(m.need.venison||0)*q;}return p;}

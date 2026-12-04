@@ -1,5 +1,5 @@
 /* Bounded collection receipts. No clock writes and no writes to the visited owner. */
-import {seeded} from './campaigns-engine.js?h=e62bb5e7';
+import {seeded} from './campaigns-engine.js?h=d74e1371';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* S4 รอบ 3 ข้อ 13: ไม้/หิน/หญ้าขึ้นเร็วขึ้น — ฟาร์มตัวเองทุก 10 นาที (ขึ้นแน่ 2–4 ชิ้น) · ฟาร์มเพื่อนทุก 20 นาที (2–5 ชิ้น มีไม้/หินด้วย) */
 export const DROP_OWN_MS=10*60000,DROP_FRIEND_MS=20*60000;

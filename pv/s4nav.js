@@ -16,6 +16,7 @@
   ['barn','🐔 โรงเรือนสัตว์','ไก่ วัว หมู ปลา เม่น',()=>{closeAll();window.__S4B&&window.__S4B.zone('barn');},'ani'],
   ['safari','🦒 ซาฟารี','นกกระจอกเทศ · โดโด้',G('birds'),'ani'],
   ['petcare','🐾 Pet Care','หมา · แมว · แฮมสเตอร์',G('pets')/* fix120b */,'ani'],
+  ['reindeer','🦌 กวางเรนเดียร์','คอกกวาง · สมุดกวาง',G('reindeer'),'ani'],/* fix122 */
   ['alpaca','🦙 ทุ่งอัลปาก้า','ตัดขน · โรงงาน 2 แห่ง',G('alpaca'),'ani'],
   ['fishing','🎣 ตกปลา','20 แท่น · VIP',G('fishing'),'place'],
   ['shop','📈 ตลาดสวน','หุ้น · รับซื้อ',G('shop'),'place'],

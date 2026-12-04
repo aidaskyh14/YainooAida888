@@ -1,8 +1,8 @@
 /* fix21 🏭 โรงงานแปรรูปอัลปาก้า — คิดบนเซิร์ฟเวอร์ (สั่งงาน / รับของ) · ไฟล์นี้อยู่ฝั่งเซิร์ฟเวอร์เท่านั้น (โอกาสผีสิงไม่ส่งไปหน้าเว็บ)
    ของในเกม: คีย์แคตตาล็อก → ที่เก็บจริง (bag.* / sub.*) · คีย์ที่ไม่อยู่ในแคตตาล็อก (ของที่แปรรูปได้) = sub.alpaca.bag.<คีย์>
    'wine' = ไวน์ทุกชนิดรวมกัน (หักกองใหญ่ก่อน) · 'anyflower' = ดอกไม้กองที่มากที่สุดกองเดียว — เหมือนหน้าโรงงานเดิมทุกอย่าง */
-import {CATALOG} from './catalog.js?h=68db7868';
-import {ALPACA_MB} from './alpaca-menu.js?h=99f56b75';
+import {CATALOG} from './catalog.js?h=0f09df13';
+import {ALPACA_MB} from './alpaca-menu.js?h=65d96f7e';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const GHOST_ODDS={old:.5,hw:.5},JOBS_MAX=100,ORDER_MAX=10,HOUR=3600e3,GEAR_KEY='boost-gear',GEAR_CUT=.7,CLAIM_BONUS=1.2;
 const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
@@ -29,7 +29,7 @@ function adopt(a,x17,now,rng){if(x17.afm)return;x17.afm=1;const af=x17.af;let i=
    const s='old'+now.toString(36)+Math.floor(rng()*1e9).toString(36)+'-'+(i++);af.push({s,id:x.id,m,st,e});j.sk=s;}}
 /* สั่งงาน: หักวัตถุดิบ (+เฟือง) ทันที · ลงเครื่องที่ว่างก่อน (ขน 0–1 / เนื้อ 2–3) */
 export function factoryOrder(game,x17,input,now,rng){const x=menu(input?.id),q=input?.q;if(!x)fail('ไม่พบเมนูนี้');
-  if(!Number.isSafeInteger(q)||q<1||q>ORDER_MAX)fail('จำนวนไม่ถูกต้อง (1–'+ORDER_MAX+')');const a=alp(game),af=reg(x17);
+  if(!Number.isSafeInteger(q)||q<1||q>ORDER_MAX)fail('จำนวนไม่ถูกต้อง (1–'+ORDER_MAX+')');if(x.deer){/* เมนูกวาง: ทุกคนใช้โรงงานได้ แม้ยังไม่เคยเข้าฟาร์มอัลปาก้า */game.sub ||= {};game.sub.alpaca ||= {};}const a=alp(game),af=reg(x17);
   adopt(a,x17,now,rng);syncJobs(a,af);if(a.jobs.length+q>JOBS_MAX)fail('งานเต็ม '+JOBS_MAX+' แล้ว กดรับก่อนนะ');
   if(Object.entries(x.need).some(([k,n])=>have(game,k)<n*q))fail('วัตถุดิบไม่พอ');
   const g=input.gear===true?q:0;if(g&&getQ(game,GEAR_KEY)<g)fail('⚙️ เฟืองมีไม่พอ ลดจำนวนงานหรือปิดเฟือง');
@@ -46,13 +46,13 @@ export function factoryBattery(game,x17,now,rng=Math.random){const a=alp(game),a
   const run=af.filter(r=>r.e>now).sort((x,y)=>x.e-y.e)[0];if(!run)fail('ไม่มีงานที่กำลังทำ');const cut=run.e-now;
   for(const r of af)if(r!==run&&r.m===run.m&&r.st>=run.st){r.st-=cut;r.e-=cut;}run.e=now;setQ(game,'battery',getQ(game,'battery')-1);syncJobs(a,af);return {id:run.id};}
 /* รับของ: งานที่เสร็จ → ของ + กุศล (×1.2 เหมือนเดิม) · งานจากทะเบียนบางชิ้นผีสิง (ไม่ได้ของ/กุศล · ได้ของผีสิงที่ต้องส่งต่อ) */
-export function factoryClaim(game,x17,now,rng){const a=alp(game),af=reg(x17);adopt(a,x17,now,rng);const n0=a.jobs.length;syncJobs(a,af);const stale=n0-a.jobs.length;/* fix98: งานในเซฟที่ไม่มีในทะเบียน = รายการค้าง (รับของไปแล้ว) */
+export function factoryClaim(game,x17,now,rng,deerRng=Math.random){const a=alp(game),af=reg(x17);adopt(a,x17,now,rng);const n0=a.jobs.length;syncJobs(a,af);const stale=n0-a.jobs.length;/* fix98: งานในเซฟที่ไม่มีในทะเบียน = รายการค้าง (รับของไปแล้ว) */
   const done=a.jobs.filter(j=>af.find(r=>r.s===j.sk)?.e<=now);if(!done.length){if(stale>0)return {got:{},merit:0,ghosts:[],n:0,stale};fail('ยังไม่มีงานที่เสร็จ');}
-  const got={},ghosts=[];let merit=0;
+  const got={},ghosts=[],lost={};let merit=0;
   for(const j of done){const x=menu(j.id);if(!x)continue;
-    if(rng()<(x.hw?GHOST_ODDS.hw:GHOST_ODDS.old)){ghosts.push({g:x.id,amt:R2(x.merit*2)});continue;}
+    /* fix122 *//* 🦌 เมนูกวาง: สำเร็จตาม rate · ไม่สำเร็จ = ของหาย ไม่มีผีสิง ไม่ต้องแกล้งใคร */if(x.deer){if(deerRng()<x.rate){setQ(game,x.id,getQ(game,x.id)+1);got[x.id]=(got[x.id]||0)+1;merit=R2(merit+x.merit*CLAIM_BONUS);}else lost[x.id]=(lost[x.id]||0)+1;continue;}if(rng()<(x.hw?GHOST_ODDS.hw:GHOST_ODDS.old)){ghosts.push({g:x.id,amt:R2(x.merit*2)});continue;}
     setQ(game,x.id,getQ(game,x.id)+1);got[x.id]=(got[x.id]||0)+1;merit=R2(merit+x.merit*CLAIM_BONUS);}
   const ds=new Set(done.map(j=>j.sk).filter(Boolean));x17.af=af.filter(r=>!ds.has(r.s));a.jobs=a.jobs.filter(j=>!done.includes(j));game.merit=R2((Number(game.merit)||0)+merit);
-  return {got,merit,ghosts,n:done.length};}
+  return {got,merit,ghosts,lost,n:done.length};}
 
 /* fix114 */

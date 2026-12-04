@@ -1,5 +1,5 @@
-import {CATALOG} from './catalog.js?h=68db7868';
-import {BOAT_ALPACA} from './boat-engine.js?h=cab31f5f';
+import {CATALOG} from './catalog.js?h=0f09df13';
+import {BOAT_ALPACA} from './boat-engine.js?h=729eafa1';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* fix50 ❄️ แข่งเอลฟ์ปีนเสาลูกกวาด — กติกาเป็นฟังก์ชันล้วน (ใช้ใน transaction บนคลาวด์ · หน้าเว็บใช้แค่ค่าคงที่)
    10 ทีม · เอลฟ์ปีนจาก 0 ถึง 200 (เส้นละ 10) ทีมแรกที่ถึง 200 = คว้าดาว ชนะ · ไม่มีการ์ด/เตะ/เผา/นางในวรรณคดี/ฝน

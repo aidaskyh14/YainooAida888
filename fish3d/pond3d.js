@@ -283,7 +283,7 @@ $('p3ok').onclick=()=>{$('p3card').classList.remove('on');if(S.me){S.me.state='i
 $('p3act').onclick=act;
 /* S4 ข้อ 40/41: ปุ่มลุกจากที่นั่ง (ถามยืนยันก่อน แล้วกลับหน้าแผนที่ตกปลา) · ปุ่มบูสเตอร์ระหว่างรอปลา */
 $('p3bait').onclick=e=>{e.stopPropagation();if(S&&S.real)S.post('p3bait');};
-$('p3leave').onclick=e=>{e.stopPropagation();if(!S||!S.real)return;S.leaving=Date.now();S.post('p3leave');};
+$('p3leave').onclick=e=>{e.stopPropagation();if(!S||!S.real)return;S.leaving=Date.now();S.post('p3leave');/* fix121 *//* กดลุก = ปิดฉากนั่งกลับแผนที่เลย (คำสั่งลุกส่งไปแล้ว เซิร์ฟเวอร์ล้างที่นั่งให้) */setTimeout(()=>{try{if(S)close();}catch(_){}},350);};
 $('p3back').onclick=()=>close();
 
 // ---------- เปิด / ปิด ----------

@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=68db7868';
+import {CATALOG} from './catalog.js?h=0f09df13';
 const fail=(message,code='invalid-argument')=>{throw Object.assign(new Error(message),{code});};
 const cleanText=(s,max)=>typeof s==='string'?s.slice(0,max):'';
 export async function adminCenter(db,uid,input,fields){
