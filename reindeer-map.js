@@ -1,7 +1,7 @@
 /* fix122 🗺️ แผนที่ตามหากวาง (GPS จริง): ตำแหน่งขยับตามการเดินจริงเท่านั้น แตะ/ลากจอไม่ขยับ · กวางมาจากเซิร์ฟเวอร์ ย้ายที่ทุก 15 นาที
    ใช้ตำแหน่งเฉพาะตอนเปิดแผนที่นี้ (ปิดแผนที่/พับจอ = หยุดใช้ GPS ทันที ไม่กินแบต) · ระบบอื่นของเกมไม่ใช้ตำแหน่ง */
 import {RD_SHEET} from './reindeer-data.js';import {openCatch} from './reindeer-catch.js';
-const I=n=>'images/'+n+'.webp',PPM=3.2,TILE=1024,TILEH=1024,M=111320;
+const I=n=>'images/'+n+'.webp',PPM=5,TILE=1024,TILEH=1024,M=111320;
 const CSS=`#rdm{position:fixed;inset:0;z-index:2147481000;overflow:hidden;background:#e9eefb;font-family:Mali,"Sukhumvit Set",Thonburi,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
 #rdm *{box-sizing:border-box}#rdm [hidden]{display:none!important}#rdmG{position:absolute;inset:0;background-image:url(${I('s5-rd-map')});background-size:${TILE}px ${TILEH}px;background-repeat:repeat;will-change:background-position}
 #rdmL{position:absolute;left:50%;top:50%;width:0;height:0}#rdmL .d{position:absolute;width:0;height:0;cursor:pointer}#rdmL .d .sp{position:absolute;background-repeat:no-repeat;transform-origin:0 0}#rdmL .d .sil{position:absolute;left:-26px;top:-66px;width:52px;height:70px;background:center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(160,120,255,.9))}
@@ -12,11 +12,12 @@ const CSS=`#rdm{position:fixed;inset:0;z-index:2147481000;overflow:hidden;backgr
 #rdmA{position:absolute;inset:0;pointer-events:none}#rdmA i{position:absolute;font-style:normal;font-size:12px;font-weight:700;color:#7a2f55;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 9px 3px 7px;box-shadow:0 2px 6px rgba(80,30,60,.25);white-space:nowrap;transform:translate(-50%,-50%)}#rdmA i b{display:inline-block;margin-right:3px}
 #rdmX{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:18px;color:#7a2f55;box-shadow:0 2px 8px rgba(80,30,60,.3);z-index:5}
 #rdmT{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:86%;background:rgba(255,255,255,.94);color:#7a2f55;font-size:14px;font-weight:700;border-radius:999px;padding:8px 16px;box-shadow:0 2px 10px rgba(80,30,60,.3);text-align:center;z-index:5}
+#rdmQ{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));background:rgba(255,255,255,.9);color:#a0522d;font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;box-shadow:0 2px 6px rgba(80,30,60,.25);z-index:5}
 #rdmP{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(40,16,34,.78);color:#fff}#rdmP b{font-size:20px}#rdmP span{font-size:14px;line-height:1.6;max-width:320px;opacity:.95}#rdmP button{border:0;border-radius:999px;padding:11px 26px;font:inherit;font-size:16px;font-weight:800;background:linear-gradient(#ffe9a8,#f0c14b);color:#6b3a12}#rdmP button.g{background:rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:14px}
 #rdmS{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}#rdmS i{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85;animation:rdmF linear infinite}@keyframes rdmF{to{transform:translate(28px,105vh)}}`;
 let OPEN=false;
 export function openMap({Host,goPen,onClose}){if(OPEN)return;OPEN=true;if(!document.getElementById('rdmCss')){const st=document.createElement('style');st.id='rdmCss';st.textContent=CSS;document.head.appendChild(st);}
- const el=document.createElement('div');el.id='rdm';el.innerHTML='<div id="rdmG"></div><div id="rdmR"></div><div id="rdmL"></div><div id="rdmMe"></div><div id="rdmA"></div><div id="rdmS"></div><button id="rdmX" aria-label="ปิดแผนที่">✕</button><div id="rdmT" hidden></div><div id="rdmP" hidden></div>';document.body.appendChild(el);
+ const el=document.createElement('div');el.id='rdm';el.innerHTML='<div id="rdmG"></div><div id="rdmR"></div><div id="rdmL"></div><div id="rdmMe"></div><div id="rdmA"></div><div id="rdmS"></div><button id="rdmX" aria-label="ปิดแผนที่">✕</button><div id="rdmQ" hidden></div><div id="rdmT" hidden></div><div id="rdmP" hidden></div>';document.body.appendChild(el);
  const $=s=>el.querySelector(s),G=$('#rdmG'),L=$('#rdmL'),A=$('#rdmA');{let h='';for(let i=0;i<26;i++)h+='<i style="left:'+(i*4.1-4)+'%;animation-duration:'+(7+i%5*1.7)+'s;animation-delay:-'+(i*.83)+'s;width:'+(4+i%3*2)+'px;height:'+(4+i%3*2)+'px"></i>';$('#rdmS').innerHTML=h;}
  /* สถานะ: org = จุดเริ่ม (ลองจิจูด/ละติจูดแรก) · pos = ตำแหน่งจริงล่าสุดเป็นเมตรจากจุดเริ่ม · view = ตำแหน่งที่วาด (ไล่ตามนุ่ม ๆ) */
  const S={alive:true,org:null,pos:null,view:null,acc:0,fixes:0,deer:[],near:35,info:{},pollAt:0,pollPos:null,busy:false,watch:null,perm:'',catching:false,raf:0,tT:0,polls:0,err:''};el.__rdm=S;
@@ -30,10 +31,10 @@ export function openMap({Host,goPen,onClose}){if(OPEN)return;OPEN=true;if(!docum
    wait:['🛰️ กำลังหาสัญญาณ GPS…','ออกไปที่โล่งสักนิดจะจับสัญญาณได้เร็วขึ้น','']}[kind];
   P.innerHTML='<b>'+T[0]+'</b><span>'+T[1]+'</span>'+(T[2]?'<button id="rdmGo">'+T[2]+'</button>':'')+'<button class="g" id="rdmNo">ปิดแผนที่</button>';P.hidden=false;const go=P.querySelector('#rdmGo');if(go)go.onclick=()=>{startWatch(true);};P.querySelector('#rdmNo').onclick=close;}
  function onFix(p){if(!S.alive)return;const c=p.coords,acc=Number(c.accuracy)||0;if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude))return;
-  if(S.org&&acc>65)return;/* สัญญาณหยาบเกิน: ไม่ขยับ (กันตัวกระโดด) */
+  if(S.org&&acc>150)return;/* สัญญาณหยาบมาก: ไม่ขยับ (กันตัวกระโดด) */
   if(!S.org){S.org={lat:c.latitude,lng:c.longitude};S.pos={x:0,y:0};S.view={x:0,y:0};}
-  else{const x=(c.longitude-S.org.lng)*mLng(),y=(c.latitude-S.org.lat)*M;if(Math.hypot(x-S.pos.x,y-S.pos.y)<1.5)return;/* ยืนนิ่ง GPS แกว่ง: ไม่ขยับ */S.pos={x,y};}
-  S.acc=acc;S.fixes++;if(S.perm)panel(null);maybePoll();}
+  else{const x=(c.longitude-S.org.lng)*mLng(),y=(c.latitude-S.org.lat)*M;if(Math.hypot(x-S.pos.x,y-S.pos.y)<Math.max(1.5,Math.min(12,acc*.2)))return;/* ยืนนิ่ง GPS แกว่ง: ไม่ขยับ (สัญญาณยิ่งหยาบยิ่งต้องขยับไกลขึ้น สูงสุด 12 ม.) */S.pos={x,y};}
+  S.acc=acc;S.fixes++;{const q=$('#rdmQ');const weak=acc>30;q.hidden=!weak;if(weak)q.textContent='📡 สัญญาณตำแหน่งอ่อน ±'+Math.round(acc)+' ม.';}if(S.perm)panel(null);maybePoll();}
  function onErr(e){if(!S.alive)return;S.err=String(e&&e.code);if(e&&e.code===1){stopWatch();panel('denied');}else if(!S.org)panel('wait');}
  function stopWatch(){if(S.watch!=null){try{navigator.geolocation.clearWatch(S.watch);}catch(e){}S.watch=null;}}
  function startWatch(user){stopWatch();if(!navigator.geolocation){panel('none');return;}if(!S.org)panel('wait');
