@@ -3,13 +3,13 @@
    · แตะซานต้า = ซานต้าขอแลกของทันที 1 อย่าง (สุ่มสด ๆ ไม่มีใครรู้ล่วงหน้า): 50% เมนูอาหาร/เครื่องดื่ม · 50% ไอเทมตามรายการ
    · มีเวลา 59 วินาที กดแลก: ของถูกหักจากกระเป๋า → ได้ตั๋วซานตาคลอส 1 ใบ + กุศล 2.5–4 เท่าของราคาขายของที่ให้
    · ไม่สำเร็จทุกกรณี (หมดเวลา · ปิดหน้าต่าง · เน็ตหลุด · ของไม่พอ) = หัก 3 กุศล (ติดลบได้)
-   · มีคนแตะซานต้าตัวไหนแล้ว ตัวนั้นพักรับแลก 15 นาที (ทุกคนต้องรอ) · ไม่มีเพดานรายวัน
-   · ไม่มีจีบ ไม่มีดวงใจ · สถานะผู้เล่นเก็บที่ players/{uid}.x17.santa · ตัวล็อก 15 นาทีเก็บที่ world/santa
+   · มีคนแตะซานต้าตัวไหนแล้ว ตัวนั้นพักรับแลก 5 นาที (ทุกคนต้องรอ) · ไม่มีเพดานรายวัน
+   · ไม่มีจีบ ไม่มีดวงใจ · สถานะผู้เล่นเก็บที่ players/{uid}.x17.santa · ตัวล็อก 5 นาทีเก็บที่ world/santa
    ▼ ปรับตัวเลข/ตารางเวลาได้ที่ SANTAS ด้านล่าง ▼ */
 import {SELL_ROWS} from './sell-price.js';
 const R5=x=>Math.round((Number(x)||0)*1e5)/1e5;
 const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
-export const SANTA_SHOW=20*60000,SANTA_TIME=59000,SANTA_GRACE=4000,SANTA_FAIL=3,SANTA_LOCK=15*60000,SANTA_TICKETS=['bag.item.santaticket1','bag.item.santaticket2','bag.item.santaticket3','bag.item.santaticket4'];/* ตั๋วซานตาคลอส 4 ลาย มีค่าเท่ากัน สุ่มได้ 1 ใบต่อการแลกสำเร็จ */
+export const SANTA_SHOW=20*60000,SANTA_TIME=59000,SANTA_GRACE=4000,SANTA_FAIL=3,SANTA_LOCK=5*60000,SANTA_TICKETS=['bag.item.santaticket1','bag.item.santaticket2','bag.item.santaticket3','bag.item.santaticket4'];/* ตั๋วซานตาคลอส 4 ลาย มีค่าเท่ากัน สุ่มได้ 1 ใบต่อการแลกสำเร็จ */
 /* m = โมเดล · hours = ชั่วโมงเวลาไทยที่ออกมา · at = นาทีที่เริ่ม (อยู่ 20 นาที) · q = จำนวนเมนูที่ขอ · mult = ตัวคูณกุศล (เท่าของราคาขาย) */
 export const SANTAS=[
  {id:'s1',m:'claus',n:'ซานต้าคลอส',hours:[7,12,18],at:0,q:[5,8],mult:[2.5,3.0]},

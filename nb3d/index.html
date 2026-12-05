@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="th"><head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
-<script src="../pv/s4loop.js?h=1d122e4f"></script><script src="../pv/s4icon.js?h=37261d11"></script><meta charset="utf-8">
+<script src="../pv/s4loop.js?h=1d122e4f"></script><script src="../pv/s4icon.js?h=37261d11"></script><script src="../pv/s4own.js?h=5b472b2c"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>เนเบอร์ฮูด 3D</title>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
@@ -103,19 +103,21 @@ const DECO=[['nb_bench','ม้านั่ง',1.4,'seat'],['nb_swing','ชิ�
  ['nb_gift','กล่องของขวัญ',.9,'fun'],['nb_gift_basket','ตะกร้าของขวัญ',.9,'fun'],['nb_veg_cart','รถผัก',1.4,'fun'],['nb_wheelbarrow','รถเข็น',1,'fun'],['nb_crown_pedestal','แท่นมงกุฎ',1.2,'fun'],
  ['nb_club_orange','คลับส้ม',1.6,'fun'],['nb_club_purple','คลับม่วง',1.6,'fun'],['nb_club_red','คลับแดง',1.6,'fun'],
  ['nb_helmet','หมวกช่าง',.7,'build'],['nb_barrier','แผงกั้น',1.1,'build'],['nb_crane','เครน',2.2,'build'],['nb_build_frame','โครงก่อสร้าง',1.7,'build']];
-const DCAT=[['all','✨ ทั้งหมด'],['seat','🪑 นั่งได้'],['flower','🌸 ดอกไม้'],['water','⛲ น้ำ'],['light','🏮 ไฟ·ป้าย'],['fun','🎁 ของเล่น'],['build','🏗️ ก่อสร้าง']];
+/* fix129nb *//* 🎄 ตุ๊กตาคริสต์มาสจากกระเป๋าของแต่ง (ยัยหนูส่ง): ใช้ร่วมกับฟาร์มหลัก · วางได้เท่าที่มี · เก็บคืน = กลับเข้ากระเป๋า */const XD={"s5h_yigloo":['s5c_yigloo','บ้านอิกลูหมีน้อย',2.3],"s5h_yfireplace":['s5c_yfireplace','เตาผิงคริสต์มาส',2.3],"s5h_ysleigh":['s5c_ysleigh','เลื่อนซานต้าบรรทุกของขวัญ',2.3],"s5h_ysanta":['s5c_ysanta','ซานต้าแบกถุงของขวัญ',1.8],"s5h_ypbsleigh":['s5c_ypbsleigh','หมีนักบินนั่งเลื่อน',1.8],"s5h_ymoonbear":['s5c_ymoonbear','หมีน้อยหลับบนพระจันทร์',1.8],"s5h_ybear":['s5c_ybear','หมีแม่ลูกกอดกัน',1.8],"s5h_yxbear3":['s5c_yxbear3','หมีซานต้ากอดของขวัญ',1.8],"s5h_yxbear2":['s5c_yxbear2','หมีกอดต้นคริสต์มาส',1.8],"s5h_yxbear1":['s5c_yxbear1','หมีซานต้าถือกระดิ่ง',1.8],"s5h_ypbear":['s5c_ypbear','หมีขั้วโลกกอดไม้เท้าลูกกวาด',1.8],"s5h_ypenguin":['s5c_ypenguin','เพนกวินถือโคม',1.8],"s5h_ydeer2":['s5c_ydeer2','กวางน้อยจมูกแดง',1.8],"s5h_ysnowman2":['s5c_ysnowman2','สโนว์แมนหมวกไหมพรม',1.8]};for(const [n,[f,t,s]] of Object.entries(XD))DECO.push([n,t,s,'xmas']);
+const XMINE=n=>placed.filter(p=>p.userData.mine&&p.userData.n===n).length,XAV=n=>{try{const O=window.S4OWN;if(!O)return 0;O.invalidate();return O.avail(n,{src:'nb',n:XMINE(n)});}catch(e){return 0;}},XTOT=n=>{try{return window.S4OWN?window.S4OWN.total(n):0;}catch(e){return 0;}},THB=n=>XD[n]?'../images/s5x-'+n+'.webp':'t/'+n+'.png';
+const DCAT=[['all','✨ ทั้งหมด'],['xmas','🎄 คริสต์มาส'],['seat','🪑 นั่งได้'],['flower','🌸 ดอกไม้'],['water','⛲ น้ำ'],['light','🏮 ไฟ·ป้าย'],['fun','🎁 ของเล่น'],['build','🏗️ ก่อสร้าง']];
 const DS=Object.fromEntries(DECO.map(d=>[d[0],d]));
 // ที่นั่ง [x,z (สัดส่วนขนาด), ความสูง, หันหน้า]
 const SEATS={nb_bench:[[-.18,.05,.42,0],[.18,.05,.42,0]],nb_swing:[[0,0,.33,0]],nb_patio_set:[[-.36,0,.36,Math.PI/2],[.36,0,.36,-Math.PI/2]],nb_gazebo:[[-.2,-.1,.17,0],[.2,-.1,.17,0]]};
 const LD=new GLTFLoader(),cache={};
-async function loadJ(name){/* s5hd */const hd=/^nb5_/.test(name)&&!(/iPhone|iPod/.test(navigator.userAgent)||(/Android/.test(navigator.userAgent)&&Math.min(screen.width,screen.height)<600));const j=JSON.parse(await (await fetch('m/'+name+(hd?'_hd':'')+'.gltf.json')).text());
+async function loadJ(name){/* s5hd */const PH=/iPhone|iPod/.test(navigator.userAgent)||(/Android/.test(navigator.userAgent)&&Math.min(screen.width,screen.height)<600),hd=/^nb5_/.test(name)&&!PH,lt=PH&&/^nb5_(house_[a-z]+|hall|xtree)$/.test(name);/* fix129nb 📱 โทรศัพท์: บ้าน 24 หลัง+ศาลา+ต้นคริสต์มาส ใช้รุ่นเบา (8,000 เหลี่ยม หน้าตาเหมือนเดิม) กันหน่วยความจำเต็มจนเด้งออก */const j=JSON.parse(await (await fetch('m/'+name+(hd?'_hd':lt?'_lt':'')+'.gltf.json')).text());
   const bin=Uint8Array.from(atob(j.buffers[0].uri.split(',')[1]),c=>c.charCodeAt(0));delete j.buffers[0].uri;
   const js=new TextEncoder().encode(JSON.stringify(j));const jl=Math.ceil(js.length/4)*4,bl=Math.ceil(bin.length/4)*4;
   const out=new Uint8Array(28+jl+bl);const dv=new DataView(out.buffer);
   dv.setUint32(0,0x46546C67,true);dv.setUint32(4,2,true);dv.setUint32(8,out.length,true);dv.setUint32(12,jl,true);dv.setUint32(16,0x4E4F534A,true);out.fill(0x20,20,20+jl);out.set(js,20);
   dv.setUint32(20+jl,bl,true);dv.setUint32(24+jl,0x004E4942,true);out.set(bin,28+jl);
   return new Promise((res,rej)=>LD.parse(out.buffer,'',g=>res(g.scene),rej));}
-function load(n){return cache[n] ||= loadJ(n);}
+function load(n){return cache[n] ||= (XD[n]?protoOf(XD[n][0]+((/iPhone|iPod/.test(navigator.userAgent)||(/Android/.test(navigator.userAgent)&&Math.min(screen.width,screen.height)<600))?'_lt':'')):loadJ(n));}
 async function loadX(url,base){const t=await (await fetch(url)).text();return new Promise((res,rej)=>LD.parse(t,base,res,rej));}
 async function inst(n,size){const s=(await load(n)).clone(true);const b=new THREE.Box3().setFromObject(s),sz=b.getSize(new THREE.Vector3()),k=size/Math.max(sz.x,sz.y,sz.z);
  s.scale.setScalar(k);const b2=new THREE.Box3().setFromObject(s),c=b2.getCenter(new THREE.Vector3());s.position.set(-c.x,-b2.min.y,-c.z);
@@ -356,7 +358,7 @@ let nbT=0;function nbSave(){clearTimeout(nbT);nbT=setTimeout(nbFlush,800);}
 function nbFlush(){clearTimeout(nbT);if(!NBH||window.__SHOW||PUB)return;const m=ME();if(!m)return;const fz=m.face===Math.PI?1:-1;
  const d=placed.filter(p=>p.userData.mine).slice(0,MAXD).map(g=>[g.userData.n,+(g.position.x-m.cx).toFixed(2),+((g.position.z-m.cz)*fz).toFixed(2),+(g.rotation.y-(m.face===Math.PI?0:Math.PI)).toFixed(3)]);
  try{NBH.set('s4deco-nb',JSON.stringify({v:1,lv:m.lv||1,st:m.st||0,th:theme,d}));}catch(e){console.warn('nb save',e&&e.message);}
- /* S4 ข้อ 108: ส่งขึ้นเอกสารชุมชนให้เพื่อนเห็น (เฉพาะตอนเปลี่ยนจริง) */try{const key=JSON.stringify([d,m.st||0]);if(live&&key!==nbFlush.k){nbFlush.k=key;const P=parent,fn=P.__nbAct||(P.parent&&P.parent.__nbAct);fn&&fn({type:'nbDeco',d,st:m.st||0});}}catch(e){}}
+ /* S4 ข้อ 108: ส่งขึ้นเอกสารชุมชนให้เพื่อนเห็น (เฉพาะตอนเปลี่ยนจริง) */try{const key=JSON.stringify([d,m.st||0]);if(live&&key!==nbFlush.k){nbFlush.k=key;try{window.S4OWN&&window.S4OWN.invalidate();}catch(e){}const P=parent,fn=P.__nbAct||(P.parent&&P.parent.__nbAct);fn&&fn({type:'nbDeco',d,st:m.st||0});}}catch(e){}}
 addEventListener('pagehide',nbFlush);
 await layout();
 try{if(NBD&&NBD.th&&NBD.th!==theme&&TH.some(x=>x[0]===NBD.th)){theme=NBD.th;buildTheme();}}catch(e){}
@@ -367,7 +369,7 @@ const ME=()=>ZONES.find(z=>z.me)||ZONES[0];
 
 /* ---------- UI ---------- */
 let tmo;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tmo);tmo=setTimeout(()=>e.classList.remove('on'),1900);}
-const cnt=()=>{$('#cnt').textContent=`🌸 ${placed.filter(p=>p.userData.mine).length}/${MAXD}`;};cnt();
+const cnt=()=>{$('#cnt').textContent=`🌸 ${placed.filter(p=>p.userData.mine).length}/${MAXD}`;try{window.S4OWN&&window.S4OWN.invalidate();if(pick&&XD[pick]&&XAV(pick)<=0)pick=null;if($('#panel').classList.contains('on')&&tab==='deco')drawPanel();}catch(e){}};cnt();
 const send=(a,id)=>{try{parent.postMessage({s4z:a,id:id||''},'*');}catch(e){}};
 let tab='deco',dcat='all',pick=null;
 function openPanel(t){tab=t||tab;$('#panel').classList.add('on');drawPanel();}
@@ -378,7 +380,7 @@ function drawPanel(){const T=[['deco','🌸 ของแต่ง'],['house','�
  $('#ptitle').textContent=tab==='theme'?'🎨 ธีมหมู่บ้าน':tab==='house'?'🏠 บ้านของฉัน':'🎒 กระเป๋าของแต่ง';
  $('#tabs').innerHTML=T.map(([k,t])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${t}</button>`).join('')+(tab==='deco'?'<span style="flex:0 0 6px"></span>'+DCAT.map(([k,t])=>`<button data-dc="${k}" class="${dcat===k?'on':''}">${t}</button>`).join(''):'');
  const me=ME();
- if(tab==='deco'){const L=DECO.filter(d=>dcat==='all'||d[3]===dcat);$('#pbody').innerHTML=`<div class="hint">แตะของ แล้วแตะพื้นในกรอบชมพู · 🔍 ดูภาพใหญ่ · ของที่มี 🪑 นั่งได้</div><div class="grid">`+L.map(([n,t,,c])=>`<button class="it ${pick===n?'on':''}" data-n="${n}"><img src="t/${n}.png" alt=""><span>${c==='seat'?'🪑':''}${t}</span><em class="zm" data-zm="${n}">🔍</em></button>`).join('')+'</div>';}
+ if(tab==='deco'){const L=DECO.filter(d=>(dcat==='all'||d[3]===dcat)&&(d[3]!=='xmas'||dcat==='xmas'||XTOT(d[0])>0));$('#pbody').innerHTML=`<div class="hint">แตะของ แล้วแตะพื้นในกรอบชมพู · 🔍 ดูภาพใหญ่ · ของที่มี 🪑 นั่งได้</div><div class="grid">`+L.map(([n,t,,c])=>{const av=c==='xmas'?XAV(n):null;return `<button class="it ${pick===n?'on':''}" data-n="${n}"${av===0?' data-none="1" style="opacity:.45"':''}><img src="${THB(n)}" alt=""><span>${c==='seat'?'🪑':''}${t}${av!==null?' · มี '+av:''}</span><em class="zm" data-zm="${n}">🔍</em></button>`;}).join('')+'</div>';}
  else if(tab==='house'){const H=(NBS&&NBS.houses&&NBS.houses[(ME()||{}).id])||{lv:1,st:0};const now=(NBS&&NBS.now)||Date.now();const up=H.up&&now<H.up.end?H.up:null;const lv=up?Math.max(1,H.lv|0||1):Math.max(1,H.lv|0||1,(H.up&&H.up.to)|0);const C={2:{flower:500,fruit:300,grass:200,h:10},3:{flower:1500,fruit:1000,grass:500,h:24}}[lv+1];
    $('#pbody').innerHTML=`<div class="row">${[1,2,3].map(l=>`<button class="lv ${lv===l?'on':''}" disabled>เลเวล ${l}<small>${l===lv?'บ้านฉันตอนนี้':l<lv?'ผ่านแล้ว':'🔒'}</small></button>`).join('')}</div>`+(up?`<div class="hint" style="color:#b02a44;font-weight:800">🏗️ กำลังอัปเกรดเป็นเลเวล ${up.to} · เสร็จใน ${Math.ceil((up.end-now)/3600000)} ชม. (ระหว่างนี้แต่ง/เปลี่ยนแบบบ้านไม่ได้)</div>`:C?`<div class="hint">อัปเกรดเป็นเลเวล ${lv+1} ใช้ 🌸 ดอกไม้ ${C.flower.toLocaleString()} · 🍎 ผลไม้ ${C.fruit.toLocaleString()} · 🌿 หญ้า ${C.grass.toLocaleString()} (รวมทุกชนิด) · ใช้เวลา ${C.h} ชม.</div><div class="row"><button class="lv on" data-up="1">⬆️ อัปเกรดบ้านเป็นเลเวล ${lv+1}</button></div>`:'<div class="hint">🏆 บ้านเลเวลสูงสุดแล้ว</div>')+(up?'':'<div class="hint">เลือกแบบบ้าน</div><div class="grid">'+HOUSES[lv].map(([n,t],i)=>`<button class="it ${me.st===i?'on':''}" data-hs="${i}"><img src="t/${n}.png" alt=""><span>${t}</span></button>`).join('')+'</div>');}
  else{const locked=!!(NBS&&NBS.theme),lead=!!(NBS&&NBS.leader);$('#pbody').innerHTML='<div class="hint">'+(locked?'🎨 ธีมหมู่บ้าน: '+((TH.find(x=>x[0]===theme)||[])[2]||'')+' (หัวหน้าเลือกไว้แล้ว เปลี่ยนไม่ได้)':lead?'หัวหน้าเลือกบรรยากาศรอบหมู่บ้าน <b>ครั้งเดียว</b> ทุกคนเห็นเหมือนกัน':'รอหัวหน้าเนเบอร์ฮูดเลือกธีม')+'</div>'+(lead||!live?'<div class="hint"><button data-ted="1" style="padding:8px 14px;border-radius:14px;border:0;background:#4caf50;color:#fff;font-weight:800">🌳 ย้ายต้นไม้ส่วนกลาง</button> หัวหน้าย้ายได้คนเดียว ทุกคนเห็นเหมือนกัน</div>':'')+'<div class="th">'+TH.map(([k,e,t])=>`<button data-th="${k}" class="${theme===k?'on':''}" ${(locked||!lead)&&live?'disabled':''}><i>${e}</i>${t}</button>`).join('')+'</div>';}}
@@ -386,6 +388,7 @@ $('#panel').addEventListener('click',async e=>{const b=e.target.closest('button'
  if(b.dataset.tab){tab=b.dataset.tab;pick=null;drawPanel();if(tab!=='theme')focusMe();return;}
  if(b.dataset.dc){dcat=b.dataset.dc;drawPanel();return;}
  const zm=e.target.closest('[data-zm]');if(zm){showPv(zm.dataset.zm);return;}
+ if(b.dataset.n&&XD[b.dataset.n]&&pick!==b.dataset.n&&XAV(b.dataset.n)<=0){toast('🎒 ชิ้นนี้ไม่มีในกระเป๋าแล้ว (วางอยู่ที่ฟาร์มหรือที่นี่)');return;}
  if(b.dataset.n){pick=pick===b.dataset.n?null:b.dataset.n;drawPanel();if(pick){toast('แตะพื้นในกรอบชมพูเพื่อวาง');load(pick);}return;}
  if(b.dataset.up){try{const P=parent,fn=P.__nbAct||(P.parent&&P.parent.__nbAct);if(!fn)return toast('ยังไม่เชื่อมกับเนเบอร์ฮูด');b.disabled=true;const out=await fn({type:'nbUpgrade'});if(out&&out.upgrade)toast('🏗️ เริ่มอัปเกรดแล้ว เสร็จใน '+Math.ceil((out.upgrade.up.end-Date.now())/3600000)+' ชม.');}catch(e){}return;}
  if(b.dataset.hs){me.st=+b.dataset.hs;MYH={lv:me.lv||1,st:me.st};drawPanel();await putHouse(me);nbSave();focusMe();return;}
@@ -394,8 +397,8 @@ $('#panel').addEventListener('click',async e=>{const b=e.target.closest('button'
 let ttT=0;function treeSave(){clearTimeout(ttT);ttT=setTimeout(async()=>{const m=Object.assign({},TMV);applyTrees.loc={th:theme,m};if(!live)return;try{const P=parent,fn=P.__nbAct||(P.parent&&P.parent.__nbAct);if(fn){const out=await fn({type:'nbTrees',m});if(!out)toast('บันทึกต้นไม้ไม่สำเร็จ');}}catch(e){}},700);}
 function treeEdit(on){TED=!!on;let b=document.getElementById('tedDone');if(on){if(!b){b=document.createElement('button');b.id='tedDone';b.textContent='✅ เสร็จ (ย้ายต้นไม้)';b.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;padding:12px 22px;border-radius:18px;border:0;background:#4caf50;color:#fff;font:800 16px Mali,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)';b.onclick=()=>treeEdit(false);document.body.appendChild(b);}b.style.display='';toast('🌳 กดค้างที่ต้นไม้แล้วลากไปวาง');allV();}else{if(b)b.style.display='none';TDRAG=null;ctr.enabled=true;toast('✅ บันทึกตำแหน่งต้นไม้แล้ว');}}
 window.__nbt={TREES,treeEdit,TMV:()=>TMV,apply:()=>applyTrees(),proj:(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);const r=cv.getBoundingClientRect();return [r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height];}};
-let pvN=null;function showPv(n){pvN=n;$('#pvImg').src='t/'+n+'.png';$('#pvName').textContent=DS[n][1]+(SEATS[n]?' · 🪑 นั่งได้':'');$('#pvw').classList.add('on');}
-$('#pvX').onclick=()=>$('#pvw').classList.remove('on');$('#pvGo').onclick=()=>{$('#pvw').classList.remove('on');pick=pvN;drawPanel();toast('แตะพื้นในกรอบชมพูเพื่อวาง');load(pick);};
+let pvN=null;function showPv(n){pvN=n;$('#pvImg').src=THB(n);$('#pvName').textContent=DS[n][1]+(SEATS[n]?' · 🪑 นั่งได้':'');$('#pvw').classList.add('on');}
+$('#pvX').onclick=()=>$('#pvw').classList.remove('on');$('#pvGo').onclick=()=>{$('#pvw').classList.remove('on');if(XD[pvN]&&XAV(pvN)<=0){toast('🎒 ชิ้นนี้ไม่มีในกระเป๋าแล้ว');return;}pick=pvN;drawPanel();toast('แตะพื้นในกรอบชมพูเพื่อวาง');load(pick);};
 function focusMe(){const m=ME();fly(new THREE.Vector3(m.cx,0,m.cz+(m.face===Math.PI?1:-1)*3),new THREE.Vector3(m.cx+7,17,m.cz+(m.face===Math.PI?1:-1)*20));}
 function fly(t,p){const t0=ctr.target.clone(),p0=cam.position.clone();let k=0;const step=()=>{k=Math.min(1,k+.05);const e=1-Math.pow(1-k,3);ctr.target.lerpVectors(t0,t,e);cam.position.lerpVectors(p0,p,e);if(k<1)requestAnimationFrame(step);};step();}
 $('#me').onclick=focusMe;const allV=()=>{const k=cam.aspect<1?1.6:1;fly(new THREE.Vector3(0,0,2),new THREE.Vector3(14*k,40*k,48*k));};$('#all').onclick=allV;
@@ -420,6 +423,7 @@ addEventListener('pointerup',async e=>{if(TED){const t=TDRAG;TDRAG=null;ctr.enab
   if(!inMine(hitP)){toast('วางได้เฉพาะโซนบ้านตัวเอง (กรอบชมพู)');return;}
   if(upNow()){toast('🏗️ บ้านกำลังอัปเกรด แต่งไม่ได้จนกว่าจะเสร็จ');return;}
   if(placed.filter(p=>p.userData.mine).length>=MAXD){toast('วางครบ '+MAXD+' ชิ้นแล้ว');return;}
+  if(XD[pick]&&XAV(pick)<=0){toast('🎒 ชิ้นนี้ไม่มีในกระเป๋าแล้ว');pick=null;drawPanel();return;}
   const m=ME();const g=await putDeco(m,pick,hitP.x-m.cx,(hitP.z-m.cz)*(m.face===Math.PI?1:-1),0,true);g.scale.setScalar(.01);let k=0;const pop=()=>{k=Math.min(1,k+.12);g.scale.setScalar(Math.max(.01,k)*(1+Math.sin(k*Math.PI)*.2));if(k<1)requestAnimationFrame(pop);else g.scale.setScalar(1);};pop();cnt();burst(hitP.x,hitP.z);nbSave();return;}
  const hits=ray.intersectObjects([...placed,...ZONES.map(z=>z.house||z.sign).filter(Boolean),qb],true);const g=hits.length?rootOf(hits[0].object):null;
  if(g&&g.userData.quest){walkTo(-4.2,-11.8);toast('📋 เปิดภารกิจทีม');setTimeout(()=>send('quest'),500);return;}
