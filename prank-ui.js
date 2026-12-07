@@ -1,7 +1,7 @@
 /* fix15 หน้าสวน: เยี่ยมสวนเพื่อนเห็นผักจริง + ระบบแกล้งเพื่อน (ค้างคาว ป้ายแซว แกล้งแปลง หุ่นไล่กา)
    ใช้ตัวแปรของหน้าสวน (S, farm, visiting, IMG, CN, P1, P2, W, H, box, toast, $, open, closeAll, render, plotEls, tapPlot, friendPlot)
    คำสั่งที่เปลี่ยนข้อมูลส่งผ่านคลาวด์ทั้งหมด (window.cloudFriend / window.cloudFarm จาก farm-cloud.js) */
-import {PRANKS,PRANK_MSGS,PRANK_DAY,SIGN_MAX,SCARE_COST,HW_NAMES} from './prank-engine.js?v=ss3-fix23&h=e6244d47';
+import {PRANKS,PRANK_MSGS,PRANK_DAY,SIGN_MAX,SCARE_COST,HW_NAMES} from './prank-engine.js?v=ss3-fix23&h=55cd7959';
 import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=4bbde6fb';
 const HWI=k=>'images/s5ny-'+k+'.webp';
 const PIMG=k=>'images/'+PRANKS[k].img+'.webp';
@@ -196,7 +196,7 @@ function readSigns(first){const st=myPrank(),signs=st.signs||[],plots=[1,2,3].re
  nn.querySelector('#pnOk').onclick=done;nn.querySelector('#pnFix').onclick=()=>{nn.remove();if(first)window.cloudFarm('prank-fix',{kind:'seen'});setTimeout(()=>fixSheet('sign',{n:signs.length,input:{all:true}}),first?600:0);};}
 
 /* ---------- fix17 🎭 ไอเทมปีศาจ ---------- */
-const DM={music:['กล่องดนตรีหมูจอมแสบ','🎶','prank-musicbox','หักทันที −50,000'],hour:['นาฬิกาทรายจอมแสบ','⏳','prank-hourglass','ดูด −10,000 ทุก 6 นาที · 1 ชม.'],coffin:['หีบของขวัญต้องมนต์','⛓️','prank-coffin','ล็อกสวน · เจ้าของเสี่ยงดวงเปิดหีบ'],heart:['หัวใจทับทิมจอมแสบ','💖','prank-heart','ส่งต่อใน 10 นาที ไม่งั้น −250,000 หรือเสียของ 1,500 ชิ้น']};
+const DM={music:['กล่องดนตรีหมูจอมแสบ','🎶','prank-musicbox','หักทันที −1'],hour:['นาฬิกาทรายจอมแสบ','⏳','prank-hourglass','ดูด −0.25 ทุก 6 นาที · 1 ชม.'],coffin:['หีบของขวัญต้องมนต์','⛓️','prank-coffin','ล็อกสวน · เจ้าของเสี่ยงดวงเปิดหีบ'],heart:['หัวใจทับทิมจอมแสบ','💖','prank-heart','ส่งต่อใน 10 นาที ไม่งั้น −2.5 หรือเสียของ 1,500 ชิ้น']};
 const dmHms=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3),s=Math.floor(ms%60e3/1e3);return h?h+':'+String(m).padStart(2,'0')+' ชม.':m+':'+String(s).padStart(2,'0');};
 function demonSheet(){const bag=S.bag?.demon||{},lots=(()=>{try{return parent.__HOST?.x17?.()?.dm?.b||[];}catch(e){return [];}})(),now=Date.now();
  pkOpen('<div class="ph"><img src="images/prank-heart.webp" alt=""><div><b>🎭 แกล้งสวนของ '+esc(visiting||'')+'</b><small>ไม่บอกชื่อคนแกล้ง · คนโดนสืบไม่ได้ · ใช้ชิ้นที่ใกล้หมดเวลาก่อน</small></div><button class="x" data-x aria-label="ปิด">✕</button></div>'
@@ -265,3 +265,5 @@ window.prankDecorate=function(s){stopBats();dock?.remove();alert?.remove();dock=
   /* fix22: ไม่เด้งเองแล้ว · แตะแถบ 🎭 เพื่อดู */}};
 /* โมดูลนี้โหลดหลังหน้าสวนวาดเสร็จ: วาดใหม่หนึ่งครั้งให้เห็นสถานะการแกล้ง */
 try{render();}catch(e){console.error(e);}
+
+/* fix130txt */

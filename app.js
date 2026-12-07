@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
 import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=872c2831';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=de5d4d2c';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=e744874d';
 import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=74520aa3';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=109cda11';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=10427b9f';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
-import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=60845e4e';
-import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=be3b51f7';
+import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
+import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=d9cb469c';
 import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=4e2f30df';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=898ee9ae';
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=7a4cb649';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=e8ae1e0b';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=bd24d662';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=038ef84b';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -55,7 +55,7 @@ const SCREEN_PARTS={
  house:['house'],backyard:['backyard','module-s3by-entry','module-s4deco-hamster'],forest:['module-s3forest-v1'],
  barn:['animals-barn'],birds:['animals-birds','module-s4deco-safari'],dog:['animals-dog','module-s4deco-dog'],pets:['animals-dog','module-s4deco-dog','catpen','module-s4deco-cat','backyard','module-s3by-entry','module-s4deco-hamster','module-s4deco-pets'],/* fix119app */alpaca:['animals-alpaca','module-s4deco-alpaca'],
  catpen:['catpen','module-s4deco-cat'],safari:['inventory','wallet','animals-safari'],shop:['animals-market'],outings:['outings','house'],
- reindeer:[],boat:[],phrai:['animals-alpaca'],/* fix50 */neighborhood:['module-s4deco-nb','module-s4deco-farm'],treewar:[],funrun:[],farmshop:['animals-farmshop'],fishing:['animals-fishing'],
+ reindeer:[],jigsaw:[],boat:[],phrai:['animals-alpaca'],/* fix50 */neighborhood:['module-s4deco-nb','module-s4deco-farm'],treewar:[],funrun:[],farmshop:['animals-farmshop'],fishing:['animals-fishing'],
  minigames:['animals-minigames'],campaigns:['animals-campaigns'],topspenders:[],city:['animals-city']/* S4 นครยัยหนู */
 };
 const sceneSubscriptions=new Set();
@@ -113,7 +113,7 @@ async function prepareGameplay(){
  store.activeIds.add('animals-campaigns');campaignJobs.splice(0,jobs.length);
 }
 /* Pending merit changes from other players' games (players/{uid}/ledger), applied by the server on any action. */
-/* fix128 🦌✂️ โดนตัดคะแนนจากคนจับกวางชั้น 3–4: การ์ดเล็ก ๆ · ปิดเองใน 45 วิ · กดรับทราบหรือ ✕ ก็ได้ (หักแล้วไม่ว่ากดหรือไม่) */function rdCutCard(rc){const total=rc.reduce((a,r)=>a+Math.abs(Number(r.merit)||0),0),msgs=[...new Set(rc.map(r=>String(r.msg||'')))];const box=document.createElement('div');box.className='rdCutCard';box.setAttribute('role','status');box.style.cssText='position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9700;box-sizing:border-box;width:min(90vw,320px);background:#FFF8F1;color:#5a2a1a;border-radius:18px;padding:10px 12px;box-shadow:0 0 0 2px #FFC2D4,0 8px 22px rgba(60,10,40,.3);font:500 12.5px/1.5 Mali,sans-serif';box.innerHTML='<button data-x aria-label="ปิด" style="position:absolute;right:4px;top:2px;border:0;background:none;font-size:16px;color:#b98a8a;padding:6px 8px;cursor:pointer">✕</button><b style="display:block;font-size:13.5px;color:#D2475F;margin-right:26px">🦌✂️ โดนตัด '+fmt(total)+' คะแนน</b><div style="margin:4px 0 8px">'+msgs.map(esc).join('<br>')+(rc.length>msgs.length?'<br><small>(โดน '+rc.length+' ครั้ง)</small>':'')+'</div><button data-ok style="display:block;margin:0 auto;border:0;border-radius:99px;padding:5px 18px;font:700 12.5px Mali,sans-serif;color:#fff;background:linear-gradient(#F0728A,#D2475F);cursor:pointer">รับทราบ</button>';const rm=()=>box.remove();box.querySelector('[data-x]').onclick=rm;box.querySelector('[data-ok]').onclick=rm;document.body.appendChild(box);setTimeout(rm,45000);}
+/* fix128 🦌✂️ โดนตัดคะแนนจากคนจับกวางชั้น 3–4: การ์ดเล็ก ๆ · ปิดเองใน 45 วิ · กดรับทราบหรือ ✕ ก็ได้ (หักแล้วไม่ว่ากดหรือไม่) */function rdCutCard(rc){/* fix130 การ์ดเล็กบรรทัดเดียว */const total=rc.reduce((a,r)=>a+Math.abs(Number(r.merit)||0),0),nd=rc.some(r=>/ไม่มีกวาง/.test(String(r.msg||'')));const box=document.createElement('div');box.className='rdCutCard';box.setAttribute('role','status');box.style.cssText='position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9700;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:min(88vw,300px);background:#FFF8F1;border-radius:999px;padding:7px 8px;box-shadow:0 0 0 2px #FFC2D4,0 6px 16px rgba(60,10,40,.22);font-family:Mali,sans-serif';box.innerHTML='<div style="flex:none;width:40px;height:40px;border-radius:50%;background:#FFE3EA;display:grid;place-items:center;font-size:21px">🦌</div><div style="flex:1;min-width:0;line-height:1.25"><b style="display:block;color:#D2475F;font-size:16px">−'+fmt(total)+' คะแนน ✂️</b><small style="display:block;color:#a2546a;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(nd?'×2 เพราะไม่มีกวางในคอก':'มีคนจับกวางได้ แล้วตัดคุณ 🥲')+(rc.length>1?' · '+rc.length+' ครั้ง':'')+'</small></div><button data-ok style="flex:none;border:0;border-radius:99px;padding:6px 12px;font:700 12px Mali,sans-serif;color:#fff;background:linear-gradient(#F0728A,#D2475F);cursor:pointer">โอเค</button>';const rm=()=>box.remove();box.querySelector('[data-ok]').onclick=rm;document.body.appendChild(box);setTimeout(rm,45000);}
 function showLedger(rows){{const rc=rows.filter(r=>String(r.title||'').startsWith('🦌✂️'));if(rc.length){rdCutCard(rc);rows=rows.filter(r=>!rc.includes(r));if(!rows.length){try{setTimeout(()=>window.__s4bell.refresh('quiet'),1500);}catch(e){}return;}}}/* fix19 🌳 ศึกโคมลอย: โดนปล้น/ตัด = การ์ดค้างจนกว่าจะกดรับทราบ *//* fix36 */try{setTimeout(()=>window.__s4bell.refresh('quiet'),1500);}catch(e){}
   const tw=rows.filter(r=>r.tw==='rob'||r.tw==='cut');if(tw.length){const box=document.createElement('div');box.setAttribute('role','alertdialog');box.style.cssText='position:fixed;inset:0;z-index:9600;display:grid;place-items:center;padding:16px;background:rgba(10,4,20,.6);overflow:auto';
     box.innerHTML='<div style="width:min(100%,22rem);background:#FFFBF5;color:#5a3b2c;border-radius:1.2rem;padding:1rem;box-shadow:0 0 0 3px #FF9DB8,0 0 28px rgba(255,120,160,.6);font-family:Mali,sans-serif">'+tw.map(r=>`<h3 style="margin:0 0 .3rem;font:400 1.2rem Itim,Mali,sans-serif;color:#B02A44">${esc(r.title||'')}</h3><p style="font-size:.8rem;line-height:1.6;margin:.2rem 0">${esc(r.msg||'')}</p>${r.lines?.length?`<ul style="margin:.4rem 0;padding-left:1.1rem;font-size:.85rem;font-weight:700;color:#B02A44">${r.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${r.payKey?`<button data-pay="${esc(r.payKey)}" style="display:block;width:100%;margin-top:.4rem;border:0;border-radius:999px;padding:.5rem;font:800 .85rem Mali,sans-serif;color:#5a3b2c;background:linear-gradient(180deg,#FFE9A8,#F0BF55);cursor:pointer">💰 ขอชำระเป็นแต้ม (${fmt(r.payMerit||1)} กุศล)</button>`:''}`).join('<hr style="border:0;border-top:1px dashed #F3C9D3;margin:.6rem 0">')+'<button data-ok="1" style="display:block;width:100%;margin-top:.6rem;border:0;border-radius:999px;padding:.55rem;font:800 .9rem Mali,sans-serif;color:#fff;background:linear-gradient(180deg,#E8566E,#B02A44);cursor:pointer">รับทราบ</button></div>';
@@ -309,7 +309,7 @@ async function enter(user) {
     campaignJobs=[];stopSceneSubscriptions();
     stage='เปิดหน้าโหลดสวน';
     startSaver();await loadSettings();if(!S.admin&&!S.settings.open){renderClosed();return;}
-    stage='ตรวจกุศลที่รอปรับจากเกมอื่น';await cloudAction('ledger',{type:'status'}).catch(()=>null);
+    stage='ตรวจกุศลที่รอปรับจากเกมอื่น';{const _l=await cloudAction('ledger',{type:'status'}).catch(()=>null);/* fix130 🦌 แจ้งยอดหักระบบกวางตอนเข้าเกม (สั้น ๆ) */setTimeout(()=>rdLossToast(_l),2500);if(!window.__rdTick)window.__rdTick=setInterval(()=>{if(document.hidden||!S.user)return;cloudAction('ledger',{type:'status'}).then(rdLossToast).catch(()=>{});},30*60000);}
     /* S4 3.2: ทุกคน (ยกเว้นแอดมิน) ต้องสุ่มตัวละครครั้งเดียวก่อนเข้าสวน · ผลออกจากเซิร์ฟเวอร์และบันทึกก่อนเล่นอนิเมชัน */stage='สุ่มตัวละคร';if(!S.admin){const c0=S.P.g?.sub?.char;if(!c0||!c0.tribe)await s4RollScreen();}
     renderGame('loading');
     /* fix36 🔔 */setTimeout(()=>{try{window.__s4bell.refresh(true);}catch(e){}},2500);setInterval(()=>{try{window.__s4bell.refresh();}catch(e){}},5*60000);
@@ -587,7 +587,7 @@ function subSet(K, v, scope) {
   if (first && G.sub[C.id] === undefined) { G.sub[C.id] = o; assertInventory(G,prior); S.P.g=G; queueGameplay(prior,G,C.id,campaignBoxes.splice(0)); change('g'); setTimeout(reloadScreen, 50); return; }
   G.sub[C.id] = Object.assign(G.sub[C.id] || {}, o);/* fix29 */if(invWipe(prior,G,'โมดูล '+C.id)){showSave('🛡️ ข้อมูลกระเป๋าในหน้านี้ไม่ตรงกับล่าสุด กำลังโหลดใหม่…',true);try{if(Date.now()-(window.__fix29ReloadAt||0)>3000){window.__fix29ReloadAt=Date.now();setTimeout(reloadScreen,50);}}catch(e){}return;}assertInventory(G,prior);S.P.g=G;queueGameplay(prior,G,C.id,campaignBoxes.splice(0)); if (before !== JSON.stringify(G)) change('g');
 }
-const SCREENS = {reindeer:'🦌 กวางเรนเดียร์',city:'🏙️ นครยัยหนู',neighborhood:'🏘️ เนเบอร์ฮูด',campaigns:'🏅 แคมเปญ',fishing:'🎣 ตกปลา',farmshop:'🛒 แผงขายหน้าบ้าน',boat:'🛷 แข่งเลื่อนหิมะ',phrai:'🧝 ศึกเอลฟ์ชิงดาว',/* fix50 */ safari: '🔬 วิจัยซาฟารี', shop: '🏪 ตลาดสวน', loading: '', farm: '', house: '', backyard: '🏡 หลังบ้าน', forest: '🌲 ป่าต้องห้าม', barn: '🐔 โรงเรือนสัตว์ภาคการเกษตร', birds: '🦒 ซาฟารี', catpen: '🐱 สวนแมว', dog: '🐶 สวนหมา', pets: '🐾 สวนสัตว์เลี้ยง', alpaca: '🦙 ทุ่งอัลปาก้า' };
+const SCREENS = {jigsaw:'🧩 จิ๊กซอว์',reindeer:'🦌 กวางเรนเดียร์',city:'🏙️ นครยัยหนู',neighborhood:'🏘️ เนเบอร์ฮูด',campaigns:'🏅 แคมเปญ',fishing:'🎣 ตกปลา',farmshop:'🛒 แผงขายหน้าบ้าน',boat:'🛷 แข่งเลื่อนหิมะ',phrai:'🧝 ศึกเอลฟ์ชิงดาว',/* fix50 */ safari: '🔬 วิจัยซาฟารี', shop: '🏪 ตลาดสวน', loading: '', farm: '', house: '', backyard: '🏡 หลังบ้าน', forest: '🌲 ป่าต้องห้าม', barn: '🐔 โรงเรือนสัตว์ภาคการเกษตร', birds: '🦒 ซาฟารี', catpen: '🐱 สวนแมว', dog: '🐶 สวนหมา', pets: '🐾 สวนสัตว์เลี้ยง', alpaca: '🦙 ทุ่งอัลปาก้า' };
 const LS_CAP = 128 * 1024;
 // lastSetError: the latest failed Host.set/subSet (cleared at the start of every set). frameSave(true) throws it.
 let lastSetError = null;
@@ -600,7 +600,7 @@ function frameSave(strict) {
   if (err && strict) throw err;
   return err;
 }
-const CLOUD_HANDLERS={loyd:'loyDolphinCloud',/* fix51 🐬 */phrai:'phraiActionCloud',/* fix50 🌊 */loyg:'loyGiantCloud',/* fix45 🐉 */loy:'loyActionCloud',/* fix36 🪷 */reindeer:'reindeerActionCloud',/* fix122 */santa:'santaActionCloud',/* fix121 */mine:'mineActionCloud',/* fix30 เหมือง */squid:'squidActionCloud',char:'charActionCloud',city:'cityActionCloud',pageant:'pageantActionCloud',rumor:'rumorActionCloud',nb:'nbActionCloud',funrun:'funrunActionCloud',integrity:'inventoryIntegrityCloud',craft:'craftActionCloud',hwmini:'hwminiActionCloud',safari:'safariActionCloud',boxes:'boxesActionCloud',drops:'dropsActionCloud',birdbox:'birdboxActionCloud',farm:'farmActionCloud',friends:'friendsActionCloud',market:'marketActionCloud',minigames:'minigamesActionCloud',kang:'kangActionCloud',campaigns:'campaignsActionCloud',events:'eventsActionCloud',fishing:'fishingActionCloud',boat:'boatActionCloud',farmshop:'farmshopActionCloud',outings:'outingsActionCloud',ledger:'ledgerCloud',demon:'demonActionCloud',mahakusal:'mahakusalActionCloud',atm:'atmActionCloud',treewar:'treeWarActionCloud',alpaca:'alpacaActionCloud'};
+const CLOUD_HANDLERS={loyd:'loyDolphinCloud',/* fix51 🐬 */phrai:'phraiActionCloud',/* fix50 🌊 */loyg:'loyGiantCloud',/* fix45 🐉 */loy:'loyActionCloud',/* fix36 🪷 */reindeer:'reindeerActionCloud',/* fix122 */xmas:'xmasActionCloud',/* fix135 */santa:'santaActionCloud',/* fix121 */mine:'mineActionCloud',/* fix30 เหมือง */squid:'squidActionCloud',char:'charActionCloud',city:'cityActionCloud',pageant:'pageantActionCloud',rumor:'rumorActionCloud',nb:'nbActionCloud',funrun:'funrunActionCloud',integrity:'inventoryIntegrityCloud',craft:'craftActionCloud',hwmini:'hwminiActionCloud',safari:'safariActionCloud',boxes:'boxesActionCloud',drops:'dropsActionCloud',birdbox:'birdboxActionCloud',farm:'farmActionCloud',friends:'friendsActionCloud',market:'marketActionCloud',minigames:'minigamesActionCloud',kang:'kangActionCloud',campaigns:'campaignsActionCloud',events:'eventsActionCloud',fishing:'fishingActionCloud',boat:'boatActionCloud',farmshop:'farmshopActionCloud',outings:'outingsActionCloud',ledger:'ledgerCloud',demon:'demonActionCloud',mahakusal:'mahakusalActionCloud',atm:'atmActionCloud',treewar:'treeWarActionCloud',alpaca:'alpacaActionCloud'};
 const cloudPending=new Map(),cloudSequences=new Map();
 let cloudBusy=false,cloudPromise=null,cloudCurStatus=false,cloudUserWait=false;/* fix59 */
 let apiCheckedSession='';
@@ -652,6 +652,7 @@ function watchAlerts(){alertStop?.();alertStop=null;demonStop?.();demonStop=null
  if(S.admin)return;
  /* fix17 🎭 ไอเทมปีศาจ: ฝั่งคนโดน + กระเป๋า 48 ชม. (อ่าน gameViews/demon ของตัวเองเท่านั้น) */
  demonStop=startDemon({watch:(name,fn)=>onSnapshot(doc(db,'players',S.user.uid,'gameViews',name),snap=>fn(snap.exists()?snap.data():null),()=>{}),act:(sys,input)=>hwOpen()||RUMOR_HOLD.has(S.screen)||S.navigating?cloudAction(sys,input):sys==='demon'&&['settle','sync','seal','pass'].includes(input?.type)&&S.frame&&S.screen?demonQuiet(sys,input):sceneSafeAction(sys,input),now:()=>Date.now()+serverOffset,game:()=>S.P?.g,x17:()=>S.P?.x17||{},uid:S.user.uid,roster:async()=>(await httpsCallable(functions,'gameRoster')({})).data,screen:()=>S.screen});
+ /* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=36ed6e42').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
  alertStop=startAlerts({watch:(name,fn)=>onSnapshot(doc(db,'players',S.user.uid,'gameViews',name),snap=>fn(snap.exists()?snap.data():null),()=>{}),act:(sys,input)=>{/* fix16: ไม่โหลดหน้าใหม่ตอนแค่ "เห็นยาพิษ" หรือระหว่างมินิเกม/แข่ง (หน้าพวกนั้นไม่ได้บันทึกทับ) */return input?.type==='poison-seen'||hwOpen()||RUMOR_HOLD.has(S.screen)?cloudAction(sys,input):sceneSafeAction(sys,input);},now:()=>Date.now()+serverOffset,toast,game:()=>S.P?.g,x17:()=>S.P?.x17||{},screen:()=>S.screen,go:n=>goScreen(n)});}
 function watchRumors(){rumorStop?.();rumorStop=null;if(!S.user)return;
  rumorStop=startRumors({watch:fn=>onSnapshot(doc(db,'rumors',S.user.uid),snap=>fn(snap.exists()?snap.data():null),()=>{}),act:input=>sceneSafeAction('rumor',input),paused:()=>RUMOR_HOLD.has(S.screen)||S.navigating||hwOpen(),game:()=>S.P.g||{},coins:()=>S.P.coins||0,now:()=>Date.now()+serverOffset});}
@@ -660,6 +661,7 @@ async function sceneCloud(system,input){let shield=document.getElementById('clou
  if(!shield){shield=document.createElement('div');shield.id='cloudShield';shield.style.cssText='position:fixed;inset:0;z-index:2147483000;background:transparent;cursor:progress';shield.setAttribute('aria-hidden','true');}
  const quiet=input&&input.type==='status'||!['backyard','house','catpen','dog','pets','alpaca','barn','birds'].includes(S.screen);if(!quiet)document.body.appendChild(shield);
  try{return await cloudAction(system,input);}finally{if(!quiet)shield.remove();}}
+/* fix130 🦌 แจ้งยอดหักระบบกวางสั้น ๆ (ตอนเข้าเกม + ระหว่างไม่อยู่ + ทุก 30 นาทีที่เปิดเกมค้าง) */function rdLossToast(r){try{if(!r)return;const n=(Number(r.rdLost)||0)+(Number(r.rdOff)||0);if(!(n>0))return;const e=r.rdEv||{},why=r.rdOff>0&&!(r.rdLost>0)?'ระหว่างที่ไม่อยู่ · ไม่มีกวาง/กวางหิว':e.empty?'ไม่มีกวางในคอก':e.frozen?'คอกหนาวจนแข็ง':'กวางหิว';toast('🦌 −'+n.toLocaleString('en-US',{maximumFractionDigits:2})+' กุศล · '+why);}catch(x){}}
 async function cloudAction(system,input) {
   if(!S.user||S.blocked)throw new Error('กรุณาเข้าเกมใหม่');
   if(cloudBusy){/* fix59 🚦 เช็คสถานะเบื้องหลังกับรายการที่ผู้เล่นกด ไม่ชนกันอีก: รอคิวแทนขึ้น error (กดรายการซ้อนรายการยังปฏิเสธเหมือนเดิม กันกดซ้ำ) */const st59=!!(input&&input.type==='status');if(!st59&&(!cloudCurStatus||cloudUserWait))throw new Error('กำลังทำรายการก่อนหน้า กรุณารอสักครู่');if(!st59)cloudUserWait=true;try{for(let i59=0;i59<80&&cloudBusy;i59++){try{await cloudPromise;}catch(e){}}}finally{if(!st59)cloudUserWait=false;}if(cloudBusy)throw new Error('กำลังทำรายการก่อนหน้า กรุณารอสักครู่');}
@@ -684,7 +686,7 @@ async function cloudAction(system,input) {
     store.accept(response.actorParts||[]);
     Object.assign(S.P,response.meta||{});S.P.g=joinGame(store.parts.values());
     cloudSequences.set(system,response.seq);cloudPending.delete(system);
-    if(response.ledgerApplied?.length&&typeof showLedger==='function')showLedger(response.ledgerApplied);
+    {let la135=response.ledgerApplied||[];/* fix135 ของที่คนอื่นทำกับเรา = เม็ดแจ้งเตือนเล็ก ไม่บอกชื่อ */try{if(la135.length&&window.__xm)la135=window.__xm.ledger(la135);}catch(e){}if(la135.length&&typeof showLedger==='function')showLedger(la135);try{if(response.xm&&window.__xm)window.__xm.drops(response.xm);}catch(e){}}
     if(recover&&attempt===0){pending={input,seq:response.seq+1,id:crypto.randomUUID(),session:S.sessionId};cloudPending.set(system,pending);continue;}
     if(input.type!=='status')showSave('บันทึกแล้ว ✓');if(system==='city'&&input.type==='divorce'){try{for(const f of document.querySelectorAll('iframe')){const w=f.contentWindow;if(w&&typeof w.s4HusbandSync==='function')w.s4HusbandSync();}}catch(e){}}return response;
     }
@@ -772,7 +774,7 @@ const HOST_BASE = {
   /* fix43: หน้า 3D ถามว่าส่วนเซฟโมดูลนี้มีอยู่ไหม — hasPart = ที่โหลดไว้ในเครื่อง · partExists = อ่านจากเซิร์ฟเวอร์ตรง ๆ (กันสร้างฟาร์มเริ่มต้นทับของจริง) */
   hasPart(k){try{const id='module-'+encodeURIComponent(String(k)).replaceAll('.','%2E');return !!((store&&store.parts&&store.parts.has(id))||(S.P&&S.P.g&&S.P.g._ls&&(k in S.P.g._ls)));}catch(e){return false;}},
   partExists(k){if(!S.user)return Promise.reject(new Error('ยังไม่ได้เข้าสู่ระบบ'));const id='module-'+encodeURIComponent(String(k)).replaceAll('.','%2E');return getDocFromServer(doc(db,'players',S.user.uid,'saves',id)).then(d=>d.exists());},
-  del(k) { const L = S.P && S.P.g && S.P.g._ls; if (L && k in L) { delete L[k]; change('g'); } },
+  del(k) { const L = S.P && S.P.g && S.P.g._ls; if (L && k in L) {s4ChunkEnsure(k);/* fix129save */ delete L[k]; change('g'); } },
   serverNow:()=>serverNow(),
   syncClock:()=>syncClock(),
   cloudIdle:()=>cloudPromise?cloudPromise.catch(()=>{}):Promise.resolve(),/* fix38: รอให้รายการก่อนหน้าเสร็จ */
@@ -794,11 +796,15 @@ function sceneHost(ids){
 }
 window.__HOST = sceneHost(null);
 window.__rdCatch=async o=>{try{const m=await import('./reindeer-catch.js');m.openCatch({Host:window.__HOST,goPen:()=>{try{goScreen('reindeer');}catch(e){}},...o});}catch(e){console.log('rdCatch',e&&e.message);}};/* fix122 */
+/* fix129save */const s4PartId=k=>'module-'+encodeURIComponent(String(k)).replaceAll('.','%2E');
+function s4ChunkIds(g){const out=[];try{const L=(g&&g._ls)||{};for(const [k,v] of Object.entries(L)){if(!/^s4deco-/.test(k)||k.includes('#'))continue;let m=null;try{m=JSON.parse(v||'{}');}catch(e){}if(!m||typeof m!=='object')continue;for(const [kk,x] of Object.entries(m))if(x&&typeof x==='object'&&x.$chunks>0)for(let i=1;i<=Math.min(40,Number(x.$chunks)||0);i++)out.push(s4PartId(k+'#'+kk+'#'+i));}}catch(e){}return out;}
+function s4ChunkEnsure(k){try{if(!store||!store.activeIds||!/^s4deco-[^#]*#/.test(k))return;const id=s4PartId(k);if(store.activeIds.has(id))return;if(store.loadedIds.has(id)){store.activeIds.add(id);return;}const A=store.activeIds;store.loadIds([id]).then(()=>{if(store.activeIds===A){A.add(id);change('g');}}).catch(e=>console.warn('s4chunk',e&&e.message));}catch(e){}}
 function hostSet(k, v, scope) {
     if (!S.P || S.blocked) { setFailed(new Error(S.blocked ? 'เครื่องนี้หยุดบันทึกแล้ว ของยังไม่เปลี่ยน' : 'ยังโหลดเซฟไม่เสร็จ ของยังไม่เปลี่ยน')); return; }
     if (k === GAME_KEY) { /* fix29: หน้าต้องอ่านเซฟสำเร็จก่อน จึงเขียนทับได้ */if(window.__gameRead!==sceneGen){/* fix36: ครั้งแรกซิงก์ค่าเข้าหน้าที่เปิดอยู่ (ไม่โหลดทั้งหน้า = ไม่เด้ง) · ซ้ำภายใน 10 วิ ค่อยโหลดใหม่ */const now=Date.now();const again=now-(window.__fix29SyncAt||0)<10000;window.__fix29SyncAt=now;console.warn('fix29: หน้านี้ยังไม่ได้อ่านเซฟ ไม่บันทึกทับ → '+(again?'โหลดใหม่':'ซิงก์ค่า'));try{if(!again){if(!sceneApplyLive()){if(now-(window.__fix29ReloadAt||0)>3000){window.__fix29ReloadAt=now;setTimeout(()=>reloadScreen('fix29 หน้ายังไม่อ่านเซฟ (ซิงก์ไม่ได้)'),50);}}}else if(now-(window.__fix29ReloadAt||0)>3000){window.__fix29ReloadAt=now;setTimeout(()=>reloadScreen('fix29 หน้ายังไม่อ่านเซฟ ซ้ำ'),50);}}catch(e){}return;}let o; try { o = JSON.parse(v); } catch (e) { throw new Error('ข้อมูลเซฟของหน้านี้ไม่ถูกต้อง ยังไม่ได้บันทึก'); }if(meritShift&&o&&typeof o==='object')o.merit=(Number(o.merit)||0)+meritShift;/* fix20: กุศลที่เซิร์ฟเวอร์หักระหว่างที่หน้านี้ไม่ได้โหลดใหม่ */ /* fix29: กุศลเป็นส่วนต่างจากค่าที่หน้าอ่านไป (ชุดเดียว · แทน fix21 ที่ซ้อน 3 ชุดแล้วหักกันเอง) */{const cur=Number(S.P.g.merit)||0,seen=Number(o.merit);if(!Number.isFinite(seen)){o.merit=cur;}else{const base=typeof window.__meritBase==='number'?window.__meritBase:cur;const d=seen-base;let nv=Math.round(Math.max(0,cur+d)*1e5)/1e5;if(nv<cur&&((cur>=1e5&&nv<cur*.5)||(cur>=1e3&&nv<=0))){console.warn('fix29 กันกุศลหาย (เงียบ)',{cur,seen,base,nv});nv=cur;}if(base!==cur)console.warn('fix29 กุศลเปลี่ยนระหว่างเปิดหน้า',base,'→',cur,'ส่วนต่างจากหน้า',d);o.merit=nv;window.__meritBase=seen;}}if(S.screen==='farm')o.farms=S.P.g.farms;const ls = S.P.g && S.P.g._ls; if(ls)o._ls=ls;else delete o._ls; if (JSON.stringify(S.P.g) === JSON.stringify(o)) return; o.sub ||= {};if(S.P.g.sub?.campaigns)o.sub.campaigns=clone(S.P.g.sub.campaigns);else delete o.sub.campaigns;/* S4 ตัวละคร: เซิร์ฟเวอร์เป็นเจ้าของ sub.char · bag.outfit · บัตรศัลยกรรม (หน้าในเกมห้ามเขียนทับด้วยสำเนาเก่า) */if(S.P.g.sub?.char)o.sub.char=clone(S.P.g.sub.char);else delete o.sub.char;if(o.bag||S.P.g.bag?.outfit){o.bag ||= {};if(S.P.g.bag?.outfit)o.bag.outfit=clone(S.P.g.bag.outfit);else delete o.bag.outfit;if(o.bag.item||S.P.g.bag?.item?.surgery!=null){o.bag.item ||= {};if(S.P.g.bag?.item?.surgery!=null)o.bag.item.surgery=S.P.g.bag.item.surgery;else delete o.bag.item.surgery;}}/* fix27: กระเป๋า/สต็อก เป็นส่วนต่าง */{const B=window.__invBase;if(B){const sent=invSnap(o);if(o.bag)invDelta(B.bag,S.P.g.bag,o.bag,'กระเป๋า');for(const id in (o.sub||{})){const u=o.sub[id];if(!u||typeof u!=='object')continue;for(const k of INV_SUBKEYS){if(u[k]&&typeof u[k]==='object')invDelta(B.sub&&B.sub[id]&&B.sub[id][k],S.P.g.sub&&S.P.g.sub[id]&&S.P.g.sub[id][k],u[k],id+'.'+k);}}if(sent)window.__invBase=sent;}}const merged=store.mergeProjection(S.P.g,o,scope);/* fix29 */if(invWipe(S.P.g,merged,S.screen||'หน้าเกม')){showSave('🛡️ ข้อมูลกระเป๋าในหน้านี้ไม่ตรงกับล่าสุด กำลังโหลดใหม่…',true);try{if(Date.now()-(window.__fix29ReloadAt||0)>3000){window.__fix29ReloadAt=Date.now();setTimeout(reloadScreen,50);}}catch(e){}return;}assertInventory(merged,S.P.g);queueGameplay(S.P.g,merged,S.screen==='pets'?(window.__petsSrc||'dog'):S.screen,campaignBoxes.splice(0));S.P.g = merged; change('g'); return; }
     if (k === 's3user') return;
     if (SUBS[k]) { subSet(k, v, scope); return; }
+    if(/^s4deco-[^#]*#/.test(k))s4ChunkEnsure(k);/* fix129save */
     if (new TextEncoder().encode(String(v)).length > LS_CAP) { showSave('ข้อมูล '+k+' ใหญ่เกินขอบเขต ยังไม่ได้บันทึก', true); throw new Error('ข้อมูลระบบใหญ่เกินขอบเขต'); }
     S.P.g = S.P.g || {}; S.P.g._ls = S.P.g._ls || {};
     if(/^s4deco-/.test(k)&&!k.includes('#')){try{const cntL=x=>{try{const m=JSON.parse(x||'{}');const lk=Object.keys(m).find(q=>/layout|decor/.test(q));if(lk&&m[lk]&&typeof m[lk]==='object'&&m[lk].$chunks)return -1;/* fix36: เลย์เอาต์ถูกแบ่งชิ้น (s4store ตรวจเอง) */const a=lk?JSON.parse(m[lk]):null;return Array.isArray(a)?a.length:(a&&Array.isArray(a.d)?a.d.length:0);}catch(e){return 0;}};/* fix43: ของจำเป็น (แปลงผักนอกกรีนเฮาส์/บ้าน/โรงนา/แผง/ตู้) ลดลง → ไม่รับ ไม่ว่าโหมดไหน · เลย์เอาต์แบ่งชิ้น: ต่อชิ้นจาก _ls (ชิ้นใหม่ถูกเขียนก่อนคีย์หลักเสมอ) */
@@ -834,7 +840,7 @@ function renderGame(screen) {
     $('#gback').onclick = () => goScreen('farm');
     /* S4 ข้อ 40: ทุกหน้ามีทางลัดไประบบอื่นตรง ไม่ต้องผ่านฟาร์มหลัก */
     $('#gnav').onclick = () => { const P=$('#s4navP'); if(!P.hidden){P.hidden=true;return;}
-      const SYS=[['farm','🌾','ฟาร์ม'],['house','🏠','บ้าน'],['backyard','🍳','หลังบ้าน'],['barn','🐔','โรงเรือนสัตว์'],['birds','🦒','ซาฟารี'],['pets','🐾','สัตว์เลี้ยง'],['reindeer','🦌','กวางเรนเดียร์'],['alpaca','🦙','ทุ่งอัลปาก้า'],['fishing','🎣','ตกปลา'],['shop','📈','ตลาดสวน'],['neighborhood','🏘️','เนเบอร์ฮูด'],['boat','🛷','แข่งเลื่อนหิมะ'],['phrai','🧝','ศึกเอลฟ์ชิงดาว'],/* fix50 */['campaigns','🏅','แคมเปญ']];
+      const SYS=[['farm','🌾','ฟาร์ม'],['house','🏠','บ้าน'],['backyard','🍳','หลังบ้าน'],['barn','🐔','โรงเรือนสัตว์'],['birds','🦒','ซาฟารี'],['pets','🐾','สัตว์เลี้ยง'],['reindeer','🦌','กวางเรนเดียร์'],['jigsaw','🧩','จิ๊กซอว์'],['alpaca','🦙','ทุ่งอัลปาก้า'],['fishing','🎣','ตกปลา'],['shop','📈','ตลาดสวน'],['neighborhood','🏘️','เนเบอร์ฮูด'],['boat','🛷','แข่งเลื่อนหิมะ'],['phrai','🧝','ศึกเอลฟ์ชิงดาว'],/* fix50 */['campaigns','🏅','แคมเปญ']];
       P.innerHTML='<div class="s4navB"><h3>🗺️ ไปที่…</h3><div class="s4navG">'+SYS.map(x=>'<button data-g="'+x[0]+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join('')+'</div></div>';P.hidden=false;
       P.onclick=e=>{const b=e.target.closest('[data-g]');if(b){P.hidden=true;goScreen(b.dataset.g);}else if(e.target===P)P.hidden=true;}; };
     S.frame = $('#scr');
@@ -865,7 +871,7 @@ async function goScreen(n) {
     // fix13: close the old page first (its Host handle stops saving, frame goes to about:blank and we wait for it),
     // save what it wrote before that, and only then switch the save scope to the new screen.
     try{flushFrames();}catch(e){}frameSave();retired=true;const nav=await blankScene();await flush();await petFlush();
-    S.P.g=await store.loadIds(ids);store.activate(ids);if(inventoryIssues(S.P.g).length)await cloudAction('integrity',{type:'repair'});
+    S.P.g=await store.loadIds(ids);{/* fix129save ชิ้นเลย์เอาต์ที่แบ่งไว้ ต้องโหลด+บันทึกด้วย */const ex=s4ChunkIds(S.P.g).filter(id=>!ids.includes(id));if(ex.length){ids.push(...ex);S.P.g=await store.loadIds(ids);}}store.activate(ids);if(inventoryIssues(S.P.g).length)await cloudAction('integrity',{type:'repair'});
     stopSceneSubscriptions();S.screen=n;
     const t=SCREENS[n];$('#gbar').hidden=!t;$('#gttl').textContent=t;document.body.classList.toggle('sub',!!t);
     showScene(n,ids,nav,'');
@@ -897,7 +903,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=23a86881'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=e7b0b9a8'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1064,6 +1070,7 @@ async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#
   <div class="row" style="margin-top:.4rem"><input id="cMsg" placeholder="ประกาศในนคร (ทุกคนเห็น)" style="flex:1"><button class="btn sm" id="cAnn">📢 ประกาศ</button></div>
   ${st.inside.length?`<div class="ppl" style="margin-top:.4rem">${st.inside.map(x=>`<button data-kick="${esc(x.uid)}">${esc(x.name)} ✕</button>`).join('')}</div><p class="note">แตะชื่อเพื่อเตะออกจากนคร</p>`:''}</div>
  <div class="box" id="rdBox">${rdAdminHtml()}</div>
+ <div class="box" id="xmLostBox"></div>
  <div class="box"><h3>👑 เวทีประกวดเทพีคริสต์มาส</h3><p>สถานะ: <b>${ST[P.state]||P.state}</b>${P.startAt?' · เริ่ม '+when(P.startAt):''} · ผู้ประกวด ${P.n||0} คน (เหลือ ${alive})${P.round?' · โชว์รอบ '+P.round+'/3':''}${P.quiz?' · กำลังถาม: '+esc(P.quiz.q):''}</p>
   ${P.state==='idle'?`<div class="row"><input id="pgAt" type="datetime-local" style="flex:1"><button class="btn" id="pgSch">🗓️ ตั้งเวลาประกวด</button></div><p class="note">ตั้งแล้ว: ป้ายนับถอยหลังขึ้นทุกคน · ก่อนเริ่ม 3 นาทีเปิดแย่งโพเดียม · วันนั้นเข้านครฟรี</p>`:''}
   ${['announce','podium'].includes(P.state)?`<div class="row"><button class="btn" id="pgStart" style="background:#6B3FA0;color:#fff">🎬 เริ่มประกวด (รอบดับไฟ)</button><button class="btn sm gray" id="pgCancel">ยกเลิกการประกวด</button></div>`:''}
@@ -1079,7 +1086,7 @@ async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#
   <div style="max-height:40vh;overflow:auto;margin-top:.4rem">${Q.map(q=>`<div style="display:flex;gap:.4rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid #f1e3cf"><span style="flex:1"><b>${esc(q.q)}</b> <small>(${q.kind==='general'?'ทั่วไป':'ยัยหนู'})</small><br><small>${q.a.map((a,i)=>(i===q.correct?'✅ ':'')+esc(a)).join(' · ')}</small></span><button data-qd="${esc(q.id)}" class="btn sm gray">ลบ</button></div>`).join('')}</div></div>`;
  if(KEEP59)s4Restore(B,KEEP59);
  const run=async(fn,ok)=>{try{await fn();if(ok)toast(ok);}catch(e){toast(thaiError(e));}tabCity(true);};
- const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn;};rdAdminWire();rdAdminLoad();
+ const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn;};rdAdminWire();rdAdminLoad();try{window.__xm&&window.__xm.adminBox($('#xmLostBox'));}catch(e){}
  on('cClose',()=>modal('<h2>ปิดนคร</h2><div>ทุกคนในนครจะเด้งกลับฟาร์มทันที</div>',[{t:'ยกเลิก',c:'gray'},{t:'ปิดนคร',f:()=>run(()=>cA({type:'kickAll'}),'⛔ ปิดนครแล้ว')}]));
  on('cOpen',()=>run(()=>cA({type:'open'}),'✅ เปิดนครแล้ว'));on('cFree',()=>run(()=>cA({type:'settings',free:!W.free})));on('cHungry',()=>run(()=>cA({type:'settings',hungry:!W.hungry})));
  on('cSet',()=>run(()=>cA({type:'settings',outfits:+$('#cOut').value,houseLv:+$('#cLv').value}),'บันทึกเกณฑ์แล้ว'));on('cAnn',()=>{const m=$('#cMsg').value.trim();if(m)run(()=>cA({type:'announce',msg:m}),'📢 ประกาศแล้ว');});
@@ -1108,7 +1115,7 @@ async function tabChar(){const B=$('#aBody');B.innerHTML='<div class="box">ก�
  B.querySelectorAll('select[data-u]').forEach(sel=>sel.onchange=()=>{const tribe=sel.value;if(!tribe)return;const name=rows.find(r=>r.uid===sel.dataset.u)?.name||'';modal('<h2>กำหนดตัวละคร</h2><div>ให้ <b>'+esc(name)+'</b> เป็น '+T[tribe]+'?</div>',[{t:'ยกเลิก',c:'gray',f:()=>{sel.value='';}},{t:'กำหนดเลย',f:async()=>{try{await call({type:'set',uid:sel.dataset.u,tribe});toast('✅ กำหนดตัวละครแล้ว');tabChar();}catch(e){toast(thaiError(e));sel.value='';}}}]);});}
 /* fix70 📊 สถิติรายวัน: 6 หมวด × 5 อันดับ · วันนี้ (รีเฟรชเองทุก 20 วิ) + ย้อนหลัง 3 วัน · เรียกครั้งเดียวได้ครบ 4 วัน (สลับวันไม่ต้องโหลดใหม่) */
 async function tabStats(){const B=$('#aBody');B.innerHTML='<div class="box" id="st70">⏳</div>';const X=window.__st70 ||= {i:0,busy:false,data:null,timer:0};X.i=0;
- const CAT=[['sq','🦑','หมึก','ตัว'],['fish','🎣','ปลา','lb'],['al','🦙','แปรรูป','ชิ้น'],['hn','🍯','น้ำผึ้ง','✨'],['pl','🥬','ปลูก','แปลง'],['bx','🎁','กล่อง','✨']],MED=['🥇','🥈','🥉','4','5'],nf=v=>Number(v||0).toLocaleString('en-US');
+ const CAT=[['sq','🦑','หมึก','ตัว'],['fish','🎣','ปลา','lb'],['al','🦙','แปรรูป','ชิ้น'],['hn','🍯','น้ำผึ้ง','ครั้ง']/* fix130 */,['pl','🥬','ปลูก','แปลง'],['bx','🎁','กล่อง','✨']],MED=['🥇','🥈','🥉','4','5'],nf=v=>Number(v||0).toLocaleString('en-US');
  const alive=()=>A.tab==='stats'&&!!document.getElementById('st70');
  const draw=()=>{const el=document.getElementById('st70');if(!el||!X.data)return;const D=X.data.days||[],d=D[X.i]||D[0]||{};
   el.innerHTML='<style>#st70{padding:.5rem}#st70 .dy{display:flex;gap:.3rem;align-items:center;margin-bottom:.45rem}#st70 .dy button{border:0;border-radius:999px;padding:.22rem .6rem;font:800 .72rem Mali,sans-serif;background:#F3E9DE;color:#7a5a48;cursor:pointer}#st70 .dy button.on{background:#ff9cc0;color:#fff}#st70 .dy em{margin-left:auto;font-style:normal;font-size:.62rem;color:#b39a8a}#st70 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.4rem}#st70 .cd{background:#fff;border:2px solid #F3E9DE;border-radius:.7rem;padding:.35rem .45rem;min-width:0}#st70 .cd h4{margin:0 0 .2rem;font:800 .78rem Mali,sans-serif;color:#7a2148}#st70 .cd h4 small{font-weight:600;color:#b39a8a;font-size:.6rem}#st70 .rw{display:flex;gap:.25rem;align-items:center;font-size:.72rem;line-height:1.45}#st70 .rw i{font-style:normal;width:1.2rem;text-align:center;flex:none;color:#b39a8a;font-weight:800}#st70 .rw span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#st70 .rw b{flex:none;color:#c2345e}#st70 .no{color:#cdbdb0;font-size:.7rem;text-align:center;padding:.3rem 0}</style>'

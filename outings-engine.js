@@ -1,6 +1,6 @@
-import {CATALOG} from './catalog.js?h=bd24d662';
+import {CATALOG} from './catalog.js?h=038ef84b';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
-export const VEHICLES={jeep:{trays:[3,6],menus:[1,2],wait:20,merit:[.015,.03],chance:.2,oil:300,hat:0},ship:{trays:[7,12],menus:[2,3],wait:10,merit:[.04,.075],chance:.3,oil:100,hat:50},raft:{trays:[13,20],menus:[3,4],wait:5,merit:[.25,.5],chance:.5,oil:500,hat:100}};
+export const VEHICLES={jeep:{trays:[3,6],menus:[1,2],wait:20,merit:[1,2],chance:.2,oil:300,hat:0},ship:{trays:[7,12],menus:[2,3],wait:10,merit:[2,4],chance:.3,oil:100,hat:50},raft:{trays:[13,20],menus:[3,4],wait:5,merit:[8,15],chance:.5,oil:500,hat:100}};
 const int=(rng,a,b)=>a+Math.floor(rng()*(b-a+1));
 const fail=m=>{throw new Error(m);};
 export const thaiHour=now=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(now));
@@ -21,6 +21,7 @@ export const SEA_TABLE=[
  [['tree.apple','tree.orange','tree.peach','tree.cherry'],[1,1]],['grass',[200,300]],['sub.alpaca.bag.wool-gold',[10,20]],
  [['rod.bamboo','rod.moon','rod.honey','rod.sakura'],[3,10]]
 ];
+/* fix131 ของแถมทุกครั้งที่ส่งสำเร็จ [กล่องดนตรี, สากกะเบือ, ยาน้ำผึ้งมะนาว] */export const HONEY_BONUS={jeep:[5,20,3],ship:[10,50,6],raft:[20,100,12]};
 export const GRASS_COLORS=['green','yellow','red','pink','blue'];
 function add(game,path,q){let o=game;const keys=path.split('.');for(const k of keys.slice(0,-1))o=o[k] ||= {};const k=keys.at(-1);o[k]=(o[k]||0)+q;}
 export const HONEY_RECIPES={fuel:{chance:1,need:[['bird','ostrich-egg',100],['bird','dodo-egg',100],['hedge','claw',100],['product','roe',100],['crop','corn',300],['item','musicbox',10],['item','bell',5],['sub.alpaca.bag','scarf-red',5]]},hat:{chance:.5,need:[['bird','dodo-feather',100],['product','feather',100],['sub.alpaca.bag','yarn-white',100],['sub.alpaca.bag','yarn-blue',100],['hedge','fang',100]]}};
@@ -68,6 +69,7 @@ export function outingsAction(account,ctx,input,rng=Math.random){
    else items[path]=n;
    for(const[path,q]of Object.entries(items))add(game,path.startsWith('sub.')?path:'bag.'+path,q);
   }
+  {const hb=HONEY_BONUS[h.v];if(hb)[['item.musicbox',hb[0]],['item.pestle',hb[1]],['item.medicine',hb[2]]].forEach(([p,q])=>{add(game,'bag.'+p,q);items[p]=(items[p]||0)+q;});}/* fix131 */
   h.delivered=true;h.leaveAt=ctx.now;return {game,gain,items,coins};
  }
  fail('คำสั่งน้ำผึ้งไม่ถูกต้อง');

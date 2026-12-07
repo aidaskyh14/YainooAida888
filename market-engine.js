@@ -1,5 +1,5 @@
 import {petSell,petBonusLeft,petHave} from './pet-sell-engine.js?h=97f61ba8';
-import {SELL_BY_KEY,sellHave} from './sell-price.js?h=dfc99d16';
+import {SELL_BY_KEY,sellHave} from './sell-price.js?h=f48dd99d';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 const TICK=15*60e3,DAY=864e5;
 const ST=[{k:'veg',n:'หุ้นผัก',b:.3,v:.014,lo:.2,hi:.45},{k:'fruit',n:'หุ้นผลไม้',b:.4,v:.02,lo:.25,hi:.65},{k:'fish',n:'หุ้นบ่อปลา',b:.45,v:.02,lo:.25,hi:.75},
@@ -67,7 +67,7 @@ export const HW_GFOOD=['r1','r2','r3','r4','r5','r6','r7','r8','n1','n2','n3','n
 // fix15f: ยาพิษแม่มด 20% (เล็ก 10 · กลาง 6 · ใหญ่ 3 · ใหญ่สุด 1) แบ่งมาจากของเดิม
 export const HW_PRIZES=[[15,'merit'],[3,'boost'],[8,'wine'],[8,'gfood'],[8,'box'],[7,'musicbox'],[7,'hat'],[7,'cake'],[7,'wings'],[6,'coconut'],[4,'fert'],[10,'p0'],[6,'p1'],[3,'p2'],[1,'p3']];
 /* ยาพิษ: ได้แล้วต้องสาดใส่เพื่อนทันที (เลือกใน 1 นาที ไม่เลือก = ระบบสุ่มเพื่อน) · คนโดนลดกุศลผ่าน ledger · ไม่บอกชื่อคนสาด */
-export const HW_POISON=[{n:'ลูกบอลหิมะ',size:'ลูกเล็ก',d:.4},{n:'ประทัดปีใหม่',size:'ขนาดกลาง',d:1},{n:'พลุจรวด',size:'ลูกใหญ่',d:2},{n:'ระเบิดหิมะยักษ์',size:'ใหญ่ที่สุด',d:4}];// fix19: ×4 (เดิม 5k/12k/25k/50k) · ขวดที่สาดไปแล้วหักตามค่าที่บันทึกตอนสาด
+export const HW_POISON=[{n:'ลูกบอลหิมะ',size:'ลูกเล็ก',d:1},{n:'ประทัดปีใหม่',size:'ขนาดกลาง',d:1.5},{n:'พลุจรวด',size:'ลูกใหญ่',d:2.5},{n:'ระเบิดหิมะยักษ์',size:'ใหญ่ที่สุด',d:4}];// fix19: ×4 (เดิม 5k/12k/25k/50k) · ขวดที่สาดไปแล้วหักตามค่าที่บันทึกตอนสาด
 /* fix16 น้ำมนต์แก้พิษ: คู่กับยาพิษ 1:1 (a0 แก้ขวดเล็กเท่านั้น …) · คราฟสำเร็จ 100% · เก็บที่ bag.antidote.a0..a3 */
 /* fix19: ของคราฟ ×2 */
 export const HW_ANTI=[{n:'น้ำมนต์ดอกมะลิ',coin:16,items:{candy:10,bat:10},pestle:100},{n:'น้ำมนต์โบว์ฟ้า',coin:30,items:{candle:10,web:10},pestle:200},
@@ -77,7 +77,7 @@ export const antiHave=(game,k)=>{const n=Number(game.bag?.antidote?.['a'+k]);ret
 /* ตัดสินยาพิษที่โดน: ใช้น้ำมนต์คู่กัน (ไม่หัก) หรือรับทราบ (หักกุศล ไม่ต่ำกว่า 0) */
 export function poisonApply(game,hit,use){
  if(use){if(antiHave(game,hit.k)<1)throw new Error('ไม่มี'+HW_ANTI[hit.k].n);game.bag ||= {};game.bag.antidote ||= {};game.bag.antidote['a'+hit.k]=antiHave(game,hit.k)-1;return {st:'u',lost:0};}
- /* fix120s5 */if(!(Number(hit.at)>=1796339763000)||!(Number(hit.d)<=10))return {st:'h',lost:0};/* ของปาที่ค้างจากซีซั่นก่อน/สเกลเก่า ไม่หัก */const before=Math.max(0,game.merit||0);game.merit=R2(Math.max(0,before-hit.d));return {st:'h',lost:R2(before-game.merit)};}
+ /* fix120s5 */if(!(Number(hit.at)>=1796339763000)||!(Number(hit.d)<=10))return {st:'h',lost:0};/* ของปาที่ค้างจากซีซั่นก่อน/สเกลเก่า ไม่หัก *//* fix130 ติดลบได้ ไม่รีเซ็ตเป็น 0 */const before=Number(game.merit)||0;game.merit=R2(before-hit.d);return {st:'h',lost:R2(before-game.merit)};}
 /* ยาพิษค้างเกินเวลา: เห็นแล้ว 10 นาที หรือยังไม่เคยเห็นเกิน 24 ชม. → นับว่ารับทราบ */
 export const poisonExpired=(h,now)=>h.st==='p'&&!!h.seen&&now>=h.seen+HW_DECIDE;
 /* fix16: เริ่มนับ 10 นาทีทีละขวด (ขวดถัดไปเริ่มนับต่อจากขวดก่อนหน้า) · onlyId = เฉพาะขวดที่เพิ่งขึ้นจอ */

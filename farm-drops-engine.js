@@ -18,7 +18,7 @@ export function farmDropsAction(account,ctx,input){
  /* S4 ข้อ 13: กระทงรางวัล 1 ครั้งต่อช่อง 5 นาที (เวลาไทย) ผล +100/−100 สุ่มที่เซิร์ฟเวอร์ (60% ได้) */
  if(input.type==='krathong'){const slot=Math.floor((ctx.now+7*3600000)/300000);if(input.slot!=null&&Number(input.slot)!==slot)throw Error('กระทงลำนี้หมดเวลาแล้ว');
   const kk='kt-'+slot;if(state.claims[kk])throw Error('ช่วงนี้เก็บกระทงรางวัลไปแล้ว รออีกสักครู่นะ');
-  const r=seeded(ctx.uid+'|kt|'+slot)();const delta=r<.6?.05:-.05;game.merit=R2(Math.max(0,(Number(game.merit)||0)+delta));state.claims[kk]={epoch:slot,ids:[],until:(slot+1)*300000-7*3600000+300000};
+  const r=seeded(ctx.uid+'|kt|'+slot)();const delta=r<.6?.05:-.05;game.merit=R2((Number(game.merit)||0)+delta);/* fix130 */state.claims[kk]={epoch:slot,ids:[],until:(slot+1)*300000-7*3600000+300000};
   return {game,view:{...view,rows:available,owner,farm,friend},collected,krathong:{delta,slot}};}
  if(input.type==='collect'){
   if(input.epoch!==view.epoch)throw Error('ของรอบเดิมหมดเวลาแล้ว กรุณาดูรอบใหม่');

@@ -45,7 +45,7 @@ function newRound(m,g,stage,now,rng){
 export function hwmView(m,cfg,now,g){const r=m.r&&(!g||m.r.g===g)?m.r:null;
   return {cfg,open:Object.fromEntries(HWM_GAMES.map(k=>[k,hwmOpen(cfg[k],now)])),cd:{cup:m.cd?.cup||0,soup:m.cd?.soup||0},
     round:r?{g:r.g,st:r.st,ph:r.ph,at:r.at,dl:r.dl,bank:r.bank,...(r.plan&&r.g==='cup'?{plan:{slot:r.plan.slot,ops:r.plan.ops,ms:r.plan.ms,t:r.plan.t}}:{}),...(r.plan&&r.g==='soup'?{plan:r.plan}:{}),...(r.g==='soup'?{need:r.need}:{})}:null,serverNow:now};}
-function settleLoss(game,m,now,rng){const r=m.r;let loss=0;if(r.st===0){loss=Math.min(r100(rng,HWM_LOSS),Math.max(0,game.merit||0));game.merit=R2((game.merit||0)-loss);}
+function settleLoss(game,m,now,rng){const r=m.r;let loss=0;if(r.st===0){loss=r100(rng,HWM_LOSS);/* fix130 */game.merit=R2((game.merit||0)-loss);}
   m.cd ||= {};m.cd[r.g]=now+HWM_COOLDOWN;m.r=null;return loss;}
 function settleTake(game,m,now){const r=m.r,gain=r.bank||0;game.merit=R2((game.merit||0)+gain);m.cd ||= {};m.cd[r.g]=now+HWM_COOLDOWN;m.r=null;return gain;}
 /* รอบค้าง (ปิดแอป/รีเฟรช): กำลังเล่นแล้วเกินเวลา = แพ้ · รอเลือกพอ/ไปต่อเกิน 10 นาที = รับรางวัลให้อัตโนมัติ */

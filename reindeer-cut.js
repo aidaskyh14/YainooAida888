@@ -33,7 +33,7 @@ export function openCut({Host,cut,onDone}){if(OPEN||!cut||!(cut.n>0))return fals
   const uids=sel.slice(0,n);let o=null,err=null;
   for(let i=0;i<3&&alive;i++){try{o=await Host.cloud('reindeer',{type:'cutPick',uids});err=null;break;}catch(e){err=e;if(/ไม่มีสิทธิ์ตัดคะแนน/.test(String(e&&e.message||'')))break;await new Promise(r=>setTimeout(r,1500));}}
   if(!alive)return;const c=o&&o.cutDone;
-  if(c&&c.names&&c.names.length)done('✂️ ตัดแล้ว '+(c.names.length>1?'คนละ ':'')+'<b>'+c.amt+' คะแนน</b><br>'+c.names.map(esc).join(' · ')+(c.random?'<br><small>🎲 ระบบสุ่มให้ '+c.random+' คน</small>':''));
+  if(c&&c.names&&c.names.length)done('✂️ ตัดแล้ว '+(c.names.length>1?'คนละ ':'')+'<b>'+c.amt+' คะแนน</b><br>'+c.names.map(esc).join(' · ')+(c.random?'<br><small>🎲 ระบบสุ่มให้ '+c.random+' คน</small>':'')+(c.x2?'<br><small>🏚️ '+c.x2+' คนไม่มีกวาง โดน ×2</small>':''));
   else if(c)done('ตอนนี้ยังไม่มีเพื่อนให้ตัดคะแนนค่ะ');
   else if(err&&/ไม่มีสิทธิ์ตัดคะแนน/.test(String(err.message||'')))done('✂️ ตัดคะแนนเรียบร้อยแล้วค่ะ');
   else done('📶 เชื่อมต่อไม่ได้<br><small>ระบบจะสุ่มตัดให้เองตอนเปิดคอกกวางครั้งถัดไป</small>');}

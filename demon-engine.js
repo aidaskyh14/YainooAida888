@@ -9,9 +9,9 @@ const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศล�
    ไม่บอก ไม่เก็บชื่อคนแกล้งในข้อมูลที่คนโดนอ่านได้ · ส่งไม่ได้ทุกกรณี = ข้อความเดียวกัน */
 export const DEMON_KINDS=['music','hour','coffin','heart'];
 export const DEMON={
- music:{n:'กล่องดนตรีหมูจอมแสบ',e:'🎶',img:'prank-musicbox',amt:.5,boom:1,toss:.5,cap:150,pair:50},
- hour:{n:'นาฬิกาทรายจอมแสบ',e:'⏳',img:'prank-hourglass',tick:.1,every:6*60000,ticks:10,boom:2,toss:1,cap:30,pair:8,max:3,flip:100},
- coffin:{n:'หีบของขวัญต้องมนต์',e:'⛓️',img:'prank-coffin',green:.5,red:1.5,reflect:1.5,time:30*60000,boom:3,toss:1.5,cap:25,pair:6,max:1},
+ music:{n:'กล่องดนตรีหมูจอมแสบ',e:'🎶',img:'prank-musicbox',amt:1,boom:1,toss:.5,cap:150,pair:50},
+ hour:{n:'นาฬิกาทรายจอมแสบ',e:'⏳',img:'prank-hourglass',tick:.25,every:6*60000,ticks:10,boom:2,toss:1,cap:30,pair:8,max:3,flip:100},
+ coffin:{n:'หีบของขวัญต้องมนต์',e:'⛓️',img:'prank-coffin',green:1,red:2,reflect:2,time:30*60000,boom:3,toss:1.5,cap:25,pair:6,max:1},
  heart:{n:'หัวใจทับทิมจอมแสบ',e:'💖',img:'prank-heart',amt:2.5,time:10*60000,passes:3,boom:5,toss:2.5,cap:25,resend:60*60000}};
 export const HEART_MSG='หัวใจต้องมนต์  คุณจำเป็นที่จะจะต้องส่งต่อ  หัวใจนี้ถ้าไม่อย่างนั้น จะมีอันเป็นไป  ไม่เชื่อใช่ไหม   ก็ลองดูสิ ฮ่า ฮ่า ฮ่า';
 export const DEMON_MUSIC_BULK=50,DEMON_HEART_HOLD=10;
@@ -33,7 +33,7 @@ export const PET_ODDS=[['music',.06],['hour',.03],['coffin',.015],['heart',.01]]
 export const BOX_ODDS=.0025,BOX_PITY=600,BOX_WEIGHTS=[['music',55],['hour',25],['coffin',13],['heart',7]];
 export const PET_BOXES=['dog','cat','hamster','alpaca','ostrich','dodo'];
 export const thaiDay=now=>new Date(now+7*3600000).toISOString().slice(0,10);
-const num=n=>Number.isSafeInteger(n)&&n>0?n:0;
+const num=n=>Number.isSafeInteger(n)&&n>0?n:0;/* fix130 ของแปรรูปผีสิง: ค่าเป็นทศนิยม (เดิมถูกปัดเป็น 0 = ไม่หัก) · ขั้นต่ำ 1 */const gAmt=n=>{n=Number(n);return Math.max(1,Number.isFinite(n)&&n>0?Math.round(n*1e5)/1e5:0);};
 const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
 export const floorAdd=(m0,d)=>{m0=Number(m0)||0;d=R2(d);return d<0?m0+d:m0+d;};
 const bagHave=(game,k)=>num(game?.bag?.demon?.[k]);
@@ -103,26 +103,26 @@ export function victimSettle(d,game,now,{online=true}={}){let changed=false,lost
   if(d.cf.some(c=>c.done)){d.cf=d.cf.filter(c=>!c.done);}
   for(const h of d.ht){if(!h.seen&&online){h.seen=now;changed=true;}if(h.seen&&now>=h.seen+DEMON.heart.time){if(heartLast(h)&&now>=h.seen+DEMON.heart.time+HEART_GRACE){const t=heartTakeItems(game,HEART_AWAY),amt=t.short*HEART_ITEM_MERIT;if(amt)game.merit=floorAdd(game.merit,-amt);lost+=amt;vLog(d,{k:'heart',amt,at:now,w:'items',n:t.n,it:t.items});}else{game.merit=floorAdd(game.merit,-DEMON.heart.amt);lost+=DEMON.heart.amt;vLog(d,{k:'heart',amt:DEMON.heart.amt,at:now,w:'timeout'});}h.done=true;changed=true;}}
   if(d.ht.some(h=>h.done)){d.ht=d.ht.filter(h=>!h.done);}
-  for(const h of d.gh)if(now>=num(h.until)){const amt=num(h.amt);game.merit=floorAdd(game.merit,-amt);lost+=amt;vLog(d,{k:'ghost',g:h.g,amt,at:now,w:'timeout'});h.done=true;changed=true;}
+  for(const h of d.gh)if(now>=num(h.until)){const amt=gAmt(h.amt);game.merit=floorAdd(game.merit,-amt);lost+=amt;vLog(d,{k:'ghost',g:h.g,amt,at:now,w:'timeout'});h.done=true;changed=true;}
   if(d.gh.some(h=>h.done)){d.gh=d.gh.filter(h=>!h.done);}
-  {let n=0,amt=0;for(const h of d.gr)if(now>=num(h.until)){n++;amt+=num(h.amt);h.done=true;}
+  {let n=0,amt=0;for(const h of d.gr)if(now>=num(h.until)){n++;amt+=gAmt(h.amt);h.done=true;}
    if(n){game.merit=floorAdd(game.merit,-amt);lost+=amt;vLog(d,{k:'ghost',amt,n,at:now,w:'gauto'});d.gr=d.gr.filter(h=>!h.done);changed=true;}}
   return {changed,lost};}
 /* fix21 🏮 โรงงานแปรรูปพลาด → ของผีสิงเข้ามือคนแปรรูปเอง (ส่งได้ใน 24 ชม.) */
 export function ghostGive(d,priv,me,list,now,rng,game={}){const out=[];
-  for(const x of list){if(d.gh.length>=GHOST_HAND){/* มือเต็ม (กันเอกสารใหญ่เกิน) = ระเบิดทันที */const amt=num(x.amt);game.merit=floorAdd(game.merit,-amt);vLog(d,{k:'ghost',g:String(x.g),amt,at:now,w:'timeout'});continue;}const id='g'+now.toString(36)+Math.floor(rng()*1e9).toString(36)+out.length;d.gh.push({id,at:now,until:now+GHOST_TIME,g:String(x.g),amt:num(x.amt)});out.push(id);}
+  for(const x of list){if(d.gh.length>=GHOST_HAND){/* มือเต็ม (กันเอกสารใหญ่เกิน) = ระเบิดทันที */const amt=gAmt(x.amt);game.merit=floorAdd(game.merit,-amt);vLog(d,{k:'ghost',g:String(x.g),amt,at:now,w:'timeout'});continue;}const id='g'+now.toString(36)+Math.floor(rng()*1e9).toString(36)+out.length;d.gh.push({id,at:now,until:now+GHOST_TIME,g:String(x.g),amt:gAmt(x.amt)});out.push(id);}
   if(list.length)vLog(d,{k:'ghost',amt:0,n:list.length,at:now,w:'made'});return out;}
 /* ส่งของผีสิงให้เพื่อน: ทีละหลายชิ้นได้ (ids) · เข้ากองรอจัดการของเพื่อน (ไม่เด้ง) */
 export function ghostSend({d,td,me,to,ids,now}){if(to===me)fail(DEMON_NOPE);const list=(Array.isArray(ids)?ids:[ids]).map(String);if(list.length>GHOST_HOLD)fail('ส่งได้ครั้งละไม่เกิน '+GHOST_HOLD+' ชิ้น');
   const pick=d.gh.filter(h=>list.includes(h.id));if(!pick.length||pick.length!==new Set(list).size)fail('ของต้องมนต์นี้ไม่อยู่ในมือคุณแล้ว');
   if(pick.some(h=>now>=num(h.until)))fail('หมดเวลาแล้ว ของต้องมนต์ระเบิดในมือคุณ');if(td.gr.filter(h=>now<num(h.until)).length+pick.length>GHOST_HOLD)fail(DEMON_NOPE);
   d.gh=d.gh.filter(h=>!list.includes(h.id));vLog(d,{k:'ghost',amt:0,n:pick.length,at:now,w:'gsent'});
-  for(const h of pick)td.gr.push({id:'r'+h.id.slice(1),at:now,until:now+GHOST_TIME,g:h.g,amt:num(h.amt)});return {n:pick.length};}
+  for(const h of pick)td.gr.push({id:'r'+h.id.slice(1),at:now,until:now+GHOST_TIME,g:h.g,amt:gAmt(h.amt)});return {n:pick.length};}
 /* คนโดนจัดการกอง: broom = ใช้ระฆังทอง 100/ชิ้น ลด 20–50% · ไม่ใช้ = หักเต็ม */
 export function ghostClear(d,game,ids,broom,now,rng,alt){const list=ids==='all'?d.gr.map(h=>h.id):(Array.isArray(ids)?ids:[ids]).map(String);if(list.length>GHOST_HOLD)fail('จัดการได้ครั้งละไม่เกิน '+GHOST_HOLD+' ชิ้น');
   const pick=d.gr.filter(h=>list.includes(h.id));if(!pick.length)fail('ไม่มีของต้องมนต์ให้จัดการ');
   const bp=broom?payBroom(game,GHOST_BROOM*pick.length,alt):{broom:0};
-  let full=0,paid=0;const rows=[];for(const h of pick){const a=num(h.amt);let cut=0;if(broom)cut=R2(a*(GHOST_CUT[0]+rng()*(GHOST_CUT[1]-GHOST_CUT[0])));full+=a;paid+=a-cut;rows.push({g:h.g,amt:a-cut,cut});}
+  let full=0,paid=0;const rows=[];for(const h of pick){const a=gAmt(h.amt);let cut=0;if(broom)cut=R2(a*(GHOST_CUT[0]+rng()*(GHOST_CUT[1]-GHOST_CUT[0])));full+=a;paid+=a-cut;rows.push({g:h.g,amt:a-cut,cut});}
   game.merit=floorAdd(game.merit,-paid);d.gr=d.gr.filter(h=>!list.includes(h.id));vLog(d,{k:'ghost',amt:paid,n:pick.length,at:now,w:broom?'gsweep':'gaccept'});
   return {n:pick.length,full,paid,saved:full-paid,rows,broom:bp.broom,items:bp.items};}
 /* ---------- คนแกล้งใช้ไอเทมกับสวนเพื่อน ----------

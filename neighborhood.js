@@ -1,5 +1,5 @@
 /* fix14 เนเบอร์ฮูด — หน้าเกม (หน้าตาตามที่อนุมัติ) · ทุกอย่างที่เปลี่ยนข้อมูลทำบนเซิร์ฟเวอร์ (Host.cloud('nb',…)) */
-import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=dba4c2c2';
+import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=7cb4386a';
 const H=parent.__HOST;if(!H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');
 const $=id=>document.getElementById(id),fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +29,7 @@ addEventListener('resize',fit);
 function prog(){return V.nb&&V.nb.status==='active'?nbProgress(V.today||{q:{}},V.nb.members||[],V.nbId,V.day):null;}
 function render(){fit();const nb=V.nb,st=$('stage'),hud=$('hud');
  if(!nb){st.className='stage gray';st.innerHTML='';hud.innerHTML=`<div class="center"><img class="hero" src="images/nb-home.webp" alt=""><h4>ยังไม่มีเนเบอร์ฮูด</h4><span class="warn">⚠️ ทุกเที่ยงคืน −0.01 กุศล</span>
-  <p style="font-size:.78rem;margin:.6rem 0 .2rem">🧺 เข้าเนเบอร์ฮูด รับกุศลสูงสุดวันละ <b style="color:#C47A00">1,000,000</b></p>
+  <p style="font-size:.78rem;margin:.6rem 0 .2rem">🧺 เข้าเนเบอร์ฮูด รับกุศลสูงสุดวันละประมาณ <b style="color:#C47A00">3</b></p>
   <div class="row"><button class="btn r" id="bInv"><img src="images/nb-invite.webp" alt="">คำเชิญ ${V.invites.length}</button><button class="btn y" id="bCreate">🏗️ สร้าง</button></div></div>`;
   $('bInv').onclick=openInvites;$('bCreate').onclick=openCreate;return;}
  if(nb.status==='forming'||nb.status==='pending'){st.className='stage gray';st.innerHTML=[[15,27],[40,31.5],[76,28]].map(([x,y])=>`<span class="sp" style="left:${x}%;top:${y}%;font-size:1.6em;animation:none">🚧</span>`).join('');
@@ -77,17 +77,17 @@ function openSheet(id,refresh){const nb=V.nb;if(!nb)return;const p=prog();
  if(id==='quest'){const mem=nb.members;sheet(id,head('<img src="images/nb-q-harvest.webp" alt="">','เควสต์รวมพลัง','<span class="pill p-gold">✅ '+p.done+'/'+p.rows.length+'</span>')+'<div class="qnote">🎲 วันนี้สุ่มให้บ้านนี้ '+p.rows.length+' เควสต์ · เป้าเป็นยอดรวมทั้งบ้าน · เที่ยงคืนสุ่มใหม่</div>'
   +'<div class="legend">'+mem.map(u=>`<span><i style="background:${colOf(u)}"></i>${esc(nameOf(u))}</span>`).join('')+'</div>'
   +p.rows.map(r=>{let acc=0;const seg=mem.map(u=>{const w=Math.max(0,Math.min(r.by[u]||0,r.goal-acc));acc+=w;return `<i style="width:${w/r.goal*100}%;background:${colOf(u)}"></i>`;}).join('');
-   return `<div class="cc${r.done?' done':''}"><div class="ic" style="background:#FFF6E6">${icon(r.icon)}</div><div class="mid"><b>${r.fixed?'⭐ ':''}${esc(r.name)}${!r.fixed&&r.reward>=100000?' <span class="pill" style="background:#ffe0e0;color:#b02a44">🔥 ยาก</span>':!r.fixed?' <span class="pill p-gray">กลาง</span>':''}</b><small>${fmt(Math.min(r.sum,r.goal))} / ${fmt(r.goal)} ${esc(r.unit)} · ${Math.min(100,Math.floor(r.sum/r.goal*100))}% · +${fmt(r.reward)}</small><div class="trk">${seg}</div></div>${r.done?'<span class="ok">✅</span>':'<span class="pill p-gray">⏳</span>'}</div>`;}).join(''));}
- if(id==='basket'){const T=[['10','ไม่หัก','1,300,000',10,10,'c-ok'],['7–9','−20%','≤600,000',7,9,'c-w'],['4–6','−50%','≤300,000',4,6,'c-w'],['0–3','−100%','0',0,3,'c-bad']];const y=V.yesterday;
+   return `<div class="cc${r.done?' done':''}"><div class="ic" style="background:#FFF6E6">${icon(r.icon)}</div><div class="mid"><b>${r.fixed?'⭐ ':''}${esc(r.name)}${!r.fixed&&r.reward>=.2?' <span class="pill" style="background:#ffe0e0;color:#b02a44">🔥 ยาก</span>':!r.fixed?' <span class="pill p-gray">กลาง</span>':''}</b><small>${fmt(Math.min(r.sum,r.goal))} / ${fmt(r.goal)} ${esc(r.unit)} · ${Math.min(100,Math.floor(r.sum/r.goal*100))}% · +${fmt(r.reward)}</small><div class="trk">${seg}</div></div>${r.done?'<span class="ok">✅</span>':'<span class="pill p-gray">⏳</span>'}</div>`;}).join(''));}
+ if(id==='basket'){const T=[['10','ไม่หัก','ได้เต็ม',10,10,'c-ok'],['7–9','−20%','ได้ 80%',7,9,'c-w'],['4–6','−50%','ได้ 50%',4,6,'c-w'],['0–3','−100%','ไม่ได้',0,3,'c-bad']];const y=V.yesterday;
   sheet(id,head('<img src="images/nb-basket.webp" alt="">','ตะกร้ารางวัล')+`<div class="bk"><img src="images/nb-basket.webp" alt=""><div class="amt">${fmt(p.base)} <small>กุศล/คน</small></div><div class="net">${p.cut?`⏰ ถ้าหมดเวลาตอนนี้ <span class="pill ${p.cut===1?'p-red':'p-gold'}">−${Math.round(p.cut*100)}%</span> ได้จริง <b class="${p.cut===1?'c-bad':'c-w'}">${fmt(p.net)}</b>`:'<span class="pill p-mint">🌟 ครบ 10 ข้อ ไม่โดนหัก</span>'}</div></div>
    <div class="tiers">${T.map(([a,b,c,lo,hi,cl])=>`<div class="tier${p.done>=lo&&p.done<=hi?' on':''}"><b>${a} ข้อ</b><span class="${cl}" style="font-weight:700">${b}</span><br>${c}</div>`).join('')}</div>
-   <div class="row" style="justify-content:center;font-size:.72rem;color:var(--soft)">✅ ข้อปกติ 50,000 · ⭐ ข้อพิเศษ 150,000 · 🌟 ครบ 10 ข้อ +500,000 · 📮 จ่ายเที่ยงคืน</div>${y?`<div class="row" style="justify-content:center;font-size:.74rem">🧺 เมื่อวาน ${y.done}/10 ข้อ · ได้ <b>&nbsp;${fmt(y.net)}&nbsp;</b> กุศล/คน</div>`:''}`);}
+   <div class="row" style="justify-content:center;font-size:.72rem;color:var(--soft)">✅ ข้อปกติ 0.1–0.2 · ⭐ ข้อพิเศษ 0.3–0.6 · 🌟 ครบ 10 ข้อ +1 · 📮 จ่ายเที่ยงคืน</div>${y?`<div class="row" style="justify-content:center;font-size:.74rem">🧺 เมื่อวาน ${y.done}/10 ข้อ · ได้ <b>&nbsp;${fmt(y.net)}&nbsp;</b> กุศล/คน</div>`:''}`);}
  if(id==='members'){const left=Math.max(0,NB_GIFT_DAY-(Number(V.today?.gifts?.[ME])||0)),lockLeft=(nb.joinedAt?.[ME]||0)+NB_LOCK-SNow();
   sheet(id,head('<img src="images/nb-gift.webp" alt="">','สมาชิก &amp; ส่งของ','<span class="pill p-mint">🎁 '+left+'/'+NB_GIFT_DAY+'</span>')
    +nb.members.map(u=>{const fresh=SNow()-(nb.joinedAt?.[u]||0)<NB_LOCK,helped=p.rows.reduce((a,r)=>a+(r.by[u]>0?1:0),0);return `<div class="mr"><div class="av" style="background:${colOf(u)}">${ini(u)}${u===nb.leader?'<img src="images/nb-crown.webp" alt="">':''}</div><div class="mid"><b>${esc(nameOf(u))}${u===nb.leader?'<span class="pill p-gold">👑 หัวหน้า</span>':''}${u===ME?'<span class="pill p-mint">ฉัน</span>':''}${fresh?'<span class="pill p-gray">🔒 เพิ่งเข้า</span>':''}</b><small>วันนี้ช่วย ${helped} เควสต์</small></div>${u===ME?'':`<button class="btn r" data-gift="${esc(u)}" ${left?'':'disabled'}><img src="images/nb-gift.webp" alt="">ส่ง</button>`}${nb.leader===ME&&u!==ME?`<button class="btn gray" data-kick="${esc(u)}" aria-label="เชิญออก">👢</button>`:''}</div>`;}).join('')
    +(lockLeft>0?`<div class="lockbar"><img src="images/nb-lock.webp" alt=""><span style="flex:1">ออกจากเนเบอร์ฮูดได้ใน</span><b id="lockcd">--:--:--</b></div>`:'')
    +`<div class="row"><button class="btn gray" id="bLeave" ${lockLeft>0?'disabled':''}>🚪 ออก</button></div>`);
-  $('bLeave').onclick=()=>confirmPop('🚪 ออกจากเนเบอร์ฮูด?',nb.leader===ME?'หัวหน้าจะส่งต่อให้สมาชิกที่อยู่นานที่สุด · หลังออก ถ้ายังไม่มีเนเบอร์ฮูด เที่ยงคืนโดนหัก 5,000':'หลังออก ถ้ายังไม่มีเนเบอร์ฮูด เที่ยงคืนโดนหัก 5,000',()=>act({type:'leave'}));
+  $('bLeave').onclick=()=>confirmPop('🚪 ออกจากเนเบอร์ฮูด?',nb.leader===ME?'หัวหน้าจะส่งต่อให้สมาชิกที่อยู่นานที่สุด · หลังออก ถ้ายังไม่มีเนเบอร์ฮูด เที่ยงคืนโดนหัก 0.01':'หลังออก ถ้ายังไม่มีเนเบอร์ฮูด เที่ยงคืนโดนหัก 0.01',()=>act({type:'leave'}));
   $('sheet').querySelectorAll('[data-kick]').forEach(b=>b.onclick=e=>{e.stopPropagation();const u=b.dataset.kick;confirmPop('👢 เชิญ '+esc(nameOf(u))+' ออกจากบ้าน?','เขาจะได้จดหมายแจ้ง · กุศล เหรียญ และของในกระเป๋าของเขาไม่ถูกแตะ',async()=>{if(await act({type:'kick',to:u})){toast('nb-home','👢 เชิญ '+esc(nameOf(u))+' ออกแล้ว');closeSheet();}});});tick();}
  if(id==='log'){const t=s=>new Date(s).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
   const rows=[...(V.today?.log||[]).map(x=>({e:x.sticker||'🎁',t:'<b>'+esc(nameOf(x.from))+'</b> ส่งของ '+Object.entries(x.items||{}).map(([k,q])=>esc(catBy(k)?.n||k)+'×'+fmt(q)).join(' ')+' ให้ <b>'+esc(nameOf(x.to))+'</b>',at:x.at})),...(nb.log||[]).map(x=>({e:x.e,t:esc(x.t),at:x.at}))].sort((a,b)=>b.at-a.at).slice(0,40);
@@ -183,3 +183,5 @@ window.__nbOpen=k=>{try{if(k==='giant')return openGiant();if(k==='invite'){if(ty
 window.__nbGift=u=>{try{openGift(u);}catch(e){}};
 
 /* fix114t */
+
+/* fix130txt */

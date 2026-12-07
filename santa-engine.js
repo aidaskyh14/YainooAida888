@@ -21,7 +21,17 @@ export const SANTAS=[
  {id:'s7',m:'tourist',n:'ซานต้านักว่ายน้ำ',hours:[22,0,3],at:20,q:[10,16],mult:[3.0,3.7]},
  {id:'s8',m:'gnome',n:'ซานต้าช่างกล',hours:[19,21,23,1,4],at:40,q:[14,20],mult:[3.4,4.0]},
  {id:'s9',m:'claus',n:'ซานต้าเที่ยงคืน',hours:[0,1,2,3],at:0,q:[6,10],mult:[2.6,3.2]},
- {id:'s10',m:'gnome',n:'ซานต้านักประดิษฐ์',hours:[13,17],at:40,q:[12,18],mult:[3.2,3.9]}];
+ {id:'s10',m:'gnome',n:'ซานต้านักประดิษฐ์',hours:[13,17],at:40,q:[12,18],mult:[3.2,3.9]},
+ /* fix133 ซานต้าเพิ่ม 10 คน */{id:'s11',m:'claus',n:'ซานต้าหิมะ',hours:[10,11,15,17,19],at:0,q:[5,10],mult:[2.5,3.1]},
+ {id:'s12',m:'summer',n:'ซานต้าขนมปังขิง',hours:[1,2,8,9,19,22],at:20,q:[7,12],mult:[2.7,3.3]},
+ {id:'s13',m:'tourist',n:'ซานต้าลูกกวาด',hours:[0,5,6,9,12,13,16],at:40,q:[9,14],mult:[2.9,3.5]},
+ {id:'s14',m:'gnome',n:'ซานต้าดาวเหนือ',hours:[0,2,4,9,13],at:0,q:[11,16],mult:[3.1,3.7]},
+ {id:'s15',m:'claus',n:'ซานต้าระฆังทอง',hours:[2,5,9,10,18,20],at:20,q:[13,18],mult:[3.3,3.9]},
+ {id:'s16',m:'summer',n:'ซานต้าโกโก้',hours:[2,3,4,10,18,19,21],at:40,q:[5,10],mult:[2.5,3.1]},
+ {id:'s17',m:'tourist',n:'ซานต้าเลื่อนหิมะ',hours:[2,8,12,15,16],at:0,q:[7,12],mult:[2.7,3.3]},
+ {id:'s18',m:'gnome',n:'ซานต้าถุงเท้าแดง',hours:[3,5,7,8,12,15],at:20,q:[9,14],mult:[2.9,3.5]},
+ {id:'s19',m:'claus',n:'ซานต้าพระจันทร์',hours:[8,12,15,17,18,19,23],at:40,q:[11,16],mult:[3.1,3.7]},
+ {id:'s20',m:'summer',n:'ซานต้าแสงเหนือ',hours:[1,12,13,18,23],at:0,q:[13,18],mult:[3.3,3.9]}];
 const MENU_G=['อาหารบ้าน','อาหารสวน','เครื่องดื่มป่า','เมนูมีคลาส'];
 const ROW=Object.fromEntries(SELL_ROWS.map(r=>[r.k,r]));
 const usable=r=>r&&r.kind==='fixed'&&r.price>0&&/^bag\./.test(r.path);
@@ -72,6 +82,6 @@ export function santaAction(game,world,ctx,input,rng=Math.random){const now=ctx.
   if(lapsed)return {...lapsed,view:santaView(game,x17,world,now)};
   const o=s.offer;if(!o||o.id!==S.id)fail('ไม่มีคำขอแลกของกับ'+S.n+'ค้างอยู่');
   const have=get(game,o.path);if(have<o.q)fail('ของยังไม่พอ: '+o.n+' มี '+have.toLocaleString('en-US')+' ต้องใช้ '+o.q.toLocaleString('en-US'));
-  add(game,o.path,-o.q);const merit=Math.min(SANTA_MERIT_CAP,R5(o.price*o.q*o.mult));game.merit=R5((Number(game.merit)||0)+merit);const tk=1+Math.floor(rng()*SANTA_TICKETS.length)%SANTA_TICKETS.length;add(game,SANTA_TICKETS[tk-1],1);delete s.offer;s.wins=(Number(s.wins)||0)+1;
-  return {ok:true,santa:S.id,gave:{k:o.k,n:o.n,img:o.img,q:o.q},merit,sale:R5(o.price*o.q),ticket:tk,tickets:SANTA_TICKETS.reduce((a,p)=>a+get(game,p),0),view:santaView(game,x17,world,now)};}
+  add(game,o.path,-o.q);const merit=Math.min(SANTA_MERIT_CAP,R5(o.price*o.q*o.mult));game.merit=R5((Number(game.merit)||0)+merit);const tk=1+Math.floor(rng()*SANTA_TICKETS.length)%SANTA_TICKETS.length;const tn=5+Math.floor(rng()*6);/* fix133 ตั๋ว 5–10 ใบ */add(game,SANTA_TICKETS[tk-1],tn);delete s.offer;s.wins=(Number(s.wins)||0)+1;
+  return {ok:true,santa:S.id,gave:{k:o.k,n:o.n,img:o.img,q:o.q},merit,sale:R5(o.price*o.q),ticket:tk,ticketN:tn,tickets:SANTA_TICKETS.reduce((a,p)=>a+get(game,p),0),view:santaView(game,x17,world,now)};}
  fail('คำสั่งไม่ถูกต้อง');}

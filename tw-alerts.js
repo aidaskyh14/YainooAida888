@@ -1,4 +1,4 @@
-/* fix19 🌳🏮 ศึกโคมลอย — เด้งทุกหน้า (เปลือกเกม)
+/* fix129txt *//* fix19 🌳🏮 ศึกโคมลอย — เด้งทุกหน้า (เปลือกเกม)
    · ✨ เตือนค้างคาว 15 วินาที + ป้ายระหว่างเล่น (แตะไปหน้าศึก)
    · 12:05 / 00:05 สรุปผลรอบ (ทุกคน ครั้งเดียว) · แผ่นป้ายกุศล (บ้านที่ชนะ) · การ์ดแกล้ง (คนที่ถูกสุ่ม) · การ์ดเซอร์ไพรส์ (คนเก็บค้างคาวได้มากสุด)
    ข้อมูลการ์ดอยู่บนเซิร์ฟเวอร์ทั้งหมด หน้าเว็บรู้หน้าการ์ดหลังเปิดแล้วเท่านั้น */
@@ -41,7 +41,7 @@ const CSS=`
 .tw-warn h3{margin:0;font:400 1.2rem 'Itim','Mali',sans-serif}.tw-warn .cd{font:400 2.4rem 'Itim',sans-serif;color:#FFD36B}.tw-warn p{font-size:.74rem;color:#CDB8E6;margin:.2rem 0 .5rem;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.tw-card .in{transition:none}.tw-pill{animation:none}}`;
 const MIMG={5000000:'mBronze',10000000:'mSilver',30000000:'mGold',50000000:'mRainbow'};
-const PR={rob:['pRob','🧺 ปล้นเสบียง 3 บ้าน','ทุกคนใน 3 บ้าน โดนทิ้งของ 1,000–5,000 ชิ้น/คน'],cut1:['pCut1','🪓 ตัด 1 บ้าน','ทุกคนในบ้านนั้น −10 ล้าน'],cutAll:['pCutAll','🌕 ตัดทุกบ้านที่แพ้','ทุกคน −3 ล้าน'],cut4:['pCut4','🎯 ตัด 4 คน','เลือก 4 คนจากบ้านที่แพ้ คนละ −15 ล้าน']};
+const PR={rob:['pRob','🧺 ปล้นเสบียง 3 บ้าน','ทุกคนใน 3 บ้าน โดนทิ้งของ 1,000–5,000 ชิ้น/คน'],cut1:['pCut1','🪓 ตัด 1 บ้าน','ทุกคนในบ้านนั้น −1 กุศล'],cutAll:['pCutAll','🌕 ตัดทุกบ้านที่แพ้','ทุกคน −0.3 กุศล'],cut4:['pCut4','🎯 ตัด 4 คน','เลือก 4 คนจากบ้านที่แพ้ คนละ −1.5 กุศล']};
 const SU={supply:['sSupply','🎁 เติมเสบียง'],shield:['sShield','🛡️ โล่ป้องกัน'],merit:['sMerit','💰 +1.5']};
 export function startTreeWar({watchState,watchMine,call,now,go,screen,toast,ledger,hold}){
  if(!document.getElementById('twcss')){const s=document.createElement('style');s.id='twcss';s.textContent=CSS;document.head.appendChild(s);}
@@ -104,7 +104,7 @@ export function startTreeWar({watchState,watchMine,call,now,go,screen,toast,ledg
     setTimeout(()=>{if(!o.isConnected)return;o.querySelector('.tw-pc').insertAdjacentHTML('beforeend','<h2 style="color:#FF5C7A">'+PR[r.card][1]+'</h2><div class="tw-row"><button class="tw-big red" data-n>เลือกเป้าหมาย</button></div>');o.querySelector('[data-n]').onclick=()=>targets(L,r.card,r.choices,r.need,key);},800);}
    catch(e){toast?.(e.message||'ลองใหม่อีกครั้ง');closeOv();}finally{busy=false;}});}
  function targets(L,card,choices,need,key){need=Math.min(need,choices.length);const sel=[];closeOv();
-  const o=open(key,'<h2>'+PR[card][1]+'</h2><p>'+PR[card][2]+'</p><div class="tm"></div>'+(need?'<p>เลือก '+need+' '+(card==='cut4'?'คน':'บ้าน')+' (<b class="cn">0</b>/'+need+')</p><div class="tw-pick">'+choices.map(x=>'<button data-id="'+esc(x.id)+'"><img src="'+emb(x.em)+'" alt=""><span>'+esc(x.n)+(card==='cut4'?'<small>'+esc(x.h)+'</small>':'')+'</span></button>').join('')+'</div>':'<p>บ้านที่แพ้ทุกบ้าน ทุกคนโดน −3,000,000</p>')+'<div class="tw-row"><button class="tw-big red" data-go'+(need?' disabled':'')+'>🎭 ใช้การ์ด</button></div>');
+  const o=open(key,'<h2>'+PR[card][1]+'</h2><p>'+PR[card][2]+'</p><div class="tm"></div>'+(need?'<p>เลือก '+need+' '+(card==='cut4'?'คน':'บ้าน')+' (<b class="cn">0</b>/'+need+')</p><div class="tw-pick">'+choices.map(x=>'<button data-id="'+esc(x.id)+'"><img src="'+emb(x.em)+'" alt=""><span>'+esc(x.n)+(card==='cut4'?'<small>'+esc(x.h)+'</small>':'')+'</span></button>').join('')+'</div>':'<p>บ้านที่แพ้ทุกบ้าน ทุกคนโดน −0.3 กุศล</p>')+'<div class="tw-row"><button class="tw-big red" data-go'+(need?' disabled':'')+'>🎭 ใช้การ์ด</button></div>');
   timer(o.querySelector('.tm'),L.until);const go=o.querySelector('[data-go]');
   o.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.id,i=sel.indexOf(id);if(i>=0){sel.splice(i,1);b.classList.remove('on');}else if(sel.length<need){sel.push(id);b.classList.add('on');}o.querySelector('.cn').textContent=sel.length;go.disabled=sel.length!==need;});
   go.onclick=async()=>{if(busy)return;busy=true;go.disabled=true;try{await call({type:'prankGo',targets:sel});doneKeys.add(key);closeOv();const d=open('done:'+key,'<div style="font-size:2.4rem">🎭</div><h2>ใช้การ์ดแล้ว!</h2><p>ระบบหักให้อัตโนมัติ ทั้งคนที่อยู่และไม่อยู่ในเกม · คนโดนเห็นแจ้งเตือนตอนเข้าเกม · ไม่บอกชื่อคนเลือก</p><div class="tw-row"><button class="tw-big" data-x>ปิด</button></div>');d.querySelector('[data-x]').onclick=closeOv;}
@@ -129,3 +129,5 @@ export function startTreeWar({watchState,watchMine,call,now,go,screen,toast,ledg
 /* fix114n */
 
 /* fix114t */
+
+/* fix130txt */

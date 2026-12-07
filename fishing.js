@@ -113,7 +113,7 @@ function updateLobby(){const w=$('bwrap');if(!w)return;
   setBoard(w,`${closedNote}<div class="bnote">น้ำหนักรวมวันนี้ · ทุกบ่อรวมกัน · รีเซ็ตเที่ยงคืน · ท็อป 5 รับ 0.15–3 กุศล</div><div class="bnote" style="font-weight:800">🙋 ฉัน: อันดับ ${meI+1}/${rows.length} · ${f2(meW)} lb</div><div class="blist" id="blist" style="max-height:52vh">${html||'<div class="hint">ยังไม่มีใครตกปลาวันนี้</div>'}</div>`);
  }else{
   const html=[...S.hist].reverse().map(d=>`<div class="day"><h4>📅 ${esc(d.d)}</h4>${d.top.map((p,i)=>`<div class="r ${p.name===ME?'me':''}"><span>${['🥇','🥈','🥉','4','5'][i]}</span><b>${esc(p.name)}</b><span>${f2(p.w)} lb</span>${p.st>1?`<span class="s">🔥${p.st} วัน</span>`:''}<span class="m">+${nf(p.rw)}</span>${p.name===ME?(S.gifts.some(g=>g.d===d.d)?'<span class="m">🎁</span>':'<span class="m">✅</span>'):''}</div>`).join('')}</div>`).join('');
-  setBoard(w,`<div class="bnote">🥇 3,000,000 · 🥈 1,000,000 · 🥉 500,000 · 4️⃣ 300,000 · 5️⃣ 150,000 · ติดต่อกันบวกวันละ 10,000 · ดูย้อนหลัง 5 วัน<br>รางวัลส่งเป็นของขวัญ 🎁 ให้เองทุกเที่ยงคืน · รับรางวัลที่ไปรษณีย์</div><div class="blist" style="max-height:52vh">${html}</div>`)}}
+  setBoard(w,`<div class="bnote">🥇 3 · 🥈 1 · 🥉 0.5 · 4️⃣ 0.3 · 5️⃣ 0.15 · ติดต่อกันบวกวันละ 0.01 · ดูย้อนหลัง 5 วัน<br>รางวัลส่งเป็นของขวัญ 🎁 ให้เองทุกเที่ยงคืน · รับรางวัลที่ไปรษณีย์</div><div class="blist" style="max-height:52vh">${html}</div>`)}}
 function occ(p){return S.seats[p].filter(Boolean).length+'/'+S.seats[p].length}
 function renderLobbyBar(){const b=$('bar');const adm=S.role==='admin';
  b.innerHTML=`<div class="ibtns"><button class="ib" id="brdb"><span class="rbtn">⚖️</span><span>บอร์ด</span></button><button class="ib" id="bookbtn"><span class="rbtn">📖</span><span>สมุดปลา</span></button><button class="ib" id="crfb"><span class="rbtn">🔨</span><span>คราฟ</span></button><button class="ib" id="toolbtn"><span class="rbtn">🧰</span><span>กระเป๋า</span></button>${S.gifts.length?`<button class="ib" id="giftb"><span class="rbtn">🎁</span><span class="badge">${S.gifts.length}</span><span>ของขวัญ</span></button>`:''}${adm?'<button class="ib" id="admb"><span class="rbtn">🛠️</span><span>แอดมิน</span></button>':''}</div>`;
@@ -370,3 +370,5 @@ addEventListener('pagehide',()=>{stopWatch?.();});
 /* fix114t */
 
 /* fix114f */
+
+/* fix130txt */

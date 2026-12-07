@@ -41,7 +41,7 @@ function mount(o){
  const H=parent.__HOST,st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
  const btn=el('button','luxbtn','🍽️ ให้อาหารหรู');btn.id='luxBtn';btn.style.bottom='calc(env(safe-area-inset-bottom,0px) + '+(o.bottom||'.7rem')+')';
- const dim=el('div','lxdim'),sh=el('section','lxsheet','<div class="lxsh"><h2>🍽️ ให้อาหารหรู</h2><span class="lxpill">ใส่ 3 จาน · 🙏 2,000–5,000</span><button class="x" aria-label="ปิด">✕</button></div><div class="lxslots"></div><div class="lxmenu"></div><button class="lxfeed" disabled>✨ ป้อนเลย!</button>'),fx=el('div','lxfx');
+ const dim=el('div','lxdim'),sh=el('section','lxsheet','<div class="lxsh"><h2>🍽️ ให้อาหารหรู</h2><span class="lxpill">ใส่ 3 จาน · 🙏 1–2.5</span><button class="x" aria-label="ปิด">✕</button></div><div class="lxslots"></div><div class="lxmenu"></div><button class="lxfeed" disabled>✨ ป้อนเลย!</button>'),fx=el('div','lxfx');
  document.body.append(btn,dim,sh,fx);
  let pick=[],busy=false;
  const now=()=>{try{const t=H&&typeof H.serverNow==='function'?H.serverNow():0;return Number.isFinite(t)&&t>0?t:Date.now();}catch(e){return Date.now();}};
@@ -86,3 +86,5 @@ function mount(o){
 }
 window.LuxFeed={mount};
 })();
+
+/* fix130txt */

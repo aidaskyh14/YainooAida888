@@ -39,7 +39,7 @@ export function safariAction(account,ctx,input,rng=Math.random){
   }else fail('ไม่พบคำสั่งวิจัย');
  }
  const bag=Object.fromEntries(SAFARI_ITEMS.map(([k,p])=>[k,count(get(game.bag,p))]));
- return {game,view:{...state,lens:{have:boostHave(game,'lens'),used:boostUsed(state,'lens',ctx.now),limit:0},tasks:Object.fromEntries(Object.entries(state.tasks).map(([animal,task])=>[animal,task.map(([key,quantity])=>({key,quantity}))])),bag,merit:R2(Math.max(0,Number(game.merit)||0)),limit:10},receipt};
+ return {game,view:{...state,lens:{have:boostHave(game,'lens'),used:boostUsed(state,'lens',ctx.now),limit:0},tasks:Object.fromEntries(Object.entries(state.tasks).map(([animal,task])=>[animal,task.map(([key,quantity])=>({key,quantity}))])),bag,merit:R2(Number(game.merit)||0)/* fix130 */,limit:10},receipt};
 }
 
 /* fix114 */
