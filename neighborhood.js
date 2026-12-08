@@ -95,7 +95,7 @@ function openSheet(id,refresh){const nb=V.nb;if(!nb)return;const p=prog();
 }
 /* ---------- ส่งของ ---------- */
 let giftTo=null,giftQ={},sticker='❤️',giftSearch='';
-function giftables(){const g=game();return CAT.filter(c=>!c.p.startsWith('sub.')&&!c.p.startsWith('decor.')&&c.p!=='item.monkey'&&!/^item\.giftbox\d$/.test(c.p)/* fix138 */&&bagGet(g,c.p)>0).map(c=>({c,have:bagGet(g,c.p)}));}
+function giftables(){const g=game();return CAT.filter(c=>!c.p.startsWith('sub.')&&!c.p.startsWith('decor.')&&c.p!=='item.monkey'&&!/^item\.giftbox\d$/.test(c.p)/* fix138 */&&!/^item\.santadish\d$/.test(c.p)/* fix140 */&&bagGet(g,c.p)>0).map(c=>({c,have:bagGet(g,c.p)}));}
 function openGift(uid){giftTo=uid;giftQ={};giftSearch='';drawGift();}
 function drawGift(){const list=giftables().filter(x=>!giftSearch||x.c.n.includes(giftSearch)),left=Math.max(0,NB_GIFT_DAY-(Number(V.today?.gifts?.[ME])||0));
  sheet('gift',head('<img src="images/nb-gift.webp" alt="">','ส่งให้ '+esc(nameOf(giftTo)))+`<div class="ppl" style="margin-bottom:.5rem"><span class="pill p-mint">🔁 เหลือ ${left}/${NB_GIFT_DAY}</span><span class="pill p-gold" id="gk">📦 0/${NB_GIFT_KINDS} ชนิด</span><span class="pill p-gray">🔢 ชนิดละ ≤${NB_GIFT_MAX}</span></div>

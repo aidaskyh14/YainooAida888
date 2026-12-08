@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
 import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=872c2831';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=1d1f423d';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=12136131';
 import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=74520aa3';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=e27d2b9d';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=487bdce8';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
 import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=d9cb469c';
 import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=4e2f30df';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=b09a08d9';
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=4c10747b';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=e8ae1e0b';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=7f41a42a';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=a954777c';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -600,7 +600,7 @@ function frameSave(strict) {
   if (err && strict) throw err;
   return err;
 }
-const CLOUD_HANDLERS={loyd:'loyDolphinCloud',/* fix51 🐬 */phrai:'phraiActionCloud',/* fix50 🌊 */loyg:'loyGiantCloud',/* fix45 🐉 */loy:'loyActionCloud',/* fix36 🪷 */reindeer:'reindeerActionCloud',/* fix122 */gift:'giftActionCloud',/* fix138 */xmas:'xmasActionCloud',/* fix135 */santa:'santaActionCloud',/* fix121 */mine:'mineActionCloud',/* fix30 เหมือง */squid:'squidActionCloud',char:'charActionCloud',city:'cityActionCloud',pageant:'pageantActionCloud',rumor:'rumorActionCloud',nb:'nbActionCloud',funrun:'funrunActionCloud',integrity:'inventoryIntegrityCloud',craft:'craftActionCloud',hwmini:'hwminiActionCloud',safari:'safariActionCloud',boxes:'boxesActionCloud',drops:'dropsActionCloud',birdbox:'birdboxActionCloud',farm:'farmActionCloud',friends:'friendsActionCloud',market:'marketActionCloud',minigames:'minigamesActionCloud',kang:'kangActionCloud',campaigns:'campaignsActionCloud',events:'eventsActionCloud',fishing:'fishingActionCloud',boat:'boatActionCloud',farmshop:'farmshopActionCloud',outings:'outingsActionCloud',ledger:'ledgerCloud',demon:'demonActionCloud',mahakusal:'mahakusalActionCloud',atm:'atmActionCloud',treewar:'treeWarActionCloud',alpaca:'alpacaActionCloud'};
+const CLOUD_HANDLERS={loyd:'loyDolphinCloud',/* fix51 🐬 */phrai:'phraiActionCloud',/* fix50 🌊 */loyg:'loyGiantCloud',/* fix45 🐉 */loy:'loyActionCloud',/* fix36 🪷 */reindeer:'reindeerActionCloud',/* fix122 */gift:'giftActionCloud',/* fix138 */santa:'santaKitchenCloud',/* fix140 */xmas:'xmasActionCloud',/* fix135 */santa:'santaActionCloud',/* fix121 */mine:'mineActionCloud',/* fix30 เหมือง */squid:'squidActionCloud',char:'charActionCloud',city:'cityActionCloud',pageant:'pageantActionCloud',rumor:'rumorActionCloud',nb:'nbActionCloud',funrun:'funrunActionCloud',integrity:'inventoryIntegrityCloud',craft:'craftActionCloud',hwmini:'hwminiActionCloud',safari:'safariActionCloud',boxes:'boxesActionCloud',drops:'dropsActionCloud',birdbox:'birdboxActionCloud',farm:'farmActionCloud',friends:'friendsActionCloud',market:'marketActionCloud',minigames:'minigamesActionCloud',kang:'kangActionCloud',campaigns:'campaignsActionCloud',events:'eventsActionCloud',fishing:'fishingActionCloud',boat:'boatActionCloud',farmshop:'farmshopActionCloud',outings:'outingsActionCloud',ledger:'ledgerCloud',demon:'demonActionCloud',mahakusal:'mahakusalActionCloud',atm:'atmActionCloud',treewar:'treeWarActionCloud',alpaca:'alpacaActionCloud'};
 const cloudPending=new Map(),cloudSequences=new Map();
 let cloudBusy=false,cloudPromise=null,cloudCurStatus=false,cloudUserWait=false;/* fix59 */
 let apiCheckedSession='';
@@ -903,7 +903,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=4dd8435d'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=8acf3017'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1006,11 +1006,11 @@ function renderAdmin() {
   const host = $('#ov') && !$('#ov').hidden ? $('#ov') : $('#app');
   host.innerHTML = `<div class="home" style="background:#FFF4EA"><div class="page">
     <div class="row"><button class="btn sm gray" id="aBack">‹ กลับ</button><b style="font-size:1.05rem">👑 ศูนย์แอดมิน</b></div>
-    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม'], ['santa', '🎅 ครัวซานต้า']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div id="aBody"></div></div></div>`;
   $('#aBack').onclick = () => { const o = $('#ov'); if (o && !o.hidden) { o.hidden = true; o.innerHTML = ''; reloadScreen(); } else renderClosed(); };
   document.querySelectorAll('.atabs button').forEach(b => b.onclick = () => { A.tab = b.dataset.t; renderAdmin(); });
-  A.fresh=true;({ approvals: tabApprovals, send: tabSend, nb: tabNb, rumor: tabRumor, demon: tabDemon, atm: tabAtm, stats: tabStats, char: tabChar, city: tabCity, players: tabPlayers, reset: tabReset, inventory: tabInventory, backup: tabBackup, settings: tabSettings })[A.tab]();
+  A.fresh=true;({ approvals: tabApprovals, send: tabSend, nb: tabNb, rumor: tabRumor, demon: tabDemon, atm: tabAtm, stats: tabStats, char: tabChar, city: tabCity, players: tabPlayers, reset: tabReset, inventory: tabInventory, backup: tabBackup, settings: tabSettings, santa: tabSanta })[A.tab]();
 }
 /* fix15f: แท็บแอดมินวาดตัวเองซ้ำ (กดเพิ่มของ/เลือกคน/อนุมัติ) → คงตำแหน่งที่เลื่อนไว้ ทั้งหน้าและรายการย่อย */
 const ADMIN_LISTS=['.as-pick','.as-chips','.ppl','.news'];
@@ -1087,7 +1087,7 @@ async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#
   <div style="max-height:40vh;overflow:auto;margin-top:.4rem">${Q.map(q=>`<div style="display:flex;gap:.4rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid #f1e3cf"><span style="flex:1"><b>${esc(q.q)}</b> <small>(${q.kind==='general'?'ทั่วไป':'ยัยหนู'})</small><br><small>${q.a.map((a,i)=>(i===q.correct?'✅ ':'')+esc(a)).join(' · ')}</small></span><button data-qd="${esc(q.id)}" class="btn sm gray">ลบ</button></div>`).join('')}</div></div>`;
  if(KEEP59)s4Restore(B,KEEP59);
  const run=async(fn,ok)=>{try{await fn();if(ok)toast(ok);}catch(e){toast(thaiError(e));}tabCity(true);};
- const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn;};rdAdminWire();rdAdminLoad();{let n136=0;const xb136=()=>{try{const el=$('#xmLostBox');if(!el||el.firstChild)return;if(window.__xm&&window.__xm.adminBox)window.__xm.adminBox(el);else if(++n136<12)setTimeout(xb136,700);}catch(e){}};xb136();}{const gy138=$('#gyAdminBox');if(gy138)import('./gift-admin.js?h=c9e9abba').then(m=>{if(gy138.isConnected)m.giftAdminBox(gy138,{call:input=>httpsCallable(functions,'giftAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{gy138.textContent='🎁 โหลดหน้ารวมของขวัญไม่สำเร็จ ลองปิดแล้วเปิดศูนย์แอดมินใหม่';console.log('gy',e&&e.message);});}
+ const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn;};rdAdminWire();rdAdminLoad();{let n136=0;const xb136=()=>{try{const el=$('#xmLostBox');if(!el||el.firstChild)return;if(window.__xm&&window.__xm.adminBox)window.__xm.adminBox(el);else if(++n136<12)setTimeout(xb136,700);}catch(e){}};xb136();}{const gy138=$('#gyAdminBox');if(gy138)import('./gift-admin.js?h=5d5d9032').then(m=>{if(gy138.isConnected)m.giftAdminBox(gy138,{call:input=>httpsCallable(functions,'giftAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{gy138.textContent='🎁 โหลดหน้ารวมของขวัญไม่สำเร็จ ลองปิดแล้วเปิดศูนย์แอดมินใหม่';console.log('gy',e&&e.message);});}
  on('cClose',()=>modal('<h2>ปิดนคร</h2><div>ทุกคนในนครจะเด้งกลับฟาร์มทันที</div>',[{t:'ยกเลิก',c:'gray'},{t:'ปิดนคร',f:()=>run(()=>cA({type:'kickAll'}),'⛔ ปิดนครแล้ว')}]));
  on('cOpen',()=>run(()=>cA({type:'open'}),'✅ เปิดนครแล้ว'));on('cFree',()=>run(()=>cA({type:'settings',free:!W.free})));on('cHungry',()=>run(()=>cA({type:'settings',hungry:!W.hungry})));
  on('cSet',()=>run(()=>cA({type:'settings',outfits:+$('#cOut').value,houseLv:+$('#cLv').value}),'บันทึกเกณฑ์แล้ว'));on('cAnn',()=>{const m=$('#cMsg').value.trim();if(m)run(()=>cA({type:'announce',msg:m}),'📢 ประกาศแล้ว');});
@@ -1371,6 +1371,8 @@ const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10)
 async function tabBackup() {
   await installBackupUI({ db, store, $ , modal, toast, thaiError, esc, today, S, flush, frameSave });
 }
+/* fix140 🎅 ครัวซานต้าชุมชน: เปิด/ปิด + อันดับบ้าน + คะแนนรายคน */
+function tabSanta(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="skAdminBox">กำลังโหลด… 🎅</div>';const el=$('#skAdminBox');import('./santa-admin.js?h=0ef2d9d0').then(m=>{if(el.isConnected)m.santaAdminBox(el,{call:input=>httpsCallable(functions,'santaKitchenAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{el.textContent='🎅 โหลดหน้าครัวซานต้าไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('sk',e&&e.message);});}
 async function tabSettings() {
   await loadSettings();
   $('#aBody').innerHTML = `<div class="box"><h3>⚙️ เปิด/ปิดเกม</h3><p>ตอนนี้: ${S.settings.open ? '<span class="ok">🟢 เปิดให้ผู้เล่นเข้า</span>' : '<span class="warn">🔴 ปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p>

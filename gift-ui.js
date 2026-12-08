@@ -1,4 +1,4 @@
-/* fix138 🎁 ลานกล่องของขวัญถึงซานต้า — ส่วนหน้าฟาร์ม (ปุ่มวางกล่อง · แผ่นเลือกกล่อง · ส่งรูปให้ซานต้า)
+/* fix139 🎁 ลานกล่องของขวัญถึงซานต้า — ส่วนหน้าฟาร์ม (ปุ่มวางกล่อง · แผ่นเลือกกล่อง · ส่งรูปให้ซานต้า)
    ตัววาดกล่องอยู่ในฉาก 3D (farm3d: window.__gy) · ไฟล์นี้ใช้ตัวแปรของหน้าสวน (S) + parent.__HOST
    กล่องได้จากยัยหนูส่งให้เท่านั้น · วางแล้วย้าย/เก็บไม่ได้ · กล่องละ 1 รูป ส่งได้ครั้งเดียว · รูปไม่ถูกเก็บไว้ในเครื่อง ไม่มีใครเปิดดูได้นอกจากยัยหนูในศูนย์แอดมิน */
 import {xmCss,xmPill,xmSheet,xmCard,xmBurst} from './xmas-ui.js?h=36ed6e42';
@@ -10,16 +10,19 @@ const me=()=>{try{return String(H.uid||'');}catch(e){return '';}},myName=()=>{tr
 const pill=(html,cls,ms)=>{try{return xmPill(html,cls||'',ms||3200,D);}catch(e){return null;}},gimg=c=>'<img src="'+IMG(c)+'" alt="">';
 const hold=on=>{try{const w=F3();w&&w.S4LOOP&&w.S4LOOP.hold('gift',!!on);}catch(e){}};
 const CSS=`
-#gyBtn{position:fixed;left:8px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:40;border:0;background:#FFF8EF;border-radius:20px;padding:5px 14px 5px 6px;min-height:56px;display:flex;align-items:center;gap:5px;box-shadow:0 0 0 2.5px #E7B43A,0 5px 0 rgba(70,45,30,.22);font:700 16.5px Mali,"Sukhumvit Set",sans-serif;color:#4A2A1E;cursor:pointer;animation:gyBob .8s ease-in-out 6 alternate}
-#gyBtn img{width:46px;height:46px;object-fit:contain}#gyBtn em{font-style:normal;background:#D23B4A;color:#fff;border-radius:99px;padding:0 8px;line-height:22px;font-size:13.5px}
+#gyBtn{position:fixed;left:8px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:40;border:0;background:#FFF8EF;border-radius:50%;width:52px;height:52px;padding:0;display:grid;place-items:center;box-shadow:0 0 0 2.5px #E7B43A,0 4px 0 rgba(70,45,30,.22);cursor:pointer;animation:gyBob .8s ease-in-out 6 alternate}
+#gyBtn img{width:42px;height:42px;object-fit:contain}#gyBtn em{position:absolute;right:-5px;top:-5px;font:700 12.5px/20px Mali,"Sukhumvit Set",sans-serif;font-style:normal;background:#D23B4A;color:#fff;border-radius:99px;min-width:20px;padding:0 5px;box-sizing:border-box;text-align:center;box-shadow:0 0 0 2px #FFF8EF}
 @keyframes gyBob{to{transform:translateY(-3px)}}
-#gyBar{position:fixed;left:0;right:0;bottom:0;z-index:9700;margin:0 auto;max-width:560px;box-sizing:border-box;background:#FFF8EF;border-radius:24px 24px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 0 #E7B43A,0 -10px 26px rgba(0,0,0,.28);font:700 14px/1.35 Mali,"Sukhumvit Set",sans-serif;color:#4A2A1E;animation:xmUp .28s ease-out}
-#gyBar h3{margin:0 44px 8px 0;font:700 17px Mali,sans-serif}
-#gyBar .x{position:absolute;right:10px;top:10px;border:0;background:#f6dfe5;border-radius:50%;width:36px;height:36px;font:700 14px Mali;color:#a03a58;cursor:pointer}
-.gy-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.gy-opt{border:0;border-radius:16px;background:#fff;padding:4px 0 6px;box-shadow:0 0 0 2px #E6D9C8;font:700 13.5px Mali,sans-serif;color:#4A2A1E;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-height:76px}
-.gy-opt img{width:50px;height:50px;object-fit:contain}.gy-opt.on{box-shadow:0 0 0 3px #23875F;transform:translateY(-2px)}.gy-opt:disabled{background:#F3ECE2;color:#7A6A5E;box-shadow:none;cursor:default}.gy-opt:disabled img{opacity:.4}
+#gyBar{position:fixed;left:0;right:0;bottom:0;z-index:9700;margin:0 auto;max-width:560px;box-sizing:border-box;background:#FFF8EF;border-radius:20px 20px 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -3px 0 #E7B43A,0 -8px 20px rgba(0,0,0,.22);font:700 13px/1.3 Mali,"Sukhumvit Set",sans-serif;color:#4A2A1E;animation:xmUp .28s ease-out}
+#gyBar h3{margin:0 40px 6px 2px;font:700 14.5px Mali,sans-serif}
+#gyBar .x{position:absolute;right:8px;top:6px;border:0;background:#f6dfe5;border-radius:50%;width:32px;height:32px;font:700 13px Mali;color:#a03a58;cursor:pointer}
+#gyBar .rw{display:flex;gap:8px;align-items:stretch}
+.gy-opts{display:grid;grid-template-columns:repeat(4,48px);gap:6px;flex:none}
+.gy-opt{position:relative;border:0;border-radius:14px;background:#fff;padding:0;box-shadow:0 0 0 2px #E6D9C8;font:700 11.5px Mali,sans-serif;color:#4A2A1E;display:grid;place-items:center;cursor:pointer;height:50px}
+.gy-opt img{width:38px;height:38px;object-fit:contain}.gy-opt b{position:absolute;right:-3px;bottom:-3px;background:#4A2A1E;color:#fff;border-radius:99px;min-width:18px;line-height:18px;padding:0 4px;box-sizing:border-box;font-size:11px}
+.gy-opt.on{box-shadow:0 0 0 3px #23875F}.gy-opt:disabled{background:#F3ECE2;box-shadow:none;cursor:default}.gy-opt:disabled img{opacity:.35}.gy-opt:disabled b{background:#B9AA9C}
 .gy-go{width:100%;border:0;border-radius:26px;min-height:52px;background:#D23B4A;color:#fff;font:700 18px Mali,sans-serif;box-shadow:0 4px 0 #962634;cursor:pointer}.gy-go:disabled{opacity:.45;box-shadow:none}
+#gyBar .gy-go{flex:1;min-width:0;min-height:50px;border-radius:16px;font-size:15px;line-height:1.2;padding:0 6px;box-shadow:0 3px 0 #962634}#gyBar .gy-go:disabled{background:#B9AA9C;opacity:1;box-shadow:none}
 .gy-note{margin:8px 0 0;font-size:12.5px;text-align:center;color:#5E4436}
 .gy-pick{position:relative;width:100%;height:190px;border:0;border-radius:18px;background:#FBEFE0;box-shadow:inset 0 0 0 2.5px #E3CFB2;font:700 15px Mali,sans-serif;color:#5E4436;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;overflow:hidden;margin-bottom:10px}
 .gy-pick img.pv{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;border-radius:12px;background:#FBEFE0}
@@ -40,24 +43,24 @@ const unlisten=()=>{try{unsub&&unsub();}catch(e){}unsub=null;};
 /* ── ปุ่มลอย "วางกล่อง" (ขึ้นเมื่ออยู่บ้านยัยหนูและมีกล่องในกระเป๋า) ── */
 const drawBtn=()=>{const n=here&&!placing&&!sheetOpen?total():0;if(!n){if(btn){btn.remove();btn=null;}return;}
   if(!btn){css();btn=D.createElement('button');btn.id='gyBtn';btn.setAttribute('aria-label','วางกล่องของขวัญ');btn.onclick=openBar;D.body.appendChild(btn);btn.dataset.n='';}
-  if(btn.dataset.n!==String(n)){btn.dataset.n=String(n);const c=have().findIndex(v=>v>0)+1;btn.innerHTML=gimg(c||1)+'วางกล่อง<em>'+(n>99?'99+':n)+'</em>';}};
+  if(btn.dataset.n!==String(n)){btn.dataset.n=String(n);const c=have().findIndex(v=>v>0)+1;btn.innerHTML=gimg(c||1)+'<em>'+(n>99?'99+':n)+'</em>';}};
 /* ── แผ่นเลือกกล่อง (ไม่บังฉาก: แตะลานเลือกจุดได้) ── */
 function drawBar(){if(!bar)return;const hv=have();if(!hv[col-1])col=hv.findIndex(v=>v>0)+1;
-  bar.querySelector('.gy-opts').innerHTML=[1,2,3,4].map(c=>'<button class="gy-opt'+(c===col?' on':'')+'" data-c="'+c+'"'+(hv[c-1]?'':' disabled')+' aria-label="กล่องสี'+CN[c]+' มี '+hv[c-1]+'">'+gimg(c)+CN[c]+' ×'+(hv[c-1]>99?'99+':hv[c-1])+'</button>').join('');
+  bar.querySelector('.gy-opts').innerHTML=[1,2,3,4].map(c=>'<button class="gy-opt'+(c===col?' on':'')+'" data-c="'+c+'"'+(hv[c-1]?'':' disabled')+' aria-label="กล่องสี'+CN[c]+' มี '+hv[c-1]+'">'+gimg(c)+'<b>'+(hv[c-1]>99?'99+':hv[c-1])+'</b></button>').join('');
   bar.querySelectorAll('.gy-opt').forEach(b=>b.onclick=()=>{if(busy)return;col=+b.dataset.c;const g=GY();if(g){g.mode(col);g.ghost(pick,col);}drawBar();});
-  const go=bar.querySelector('.gy-go');go.disabled=busy||!col||pick<0;go.textContent=busy?'กำลังวาง…':'วางตรงนี้เลย 🎁';}
+  const go=bar.querySelector('.gy-go');go.disabled=busy||!col||pick<0;go.textContent=busy?'กำลังวาง…':pick<0?'แตะช่องว่างในลานก่อนน้า 👆':'วางตรงนี้เลย 🎁';}
 function openBar(){if(placing||busy)return;const g=GY();if(!g||!g.here())return;if(!total()){pill('<i>🎁</i>ยังไม่มีกล่องของขวัญน้า รอซานต้ายัยหนูส่งให้ก่อน','',3200);return;}css();placing=true;col=have().findIndex(v=>v>0)+1;
-  try{const st=g.stat();if(Math.hypot(st.view[0]-st.center[0],st.view[1]-st.center[1]-2.5)>13)g.go(0);}catch(e){}
-  try{g.zoom(19);}catch(e){}g.mode(col);pick=g.suggest();g.ghost(pick,col);
-  bar=D.createElement('div');bar.id='gyBar';bar.innerHTML='<button class="x" aria-label="ปิด">✕</button><h3>เลือกกล่อง แล้วแตะจุดที่ชอบในลานน้า 🎄</h3><div class="gy-opts"></div><button class="gy-go"></button><p class="gy-note">วางแล้วย้ายไม่ได้น้า เลือกมุมที่ชอบได้เลย</p>';
+  pick=-1;g.mode(col);g.ghost(-1,col);
+  /* อยู่ไกลลาน → พากล้องไปฝั่งที่มีช่องว่างเยอะกว่า · อยู่ใกล้อยู่แล้วไม่ขยับกล้อง */try{const st=g.stat();if(Math.hypot(st.view[0]-st.center[0],st.view[1]-st.center[1]-2.5)>15)g.go(g.side());g.zoom(23);}catch(e){}
+  bar=D.createElement('div');bar.id='gyBar';bar.innerHTML='<button class="x" aria-label="ปิด">✕</button><h3>เลือกสี แล้วแตะช่องว่างสีเขียวในลานน้า 🎄</h3><div class="rw"><div class="gy-opts"></div><button class="gy-go"></button></div>';
   D.body.appendChild(bar);bar.querySelector('.x').onclick=closeBar;bar.querySelector('.gy-go').onclick=put;drawBar();drawBtn();}
 function closeBar(){placing=false;pick=-1;if(bar){bar.remove();bar=null;}const g=GY();if(g)try{g.mode(0);}catch(e){}drawBtn();}
 async function put(){if(busy||!placing)return;if(pick<0||!col){pill('<i>👆</i>แตะจุดว่างในลานก่อนน้า');return;}busy=true;drawBar();const slot=pick,c=col;
   try{await H.cloud('gift',{type:'place',slot,c});try{Object.assign(S,JSON.parse(H.get('s3all-v1')));}catch(e){}
     YARD=YARD&&YARD.b?YARD:{v:1,n:0,b:{}};if(!YARD.b[slot]){YARD.b[slot]={c,u:me(),n:myName(),at:Date.now(),w:0,k:0};YARD.n=Object.keys(YARD.b).length;}applySoon(true);
     pill(gimg(c)+'วางกล่องแล้ว! แตะกล่องเพื่อบอกซานต้าน้า 💌','good',4200);try{xmBurst(innerWidth/2,innerHeight*.45,D,['🎁','✨','⭐','🎄','💖','✨']);}catch(e){}
-    busy=false;if(total()>0){const g=GY();if(!have()[col-1])col=have().findIndex(v=>v>0)+1;if(g){pick=g.suggest();g.mode(col);g.ghost(pick,col);}drawBar();}else closeBar();}
-  catch(e){busy=false;const m=String(e&&e.message||'วางไม่สำเร็จ ลองใหม่น้า');pill('<i>🙈</i>'+esc(m),'bad',3600);if(/มีกล่องอยู่แล้ว|ชั้นล่าง/.test(m)){const g=GY();if(g){pick=g.suggest();g.ghost(pick,col);}}drawBar();}}
+    busy=false;pick=-1;if(total()>0){const g=GY();if(!have()[col-1])col=have().findIndex(v=>v>0)+1;if(g){g.mode(col);g.ghost(-1,col);}drawBar();}else closeBar();}
+  catch(e){busy=false;const m=String(e&&e.message||'วางไม่สำเร็จ ลองใหม่น้า');pill('<i>🙈</i>'+esc(m),'bad',3600);pick=-1;{const g=GY();if(g)g.ghost(-1,col);}drawBar();}}
 /* ── ย่อรูปในเครื่องก่อนส่ง (JPEG เล็ก ๆ) ── */
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('bad'));i.src=url;});const W0=im.naturalWidth,H0=im.naturalHeight;if(!(W0>0&&H0>0))throw new Error('bad');
     const draw=(max,q)=>{const k=Math.min(1,max/Math.max(W0,H0)),w=Math.max(1,Math.round(W0*k)),h=Math.max(1,Math.round(H0*k)),c=D.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);return (c.toDataURL('image/jpeg',q).split(',')[1])||'';};
@@ -67,6 +70,7 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const im=awa
 /* ── แตะกล่องของเรา: ใส่รูป 1 รูป → ถามยืนยัน 1 ครั้ง → ส่ง ── */
 function openWish(slot,e){if(sheetOpen||busy)return;css();sheetOpen=true;hold(true);drawBtn();let img=null,cf=null;
   const sh=xmSheet('<h3>'+gimg(e.c)+'กระซิบบอกซานต้าหน่อย อยากได้อะไรเอ่ย? 💌</h3><label class="gy-pick"><input type="file" accept="image/*" hidden><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8A6B55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="10" r="1.7"/><path d="M4 17.5l5-5 3.5 3.5 2.5-2.5 5 4.5"/></svg><span class="tx">แตะเพื่อเลือกรูปของที่อยากได้</span></label><button class="gy-go" disabled>ส่งให้ซานต้า 💌</button><p class="gy-note">กล่องละ 1 รูป · ความลับระหว่างเรากับซานต้าเท่านั้น 🤫</p>',D);
+  {const t0=Date.now(),gd=ev=>{if(ev.target===sh.veil&&Date.now()-t0<450){ev.stopPropagation();ev.preventDefault();}};D.addEventListener('click',gd,true);setTimeout(()=>D.removeEventListener('click',gd,true),520);} /* กันคลิกตามหลังนิ้วแตะ ไปโดนฉากหลังแล้วปิดเอง */
   const done=()=>{if(!sheetOpen)return;sheetOpen=false;img=null;try{cf&&cf.close();}catch(x){}hold(false);drawBtn();},close0=sh.close;sh.close=()=>{close0();done();};
   sh.el.querySelector('.x').onclick=()=>{if(!busy)sh.close();};sh.veil.addEventListener('click',ev=>{if(ev.target===sh.veil)done();});
   const inp=sh.el.querySelector('input'),lab=sh.el.querySelector('.gy-pick'),go=sh.el.querySelector('.gy-go');

@@ -95,7 +95,7 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td{padding:.35rem .25r
 <script type="module">
 import {MEN,MAN,BUILDINGS,BUILDING,DATES,HARD,HARD_NAME,MOODS,PAGEANT,HOUSE_UP,KIDS,SEASONS,SEASON_DAYS,HEART,HEARTS,LOCK_HEARTS,IDLE_SOFT_MIN,IDLE_KICK_MIN,GIFT_KIND,WED} from './city-public.js';
 import {RD_SHEET} from './reindeer-data.js';import {openCatch} from './reindeer-catch.js';import {openMap} from './reindeer-map.js';/* fix122 */
-import {CATALOG} from './catalog.js?h=7f41a42a';import {pickLine} from './city-lines.js?h=ebcb8c1d';
+import {CATALOG} from './catalog.js?h=a954777c';import {pickLine} from './city-lines.js?h=ebcb8c1d';
 const Host=parent.__HOST;const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=n=>(Math.round((n||0)*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5});
 const F=$('#s4f');/* ส่วน ⑤: บอกฉากว่าเข้าด้วยรถคันไหน (ฉากขับรถ 3D ระหว่างโหลด) */{let q='';try{const d=Host.cityDrive&&Host.cityDrive();if(d&&d.car)q=(F.dataset.src.includes('?')?'&':'?')+'drive='+encodeURIComponent(d.car)+'&fuel='+encodeURIComponent(d.fuel||'')+'&slot='+(d.slot|0);/* fix35 */}catch(e){}F.src=(window.__PV30?window.__PV30SRC:F.dataset.src)+q;}/* fix30 พรีวิว */const send=m=>{try{F.contentWindow.postMessage({city:m},'*');}catch(e){}};/* fix121 */
 /* 🎅 แลกของกับซานต้า: แตะซานต้า = ซานต้าขอของทันที 1 อย่าง · 59 วินาที · สำเร็จ = ตั๋วซานตาคลอส 1 ใบ + กุศล · ไม่สำเร็จ = −3 กุศล · ไม่มีจีบ/ดวงใจ */

@@ -1,5 +1,5 @@
 import {petSell,petBonusLeft,petHave} from './pet-sell-engine.js?h=97f61ba8';
-import {SELL_BY_KEY,sellHave} from './sell-price.js?h=ed18e616';
+import {SELL_BY_KEY,sellHave} from './sell-price.js?h=255e9b19';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 const TICK=15*60e3,DAY=864e5;
 const ST=[{k:'veg',n:'หุ้นผัก',b:.3,v:.014,lo:.2,hi:.45},{k:'fruit',n:'หุ้นผลไม้',b:.4,v:.02,lo:.25,hi:.65},{k:'fish',n:'หุ้นบ่อปลา',b:.45,v:.02,lo:.25,hi:.75},
