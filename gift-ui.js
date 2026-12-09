@@ -1,7 +1,7 @@
 /* fix139 🎁 ลานกล่องของขวัญถึงซานต้า — ส่วนหน้าฟาร์ม (ปุ่มวางกล่อง · แผ่นเลือกกล่อง · ส่งรูปให้ซานต้า)
    ตัววาดกล่องอยู่ในฉาก 3D (farm3d: window.__gy) · ไฟล์นี้ใช้ตัวแปรของหน้าสวน (S) + parent.__HOST
    กล่องได้จากยัยหนูส่งให้เท่านั้น · วางแล้วย้าย/เก็บไม่ได้ · กล่องละ 1 รูป ส่งได้ครั้งเดียว · รูปไม่ถูกเก็บไว้ในเครื่อง ไม่มีใครเปิดดูได้นอกจากยัยหนูในศูนย์แอดมิน */
-import {xmCss,xmPill,xmSheet,xmCard,xmBurst} from './xmas-ui.js?h=36ed6e42';
+import {xmCss,xmPill,xmSheet,xmCard,xmBurst} from './xmas-ui.js?h=882cabab';
 const H=parent.__HOST,D=document,CN=['','แดง','ชมพู','ฟ้า','เขียว'],IMG=c=>'images/s5-gift-'+c+'.webp';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F3=()=>{try{const f=D.getElementById('f3d');return f&&f.contentWindow||null;}catch(e){return null;}},GY=()=>{const w=F3();try{return w&&w.__gy||null;}catch(e){return null;}};

@@ -1,4 +1,4 @@
-/* fix140 🎅 ครัวซานต้าชุมชน — หน้าจอในหน้าเนเบอร์ฮูด
+/* fix140 🎅 ครัวซานต้าชุมชน — หน้าจอในหน้าเนเบอร์ฮูด · fix142: กันกดรัว (หน้าต่างเพิ่งเด้งยังไม่รับปุ่ม · แตะนอกหน้าต่างไม่ปิด) · fix141: เรียกระบบ 'skitchen' (เดิมใช้ชื่อ 'santa' ชนกับซานต้าในนคร → เมนูไม่ขึ้น)
    หน้านี้แค่แสดงผลที่เซิร์ฟเวอร์ส่งมา (เมนู วัตถุดิบ ของในกระเป๋า ผลการทำ) · กติกาทั้งหมดอยู่ฝั่งเซิร์ฟเวอร์
    world/santaKitchenCfg = เปิด/ปิด (ฟังตลอดเพื่อโชว์/ซ่อนปุ่ม) · world/santaKitchen = อันดับชุมชน (ฟังเฉพาะตอนเปิดหน้าครัว) */
 const H=parent.__HOST;if(!H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');
@@ -8,7 +8,7 @@ const fmt=n=>(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US');
 const IM=n=>'images/'+n;const DISH=k=>IM('s5-santadish-'+String(k).replace(/\D/g,'')+'.webp');
 const CAT=H.catalog||[],catBy=k=>CAT.find(c=>c.k===k);
 const ingName=a=>a==='squid'?'ปลาหมึก':(catBy(a)?.n||a);const ingImg=a=>{const c=catBy(a==='squid'?'sq-pink':a);return c&&c.i?IM(c.i):'';};
-const S={on:false,ready:false,open:false,view:'menu',st:null,world:null,wr:false,busy:false,loading:false,err:'',k:null,q:1,stopW:null};
+const S={guard:0,on:false,ready:false,open:false,view:'menu',st:null,world:null,wr:false,busy:false,loading:false,err:'',k:null,q:1,stopW:null};
 let root=null,fab=null,pillT=0;
 /* ฉากหมู่บ้าน 3D ที่อยู่ข้างหลัง (ถ้ามี): รอโหลดเสร็จก่อนค่อยโชว์ปุ่ม · เปิดหน้าครัวทับ = สั่งฉากพักวาด (ไม่กินเครื่อง) */
 const zoneWin=()=>{try{const f=window.__s4f;const w=f&&f.contentWindow;return w&&w.document?w:null;}catch(e){return null;}};
@@ -101,8 +101,8 @@ function page(){if(root)return root;css();root=D.createElement('div');root.class
  $('skWrap').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)return openSheet(c.dataset.k);if(e.target.closest('#skRank')){S.view='rank';paint();$('skBody').scrollTop=0;return;}if(e.target.closest('#skRetry'))return load();});
  $('skFoot').addEventListener('click',e=>{if(e.target.closest('#skGoCook')){S.view='menu';paint();}});return root;}
 
-async function load(){if(S.loading)return;S.loading=true;S.err='';paint();try{const r=await H.cloud('santa',{type:'status'});S.st=r;if(r&&r.on===false){S.on=false;paintFab();closePage();skPill('ครัวซานต้าปิดอยู่น้า 🎅');}}catch(e){S.err=(e&&e.message)||'โหลดไม่สำเร็จ';}S.loading=false;paint();}
-export function openPage(){if(S.open||!S.on)return;S.open=true;S.view='menu';page().hidden=false;D.body.classList.add('sk-open');zoneHold(true);
+async function load(){if(S.loading)return;S.loading=true;S.err='';paint();try{const r=await H.cloud('skitchen',{type:'status'});S.st=r;if(r&&r.on===false){S.on=false;paintFab();closePage();skPill('ครัวซานต้าปิดอยู่น้า 🎅');}}catch(e){S.err=(e&&e.message)||'โหลดไม่สำเร็จ';}S.loading=false;paint();}
+export function openPage(){if(S.open||!S.on)return;S.open=true;S.view='menu';hush(350);page().hidden=false;D.body.classList.add('sk-open');zoneHold(true);
  if(!S.stopW&&H.watchWorld)S.stopW=H.watchWorld('santaKitchen',d=>{S.world=d||null;S.wr=true;if(S.open)paintLive();});load();}
 export function closePage(){if(!S.open)return;S.open=false;closeSheet();D.querySelectorAll('.sk-veil').forEach(e=>e.remove());if(root)root.hidden=true;D.body.classList.remove('sk-open');zoneHold(false);try{S.stopW&&S.stopW();}catch(e){}S.stopW=null;S.wr=false;}
 
@@ -123,10 +123,12 @@ function paintLive(){if(!root||!S.open)return;if(S.view==='rank')return paint();
 
 /* ── หน้าต่างทำอาหาร ── */
 let sheet=null;
-function closeSheet(){if(sheet){sheet.remove();sheet=null;}S.k=null;}
-function openSheet(k){if(S.busy||sheet||!S.st)return;const m=(S.st.menu||[]).find(x=>x.k===k);if(!m)return;if(!S.st.nbId){skPill('ต้องมีเนเบอร์ฮูดก่อนน้า 🏘️');return;}
+/* fix142 กันกดรัว: S.guard = เวลาที่ปุ่มในหน้าครัวเริ่มรับนิ้วอีกครั้ง (หน้าต่างเพิ่งเด้ง/เพิ่งปิด = ยังไม่รับ กันนิ้วที่รัวอยู่ไปโดนปุ่มที่โผล่มาใต้นิ้ว) */
+const hush=ms=>{S.guard=Date.now()+ms;},quiet=()=>Date.now()<S.guard;
+function closeSheet(){if(sheet){sheet.remove();sheet=null;hush(350);}S.k=null;}
+function openSheet(k){if(S.busy||sheet||!S.st||quiet())return;const m=(S.st.menu||[]).find(x=>x.k===k);if(!m)return;if(!S.st.nbId){skPill('ต้องมีเนเบอร์ฮูดก่อนน้า 🏘️');return;}
  S.k=k;S.q=Math.min(Math.max(1,S.q|0),maxQ(m));sheet=D.createElement('div');sheet.className='sk-veil s4ov';sheet.innerHTML='<div class="sk-sheet" role="dialog" aria-label="ทำอาหาร"><img class="sk-gar" src="'+IM('s5-sk-garland.webp')+'" alt=""><div id="skSh" class="sk-sh"></div><div id="skAct" class="sk-act"></div></div>';D.body.appendChild(sheet);
- const born=Date.now();sheet.addEventListener('click',e=>{if(e.target===sheet){if(Date.now()-born>450&&!S.busy)closeSheet();return;}const b=e.target.closest('[data-a]');if(!b||b.disabled||S.busy)return;const a=b.dataset.a;if(a==='x')return closeSheet();const mm=(S.st.menu||[]).find(x=>x.k===S.k);if(!mm)return closeSheet();
+ hush(400);sheet.addEventListener('click',e=>{if(e.target===sheet)return;/* แตะนอกหน้าต่าง = ไม่ปิด (ปิดด้วยปุ่ม ✕) */const b=e.target.closest('[data-a]');if(!b||b.disabled||S.busy||quiet())return;const a=b.dataset.a;if(a==='x')return closeSheet();const mm=(S.st.menu||[]).find(x=>x.k===S.k);if(!mm)return closeSheet();
   if(a==='-'){S.q=Math.max(1,S.q-1);paintSheet();}else if(a==='+'){S.q=Math.min(maxQ(mm),S.q+1);paintSheet();}else if(a==='go')cook();});paintSheet();}
 function paintSheet(){const el=$('skSh');if(!el||!S.st)return;const m=(S.st.menu||[]).find(x=>x.k===S.k);if(!m)return closeSheet();const mx=maxQ(m),can=canMake(m)>=S.q;S.q=Math.min(Math.max(1,S.q),mx);
  el.innerHTML='<div class="sk-top"><img src="'+DISH(m.k)+'" alt=""><div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start"><h2>'+esc(m.n)+'</h2><span class="sk-chip">🪷 +'+fmt(m.m)+' ต่อถาด</span>'+(m.own>0?'<span class="sk-chip sk-g">ในกระเป๋า ×'+fmt(m.own)+'</span>':'')+'</div><button class="sk-sx" data-a="x" aria-label="ปิด">✕</button></div>'
@@ -134,21 +136,21 @@ function paintSheet(){const el=$('skSh');if(!el||!S.st)return;const m=(S.st.menu
   ;const act=$('skAct');if(act)act.innerHTML='<div class="sk-step"><button class="sk-st" data-a="-" aria-label="ลดจำนวน"'+(S.q<=1||S.busy?' disabled':'')+'>−</button><div class="sk-q" id="skQ">'+S.q+' ถาด</div><button class="sk-st" data-a="+" aria-label="เพิ่มจำนวน"'+(S.q>=mx||S.busy?' disabled':'')+'>+</button></div>'
   +'<button class="sk-red sk-go" data-a="go" id="skGo"'+(can&&!S.busy?'':' disabled')+'>'+(S.busy?'กำลังทำ… 🍳':can?'ลงมือทำ '+S.q+' ถาด 🎄':'วัตถุดิบยังไม่ครบน้า')+'</button>';}
 async function cook(){if(S.busy||!S.k||!S.st)return;const k=S.k,q=S.q;S.busy=true;paintSheet();let r=null,err='';
- try{r=await H.cloud('santa',{type:'cook',k,q});}catch(e){err=(e&&e.message)||'ทำรายการไม่สำเร็จ ลองใหม่น้า';}
+ try{r=await H.cloud('skitchen',{type:'cook',k,q});}catch(e){err=(e&&e.message)||'ทำรายการไม่สำเร็จ ลองใหม่น้า';}
  S.busy=false;
  if(r&&r.cooked){S.st={...S.st,...r};paint();paintSheet();result(r.cooked);}
- else{if(sheet)paintSheet();skPill(err||'ทำรายการไม่สำเร็จ ลองใหม่น้า','s5-sk-fail.webp',3200);if(/ปิด/.test(err)){S.on=false;paintFab();closePage();}else if(!/กำลังทำรายการ/.test(err)){try{const s2=await H.cloud('santa',{type:'status'});if(s2&&S.open){S.st=s2;paint();if(sheet)paintSheet();}}catch(e){}}}}
+ else{if(sheet)paintSheet();skPill(err||'ทำรายการไม่สำเร็จ ลองใหม่น้า','s5-sk-fail.webp',3200);if(/ปิด/.test(err)){S.on=false;paintFab();closePage();}else if(!/กำลังทำรายการ/.test(err)){try{const s2=await H.cloud('skitchen',{type:'status'});if(s2&&S.open){S.st=s2;paint();if(sheet)paintSheet();}}catch(e){}}}}
 function result(o){D.querySelectorAll('.sk-veil.sk-c').forEach(e=>e.remove());const v=D.createElement('div');v.className='sk-veil sk-c s4ov';const win=o.ok>0;
  v.innerHTML='<div class="sk-res" role="dialog" aria-label="ผลการทำอาหาร"><img class="sk-big" src="'+IM(win?'s5-sk-win.webp':'s5-sk-fail.webp')+'" alt="">'+(win?'<h2>เย้! สำเร็จ '+fmt(o.ok)+' ถาด 🎄</h2><div class="sk-gd">🪷 +'+fmt(o.gain)+' · ได้เมนูเข้ากระเป๋า ×'+fmt(o.ok)+'</div>'+(o.bad?'<div class="sk-bd">ไหม้ไป '+fmt(o.bad)+' ถาด ❄️</div>':''):'<h2>อุ๊ย… ไหม้หมดเลย ❄️</h2><div class="sk-bd">พลาด '+fmt(o.bad)+' ถาด · ไม่เป็นไร ลองใหม่น้า</div>')+'<div class="sk-two"><button class="sk-wht" data-r="x">ปิด</button><button class="sk-red" data-r="again">ทำอีก 🎅</button></div></div>';
  if(win){const card=v.firstChild,C=['#D23B4A','#23875F','#E7B43A','#fff'];for(let i=0;i<14;i++){const d=D.createElement('i');d.className='sk-dot';d.style.left=(6+i*6.6)+'%';d.style.background=C[i%4];d.style.animationDelay=(i%5)*.09+'s';card.appendChild(d);}}
- const born=Date.now();v.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b){if(e.target===v&&Date.now()-born>450){v.remove();closeSheet();}return;}v.remove();if(b.dataset.r==='x')closeSheet();});D.body.appendChild(v);}
+ hush(400);v.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||quiet())return;/* ปิดได้ด้วยปุ่มเท่านั้น และต้องหลังการ์ดขึ้น 0.4 วิ */v.remove();if(b.dataset.r==='x')closeSheet();});D.body.appendChild(v);}
 
 /* ── เริ่มทำงาน: ปุ่มหม้อซานต้าโผล่เฉพาะตอนยัยหนูเปิดครัว ── */
 function boot(){css();fab=D.createElement('button');fab.type='button';fab.className='sk-fab s4ov';fab.id='skBtn';fab.hidden=true;fab.setAttribute('aria-label','ครัวซานต้า');fab.innerHTML='<img alt="">';fab.onclick=()=>openPage();D.body.appendChild(fab);
  let tries=0;(function waitZone(){if(zoneReady()||++tries>200){S.ready=true;paintFab();return;}setTimeout(waitZone,500);})();
  let first=true,got=false;const stop=H.watchWorld?H.watchWorld('santaKitchenCfg',d=>{got=true;const on=!!(d&&d.on===true),was=S.on;S.on=on;paintFab();if(!on&&S.open){closePage();skPill('ครัวซานต้าปิดแล้วน้า 🎅');}else if(on&&!was&&!first)skPill('ครัวซานต้าเปิดแล้ว มาช่วยกันทำอาหารน้า 🎅','s5-sk-pot.webp',3200);first=false;}):null;
  /* สำรอง: ถ้าสัญญาณสดเงียบเกิน 6 วิ (เน็ตสะดุด) → ถามเซิร์ฟเวอร์ตรง ๆ 1 ครั้งว่าครัวเปิดไหม */
- const fb=setTimeout(async()=>{if(got||S.on)return;try{const r=await H.cloud('santa',{type:'status'});if(!got&&r&&r.on===true){S.on=true;S.st=r;paintFab();}}catch(e){}},6000);
+ const fb=setTimeout(async()=>{if(got||S.on)return;try{const r=await H.cloud('skitchen',{type:'status'});if(!got&&r&&r.on===true){S.on=true;S.st=r;paintFab();}}catch(e){}},6000);
  addEventListener('pagehide',()=>{clearTimeout(fb);try{stop&&stop();}catch(e){}try{S.stopW&&S.stopW();}catch(e){}},{once:true});
- window.__sk={state:()=>({on:S.on,ready:S.ready,open:S.open,view:S.view,busy:S.busy,loading:S.loading,k:S.k,q:S.q,nbId:S.st&&S.st.nbId,menu:S.st&&S.st.menu?S.st.menu.length:0,listening:!!S.stopW,ranks:ranks().length}),open:openPage,close:closePage,pill:skPill};}
+ window.__sk={state:()=>({guard:Math.max(0,S.guard-Date.now()),on:S.on,ready:S.ready,open:S.open,view:S.view,busy:S.busy,loading:S.loading,k:S.k,q:S.q,nbId:S.st&&S.st.nbId,menu:S.st&&S.st.menu?S.st.menu.length:0,listening:!!S.stopW,ranks:ranks().length}),open:openPage,close:closePage,pill:skPill};}
 if(D.body)boot();else D.addEventListener('DOMContentLoaded',boot,{once:true});
