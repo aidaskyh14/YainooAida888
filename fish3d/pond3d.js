@@ -254,7 +254,7 @@ function ui(){const me=S.me,st=me?.state||'idle';const b=$('p3act');
   else if(st==='bite'){b.textContent='❗ ปลากินเบ็ดแล้ว แตะเลย!';b.className='act bite';}
   else if(st==='mini'){b.textContent='ดึง!';b.className='act pull';}
   else{b.textContent='🎣 กำลังดึง…';b.className='act wait';}
-  {const row=$('p3row');if(row){row.hidden=!S.real||!!S.standby;const bb=$('p3bait');bb.hidden=!(S.real&&(st==='wait'||st==='cast')&&!S.baited&&!S.vipSeat&&S.baitHave>0);bb.textContent='⚡ ใช้บูสเตอร์ (เหลือ '+S.baitHave+')';/* fix143 */const tb=$('p3turbo');if(tb){tb.hidden=!(S.real&&(st==='wait'||st==='cast')&&!S.turboed&&!S.vipSeat&&S.turboHave>0);tb.textContent='⚡ เหยื่อสายฟ้า ×'+S.turboHave;}}}
+  {const row=$('p3row');if(row){row.hidden=!S.real||!!S.standby;const bb=$('p3bait');bb.hidden=!(S.real&&(st==='wait'||st==='cast')&&!S.baited&&S.baitHave>0);/* fix146 */bb.textContent='⚡ ใช้บูสเตอร์ (เหลือ '+S.baitHave+')';/* fix143 */const tb=$('p3turbo');if(tb){tb.hidden=!(S.real&&(st==='wait'||st==='cast')&&!S.turboed&&S.turboHave>0);tb.textContent='⚡ เหยื่อสายฟ้า ×'+S.turboHave;}}}
   $('p3mis').style.display='none';
   $('p3bag').textContent='🧺 '+S.bag;}
 function rodsUI(){$('p3rods').innerHTML=Object.entries(RODS).map(([k,r])=>`<button data-k="${k}" class="${k===S.rod?'on':''}"><img src="fish/rod-${k}.webp" alt=""><span>${r.n.replace('เบ็ด','')}</span></button>`).join('');

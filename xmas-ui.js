@@ -1,5 +1,6 @@
 /* fix135 ❄️ หน้าจอระบบคริสต์มาสชุดใหญ่ (แจ้งเตือนเม็ดเล็ก · ผลึกน้ำแข็ง · ของหาย · แถบโล่/ปาหิมะ/ห้องฟักไข่ในคอกกวาง · คราฟที่ตลาด)
    กติกา/ตัวเลขทั้งหมดอยู่ที่เซิร์ฟเวอร์ — ไฟล์นี้มีแต่หน้าจอ · ตัวหนังสือน้อย ใช้รูป/อีโมจิ */
+import * as S5P from './s5plus-ui.js?h=cfc12823';/* fix146 */
 const I=n=>'images/'+n+'.webp';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -66,7 +67,7 @@ export function xmPill(html,cls='',ms=3400,D=document){xmCss(D);let box=D.queryS
 const img=n=>'<img src="'+I(n)+'" alt="">';
 export function xmBurst(x,y,D=document,list=['✨','⭐','❄️','💖','✨','🎉']){for(let i=0;i<10;i++){const s=D.createElement('span');s.className='xm-burst';s.textContent=list[i%list.length];const a=Math.PI*2*i/10,r=60+Math.random()*50;s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');D.body.appendChild(s);setTimeout(()=>s.remove(),950);}}
 /** ของที่ได้แถมจากระบบอื่น (ก้อนหิมะ/จิ๊กซอว์/ไข่) → เม็ดเล็ก */
-export function xmDrops(x,D=document){if(!x)return;try{if(x.snow)for(let z=1;z<=3;z++)if(x.snow[z])xmPill(img('s5-snow-'+z)+'<b>+'+x.snow[z]+'</b> ⛄','good',3400,D);
+export function xmDrops(x,D=document){if(!x)return;try{if(x.gf)for(const k in x.gf)xmPill(img('s5-gf-'+k)+'<b>+'+x.gf[k]+'</b> 🐟','good',3400,D);if(x.snow)for(let z=1;z<=3;z++)if(x.snow[z])xmPill(img('s5-snow-'+z)+'<b>+'+x.snow[z]+'</b> ⛄','good',3400,D);
  if(x.jig){const ks=Object.keys(x.jig),n=ks.reduce((a,k)=>a+x.jig[k],0);xmPill(ks.slice(0,4).map(k=>img('s5-jig-'+k)).join('')+'<b>+'+n+'</b> 🧩','good',3400,D);}
  if(x.egg)xmPill(img('s5-rd-egg-'+x.egg)+'<b>+1</b> 🥚✨','good',4200,D);}catch(e){}}
 /** รายการกุศลที่คนอื่นทำกับเรา → เม็ดเล็ก ไม่บอกชื่อ (คืนรายการที่ยังต้องใช้การ์ดแบบเดิม เช่น ศึกโคมลอย/ตัดคะแนนกวาง) */
@@ -122,14 +123,14 @@ export function startXm(H){const D=document;xmCss(D);let OFF=0,view=null,iceUI=n
   stop(){stopped=true;clearTimeout(pollT);clearInterval(iceT);clearInterval(lostT);try{unLost&&unLost();}catch(e){}D.removeEventListener('visibilitychange',vis);chips.remove();}};}
 
 /* ══════════ คอกกวาง: แถบโล่ · ปาก้อนหิมะ · ผลึกน้ำแข็ง · ห้องฟักไข่ ══════════ */
-export function penTools(Host,opt={}){const D=document;xmCss(D);const bar=D.getElementById('xmbar');if(!bar)return null;bar.className='xm-bar';let V=null,OFF=0,BUSY=false;const now=()=>Date.now()+OFF;
+export function penTools(Host,opt={}){const D=document;xmCss(D);const S5K={xmPill,xmSheet,xmCard,xmBurst};const bar=D.getElementById('xmbar');if(!bar)return null;bar.className='xm-bar';let V=null,OFF=0,BUSY=false;const now=()=>Date.now()+OFF;
  const call=async(input,quiet)=>{if(BUSY&&!quiet)return null;if(!quiet)BUSY=true;const sent=Date.now();try{const o=await Host.cloud('xmas',input);if(o&&o.serverNow)OFF=o.serverNow-(sent+Date.now())/2;if(o&&o.view){V=o.view;paint();try{parent.__xm&&parent.__xm.onView(o.view);}catch(e){}}return o;}catch(e){if(!quiet)xmPill('<i>⚠️</i>'+esc(e.message||'ลองใหม่อีกครั้ง'),'bad',3200);return null;}finally{if(!quiet)BUSY=false;}};
- function paint(){if(!V)return;const sn=V.snow[0]+V.snow[1]+V.snow[2],eg=V.eggs.reduce((a,b)=>a+b,0),hn=V.hatch.filter(h=>h&&now()>=h.until).length;
+ function paint(){if(!V)return;const sn=V.snow[0]+V.snow[1]+V.snow[2],eg=V.eggs.reduce((a,b)=>a+b,0),hn=V.hatch.filter(h=>h&&now()>=h.until).length+((V.gold&&V.gold.n)||0);
   bar.innerHTML='<div class="xm-sh">'+img('s5-rd-blanket')+'<b>'+V.sh+'</b><div class="t"><i style="width:'+Math.min(100,V.sh/10)+'%"></i></div>'+(V.blanket?'<button class="xm-ib mini" id="xmBl">+'+img('s5-rd-blanket')+'×'+V.blanket+'</button>':'')+'</div>'
    +'<button class="xm-ib" id="xmSnow">'+img('s5-snow-1')+(sn?'<em>'+sn+'</em>':'')+'</button>'+(V.crystal?'<button class="xm-ib" id="xmIce">'+img('s5-ice-crystal')+'<em>'+V.crystal+'</em></button>':'')
-   +'<button class="xm-ib" id="xmEgg">'+img('s5-rd-egg-1')+(hn?'<em>✨</em>':eg?'<em>'+eg+'</em>':'')+'</button>';
+   +'<button class="xm-ib" id="xmEgg">'+img('s5-rd-egg-1')+(hn?'<em>✨</em>':eg?'<em>'+eg+'</em>':'')+'</button>'+S5P.missionBtnHtml();
   const b=D.getElementById('xmBl');if(b)b.onclick=async()=>{const o=await call({type:'blanket'});if(o&&o.shield!==undefined)xmPill(img('s5-rd-blanket')+'<b>🛡️ +100</b>','good');};
-  D.getElementById('xmSnow').onclick=()=>throwSheet('snow');const ic=D.getElementById('xmIce');if(ic)ic.onclick=()=>throwSheet('ice');D.getElementById('xmEgg').onclick=hatchSheet;mark();}
+  D.getElementById('xmSnow').onclick=()=>throwSheet('snow');const ic=D.getElementById('xmIce');if(ic)ic.onclick=()=>throwSheet('ice');D.getElementById('xmEgg').onclick=hatchSheet;S5P.missionWire(D,Host,S5K);mark();}
  function mark(){try{D.querySelectorAll('.xm-ice').forEach(e=>e.remove());const ic=V&&V.ice;if(!ic)return;const rv=window.__rd&&window.__rd.V,stalls=D.querySelectorAll('#grid .stall');let i=ic.slot;if(rv&&rv.pen&&ic.id){const k=rv.pen.findIndex(d=>d.id===ic.id);if(k>=0)i=k;}const st=stalls[i];if(!st)return;st.style.position='relative';const o=D.createElement('div');o.className='xm-ice';o.innerHTML='<b>'+(now()<ic.until?mmss(ic.until-now()):'🧊')+'</b>';st.appendChild(o);}catch(e){}}
  async function throwSheet(kind){let size=0,to='';const sh=xmSheet('<h3>'+img(kind==='ice'?'s5-ice-crystal':'s5-snow-2')+(kind==='ice'?'แช่แข็งคอกเพื่อน':'ปาก้อนหิมะ')+'</h3>'+(kind==='snow'?'<div class="xm-opts" id="xmSz"></div>':'')+'<div class="xm-fr" id="xmFr">⏳</div><button class="xm-btn" id="xmGo" style="width:100%" disabled>'+(kind==='ice'?'🧊':'⛄💨')+'</button>');
   const drawSz=()=>{const el=sh.el.querySelector('#xmSz');if(!el)return;el.innerHTML=[1,2,3].map(z=>'<div class="xm-opt'+(size===z?' on':'')+(V.snow[z-1]?'':' off')+'" data-z="'+z+'">'+img('s5-snow-'+z)+'×'+V.snow[z-1]+'</div>').join('');el.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{if(!V.snow[b.dataset.z-1])return;size=+b.dataset.z;drawSz();ok();});};
@@ -142,7 +143,7 @@ export function penTools(Host,opt={}){const D=document;xmCss(D);const bar=D.getE
  function hatchSheet(){const sh=xmSheet('<h3>'+img('s5-rd-egg-4')+'ห้องฟักไข่</h3><div class="xm-hatch" id="xmHatch"></div><div class="xm-inv" id="xmHInv"></div>');
   const draw=()=>{const box=sh.el.querySelector('#xmHatch');if(!box){clearInterval(hT);return;}box.innerHTML=V.hatch.map((h,i)=>{const [x,y]=POS[i];if(!h)return '<button class="xm-nest" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%"><span class="plus">＋</span></button>';const done=now()>=h.until;return '<button class="xm-nest '+(done?'done':'wait')+'" data-i="'+i+'" style="left:'+x+'%;top:'+y+'%">'+img('s5-rd-egg-'+h.c)+'<b>'+(done?'✨':mmss(h.until-now()))+'</b></button>';}).join('');
    sh.el.querySelector('#xmHInv').innerHTML=[1,2,3,4].map(c=>'<span>'+img('s5-rd-egg-'+c)+V.eggs[c-1]+'</span>').join('')+'<span>'+img('s5-boost-hatch')+(V.hboost||0)+'</span>'/* fix143 */+'<span>'+img('s5-ss-card')+V.card+'</span><span>'+img('s5-santa-ticket-1')+V.tickets+'</span><button class="xm-ib mini" id="xmCard" style="height:30px">🍷×10 → '+img('s5-ss-card')+'</button>';
-   box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>nest(+b.dataset.i,b));const cb=sh.el.querySelector('#xmCard');cb.onclick=async()=>{const o=await call({type:'card'});if(o&&o.card!==undefined){xmPill(img('s5-ss-card')+'<b>+1</b> 🪪','good');draw();}};};
+   box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>nest(+b.dataset.i,b));S5P.goldButton(sh.el.querySelector('#xmHInv'),V,S5K,Host,async()=>{await call({type:'status'},true);draw();});const cb=sh.el.querySelector('#xmCard');cb.onclick=async()=>{const o=await call({type:'card'});if(o&&o.card!==undefined){xmPill(img('s5-ss-card')+'<b>+1</b> 🪪','good');draw();}};};
   const tick=()=>{const box=sh.el.querySelector('#xmHatch');if(!box||!box.isConnected){clearInterval(hT);return;}box.querySelectorAll('.xm-nest.wait').forEach(b=>{const h=V.hatch[+b.dataset.i];if(!h)return;if(now()>=h.until)draw();else b.querySelector('b').textContent=mmss(h.until-now());});};clearInterval(hT);hT=setInterval(tick,1000);
   async function nest(i,b){const h=V.hatch[i];if(h){if(now()<h.until){b.animate([{transform:'translate(-50%,-62%) rotate(-8deg)'},{transform:'translate(-50%,-62%) rotate(8deg)'},{transform:'translate(-50%,-62%)'}],{duration:300});/* fix143 */boostCard(i);return;}
     const r=b.getBoundingClientRect();const o=await call({type:'hatchTake',slot:i});if(o&&o.hatched){xmBurst(r.left+r.width/2,r.top+r.height/2);reward(o.hatched);draw();}return;}
@@ -166,14 +167,14 @@ export function penTools(Host,opt={}){const D=document;xmCss(D);const bar=D.getE
     if(have){box.querySelector('#hbM').onclick=()=>{if(busy)return;n=Math.max(1,n-1);paintB();};box.querySelector('#hbP').onclick=()=>{if(busy)return;n=Math.min(cap(),n+1);paintB();};
      box.querySelector('#hbGo').onclick=async()=>{if(busy||!armed)return;busy=true;const used=n,o=await call({type:'hatchBoost',slot:i,n:used});busy=false;if(o&&o.boosted){shut();soak();xmPill(img('s5-boost-hatch')+'<b>⏳ −'+used+' ชม.</b>','good');draw();}else if(box.isConnected)paintB();};}};
    tm=setInterval(()=>{if(!box.isConnected){clearInterval(tm);return;}if(left()<=0){shut();draw();return;}const t=box.querySelector('#hbT');if(t&&!busy)t.textContent=time();if((V.hboost||0)>0&&n>cap())paintB();},1000);paintB();}
-  function reward(h){let body='';if(h.kind==='merit')body='<div class="tm" style="font-size:34px">+'+fmt(h.merit)+' 🪷</div>';else if(h.kind==='meat')body='<img class="big" src="'+I('s5-venison')+'" alt=""><div class="tm">×'+h.q+'</div>';
+  function reward(h){if(S5P.hatchReward(h,S5K,Host,async()=>{await call({type:'status'},true);draw();}))return;let body='';if(h.kind==='merit')body='<div class="tm" style="font-size:34px">+'+fmt(h.merit)+' 🪷</div>';else if(h.kind==='meat')body='<img class="big" src="'+I('s5-venison')+'" alt=""><div class="tm">×'+h.q+'</div>';
    else if(h.kind==='jig'){const ks=Object.keys(h.tiles||{});body='<div class="xm-inv">'+ks.map(k=>'<span>'+img('s5-jig-'+k)+'×'+h.tiles[k]+'</span>').join('')+'</div>';}
    else if(h.kind==='snow')body='<div class="xm-inv">'+[1,2,3].filter(z=>h.snow[z]).map(z=>'<span>'+img('s5-snow-'+z)+'×'+h.snow[z]+'</span>').join('')+'</div>';
    else if(h.kind==='ny')body='<img class="big" src="'+I(NY_IMG[h.ny]||'s5ny-candy')+'" alt=""><div class="tm">×'+h.q+'</div>';else if(h.kind==='ticket')body='<img class="big" src="'+I('s5-santa-ticket-'+h.ticket)+'" alt=""><div class="tm">×'+h.q+'</div>';
    else if(h.kind==='deer')body='<img class="big" src="'+I('s5-rd-'+h.deer)+'" alt=""><div class="tm">★★★★ 🥚</div>';
    const c=xmCard('<h3>🎉</h3>'+body+'<button class="xm-btn" id="xmOk">💖</button>');c.el.querySelector('#xmOk').onclick=()=>{c.close();if(h.kind==='deer'&&opt.refresh)opt.refresh();};}
   draw();}
- call({type:'status'},true);const iv=setInterval(()=>{if(!D.hidden)mark();},1000);
+ call({type:'status'},true);S5P.missionAuto(Host,S5K);const iv=setInterval(()=>{if(!D.hidden)mark();},1000);
  return {refresh:()=>call({type:'status'},true),mark,view:()=>V,stop:()=>clearInterval(iv)};}
 
 /* ══════════ ตลาดในสวน: คราฟของกวาง ══════════ */

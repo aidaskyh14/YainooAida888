@@ -59,13 +59,13 @@
 
  /* ── เลือกเบ็ด: ปุ่มเลือกใช้เหยื่อสายฟ้า (บ่อทั่วไป) ── */
  const chooseRod0=chooseRod;
- chooseRod=function(p,i){const vip=PONDS[p]&&PONDS[p].k==='v',n=have();if(!n||vip)useTurbo=false;if(useTurbo)useBait=false;chooseRod0(p,i);if(vip)return;
+ chooseRod=function(p,i){const vip=PONDS[p]&&PONDS[p].k==='v',n=have();if(!n)useTurbo=false;if(useTurbo)useBait=false;chooseRod0(p,i);/* fix146 */
   const s=$('sheet'),opts=s&&s.querySelector('.opts');if(!opts||$('tbb'))return;const bb=$('baitb');if(bb){const f=bb.onclick;bb.onclick=()=>{useTurbo=false;if(f)f();};}
   const b=document.createElement('button');b.id='tbb';b.className='baitb tbb'+(useTurbo?' on':'');b.disabled=!n;
   b.innerHTML='<img src="'+PIC+'" alt=""><i class="bchk">'+(useTurbo?'✔':'')+'</i><span>'+(useTurbo?'⚡ ใช้เหยื่อสายฟ้าแล้ว · ปลามาใน 15 วิ':'⚡ เหยื่อสายฟ้า · แตะเพื่อเลือก (รอแค่ 15 วิ)')+'<small>'+(n?'มี '+nf(n)+' ชิ้น':'🔨 คราฟได้ที่เมนูคราฟ')+'</small></span>';
   opts.before(b);b.onclick=()=>{useTurbo=!useTurbo;if(useTurbo)useBait=false;chooseRod(p,i);};};
  const cast0=cast;
- cast=async function(p,i,r){if(!(useTurbo&&PONDS[p]&&PONDS[p].k==='n'))return cast0(p,i,r);
+ cast=async function(p,i,r){if(!useTurbo)return cast0(p,i,r);
   if(await act({type:'cast',rod:r,turbo:true})){useTurbo=false;ann('หย่อนเบ็ดแล้ว '+RODS[r].e+' ⚡ เหยื่อสายฟ้า ปลามาใน 15 วิ!');}};
 
  /* ── กระเป๋าอุปกรณ์ตกปลา: โชว์จำนวนเหยื่อสายฟ้า ── */
@@ -76,5 +76,5 @@
 
  /* ── ใช้ระหว่างรอปลา (ปุ่มในฉาก 3 มิติ) ── */
  let using=false;
- window.__tb={have,use:async()=>{if(using)return false;const m=mySeat();if(!m||m.s.ph!=='wait'||m.s.turbo||m.s.vip||!have())return false;using=true;try{if(await act({type:'turbo'})){ann('⚡ ใช้เหยื่อสายฟ้าแล้ว ปลามาใน 15 วิ!');return true;}return false;}finally{using=false;}},state:()=>({useTurbo,amt,have:have()})};
+ window.__tb={have,use:async()=>{if(using)return false;const m=mySeat();if(!m||m.s.ph!=='wait'||m.s.turbo||!have())return false;using=true;try{if(await act({type:'turbo'})){ann('⚡ ใช้เหยื่อสายฟ้าแล้ว ปลามาใน 15 วิ!');return true;}return false;}finally{using=false;}},state:()=>({useTurbo,amt,have:have()})};
 })();

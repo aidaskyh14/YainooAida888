@@ -167,7 +167,7 @@ function updateMission(){const m=$('mis');if(!m)return;const ms=mySeat();const r
 let barKey='';
 function renderPondBar(force){const b=$('bar'),ms=mySeat(),now=Date.now()+serverOffset,k=PONDS[S.pond].k;let mid='',key='',cd=0;
  if(ms&&ms.p===S.pond){const s=ms.s;key=s.ph+(s.vip?'v'+s.stage:'');
-  if(s.ph==='wait'){cd=s.t-now;const bOk=!s.vip&&!s.bait&&(S.bait&&S.bait.have>0);mid=`<span class="big info">🎣 รอปลากิน <span id="cd"></span></span>${bOk?`<button class="big" id="baitNow" style="margin-top:.3rem">🎣 ใช้เหยื่อวิเศษ (รอสั้นลงครึ่งหนึ่ง · มี ${S.bait.have})</button>`:''}`}
+  if(s.ph==='wait'){cd=s.t-now;const bOk=!s.bait&&(S.bait&&S.bait.have>0);/* fix146 */mid=`<span class="big info">🎣 รอปลากิน <span id="cd"></span></span>${bOk?`<button class="big" id="baitNow" style="margin-top:.3rem">🎣 ใช้เหยื่อวิเศษ (รอสั้นลงครึ่งหนึ่ง · มี ${S.bait.have})</button>`:''}`}
   else if(s.ph==='hook'){cd=s.t-now;mid=`<button class="big hot" id="hookb">❗ รับปลา! <small id="cd"></small></button>`}
   else if(s.ph==='idle')mid=`<button class="big ${s.vip?'gold':''}" id="castb">${s.vip?'🎣 หย่อนเบ็ดด่าน '+(s.stage+1):'🎣 หย่อนเบ็ดใหม่'}</button>`;
  }else if(ms){key='else';mid=`<span class="big info">นั่งอยู่ที่${PONDS[ms.p].name}</span>`}
@@ -196,11 +196,11 @@ async function tapDock(i){const p=S.pond,s=S.seats[p][i];if(s){if(s.me){if(s.ph=
 function chooseRod(p,i){const s=S.seats[p][i];
  const o=RK.map(r=>`<div class="opt ${S.bag.rod[r]?'':'off'}" data-r="${r}"><img src="${IMG['rod-'+r]}" alt=""><div>${RODS[r].e} ${RODS[r].n}</div><span>มี ${S.bag.rod[r]} อัน</span></div>`).join('');
  const B=S.bait||{have:0,used:0,limit:0},bOk=B.have>0;if(useBait&&!bOk)useBait=false;
- const baitBtn=s.vip?'':`<button class="baitb${useBait?' on':''}${bOk&&!useBait?' glow':''}" id="baitb"${bOk||useBait?'':' disabled'}><img src="images/boost-bait.webp" alt=""><i class="bchk">${useBait?'✔':''}</i><span>${useBait?'⚡ ใช้บูสเตอร์แล้ว · รอปลาแค่ 5 นาที':'⚡ ใช้บูสเตอร์ เหยื่อวิเศษ · แตะเพื่อเลือก (รอแค่ 5 นาที)'}<small>${B.have?'มี '+nf(B.have)+' ชิ้น · ใช้ได้ไม่จำกัด':'🛒 รับจากโปรฯ ยัยหนู · ตลาดปีใหม่'}</small></span></button>`;
+ const baitBtn=`<button class="baitb${useBait?' on':''}${bOk&&!useBait?' glow':''}" id="baitb"${bOk||useBait?'':' disabled'}><img src="images/boost-bait.webp" alt=""><i class="bchk">${useBait?'✔':''}</i><span>${useBait?'⚡ ใช้บูสเตอร์แล้ว · รอปลาแค่ '+(s.vip?'1 นาทีครึ่ง':'5 นาที'):'⚡ ใช้บูสเตอร์ เหยื่อวิเศษ · แตะเพื่อเลือก (รอแค่ '+(s.vip?'1 นาทีครึ่ง':'5 นาที')+')'}<small>${B.have?'มี '+nf(B.have)+' ชิ้น · ใช้ได้ไม่จำกัด':'🛒 รับจากโปรฯ ยัยหนู · ตลาดปีใหม่'}</small></span></button>`;
  sheet(`<h3>เลือกเบ็ด</h3><div class="hint">หย่อน 1 ครั้งใช้เบ็ด 1 อัน · หย่อนติดกันได้ 10 ครั้ง แล้วพัก 10 นาที · รอปลา${s.vip?' 3 นาที (บ่อ VIP)':' 10 นาที'}<br>เบ็ดแต่ละแบบมีดวงต่างกัน ลองเดาเอาเองนะ 😉</div>${baitBtn}<div class="opts">${o}</div><div class="btns"><button class="ghost" id="leaveb">${s.vip?'ปิด':'ลุกจากท่า'}</button></div>`);
  $('sheet').querySelectorAll('.opt').forEach(x=>x.onclick=()=>{const r=x.dataset.r;if(!S.bag.rod[r])return ann('เบ็ดแบบนี้หมดแล้ว',false);closeSheet();cast(p,i,r)});
  $('leaveb').onclick=()=>{closeSheet();if(!s.vip&&s.ph==='idle'){act({type:'leave'})}};if($('baitb'))$('baitb').onclick=()=>{useBait=!useBait;chooseRod(p,i)}}
-async function cast(p,i,r){const bait=useBait&&PONDS[p].k==='n';if(await act({type:'cast',rod:r,...(bait?{bait:true}:{})})){if(bait)useBait=false;ann('หย่อนเบ็ดแล้ว '+RODS[r].e+(bait?' 🎣 ใช้เหยื่อวิเศษ':'')+' รอปลากินนะ');}}
+async function cast(p,i,r){const bait=useBait;if(await act({type:'cast',rod:r,...(bait?{bait:true}:{})})){if(bait)useBait=false;ann('หย่อนเบ็ดแล้ว '+RODS[r].e+(bait?' 🎣 ใช้เหยื่อวิเศษ':'')+' รอปลากินนะ');}}
 function tapFloat(i){const s=S.seats[S.pond][i];if(!s)return;if(s.me){if(s.ph==='hook')collect();return;}return fishTools(i);}
 function tapFloatOld(i){const s=S.seats[S.pond][i];if(!s)return;if(PONDS[S.pond].k==='v')return ask('✂️ ตัดเบ็ด '+esc(s.who)+'?','ใช้กรรไกรปู 10 อัน (มี '+nf(S.bag.crab)+') · เพื่อนจะหลุดออกจากห้อง VIP<br>คนหนึ่งโดนตัดในห้อง VIP ได้ 3 ครั้ง/วัน · เพื่อนไม่รู้ว่าใครตัด','✂️ ตัดเลย',async()=>{if(await act({type:'cut',pond:S.pond,seat:i})){snip(i);ann('ตัดเบ็ดสำเร็จ เพื่อนหลุดจากห้อง VIP แล้ว');}});ask('✂️ ตัดเบ็ด '+esc(s.who)+'?','ใช้กรรไกรปู 1 อัน จำกัดวันละ 30 ครั้ง · เพื่อนไม่รู้ว่าใครตัด','ตัดเลย',async()=>{if(await act({type:'cut',pond:S.pond,seat:i})){snip(i);ann('ตัดเบ็ดสำเร็จ');}});}
 
