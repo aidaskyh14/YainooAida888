@@ -10,7 +10,7 @@ import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=4375cfb0';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
 import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=d9cb469c';
-import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=4e2f30df';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
+import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=1ed18253';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
 import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=87bf452e';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
