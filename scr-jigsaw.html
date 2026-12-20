@@ -130,10 +130,22 @@ $('#sl').onclick=async e=>{const s=e.target.closest('.slot');if(!s||!J)return;co
  if(calm)return;const q=k%8,m=Math.floor(k/8),op=mOp(m);
  if(s.classList.contains('lock')){if(q!==op||m>=mN())return;if(unlockAsk!==k+1){unlockAsk=k+1;xmPill('<img src="'+I('s5-santa-ticket-1')+'" alt=""><b>−'+J.cost[q]+'</b> → 🔓 ?','',2600);setTimeout(()=>{if(unlockAsk===k+1)unlockAsk=0;},2600);return;}unlockAsk=0;const o=await call({type:'exUnlock',m:m});if(o&&o.exo){calm=true;tapAt=Date.now();xmPill('<i>🔓</i><b>+1</b>','good');}return;}
  const e2=(J.ex||[])[k];if(!e2){const f=FLN[fsel];if(((J.flowers||{})[f]||0)<NEED){xmPill('<img src="'+I('flower-'+f)+'" alt=""><b>&lt;'+NEED+'</b> 🥲','bad',1800);return;}await call({type:'exStart',slot:k,f});return;}
- if(now()<e2.until){s.animate([{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:260});return;}
- const r=s.getBoundingClientRect();const o=await call({type:'exTake',slot:k});if(o&&o.exGot){calm=true;tapAt=Date.now();const ks=Object.keys(o.exGot.tiles),n=ks.reduce((a,c)=>a+o.exGot.tiles[c],0);xmBurst(r.left+r.width/2,r.top+r.height/2);
+ if(now()<e2.until){/* fix151 ⚡ */boostSheet(k,e2);return;}
+ const r=s.getBoundingClientRect();const o=await call({type:'exTake',slot:k});if(o&&o.exGot){exShow(o,r);}};
+/* fix151: แสดงผลเก็บ/เร่ง (ใช้ร่วมกัน) */function exShow(o,r){{calm=true;tapAt=Date.now();const ks=Object.keys(o.exGot.tiles),n=ks.reduce((a,c)=>a+o.exGot.tiles[c],0);xmBurst(r.left+r.width/2,r.top+r.height/2);
   ks.forEach((c,j)=>{const f=document.createElement('img');f.className='fly';f.src=I('s5-jig-'+c);f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);requestAnimationFrame(()=>{f.style.transform='translate('+(j*26-20)+'px,-90px) scale(.7)';f.style.opacity='.1';});setTimeout(()=>f.remove(),850);});
-  xmPill((o.exGot.dbl?'<i>✨×2</i>':'')+ks.slice(0,4).map(c=>'<img src="'+I('s5-jig-'+c)+'" alt="">').join('')+'<b>+'+n+'</b>'+(o.exGot.full?' <small>(เต็ม '+o.exGot.full+')</small>':''),'good',3600);}};
+  xmPill((o.exGot.dbl?'<i>✨×2</i>':'')+ks.slice(0,4).map(c=>'<img src="'+I('s5-jig-'+c)+'" alt="">').join('')+'<b>+'+n+'</b>'+(o.exGot.full?' <small>(เต็ม '+o.exGot.full+')</small>':''),'good',3600);}}
+/* fix151 ⚡ เร่งสกัด: แตะช่องที่กำลังสกัด → แผ่นยืนยัน → ใช้บัตรประกันสังคมสามี → ได้ชิ้นจิ๊กซอว์ทันที
+   กันกดรัวไปโดนเอง: แผ่นเปิดเฉพาะการแตะเดี่ยว (ห่างจากการแตะก่อนหน้า ≥ 0.35 วิ) · ปุ่มเร่งกดได้หลังแผ่นเปิด 0.45 วิ และต้องเป็นการแตะเดี่ยวเช่นกัน */
+let boostOpen=false,bzDown=[0,0];document.addEventListener('pointerdown',()=>{bzDown=[bzDown[1],Date.now()];},true);const bzSolo=()=>bzDown[1]-bzDown[0]>=350;
+function boostSheet(k,e){if(boostOpen||!J||!bzSolo())return;const need=J.boost||5,have=J.card||0;boostOpen=true;
+ const sh=xmSheet('<h3><img src="'+I('flower-'+e.f)+'" alt="">⚡ <span id="bzT"></span></h3><div class="xm-row" style="align-items:center;justify-content:center;gap:10px;margin:4px 0 12px;font-size:24px;font-weight:800"><img src="'+I('s5-ss-card')+'" alt="บัตรประกันสังคมสามี" style="width:56px;height:56px;object-fit:contain"><b>×'+need+'</b><small id="bzH" style="font-size:13px;font-weight:700;'+(have<need?'color:#c2263a':'opacity:.7')+'">🎒 '+have+'</small></div><button class="xm-btn" id="bzGo" style="width:100%" disabled>⚡</button>');
+ const go=sh.el.querySelector('#bzGo'),tt=sh.el.querySelector('#bzT');let armed=false,tm=0,shut=false;
+ const done=()=>{if(shut)return;shut=true;boostOpen=false;clearInterval(tm);calm=true;tapAt=Date.now();},close=()=>{done();sh.close();};
+ sh.el.querySelector('.x').onclick=close;sh.veil.addEventListener('click',ev=>{if(ev.target===sh.veil)done();});
+ const tick=()=>{if(shut)return;if(!sh.veil.isConnected){done();return;}const left=e.until-now();if(left<=0){close();mach();return;}tt.textContent=mmss(left);go.disabled=!armed||have<need;};
+ tick();tm=setInterval(tick,500);setTimeout(()=>{armed=true;tick();},450);
+ go.onclick=async()=>{if(go.disabled||shut||!bzSolo())return;armed=false;go.disabled=true;const s=document.querySelector('#sl .slot[data-k="'+k+'"]'),r=s?s.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const o=await call({type:'exBoost',slot:k});close();if(o&&o.exGot)exShow(o,r);};}
 /* fix137: หน้าสกัดสีเข้าได้จากการแตะเครื่องสกัดที่วางในสวนเท่านั้น · ทางลัด 🧩 เห็นแค่ภาพ + วางชิ้นที่มี */let VIA=false;try{VIA=new URLSearchParams(location.search).get('m')==='1'||sessionStorage.getItem('xmJigTab')==='m';sessionStorage.removeItem('xmJigTab');}catch(e){}$('#tM').style.display=VIA?'':'none';
 function tab(m){if(m&&!VIA)return;$('#tB').classList.toggle('on',!m);$('#tM').classList.toggle('on',m);$('#pB').hidden=m;$('#pM').hidden=!m;if(!m)requestAnimationFrame(()=>drawBoard());}
 $('#tB').onclick=()=>tab(false);$('#tM').onclick=()=>tab(true);
