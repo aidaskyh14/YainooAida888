@@ -1009,11 +1009,11 @@ function renderAdmin() {
   const host = $('#ov') && !$('#ov').hidden ? $('#ov') : $('#app');
   host.innerHTML = `<div class="home" style="background:#FFF4EA"><div class="page">
     <div class="row"><button class="btn sm gray" id="aBack">‹ กลับ</button><b style="font-size:1.05rem">👑 ศูนย์แอดมิน</b></div>
-    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม'], ['santa', '🎅 ครัวซานต้า']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม'], ['santa', '🎅 ครัวซานต้า'], ['gfevent', '🐟 สรุปปลาทอง']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div id="aBody"></div></div></div>`;
   $('#aBack').onclick = () => { const o = $('#ov'); if (o && !o.hidden) { o.hidden = true; o.innerHTML = ''; reloadScreen(); } else renderClosed(); };
   document.querySelectorAll('.atabs button').forEach(b => b.onclick = () => { A.tab = b.dataset.t; renderAdmin(); });
-  A.fresh=true;({ approvals: tabApprovals, send: tabSend, nb: tabNb, rumor: tabRumor, demon: tabDemon, atm: tabAtm, stats: tabStats, char: tabChar, city: tabCity, players: tabPlayers, reset: tabReset, inventory: tabInventory, backup: tabBackup, settings: tabSettings, santa: tabSanta })[A.tab]();
+  A.fresh=true;({ approvals: tabApprovals, send: tabSend, nb: tabNb, rumor: tabRumor, demon: tabDemon, atm: tabAtm, stats: tabStats, char: tabChar, city: tabCity, players: tabPlayers, reset: tabReset, inventory: tabInventory, backup: tabBackup, settings: tabSettings, santa: tabSanta, gfevent: tabGfEvent })[A.tab]();
 }
 /* fix15f: แท็บแอดมินวาดตัวเองซ้ำ (กดเพิ่มของ/เลือกคน/อนุมัติ) → คงตำแหน่งที่เลื่อนไว้ ทั้งหน้าและรายการย่อย */
 const ADMIN_LISTS=['.as-pick','.as-chips','.ppl','.news'];
@@ -1375,6 +1375,8 @@ async function tabBackup() {
   await installBackupUI({ db, store, $ , modal, toast, thaiError, esc, today, S, flush, frameSave });
 }
 /* fix140 🎅 ครัวซานต้าชุมชน: เปิด/ปิด + อันดับบ้าน + คะแนนรายคน */
+/* fix150 🐟🏆 สรุปปลาทองรายวัน — หน้าในศูนย์แอดมิน */
+function tabGfEvent(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="gfaBox">กำลังโหลด… 🐟</div>';const el=$('#gfaBox');import('./goldfish-admin.js?h=eaecfd7e').then(m=>{if(el.isConnected)m.gfAdminBox(el,{call:input=>httpsCallable(functions,'gfEventAdminCloud')({input}).then(r=>r.data),alive:()=>A.tab==='gfevent'&&el.isConnected});}).catch(e=>{el.textContent='🐟 โหลดหน้าสรุปปลาทองไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('gfa',e&&e.message);});}
 function tabSanta(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="skAdminBox">กำลังโหลด… 🎅</div>';const el=$('#skAdminBox');import('./santa-admin.js?h=0ef2d9d0').then(m=>{if(el.isConnected)m.santaAdminBox(el,{call:input=>httpsCallable(functions,'santaKitchenAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{el.textContent='🎅 โหลดหน้าครัวซานต้าไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('sk',e&&e.message);});}
 async function tabSettings() {
   await loadSettings();
