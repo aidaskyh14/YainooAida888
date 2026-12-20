@@ -5,7 +5,7 @@
    · ค่าธรรมเนียม 12% ทุกยอด (คนโอนจ่ายเพิ่ม หายไปจากเกม)
    · โอนแล้วยกเลิกไม่ได้ · กุศลเข้าไปรษณีย์ของคนรับทันที พร้อมใบเสร็จ */
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
-export const ATM_MIN=1,ATM_MAX=100,ATM_PEOPLE=3,ATM_PER=5,ATM_PIN_TRIES=5,ATM_LOCK=15*60000,ATM_HIST=30;
+export const ATM_MIN=1,ATM_MAX=10000/* fix153 */,ATM_PEOPLE=3,ATM_PER=5,ATM_PIN_TRIES=5,ATM_LOCK=15*60000,ATM_HIST=30;
 /* S4 ข้อ 153–155/175: 2 ธนาคาร · บัตรใครบัตรมัน ตู้ใครตู้มัน · บัตร S3 (item.atmcard) ใช้ไม่ได้แล้ว
    · ธนาคารเด่นตามเวลา: ดอกบัวบาน 06–18 / พระจันทร์ยิ้ม 18–06 → เรทแลก +5%
    · ✨ ชั่วโมงทอง: เซิร์ฟเวอร์สุ่ม 1 ธนาคารต่อชั่วโมง → เรทแลก +10% + ค่าธรรมเนียมโอน 10% (ปกติ 12%)
@@ -13,7 +13,7 @@ export const ATM_MIN=1,ATM_MAX=100,ATM_PEOPLE=3,ATM_PER=5,ATM_PIN_TRIES=5,ATM_LO
 export const BANKS={lotus:{n:'ธนาคารซานต้าใจดี',ic:'🎅',card:'atmsanta',cardName:'บัตรซานต้าใจดี',h0:6,h1:18}/* s5bank: รหัสภายในยังเป็น lotus/moon (สถิติ/เรท/ช่วงเวลาเดิมทุกอย่าง) */,moon:{n:'ธนาคารต้นสนนำโชค',ic:'🎄',card:'atmpine',cardName:'บัตรต้นสนนำโชค',h0:18,h1:6}};
 export const ATM_CARD='atmcard';/* S3 (เลิกใช้) */
 export const ATM_PER_DAY=15,ATM_BONUS_EVERY=100,ATM_BONUS=.1;
-export const ATM_FEE=.12,ATM_FEE_GOLD=.10;
+export const ATM_FEE=.05,ATM_FEE_GOLD=.05/* fix153 */;
 export const thaiHour=now=>new Date(now+7*3600000).getUTCHours();
 export const bankOk=b=>b==='lotus'||b==='moon';
 export const bankPrime=now=>{const h=thaiHour(now);return h>=6&&h<18?'lotus':'moon';};
@@ -32,7 +32,7 @@ const fail=m=>{throw Object.assign(new Error(m),{code:'failed-precondition'});};
 export function atmToday(priv,now){const d=atmDay(now);return priv?.day===d&&priv.sent&&typeof priv.sent==='object'?priv.sent:{};}
 export function atmCanSend(priv,to,now){return atmSentN(priv,now)>=ATM_PER_DAY?'วันนี้โอนครบ '+ATM_PER_DAY+' ครั้งแล้ว (รวมทุกธนาคาร) พรุ่งนี้โอนได้ใหม่':null;}
 export function atmCheckAmount(a,merit,bank,now){
- if(!Number.isSafeInteger(a)||a<ATM_MIN||a>ATM_MAX)fail('โอนได้ครั้งละ 1–100 กุศล');
+ if(!Number.isSafeInteger(a)||a<ATM_MIN||a>ATM_MAX)fail('โอนได้ครั้งละ 1–'+ATM_MAX.toLocaleString('en-US')+' กุศล');
  const fee=atmFee(a,bank,now),total=a+fee;if((Number(merit)||0)<total)fail('กุศลไม่พอ (ต้องมี '+total.toLocaleString('en-US')+' รวมค่าธรรมเนียม)');
  return {fee,total,rate:atmFeeRate(bank,now)};}
 /* แฮช PIN (เซิร์ฟเวอร์ส่ง hash ฟังก์ชันจริงเข้ามา) */

@@ -27,8 +27,8 @@
       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
       let response,html;
       try {
-        response=await fetch('scr-farm.html?v=ss4-nakorn1&h=2450a17f',{signal:ctrl.signal});
-        if(!response.ok)throw new Error('scr-farm.html?h=2450a17f');html=await response.text();
+        response=await fetch('scr-farm.html?v=ss4-nakorn1&h=45c4f40a',{signal:ctrl.signal});
+        if(!response.ok)throw new Error('scr-farm.html?h=45c4f40a');html=await response.text();
       } finally { clearTimeout(timer); }
       const urls=[...new Set([...html.matchAll(/images\/[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g|gif)/g)].map(m=>m[0]))];
       urls.push('images/s5-load-pig-toss-4x4.webp');

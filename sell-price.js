@@ -2,7 +2,7 @@
    ราคาเป็นกุศลต่อชิ้น · ไวน์ = 80% ราคาตลาดสวน (ขึ้นลงตามหุ้น) · ของปีใหม่ 8 อย่าง = ราคาร้านปีใหม่เดิม (ช่วงผีออกได้โบนัส)
    สัตว์ = ราคาเดิมจากระบบขายสัตว์ (มีของแถมทุก 100 ตัว) · ของแปรรูปอัลปาก้า = 30% ของกุศลเมนู
    💳 บัตร ATM ขายได้ใบละ 100,000,000 (ขายแล้วใช้ตู้ ATM ไม่ได้จนกว่าจะได้บัตรใหม่) */
-import {CATALOG} from './catalog.js?h=715a48fc';
+import {CATALOG} from './catalog.js?h=b25b6a8d';
 import {ALPACA_MENU} from './alpaca-menu.js?h=65d96f7e';
 import {PET_SELL} from './pet-sell-engine.js?h=97f61ba8';
 import {decorSellPrice} from './decor-prices.js?h=161686a5';
@@ -49,7 +49,7 @@ export const SELL_PRICE={
  /* 💳 บัตร ATM */
  /* s5bank */'atm-santa':1,'atm-pine':1,'mkdiaper':.2,'mkdiaper2':.5,'mkdiaper3':1.2,'mkdiaper4':4,
  /* fix101 🦑 · s5squid */ 'sq-pink':.005,'sq-leaf':.01,'sq-fire':.015,'sq-pirate':.025,'sq-wizard':.05,'sq-crystal':.1,'sq-rainbow':.175,'sq-king':.375};
-export const SELL_NO=new Set([/* fix122 */'venison','rdkey1','rdkey2','rdkey3','rdkey4','rd-gardener','rd-explorer','rd-fire','rd-ski','rd-hawaii','rd-cowboy','rd-ranger','rd-maple','rd-chef','rd-diver','rd-santa','rd-hiphop','rd-witch','rd-neon','rd-moonwitch','rd-captain','rd-rocker','rd-bunny','rd-robot','rd-lilac','rd-rose','rd-lady','rd-king','rd-royal','rd-ice','rd-pharaoh','rd-samurai','rd-phoenix','rd-kitsune','rd-mermaid','rd-priest','rd-thai','rd-medusa','rd-durian','rdfood-skewer','rdfood-sausage','rdfood-jerky','rdfood-dumpling','rdfood-burger','rdfood-curry','rdfood-stew','rdfood-pie','rdfood-steak','rdfood-roast'/* เมนูกวาง: ข้ามแถวจากรายการไอเทม ให้ไปใช้แถวของโรงงาน (ราคาเมนู) */,'demon-music','demon-hour','demon-coffin','demon-heart']);/* fix36 😈 ไอเทมจอมแสบขายไม่ได้ ใช้แกล้งเพื่อนเท่านั้น */
+export const SELL_NO=new Set([/* fix122 */'venison','rdkey1','rdkey2','rdkey3','rdkey4','rdkey5','rdkey6',/* fix153 */'rd-gardener','rd-explorer','rd-fire','rd-ski','rd-hawaii','rd-cowboy','rd-ranger','rd-maple','rd-chef','rd-diver','rd-santa','rd-hiphop','rd-witch','rd-neon','rd-moonwitch','rd-captain','rd-rocker','rd-bunny','rd-robot','rd-lilac','rd-rose','rd-lady','rd-king','rd-royal','rd-ice','rd-pharaoh','rd-samurai','rd-phoenix','rd-kitsune','rd-mermaid','rd-priest','rd-thai','rd-medusa','rd-durian','rdfood-skewer','rdfood-sausage','rdfood-jerky','rdfood-dumpling','rdfood-burger','rdfood-curry','rdfood-stew','rdfood-pie','rdfood-steak','rdfood-roast'/* เมนูกวาง: ข้ามแถวจากรายการไอเทม ให้ไปใช้แถวของโรงงาน (ราคาเมนู) */,'demon-music','demon-hour','demon-coffin','demon-heart']);/* fix36 😈 ไอเทมจอมแสบขายไม่ได้ ใช้แกล้งเพื่อนเท่านั้น */
 export const WINE_KEYS={'wine-moon':'moon','wine-rose':'rose','wine-blood':'blood','wine-eclipse':'eclipse'};
 export const HW_KEYS={'halloween-candy':'candy','halloween-bat':'bat','halloween-candle':'candle','halloween-web':'web','halloween-hat':'hat','halloween-broom':'broom','halloween-pumpkin':'pumpkin','halloween-cauldron':'cauldron'};
 export const ALP_RATE=.3;
