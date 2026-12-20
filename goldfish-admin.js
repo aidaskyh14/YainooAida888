@@ -10,24 +10,24 @@ export const GFA_CATS=[['h','😊','ความสุข','แต้ม'],['ok'
 function ranked(list,cmp){const a=[...list].sort(cmp);let rk=0;a.forEach((p,i)=>{if(i===0||cmp(a[i-1],p)!==0)rk=i+1;p.__rk=rk;});return a;}
 /** สรุปของวันที่เลือก (sel = เลขวัน หรือ 'all' = รวมทุกวันที่เก็บ) จากข้อมูลที่เซิร์ฟเวอร์ส่งมา */
 export function gfaCompute(V,sel){const days=sel==='all'?(V.days||[]):[sel],K=V.kinds||{},ppl=[];
- for(const r of V.rows||[]){let h=0,ok=0,feed=0,pet=0,any=false;const ks=new Set();for(const d of days){const c=r.d&&r.d[d];if(!Array.isArray(c))continue;any=true;h+=Number(c[0])||0;ok+=Number(c[1])||0;feed+=Number(c[2])||0;pet+=Number(c[3])||0;for(const k of c[4]||[])if(K[k])ks.add(k);}
+ for(const r of V.rows||[]){let h=0,ok=0,feed=0,pet=0,any=false,t=0;const ks=new Set();for(const d of days){const c=r.d&&r.d[d];if(!Array.isArray(c))continue;any=true;h+=Number(c[0])||0;if(days.length===1)t=Number(c[5])||0;/* fix157 */ok+=Number(c[1])||0;feed+=Number(c[2])||0;pet+=Number(c[3])||0;for(const k of c[4]||[])if(K[k])ks.add(k);}
   if(!any)continue;const kl=[...ks],cl=[0,0,0,0];for(const k of kl)cl[K[k][1]]++;
-  ppl.push({u:r.u,n:r.n||'ผู้เล่น',nb:r.nb||'',nbn:r.nbn||'',h,ok:Math.round(ok/HMS*10)/10,feed,pet,care:feed+pet,kn:kl.length,cl,ks:kl,rk:{},pts:0});}
+  ppl.push({u:r.u,n:r.n||'ผู้เล่น',nb:r.nb||'',nbn:r.nbn||'',h,ok:Math.round(ok/HMS*10)/10,feed,pet,care:feed+pet,kn:kl.length,cl,ks:kl,rk:{},pts:0,t});}
  const byName=(a,b)=>a.n.localeCompare(b.n,'th')||(a.u<b.u?-1:a.u>b.u?1:0);
- const CMP={h:(a,b)=>b.h-a.h,ok:(a,b)=>b.ok-a.ok,care:(a,b)=>b.care-a.care,kn:(a,b)=>b.kn-a.kn||b.cl[3]-a.cl[3]||b.cl[2]-a.cl[2]||b.cl[1]-a.cl[1]};
- const sec={};for(const [k] of GFA_CATS){const list=ranked(ppl.filter(p=>p[k]>0),CMP[k]);for(const p of list){p.rk[k]=p.__rk;if(p.__rk<=10)p.pts+=11-p.__rk;}sec[k]=list.map(p=>({p,rk:p.__rk})).sort((a,b)=>a.rk-b.rk||byName(a.p,b.p));}
+ const CMP={h:(a,b)=>b.h-a.h||((a.t||9e15)-(b.t||9e15)),ok:(a,b)=>b.ok-a.ok,care:(a,b)=>b.care-a.care,kn:(a,b)=>b.kn-a.kn||b.cl[3]-a.cl[3]||b.cl[2]-a.cl[2]||b.cl[1]-a.cl[1]};
+ const sec={};for(const [k] of GFA_CATS){const list=ranked(ppl.filter(p=>k==='h'?p.h!==0:p[k]>0),CMP[k]);for(const p of list){p.rk[k]=p.__rk;if(p.__rk<=10)p.pts+=11-p.__rk;}sec[k]=list.map(p=>({p,rk:p.__rk})).sort((a,b)=>a.rk-b.rk||byName(a.p,b.p));}
  /* โดยรวม: ที่ 1 ของแต่ละหมวดได้ 10 คะแนน … ที่ 10 ได้ 1 คะแนน รวม 4 หมวด · คะแนนเท่ากันดูความสุข */
- const all=ranked(ppl.filter(p=>p.pts>0),(a,b)=>b.pts-a.pts||b.h-a.h);sec.all=all.map(p=>({p,rk:p.__rk})).sort((a,b)=>a.rk-b.rk||byName(a.p,b.p));
+ const all=ranked(ppl.filter(p=>p.h!==0),CMP.h);/* fix157 ตัดสินด้วยความสุขอย่างเดียว · เท่ากัน = ใครถึงก่อน */sec.all=all.map(p=>({p,rk:p.__rk})).sort((a,b)=>a.rk-b.rk||byName(a.p,b.p));
  const G={};for(const p of ppl){if(!p.nb)continue;const g=G[p.nb]||(G[p.nb]={id:p.nb,n:p.nbn||'ชุมชน',h:0,by:[]});g.h+=p.h;g.by.push(p);}
- const nbs=ranked(Object.values(G).filter(g=>g.h>0),(a,b)=>b.h-a.h);for(const g of nbs)g.by.sort((a,b)=>b.h-a.h||byName(a,b));sec.nb=nbs.map(g=>({g,rk:g.__rk})).sort((a,b)=>a.rk-b.rk||(a.g.id<b.g.id?-1:1));
+ const nbs=ranked(Object.values(G).filter(g=>g.h!==0)/* fix157 ชุมชนที่ติดลบก็ต้องขึ้นอันดับ */,(a,b)=>b.h-a.h);for(const g of nbs)g.by.sort((a,b)=>b.h-a.h||byName(a,b));sec.nb=nbs.map(g=>({g,rk:g.__rk})).sort((a,b)=>a.rk-b.rk||(a.g.id<b.g.id?-1:1));
  for(const p of ppl)delete p.__rk;for(const g of nbs)delete g.__rk;
  return {ppl,sec,tot:{n:ppl.length,h:ppl.reduce((a,p)=>a+p.h,0),nb:Object.keys(G).length}};}
 const MED=['🥇','🥈','🥉'];const medal=rk=>rk<=3?MED[rk-1]:String(rk);
-const valOf=(k,p)=>k==='h'?nf(p.h):k==='ok'?nf(p.ok)+' ชม.':k==='care'?'🍚'+nf(p.feed)+' 🤚'+nf(p.pet):k==='kn'?nf(p.kn)+' พันธุ์'+(p.cl[3]?' · ตำนาน '+p.cl[3]:''):'⭐ '+nf(p.pts);
+const valOf=(k,p)=>k==='h'?nf(p.h):k==='ok'?nf(p.ok)+' ชม.':k==='care'?'🍚'+nf(p.feed)+' 🤚'+nf(p.pet):k==='kn'?nf(p.kn)+' พันธุ์'+(p.cl[3]?' · ตำนาน '+p.cl[3]:''):'💗 '+nf(p.h);
 /** ข้อความสรุปสำหรับคัดลอกไปประกาศ (5 อันดับแรกของแต่ละหมวด) */
 export function gfaText(V,sel,R){const L=['🐟 สรุปปลาทอง '+(sel==='all'?'รวม '+(V.days||[]).length+' วัน ('+gfaDayLabel(V.days[V.days.length-1])+'–'+gfaDayLabel(V.days[0])+')':'วันที่ '+gfaDayLabel(sel))];
  const blk=(title,rows,f)=>{if(!rows.length)return;L.push('',title);rows.slice(0,5).forEach(x=>L.push(f(x)));};
- blk('🏆 เลี้ยงดีที่สุดโดยรวม',R.sec.all,x=>x.rk+'. '+x.p.n+' — '+nf(x.p.pts)+' คะแนน');
+ blk('🏆 อันดับตัดสิน (ความสุขของวัน)',R.sec.all,x=>x.rk+'. '+x.p.n+' — '+nf(x.p.h)+' แต้ม');
  for(const [k,ic,nm] of GFA_CATS)blk(ic+' '+nm,R.sec[k],x=>x.rk+'. '+x.p.n+' — '+valOf(k,x.p));
  blk('🏘️ ชุมชน',R.sec.nb,x=>x.rk+'. '+x.g.n+' — '+nf(x.g.h)+' แต้ม');return L.join('\n');}
 function css(D){if(D.getElementById('gfaCss'))return;const s=D.createElement('style');s.id='gfaCss';s.textContent=`
@@ -62,8 +62,8 @@ export function gfAdminBox(el,{call,alive=()=>el.isConnected,every=60000}){const
    +'<div class="gfa-msg'+(msgOk?' ok':'')+'" role="status">'+esc(msg)+'</div>'
    +'<div class="gfa-dy">'+V.days.map(d=>'<button data-d="'+d+'" aria-pressed="'+(s===d)+'">'+(d===today?'📅 วันนี้':gfaDayLabel(d))+'</button>').join('')+'<button data-d="all" aria-pressed="'+(s==='all')+'">Σ รวม '+V.days.length+' วัน</button></div>'
    +'<div class="gfa-k"><div><b>'+nf(R.tot.n)+'</b><span>คนเลี้ยงปลา</span></div><div><b>'+nf(R.tot.h)+'</b><span>ความสุขรวม</span></div><div><b>'+nf(R.tot.nb)+'</b><span>ชุมชน</span></div></div>'
-   +'<div class="gfa-g">'+card('all','🏆','เลี้ยงดีที่สุดโดยรวม','คะแนนรวมทุกหมวด',R.sec.all,true)+GFA_CATS.map(([k,ic,nm,u])=>card(k,ic,nm,u,R.sec[k],false)).join('')+card('nb','🏘️','ชุมชน','ความสุขรวมของสมาชิก',R.sec.nb,false)+'</div>'
-   +'<div class="gfa-n"><b>วิธีนับ</b> · รีเซ็ตทุกเที่ยงคืน เก็บย้อนหลัง 3 วัน · ไม่นับบัญชีแอดมิน<br>😊 ความสุขสุทธิของวัน (หักตอนปล่อยปลาหิว/น้ำไม่พอดีแล้ว) · 🧂 ชั่วโมงที่น้ำพอดีต่อเนื่องนานสุดของวัน · 🍚 จำนวนครั้งให้อาหาร + ลูบ · 🐠 จำนวนพันธุ์ที่อยู่ในตู้ (เท่ากันดูชั้นสูงกว่า)<br>🏆 โดยรวม: ที่ 1 ของแต่ละหมวดได้ 10 คะแนน ลดหลั่นถึงที่ 10 ได้ 1 คะแนน รวม 4 หมวด (เท่ากันดูความสุข)</div></div>';}
+   +'<div class="gfa-g">'+card('all','🏆','อันดับตัดสิน','ความสุขของวัน',R.sec.all,true)+GFA_CATS.map(([k,ic,nm,u])=>card(k,ic,nm,u,R.sec[k],false)).join('')+card('nb','🏘️','ชุมชน','ความสุขรวมของสมาชิก',R.sec.nb,false)+'</div>'
+   +'<div class="gfa-n"><b>วิธีนับ</b> · รีเซ็ตทุกเที่ยงคืน เก็บย้อนหลัง 3 วัน · ไม่นับบัญชีแอดมิน<br>😊 ความสุขสุทธิของวัน (หักตอนปล่อยปลาหิว/น้ำไม่พอดีแล้ว) · 🧂 ชั่วโมงที่น้ำพอดีต่อเนื่องนานสุดของวัน · 🍚 จำนวนครั้งให้อาหาร + ลูบ · 🐠 จำนวนพันธุ์ที่อยู่ในตู้ (เท่ากันดูชั้นสูงกว่า)<br>🏆 อันดับตัดสิน: ความสุขของวันอย่างเดียว (ติดลบได้) · แต้มเท่ากัน = ใครถึงแต้มนั้นก่อนอยู่เหนือกว่า</div></div>';}
  async function go(type,quiet){if(busy)return;busy=true;if(!quiet){msg='';msgOk=false;if(V)draw();}try{const r=await call({type});if(r&&Array.isArray(r.rows)&&Array.isArray(r.days)){V=r;if(!quiet)msg='';}}catch(e){if(!quiet||!V){msg=(e&&e.message)||'โหลดไม่สำเร็จ ลองใหม่';msgOk=false;}}busy=false;if(el.isConnected)draw();}
  async function copy(){if(!V)return;const t=gfaText(V,cur(),gfaCompute(V,cur()));let done=false;try{await W.navigator.clipboard.writeText(t);done=true;}catch(e){try{const ta=D.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-999px;top:0';D.body.appendChild(ta);ta.select();done=D.execCommand('copy');ta.remove();}catch(_){}}
   msg=done?'คัดลอกสรุปแล้ว วางในแชต/ประกาศได้เลย':'คัดลอกไม่สำเร็จ ลองกดอีกครั้ง';msgOk=done;draw();}

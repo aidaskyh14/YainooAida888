@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
 import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=872c2831';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=179c23ad';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=d520becd';
 import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=74520aa3';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=c7f0ed6b';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=32250977';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
 import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=d9cb469c';
 import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=e506fe4c';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=eb553bc3';
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=5edab0ec';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=e8ae1e0b';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=b25b6a8d';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=17ef2f5f';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -652,7 +652,7 @@ function watchAlerts(){alertStop?.();alertStop=null;demonStop?.();demonStop=null
  /* S4 นครยัยหนู: งานแต่ง/หย่า/นับถอยหลังประกวด เห็นทุกคนทุกหน้า (เอกสารเดียว เปลี่ยนเฉพาะมีเหตุการณ์) */cityStop=onSnapshot(doc(db,'world','city'),snap=>s4CityEvents(snap.exists()?snap.data():null),()=>{});
  /* fix19 🌳 ศึกโคมลอย: ทุกคน (รวมแอดมิน) */
  twStop=startTreeWar({watchState:fn=>onSnapshot(doc(db,'world','treeWar'),snap=>fn(snap.exists()?snap.data():null),()=>{}),watchMine:fn=>onSnapshot(doc(db,'players',S.user.uid,'gameViews','treeWar'),snap=>fn(snap.exists()?snap.data():null),()=>{}),call:input=>httpsCallable(functions,'treeWarActionCloud')({input}).then(r=>r.data),now:()=>Date.now()+serverOffset,toast,screen:()=>S.screen,go:n=>goScreen(n),ledger:()=>sceneSafeAction('ledger',{type:'login'}),hold:()=>RUMOR_HOLD.has(S.screen)||S.navigating||hwOpen()});
- /* fix136 *//* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=28b64f40').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
+ /* fix136 *//* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=aec6b795').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
  if(S.admin)return;
  /* fix17 🎭 ไอเทมปีศาจ: ฝั่งคนโดน + กระเป๋า 48 ชม. (อ่าน gameViews/demon ของตัวเองเท่านั้น) */
  demonStop=startDemon({watch:(name,fn)=>onSnapshot(doc(db,'players',S.user.uid,'gameViews',name),snap=>fn(snap.exists()?snap.data():null),()=>{}),act:(sys,input)=>hwOpen()||RUMOR_HOLD.has(S.screen)||S.navigating?cloudAction(sys,input):sys==='demon'&&['settle','sync','seal','pass'].includes(input?.type)&&S.frame&&S.screen?demonQuiet(sys,input):sceneSafeAction(sys,input),now:()=>Date.now()+serverOffset,game:()=>S.P?.g,x17:()=>S.P?.x17||{},uid:S.user.uid,roster:async()=>(await httpsCallable(functions,'gameRoster')({})).data,screen:()=>S.screen});
@@ -906,7 +906,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=acc6a297'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=6685c6d5'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1376,7 +1376,7 @@ async function tabBackup() {
 }
 /* fix140 🎅 ครัวซานต้าชุมชน: เปิด/ปิด + อันดับบ้าน + คะแนนรายคน */
 /* fix150 🐟🏆 สรุปปลาทองรายวัน — หน้าในศูนย์แอดมิน */
-function tabGfEvent(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="gfaBox">กำลังโหลด… 🐟</div>';const el=$('#gfaBox');import('./goldfish-admin.js?h=eaecfd7e').then(m=>{if(el.isConnected)m.gfAdminBox(el,{call:input=>httpsCallable(functions,'gfEventAdminCloud')({input}).then(r=>r.data),alive:()=>A.tab==='gfevent'&&el.isConnected});}).catch(e=>{el.textContent='🐟 โหลดหน้าสรุปปลาทองไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('gfa',e&&e.message);});}
+function tabGfEvent(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="gfaBox">กำลังโหลด… 🐟</div>';const el=$('#gfaBox');import('./goldfish-admin.js?h=88c5d36d').then(m=>{if(el.isConnected)m.gfAdminBox(el,{call:input=>httpsCallable(functions,'gfEventAdminCloud')({input}).then(r=>r.data),alive:()=>A.tab==='gfevent'&&el.isConnected});}).catch(e=>{el.textContent='🐟 โหลดหน้าสรุปปลาทองไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('gfa',e&&e.message);});}
 function tabSanta(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="skAdminBox">กำลังโหลด… 🎅</div>';const el=$('#skAdminBox');import('./santa-admin.js?h=0ef2d9d0').then(m=>{if(el.isConnected)m.santaAdminBox(el,{call:input=>httpsCallable(functions,'santaKitchenAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{el.textContent='🎅 โหลดหน้าครัวซานต้าไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('sk',e&&e.message);});}
 async function tabSettings() {
   await loadSettings();

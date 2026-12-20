@@ -129,6 +129,59 @@ body.clean #bEye{opacity:.55}
 .buyRow{display:grid;grid-template-columns:38px 1fr auto auto;gap:6px;align-items:center;margin-top:6px;font-size:11.5px}.buyRow img{width:38px;height:38px;object-fit:contain}.buyRow small{opacity:.7}
 .fam div.off{opacity:.35;filter:grayscale(1)}
 .gbtn[disabled],.rbtn[disabled]{pointer-events:none}
+/* fix157 🌿🫧🐌 */
+/* หญ้าอสรพิษ 2 ชั้น: (1) ตัวรูป .wdv อยู่ "ในดงหญ้า" ของตู้ (หลังหญ้าแถวหน้า หน้าหญ้าแถวกลาง → โคนต้นจมอยู่ในหญ้า ไม่ลอยทับ)  (2) ปุ่มใส .wd อยู่ชั้นบนสุดไว้รับนิ้ว ตำแหน่งเดียวกันเป๊ะ */
+#weeds{position:fixed;z-index:3;left:0;right:0;bottom:0;height:0;pointer-events:none;transform:translate3d(0,calc(var(--lift)*-1),0);transition:transform .35s ease}
+#wdW,#wdG{position:absolute;left:0;bottom:0;height:0;width:100%;will-change:transform}
+.wd,.wdv{--w:clamp(40px,12vw,46px);position:absolute;bottom:0;width:var(--w);height:calc(var(--w)*1.2222);margin-left:calc(var(--w)/-2)}
+.wd.t1,.wdv.t1{--w:clamp(50px,15vw,58px)}.wd.t2,.wdv.t2{--w:clamp(62px,19vw,74px)}
+.wd{padding:0;border:0;background:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wdv{pointer-events:none;transform-origin:50% 100%;animation:wdIn .45s cubic-bezier(.3,1.5,.5,1) both,wdSway 3.2s ease-in-out infinite}
+/* ออร่าแสงร้าย (อยู่หลังต้น เต้นเป็นจังหวะ ใช้ opacity/transform ล้วน) */
+/* 5 สี: ม่วงพิษ · ส้มเพลิง · เขียวพิษ · น้ำเงินเยือก · ดำทมิฬ — สีออร่า/คลื่นเข้าชุดกับต้น */
+.wdv{--a1:255,40,90;--a2:176,48,255}.wdv.c1{--a1:255,214,60;--a2:255,96,0}.wdv.c2{--a1:255,70,220;--a2:60,230,80}.wdv.c3{--a1:120,255,240;--a2:50,110,255}.wdv.c4{--a1:255,110,20;--a2:70,0,0}
+.wdv::before{content:"";position:absolute;left:50%;bottom:-8%;width:190%;height:118%;margin-left:-95%;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,rgba(var(--a1),.62),rgba(var(--a2),.46) 36%,rgba(var(--a2),.2) 56%,rgba(var(--a2),0) 70%);animation:wdAura 1.25s ease-in-out infinite alternate;animation-delay:var(--ad,0ms);pointer-events:none}
+.wdv.t2::before{background:radial-gradient(ellipse at 50% 58%,rgba(var(--a1),.82),rgba(var(--a2),.58) 34%,rgba(var(--a2),.28) 56%,rgba(var(--a2),0) 70%);animation-duration:.85s}
+.wdv.t0::before{opacity:.8}
+/* รูปหญ้า 3D ของยัยหนู: แผ่นเฟรม 4×4 (16 เฟรม) ต่อ (ขนาด,สี) · กรอบรูปกว้างกว่าปุ่ม (เลือดพุ่งออกข้าง) วางให้โคนต้นอยู่กลางล่างของปุ่ม · เปลี่ยนเฟรมด้วย --fx/--fy */
+.wdv.t0{--kw:2.3234;--kh:1.4946;--ax:0.4733;--kb:0.0356}.wdv.t1{--kw:2.5;--kh:1.3578;--ax:1.2512;--kb:0.0134}.wdv.t2{--kw:2.1537;--kh:1.6639;--ax:1.0926;--kb:0.0231}
+.wdv::after{content:"";position:absolute;left:calc(50% - var(--w)*var(--ax));bottom:calc(var(--w)*var(--kb)*-1);width:calc(var(--w)*var(--kw));height:calc(var(--w)*var(--kh));background:0 0/400% 400% no-repeat;background-position:var(--fx,0%) var(--fy,0%);pointer-events:none}
+.wdv.t0.c0::after{background-image:url(images/s5-gf-weed-00.webp)}.wdv.t0.c1::after{background-image:url(images/s5-gf-weed-01.webp)}.wdv.t0.c2::after{background-image:url(images/s5-gf-weed-02.webp)}.wdv.t0.c3::after{background-image:url(images/s5-gf-weed-03.webp)}.wdv.t0.c4::after{background-image:url(images/s5-gf-weed-04.webp)}.wdv.t1.c0::after{background-image:url(images/s5-gf-weed-10.webp)}.wdv.t1.c1::after{background-image:url(images/s5-gf-weed-11.webp)}.wdv.t1.c2::after{background-image:url(images/s5-gf-weed-12.webp)}.wdv.t1.c3::after{background-image:url(images/s5-gf-weed-13.webp)}.wdv.t1.c4::after{background-image:url(images/s5-gf-weed-14.webp)}.wdv.t2.c0::after{background-image:url(images/s5-gf-weed-20.webp)}.wdv.t2.c1::after{background-image:url(images/s5-gf-weed-21.webp)}.wdv.t2.c2::after{background-image:url(images/s5-gf-weed-22.webp)}.wdv.t2.c3::after{background-image:url(images/s5-gf-weed-23.webp)}.wdv.t2.c4::after{background-image:url(images/s5-gf-weed-24.webp)}
+/* คลื่นพลังงานแผ่ออกไปในน้ำ (วงแหวนสีเดียวกับออร่า 2 วงสลับจังหวะ) — ขยับด้วย transform/opacity ล้วน · เลือด/พิษมาจากเฟรมของรูป */
+.wdv i{position:absolute;pointer-events:none;border-radius:50%;opacity:0}
+.wdv .wv{left:50%;top:56%;width:calc(var(--w)*1.5);height:calc(var(--w)*1.5);margin:calc(var(--w)*-.75) 0 0 calc(var(--w)*-.75);border:2px solid rgba(var(--a1),.95);box-shadow:0 0 9px 2px rgba(var(--a1),.6),inset 0 0 9px 1px rgba(var(--a2),.55);animation:wdWave 2.4s ease-out infinite;animation-delay:var(--ad,0ms)}
+.wdv .wv+.wv{animation-delay:calc(var(--ad,0ms) + 1200ms)}
+@keyframes wdWave{from{transform:scale(.22);opacity:.95}70%{opacity:.35}to{transform:scale(1.55);opacity:0}}
+/* ต้นที่อยู่นอกจอไกล ๆ: หยุดเอฟเฟกต์ไว้ก่อน (ไม่กินเครื่อง) เลื่อนมาเห็นแล้วเล่นต่อ */
+.wdv.far{animation-play-state:running,paused}.wdv.far::before,.wdv.far i{animation-play-state:paused}
+.wdv.out i{display:none}
+.wdv.hit::after{animation:wdHit .2s ease-out}
+.wdv.out{animation:wdOut .34s ease-in forwards}.wdv.out::before{animation:none;opacity:0}
+@keyframes wdIn{from{transform:scale(.2,0)}}/* โยกเบา ๆ ตามน้ำ (การดิ้น/พ่นพิษมาจากเฟรมของรูป) */
+@keyframes wdSway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}@keyframes wdOut{to{transform:translateY(-70px) rotate(25deg) scale(.6);opacity:0}}
+@keyframes wdAura{from{opacity:.45;transform:scale(.86)}to{opacity:1;transform:scale(1.1)}}
+@keyframes wdHit{0%{transform:scale(1.2,.8)}55%{transform:scale(.92,1.1)}100%{transform:none}}
+/* ลูกศรเลื่อนตู้เรืองแสงร้าย = ฝั่งนั้นยังมีหญ้าเหลือ */
+.arw.wdh{background:#3a0d5e;color:#ffd0f0;opacity:1}
+.arw.wdh::after{content:"";position:absolute;inset:-4px;border-radius:17px;box-shadow:0 0 0 2px #ff5ad0,0 0 14px 5px rgba(255,40,90,.95);animation:wdArw .7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes wdArw{from{opacity:.3}to{opacity:1}}
+#wdPill{background:#fff0f3;color:var(--neg);pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#bubBtn,#snBtn{position:fixed;z-index:5;left:max(10px,env(safe-area-inset-left,0px));top:70px;padding:0;border:0;background:center/contain no-repeat;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#bubBtn{width:48px;height:48px;background-image:url(images/s5-gf-bubble.webp);animation:bubF 2.6s ease-in-out infinite alternate}
+#snBtn{width:46px;height:44px;background-image:url(images/s5-gf-snail.webp);background-position:center top;background-size:46px auto;left:calc(max(10px,env(safe-area-inset-left,0px)) + var(--sx,0px))}
+#bubBtn i{position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;border-radius:10px;background:#e0245e;color:#fff;font:700 11px/15px 'Itim',sans-serif;font-style:normal;border:2px solid #fff;padding:0 3px;box-sizing:border-box}
+#snBtn i{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:999px;padding:0 5px;font:700 9.5px/13px 'Itim',sans-serif;font-style:normal;color:#3b5d1e;white-space:nowrap}
+@keyframes bubF{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+body.clean #bubBtn,body.clean #snBtn{display:none}
+.float.gold{color:#d98200;font-size:17px}
+.bubS{text-align:center;padding:4px 0 2px}.bubW{height:176px;display:grid;place-items:center}
+.bubB{width:118px;height:118px;background:url(images/s5-gf-bubble.webp) center/contain no-repeat;display:grid;place-items:center;transform:scale(var(--k,1));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bubB b{font:700 27px 'Itim',sans-serif;color:#7a2b08;text-shadow:0 1px 0 #fff,0 0 6px #fff,0 0 10px #fff}
+.bubD{letter-spacing:5px;color:#d98200;font-size:13px;margin:0 0 6px}
+.bubS .pop{font-size:70px;line-height:176px;animation:popB .45s ease-out}@keyframes popB{from{transform:scale(.3);opacity:0}}
+.bubS .acts button{min-height:44px;font-size:14px;padding:6px 16px}
+.bubS .big{font:700 22px 'Itim',sans-serif}
+@media (prefers-reduced-motion:reduce){.wdv,.wdv::before,.arw.wdh::after,#bubBtn{animation:none}.wdv i{display:none}}
 </style>
 <div class="tank" id="tank"><div class="rays"><i style="left:3%;width:7%;opacity:0.80"></i><i style="left:14%;width:3%;opacity:0.50"></i><i style="left:24%;width:11%;opacity:0.90"></i><i style="left:41%;width:4%;opacity:0.55"></i><i style="left:52%;width:8%;opacity:0.75"></i><i style="left:66%;width:13%;opacity:0.90"></i><i style="left:84%;width:4%;opacity:0.50"></i><i style="left:92%;width:6%;opacity:0.70"></i></div><div class="deep"></div>
   <div class="ground"><div class="floor"></div><div class="gr far" id="gFar"></div><div class="gr mid" id="gMid"></div><div class="gr" id="gNear"></div></div>
@@ -137,7 +190,7 @@ body.clean #bEye{opacity:.55}
 
 <div class="top">
   <div class="r"><span class="name">ปลาทอง 2027</span></div>
-  <div class="r"><span class="pill">💗 วันนี้ <b id="sToday">0</b></span><span class="pill">สะสม <b id="sTotal">0</b></span><span class="pill">🐟 <b id="sCount">0</b></span><span class="pill" id="hunPill">🍤 หิว 0 ตัว</span></div>
+  <div class="r"><span class="pill">💗 วันนี้ <b id="sToday">0</b></span><span class="pill">สะสม <b id="sTotal">0</b></span><span class="pill">🐟 <b id="sCount">0</b></span><span class="pill" id="hunPill">🍤 หิว 0 ตัว</span><span class="pill" id="msPill" hidden>💕 ×2</span><span class="pill" id="wdPill" hidden>🌿 <b id="wdN">0</b> ⏳ <b id="wdT">0:00</b></span></div>
 </div>
 <button class="rb" id="bEye" aria-label="ซ่อนหรือแสดงทุกอย่าง">👁️</button>
 
@@ -152,6 +205,7 @@ body.clean #bEye{opacity:.55}
   </div>
 </div>
 
+<div id="weeds"></div><button id="bubBtn" aria-label="ฟองนำโชค" hidden><i></i></button><button id="snBtn" aria-label="หอยทากกินหญ้า" hidden><i></i></button>
 <div id="toast"></div>
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet"></div></div>
 <script>
@@ -225,7 +279,7 @@ function call(input,quiet){if(pending>=4&&input.type!=='status')return Promise.r
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400);}
 function floatAt(f,txt,cls){const d=document.createElement('div');d.className='float '+cls;d.textContent=txt;d.style.left=Math.max(30,Math.min(W-30,f.x-camX))+'px';d.style.top=(f.y-CH*.5)+'px';tank.appendChild(d);setTimeout(()=>d.remove(),1100);}
 let hourT=0;
-function apply(v,r){const first=!V;V=v;syncFish(v.fish);paint();
+function apply(v,r){const first=!V;V=v;syncFish(v.fish);paint();sync157(v);/* fix157 */
   if(lastToday!==null&&r&&!r.fed&&!r.pet&&!r.craft&&v.today<lastToday)toast('⏰ ช่วงที่ไม่ได้ดูแล: '+fmt(v.today-lastToday)+' 💔');lastToday=v.today;
   if(r&&r.got&&r.got.length)toast('🎁 น้องปลาใหม่ '+r.got.length+' ตัว ว่ายเข้าตู้แล้ว');
   clearTimeout(hourT);hourT=setTimeout(()=>{if(!document.hidden)call({type:'status'},true);},Math.max(15000,Math.min(3700e3,v.nextHour-now()+4000)));if(first)measure();}
@@ -237,8 +291,8 @@ function paint(){if(!V)return;const hungry=FISH.filter(f=>now()>=f.hu).length;
   $('empty').hidden=V.fish.length>0;}
 setInterval(()=>{if(V&&!document.hidden){const h=FISH.filter(f=>now()>=f.hu).length;$('hunPill').textContent='🍤 หิว '+h+' ตัว';$('hunPill').hidden=!h;}},20000);
 const bump=k=>{const b=document.querySelector('[data-it='+k+'] i');if(b)b.classList.add('bump');};
-async function feed(f){if(f&&now()<f.hu)return toast(nm(f)+'ยังอิ่มอยู่จ้า');if(!V.items.fishfood)return toast('อาหารปลาหมดแล้ว 🥲 ซื้อได้ที่ร้านปลา');const r=await call({type:'feed',...(f?{id:f.id}:{})});if(r&&r.fed){const t=FISH.find(x=>x.id===r.fed.id);if(t){jig(t);floatAt(t,fmt(r.fed.g)+' 💗','pos');}toast('🍤 '+(t?nm(t):'น้อง')+'กินแล้ว '+fmt(r.fed.g)+' 💗 · อาหารเหลือ '+nf(r.fed.food)+' กระป๋อง');bump('fishfood');}}
-async function pet(f){if(!f.pet)return toast('ชั่วโมงนี้ลูบ'+nm(f)+'ไปแล้ว รอชั่วโมงหน้านะ');const r=await call({type:'pet',id:f.id});if(r&&r.pet){const t=FISH.find(x=>x.id===r.pet.id);if(t){jig(t);floatAt(t,fmt(r.pet.g)+' 💗','pos');}}}
+async function feed(f){if(f&&now()<f.hu)return toast(nm(f)+'ยังอิ่มอยู่จ้า');if(!V.items.fishfood)return toast('อาหารปลาหมดแล้ว 🥲 ซื้อได้ที่ร้านปลา');const r=await call({type:'feed',...(f?{id:f.id}:{})});if(r&&r.fed){const t=FISH.find(x=>x.id===r.fed.id);if(t){jig(t);floatAt(t,lk(r.fed),lkc(r.fed));}toast('🍤 '+(t?nm(t):'น้อง')+'กินแล้ว '+lk(r.fed)+' · อาหารเหลือ '+nf(r.fed.food)+' กระป๋อง');bump('fishfood');}}
+async function pet(f){if(!f.pet)return toast('ชั่วโมงนี้ลูบ'+nm(f)+'ไปแล้ว รอชั่วโมงหน้านะ');const r=await call({type:'pet',id:f.id});if(r&&r.pet){const t=FISH.find(x=>x.id===r.pet.id);if(t){jig(t);floatAt(t,lk(r.pet),lkc(r.pet));}}}
 $('items').addEventListener('click',async e=>{const b=e.target.closest('.it');if(!b||!V)return;const k=b.dataset.it;if(k==='fishfood'){if(!FISH.some(f=>now()>=f.hu))return toast('ตอนนี้ไม่มีปลาหิวจ้า');return feed(null);}
   if(!V.fish.length)return toast('ยังไม่มีปลาในตู้เลย');if(!V.items[k])return toast('ของหมดแล้ว 🥲');const r=await call({type:'water',k});if(r&&r.water){toast(k==='seawater'?'🌊 น้ำกลับมาเค็มพอดีทันที':k==='seasalt'?'🧂 เค็มขึ้นนิดนึง':'💧 จืดลงนิดนึง');bump(k);}});
 /* ───── หน้าต่าง ───── */
@@ -246,6 +300,52 @@ let calm=0;function show(html){sheet.innerHTML=html;sheet.onclick=null;veil.hidd
 function hide(){veil.hidden=true;}
 veil.addEventListener('click',e=>{if(performance.now()<calm)return;if(e.target===veil||e.target.closest('.x'))hide();});
 const head=t=>'<h2><span>'+t+'</span><button class="x" aria-label="ปิด">✕</button></h2>';
+/* fix157 🌿🫧🐌 หญ้าอสรพิษ · ฟองนำโชค · หอยทาก · ป้ายตัวคูณ — กติกา/โอกาสทั้งหมดอยู่ที่เซิร์ฟเวอร์ หน้านี้แค่แสดงผลที่เซิร์ฟเวอร์ส่งมา
+   หญ้า = ปุ่มธรรมดา ≤10 ปุ่ม ขยับด้วย transform/opacity อย่างเดียว · จิ้มรัวได้: รวมต้นที่ถอนแล้วส่งทีเดียว · ซ่อนหน้า = ไม่ถามเซิร์ฟเวอร์ */
+const lk=o=>(o.g<0?'💢 ':o.miss?'💕×2 ':o.x>1?'✨×'+o.x+' ':'')+fmt(o.g)+(o.g<0?' 💔':' 💗')+(o.tired&&o.g>=0?' 😪':''),lkc=o=>o.g<0?'neg':o.x>1?'gold':'pos';
+/* 🌿 หญ้าอยู่ "ในตู้" (พิกัดเดียวกับปลา เลื่อนตามกล้อง): เซิร์ฟเวอร์บอกตำแหน่ง (0–1000 ของความกว้างตู้) + ขนาด 0/1/2 ของแต่ละต้น · ต้นใหญ่ต้องจิ้มหลายที · ถอนแล้วจำเป็นบิต ส่งรวมทีเดียว */
+const WD={until:0,pend:0,gone:0,t:0,n:0,cam:-1,ww:0,raf:0,iv:0,f:0},wbox=$('weeds'),wwrap=wbox.appendChild(document.createElement('div')),wgr=gNear.parentNode.insertBefore(document.createElement('div'),gNear)/* ชั้นรูปหญ้า: อยู่ในดงหญ้า หลังหญ้าแถวหน้า */,WHP=[1,2,3];let BB=0,lastPoll=Date.now();wwrap.id='wdW';wgr.id='wdG';const wdDel=b=>{if(b._v)b._v.remove();b.remove();};
+const wdLive=()=>[...wwrap.querySelectorAll('.wd:not(.out)')];
+function place157(){const y=Math.round(document.querySelector('.top').getBoundingClientRect().bottom+6)+'px';$('bubBtn').style.top=y;$('snBtn').style.top=y;}
+function wdHint(){let l=false,r=false;for(const b of wdLive()){const x=+b.dataset.x*WW/1000-camX;if(x<-8)l=true;else if(x>W+8)r=true;b._v.classList.toggle('far',x<-110||x>W+110);}aL.classList.toggle('wdh',l);aR.classList.toggle('wdh',r);}
+function wdFrame(){WD.raf=0;if(!WD.until)return;if(camX!==WD.cam||WW!==WD.ww){if(WW!==WD.ww){WD.ww=WW;wwrap.style.width=wgr.style.width=WW+'px';}WD.cam=camX;wwrap.style.transform=wgr.style.transform='translate3d('+(-camX).toFixed(1)+'px,0,0)';wdHint();}WD.raf=requestAnimationFrame(wdFrame);}
+/* เล่นเฟรมของรูปหญ้า (16 เฟรม): เล่นครบรอบ (ดิ้น → พ่นพิษ) แล้วโยกช่วงนิ่งไป-กลับอีกหน่อย ต้นแต่ละต้นเหลื่อมจังหวะกัน · ต้นนอกจอ/หน้าถูกซ่อน = ไม่เล่น */
+const R16=[...Array(16).keys()],WSEQ=[[...R16,0,1,2,3,4,5,6,7,6,5,4,3,2,1],[...R16,0,1,2,3,4,5,4,3,2,1],[...R16,14,13,12,11,10,9,10,11,12,13,14,15]];
+function wdAnim(){if(document.hidden||!WD.until)return;WD.f=(WD.f||0)+1;for(const b of wdLive()){if(b._v.classList.contains('far'))continue;const q=WSEQ[b._t]||WSEQ[0],f=q[(WD.f+b._o*4)%q.length];if(f!==b._f){b._f=f;b._v.style.setProperty('--fx',(f%4)*33.3333+'%');b._v.style.setProperty('--fy',(f>>2)*33.3333+'%');}}}
+function wdClear(){clearInterval(WD.iv);WD.iv=0;wwrap.textContent='';wgr.textContent='';WD.until=0;WD.pend=0;WD.gone=0;WD.n=0;clearTimeout(WD.t);aL.classList.remove('wdh');aR.classList.remove('wdh');}
+function weedFlush(){clearTimeout(WD.t);const k=WD.pend;if(!k)return;WD.pend=0;call({type:'weed',m:k},true).then(r=>{if(!r){/* ส่งไม่ถึง → ให้ต้นพวกนั้นกลับมาให้ถอนใหม่ (ไม่งั้นโดนหักทั้งที่มองไม่เห็น) */WD.gone&=~k;call({type:'status'},true);}});}
+wbox.addEventListener('pointerdown',e=>{const b=e.target.closest('.wd');if(!b)return;e.preventDefault();e.stopPropagation();if(b.classList.contains('out')){b._last=performance.now();return;}/* ต้นที่ถอนแล้ว: จุดรับนิ้วยังอยู่จนกว่านิ้วจะหยุดรัว กันทะลุไปเปิดการ์ดปลา/เลื่อนตู้ */
+  if(--b._hp>0){const v=b._v;v.classList.remove('hit');void v.offsetWidth;v.classList.add('hit');return;}
+  const i=+b.dataset.i,v=b._v,t0=performance.now();b.classList.add('out');v.classList.add('out');setTimeout(()=>v.remove(),340);b._last=t0;{const iv=setInterval(()=>{const t=performance.now();if(!b.isConnected||t-b._last>=420||t-t0>=3000){clearInterval(iv);b.remove();}},90);}WD.pend|=1<<i;WD.gone|=1<<i;const left=wdLive().length;$('wdN').textContent=left;wdHint();clearTimeout(WD.t);let c=0;for(let m=WD.pend;m;m&=m-1)c++;if(!left||c>=5)weedFlush();else WD.t=setTimeout(weedFlush,450);});
+function wdTick(){if(!WD.until)return;const ms=WD.until-now();if(ms<=0){weedFlush();wdClear();$('wdPill').hidden=true;call({type:'status'},true);return;}const s=Math.ceil(ms/1000);$('wdT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function syncWeed(v){const w=v.weed&&v.weed.left>0&&now()<v.weed.until&&Array.isArray(v.weed.ws)?v.weed:null,pill=$('wdPill');
+  if(!w){wdClear();pill.hidden=true;return;}
+  if(WD.until!==w.until){wdClear();WD.until=w.until;}
+  WD.n=w.n;const have=new Map(wdLive().map(b=>[+b.dataset.i,b]));let k=0;
+  for(let i=0;i<w.n;i++){const x=w.ws[i*3],t=w.ws[i*3+1],gone=w.ws[i*3+2]||(WD.gone>>i&1),b=have.get(i);
+    if(gone){if(b)wdDel(b);continue;}if(b)continue;
+    const n=document.createElement('button'),v=document.createElement('div');n._v=v;n.className='wd t'+t;v.className='wdv t'+t+' c'+((i*2+Math.floor(w.until/60000))%5);/* สี = หน้าตาอย่างเดียว (5 สี ต้นติดกันไม่ซ้ำสี เปลี่ยนชุดทุกรอบ) ไม่เกี่ยวกับโทษ */n.dataset.i=i;n.dataset.x=x;n._hp=WHP[t]||1;n.setAttribute('aria-label','ถอนหญ้าอสรพิษ');v.innerHTML='<i class="wv"></i><i class="wv"></i>';/* คลื่นพลังงาน 2 วง */n._t=t;n._o=(i*5)%7;n._f=0;n.style.left=v.style.left=(x/10)+'%';/* โคนต้นอยู่ในดงหญ้า (สูง 74–80% ของแถบหญ้า): ปลายหญ้าแถวหน้าบังโคน/ใบล่างไว้ ตัวกับหัวโผล่พ้นหญ้า */n.style.bottom=v.style.bottom='calc(var(--gh)*'+(.74+((i*7)%3)*.03).toFixed(2)+')';v.style.animationDelay=(k*70)+'ms,'+(500+(i*370)%900)+'ms';v.style.setProperty('--ad',((i*230)%1100)+'ms');wgr.appendChild(v);wwrap.appendChild(n);k++;}
+  const left=wdLive().length;$('wdN').textContent=left;pill.hidden=!left;WD.cam=-1;if(!WD.raf)WD.raf=requestAnimationFrame(wdFrame);if(!WD.iv)WD.iv=setInterval(wdAnim,130);wdTick();}
+/* แตะป้ายนับถอยหลัง = พากล้องไปหาต้นที่ใกล้ที่สุดที่ยังอยู่นอกจอ */
+function wdGo(){const L=wdLive();if(!L.length)return;const mid=camX+W/2;let best=null,bd=1e9;for(const b of L){const x=+b.dataset.x*WW/1000,off=x-camX<20||x-camX>W-20,d=Math.abs(x-mid)+(off?0:1e6);if(d<bd){bd=d;best=x;}}camV=0;camTo=Math.max(0,Math.min(WW-W,best-W/2));}
+function sync157(v){lastPoll=Date.now();syncWeed(v);const b=$('bubBtn'),B=v.bub||{n:0,open:null};b.hidden=!(B.n>0||B.open);b.firstChild.textContent=B.open?'!':B.n;
+  const s=$('snBtn'),on=v.snail>now();s.hidden=!on;if(on)s.firstChild.textContent=Math.max(1,Math.ceil((v.snail-now())/3600e3))+' ชม.';s.style.setProperty('--sx',b.hidden?'0px':'56px');$('msPill').hidden=!(v.miss>0);place157();}
+setInterval(()=>{if(document.hidden||!V)return;if(WD.until)wdTick();if(Date.now()-lastPoll>=60000&&V.fish.length&&veil.hidden&&!pending){lastPoll=Date.now();call({type:'status'},true);}},1000);
+addEventListener('resize',()=>{if(V)place157();});$('handle').addEventListener('click',()=>setTimeout(place157,420));$('bEye').addEventListener('click',()=>setTimeout(place157,60));
+/* กันนิ้วรัว 2 ชั้น: (1) ปุ่มในหน้าต่างจะติดก็ต่อเมื่อนิ้วหยุดแตะ 0.6 วิ → เป่าสำเร็จ/ซื้อสำเร็จแล้วนิ้วที่ยังรัวอยู่ไม่เผลอกดซ้ำ  (2) ปิดหน้าต่างแล้วมีม่านใสรับการแตะไว้จนนิ้วหยุด → ไม่ทะลุไปโดนปุ่มข้างหลัง */
+/* calm157: นิ้วยังรัวอยู่ตอนหน้าต่างเพิ่งเด้ง → ยืดช่วง 'แตะพื้นหลังแล้วยังไม่ปิด' ออกไปเรื่อย ๆ จนกว่านิ้วจะหยุด (กันหน้าต่างเด้งแล้วหายเอง) */
+veil.addEventListener('pointerdown',()=>{const t=performance.now();if(t<calm)calm=t+320;},true);
+function quiet157(sel){let pd=performance.now();const on=()=>{pd=performance.now();},bs=[...sheet.querySelectorAll(sel)];if(!bs.length)return;veil.addEventListener('pointerdown',on,true);bs.forEach(b=>b.disabled=true);const iv=setInterval(()=>{if(!bs[0].isConnected||performance.now()-pd>=600){if(bs[0].isConnected)bs.forEach(b=>b.disabled=false);clearInterval(iv);veil.removeEventListener('pointerdown',on,true);}},100);}
+function shield157(){const d=document.createElement('div');d.id='gfShield';d.style.cssText='position:fixed;inset:0;z-index:99999;background:transparent;touch-action:none';let last=performance.now();const t0=last,eat=e=>{last=performance.now();e.preventDefault();e.stopPropagation();};for(const ev of ['pointerdown','pointerup','click','touchstart','touchend'])d.addEventListener(ev,eat,{capture:true,passive:false});document.body.appendChild(d);const iv=setInterval(()=>{const t=performance.now();if(t-last>=600||t-t0>=4000){clearInterval(iv);d.remove();}},100);}
+function bubSheet(b){show(head('🫧 ฟองนำโชค')+'<div class="bubS"><div class="bubW"><div class="bubB" style="--k:'+(1+b.n*.1).toFixed(2)+'"><b>'+fmt(b.v)+'</b></div></div><div class="bubD">'+'●'.repeat(b.n)+'○'.repeat(Math.max(0,b.max-b.n))+'</div><div class="acts"><button class="gbtn" id="bbTake">✋ เก็บ '+fmt(b.v)+' 💗</button>'+(b.n<b.max?'<button class="rbtn" id="bbBlow">🫧 เป่าต่อ</button>':'')+'</div></div>');quiet157('.acts button');
+  sheet.onclick=async e=>{if(performance.now()<calm||BB||e.target.disabled)return;const id=e.target.id;if(id!=='bbTake'&&id!=='bbBlow')return;BB=1;sheet.querySelectorAll('.acts button').forEach(x=>x.disabled=true);
+    try{const r=await call({type:'bubble',op:id==='bbTake'?'take':'blow'});if(!r||!r.bubble){hide();return;}const o=r.bubble;
+      if(o.take){shield157();hide();toast('🫧 '+fmt(o.g)+' 💗');}
+      else if(o.burst)show(head('🫧 ฟองนำโชค')+'<div class="bubS"><div class="bubW"><div class="pop">💥</div></div><div class="big neg">'+fmt(o.g)+' 💔</div><div class="acts"><button class="gbtn x" id="bbOk">ตกลง</button></div></div>'),quiet157('#bbOk'),sheet.onclick=e=>{if(e.target.id==='bbOk'&&!e.target.disabled)shield157();};
+      else bubSheet(o);}finally{BB=0;}};}
+$('bubBtn').onclick=async()=>{if(BB||!V||!V.bub)return;if(V.bub.open)return bubSheet(V.bub.open);BB=1;try{const r=await call({type:'bubble',op:'open'});if(r&&r.bubble)bubSheet(r.bubble);}finally{BB=0;}};
+$('snBtn').onclick=()=>{if(V&&V.snail>now())toast('🐌 หอยทากกินหญ้าให้อีก '+life(V.snail-now()));};
+$('wdPill').onclick=()=>{toast('🌿 หญ้าอสรพิษ! เลื่อนหาให้ทั่วตู้ แล้วจิ้มถอนให้หมดก่อนหมดเวลา');wdGo();};
 function life(ms){const h=Math.max(0,Math.ceil(ms/3600e3)),d=Math.floor(h/24);return (d?d+' วัน ':'')+(h%24)+' ชม.';}
 function openFish(f0){const f=FISH.find(x=>x.id===f0.id);if(!f||!V)return;const hungry=now()>=f.hu,st=f.cls+1;
   show('<h2><span id="nmShow">🐟 '+esc(nm(f))+' <button class="pen" id="nmEdit" aria-label="ตั้งชื่อ">✏️</button></span><button class="x" aria-label="ปิด">✕</button></h2><div class="nmRow" id="nmRow" hidden><input id="nmIn" maxlength="12" placeholder="ตั้งชื่อน้อง (ไม่เกิน 12 ตัว)" autocomplete="off"><button class="gbtn" id="nmOk">บันทึก</button></div>'+
@@ -277,14 +377,15 @@ function openShop(){if(!V)return;const S=V.shop,sh=V.items.fishshard,coins=Numbe
   show(head('🛍️ ร้านปลาทอง')+'<div class="kv"><span>กุศลของฉัน</span><b style="font-family:Itim;font-size:14px">'+nf(V.merit)+'</b></div><div class="kv"><span>🪙 เหรียญของฉัน</span><b style="font-family:Itim;font-size:14px">'+nf(coins)+'</b></div>'+
   '<div class="box"><b>🐟 รับเลี้ยงปลาทั่วไป</b><div class="pick">'+S.kinds.map(k=>'<button class="pk'+(pick===k?' on':'')+'" data-pk="'+k+'"><img alt="" src="'+IM('s5-gf-'+k+'.webp')+'">'+NN[k]+'</button>').join('')+'</div><div style="text-align:center"><button class="gbtn" id="buy"'+(S.bought?' disabled':'')+'>'+(S.bought?'วันนี้รับเลี้ยงแล้ว 💤':'รับเลี้ยง · '+nf(S.price)+' กุศล')+'</button></div></div>'+
   '<div class="box"><b>🧩 รวมเศษปลาทอง</b><div class="shards">'+Array.from({length:S.shard},(_,i)=>'<img alt="" class="'+(i<sh?'':'off')+'" src="'+IM('s5-gf-fishshard.webp')+'">').join('')+'</div><div style="text-align:center"><button class="rbtn" id="craft"'+(sh<S.shard?' disabled style="filter:grayscale(.9);opacity:.6"':'')+'>✨ รวมร่าง ('+nf(sh)+'/'+S.shard+')</button></div><div class="note">จะได้น้องปลาตัวไหนต้องลุ้นเอา 🤞</div></div>'+
-  '<div class="box"><b>🥫 ของใช้เลี้ยงปลา</b><div class="buyRow"><img alt="" src="'+IM('s5-gf-fishfood.webp')+'"><span>อาหารปลา<br><small>มี '+nf(V.items.fishfood)+'</small></span><button class="gbtn" data-buy="fishfood" data-n="1">🪙 '+S.food+'</button><button class="gbtn" data-buy="fishfood" data-n="10">×10</button></div><div class="buyRow"><img alt="" src="'+IM('s5-gf-freshwater.webp')+'"><span>น้ำจืด<br><small>มี '+nf(V.items.freshwater)+'</small></span><button class="gbtn" data-buy="freshwater" data-n="1">🪙 '+S.water+'</button><button class="gbtn" data-buy="freshwater" data-n="10">×10</button></div></div>');
-  sheet.onclick=async e=>{if(performance.now()<calm)return;const p=e.target.closest('[data-pk]');if(p){pick=p.dataset.pk;return openShop();}const bb=e.target.closest('[data-buy]');
+  '<div class="box"><b>🥫 ของใช้เลี้ยงปลา</b><div class="buyRow"><img alt="" src="'+IM('s5-gf-fishfood.webp')+'"><span>อาหารปลา<br><small>มี '+nf(V.items.fishfood)+'</small></span><button class="gbtn" data-buy="fishfood" data-n="1">🪙 '+S.food+'</button><button class="gbtn" data-buy="fishfood" data-n="10">×10</button></div><div class="buyRow"><img alt="" src="'+IM('s5-gf-freshwater.webp')+'"><span>น้ำจืด<br><small>มี '+nf(V.items.freshwater)+'</small></span><button class="gbtn" data-buy="freshwater" data-n="1">🪙 '+S.water+'</button><button class="gbtn" data-buy="freshwater" data-n="10">×10</button></div></div>'+
+  /* หอยทากอยู่ท้ายร้าน: ไม่ดันปุ่มซื้ออาหาร/น้ำที่กดบ่อยให้ตกจอ */'<div class="box"><b>🐌 หอยทากกินหญ้า</b><div class="buyRow"><img alt="" src="'+IM('s5-gf-snail.webp')+'"><span>กันหญ้าอสรพิษ<br><small>'+(V.snail>now()?'อยู่อีก '+life(V.snail-now()):'ยังไม่มีในตู้')+'</small></span><button class="gbtn" id="snBuy">🪙 '+nf(V.snailCost)+'</button><span></span></div></div>');
+  sheet.onclick=async e=>{if(performance.now()<calm)return;const p=e.target.closest('[data-pk]');if(p){pick=p.dataset.pk;return openShop();}if(e.target.id==='snBuy'){if(e.target.disabled)return;e.target.disabled=true;const r=await call({type:'snail'});if(r&&r.snail)toast('🐌 หอยทากมาช่วยกินหญ้าแล้ว · ใช้ 🪙 '+nf(r.snail.cost));openShop();quiet157('#snBuy');return;}const bb=e.target.closest('[data-buy]');
     if(bb){if(bb.disabled)return;bb.disabled=true;const r=await call({type:'buy',k:bb.dataset.buy,n:+bb.dataset.n});if(r&&r.buy)toast('🛍️ ได้ '+ITN[r.buy.k]+' ×'+r.buy.n+' · ใช้ 🪙 '+nf(r.buy.cost));return openShop();}
     if(e.target.id==='buy'&&!S.bought){e.target.disabled=true;const r=await call({type:'buyFish',k:pick});if(r&&r.bought)result(r.bought.k,'ยินดีด้วย!','น้อง'+NN[r.bought.k]+' มาอยู่ด้วยแล้ว');else openShop();}
     if(e.target.id==='craft'&&sh>=S.shard){e.target.disabled=true;const r=await call({type:'craft'});if(r&&r.craft){if(r.craft.ok){const f=FISH.find(x=>x.id===r.craft.id);result(r.craft.k,'✨ สำเร็จ!','ได้'+(f?nm(f)+' ('+CLS[f.cls]+')':'น้องปลาตัวใหม่'));}else result(null,'เศษแตกกระจาย 🥲','ไม่ได้ปลา แต่ได้ '+fmt(r.craft.hap)+' 💗 และ +'+nf(r.craft.merit)+' กุศล');}else openShop();}};}
 function result(k,t,s){show('<div class="res">'+(k?'<img alt="" src="'+IM('s5-gf-'+k+'.webp')+'">':'<img alt="" src="'+IM('s5-gf-fishshard.webp')+'" style="filter:grayscale(.6)">')+'<h3>'+esc(t)+'</h3><div>'+esc(s)+'</div><div class="acts"><button class="gbtn x" style="width:auto;height:auto">ตกลง</button></div></div>');}
 function openFamily(){if(!V)return;const F=V.fam,kid=['👧','👦','👧','👶'],tm=t=>{const d=new Date(t+7*3600e3);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');};
-  const who=['ลูกคนโต','ลูกคนที่ 2','ลูกคนที่ 3','ลูกคนเล็ก'],lg=V.log.map(r=>r.w==='hb'?'<div>'+tm(r.t)+' 🤵 สามีให้อาหาร'+esc(r.nm||'น้องปลา')+'แทน <b class="pos">'+fmt(r.g)+' 💗</b></div>':r.w==='kid'?'<div>'+tm(r.t)+' '+kid[r.i%4]+' '+who[r.i%4]+'เก็บ'+(ITN[r.it]||'ของ')+'มาให้ 1 ชิ้น</div>':r.w==='bye'?'<div>'+tm(r.t)+' 👋 '+esc(r.nm||'น้องปลา')+'ครบเวลาอยู่ด้วยกันแล้ว</div>':'').join('');
+  const who=['ลูกคนโต','ลูกคนที่ 2','ลูกคนที่ 3','ลูกคนเล็ก'],lg=V.log.map(r=>r.w==='hb'?'<div>'+tm(r.t)+' 🤵 สามีให้อาหาร'+esc(r.nm||'น้องปลา')+'แทน <b class="pos">'+fmt(r.g)+' 💗</b></div>':r.w==='kid'?'<div>'+tm(r.t)+' '+kid[r.i%4]+' '+who[r.i%4]+'เก็บ'+(ITN[r.it]||'ของ')+'มาให้ 1 ชิ้น</div>':r.w==='bye'?'<div>'+tm(r.t)+' 👋 '+esc(r.nm||'น้องปลา')+'ครบเวลาอยู่ด้วยกันแล้ว</div>':r.w==='weed'?'<div>'+tm(r.t)+' 🌿 หญ้าอสรพิษ '+nf(r.n)+' ต้น <b class="neg">'+fmt(r.g)+' 💔</b></div>':'').join('');
   show(head('👨‍👩‍👧 ครอบครัวช่วยเลี้ยงปลา')+'<div class="fam"><div'+(F.hb?'':' class="off"')+'><em>🤵</em>สามี</div>'+[0,1,2,3].map(i=>'<div'+(i<F.kids?'':' class="off"')+'><em>'+kid[i]+'</em>ลูก '+(i+1)+'</div>').join('')+'</div>'+
   '<div class="kv"><span>ทุกครั้งที่ดูแลปลา ได้ความสุขเพิ่ม</span><b class="pos" style="font-family:Itim;font-size:14px">+'+F.bonus+' 💗</b></div>'+(F.hb?'':'<div class="note">มีสามีและลูกที่นครยัยหนู จะช่วยเลี้ยงปลาได้นะ 💕</div>')+'<div class="log"><b>สมุดบันทึกตู้ปลา</b>'+(lg||'<div style="opacity:.6">ยังไม่มีบันทึก</div>')+'</div>');}
 $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;({mission:openMission,rank:openRank,shop:openShop,family:openFamily})[b.dataset.open]();});
