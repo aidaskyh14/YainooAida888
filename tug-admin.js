@@ -12,7 +12,7 @@ export const tgaRoundLabel=r=>{const a=th(r.start),b=th(r.end);return a.dm+' '+a
 export const tgaStatus=V=>!(V.cfg&&V.cfg.start)?['off','⚪ ปิดอยู่']:V.on?['on','🟢 กำลังเปิด']:V.ended?['end','⚪ จบแล้ว']:['wait','🟡 ตั้งเวลาไว้ ยังไม่ถึง'];
 const winTxt=a=>a.win===0?'🔴 ทีมแดงชนะ':a.win===1?'🔵 ทีมฟ้าชนะ':'🤝 เสมอ';
 /** ข้อความสรุปของรอบที่เลือก สำหรับคัดลอก */
-export function tgaText(V){const R=V&&V.round;if(!R)return '';const L=['🛷 ศึกชักเย่อเลื่อนซานต้า · รอบ '+tgaRoundLabel(R)+(R.live?' (กำลังแข่ง)':''),'สนาม '+nf(R.arenas)+' · ผู้เล่น '+nf(R.players)+' คน · ฟัก '+nf(R.eggs)+' ฟอง · กองรวม '+nf(R.pile)+' ชิ้น','👑 แชมป์รอบรวม: '+(R.champ?R.champ.n+' ('+nf(R.champ.pts)+' คะแนน)':'ไม่มี'),''];
+export function tgaText(V){const R=V&&V.round;if(!R)return '';const L=['🛷 ศึกชักเย่อเลื่อนซานต้า · รอบ '+tgaRoundLabel(R)+(R.live?' (กำลังแข่ง)':''),'สนาม '+nf(R.arenas)+' · ผู้เล่น '+nf(R.players+((R.queue||[]).length))+' คน'+((R.queue||[]).length?' (รอจับกลุ่ม '+nf(R.queue.length)+')':'')+' · ฟัก '+nf(R.eggs)+' ฟอง · กองรวม '+nf(R.pile)+' ชิ้น','👑 แชมป์รอบรวม: '+(R.champ?R.champ.n+' ('+nf(R.champ.pts)+' คะแนน)':'ไม่มี'),''];
  for(const a of R.list)L.push('สนาม '+a.no+': '+winTxt(a)+' '+nf(a.team[0].score)+' : '+nf(a.team[1].score)+' · กอง '+nf(a.pile)+' · ⭐ แชมป์สนาม: '+(a.champ?a.champ.n+' ('+nf(a.champ.pts)+')':'ไม่มี'));
  return L.join('\n');}
 const CSS=`
@@ -36,6 +36,7 @@ const CSS=`
 .tga-r .no{font-weight:800;color:#B3261E}.tga-r .w{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tga-r .pl{font-weight:800;color:#8A6200;white-space:nowrap}
 .tga-r .sc{grid-column:1/-1;font-size:.86rem;font-weight:800;overflow-wrap:anywhere}.tga-r .cp{grid-column:1/-1;font-size:.8rem;overflow-wrap:anywhere}.tga-r .cp i,.tga-r .sc i{font-style:normal;font-weight:600;font-size:.74rem;color:#8a6a58}
 .tga-x{padding:4px 6px 8px 14px;display:flex;flex-direction:column;gap:3px;font-size:.78rem}.tga-x div{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center}.tga-x span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tga-x b{white-space:nowrap}.tga-x em{font-style:normal;color:#8a6a58;white-space:nowrap}
+.tga-q{background:#FFF3C9;border-radius:14px;box-shadow:0 0 0 2px #F0C56B;padding:9px 12px;display:flex;flex-direction:column;gap:4px;font-size:.84rem}.tga-q small{font-size:.7rem;color:#8a6a12;line-height:1.4}.tga-q div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.tga-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tga-q div b,.tga-q em{white-space:nowrap}.tga-q em{font-style:normal;font-size:.76rem;color:#8a6a58}
 .tga-l{display:flex;flex-direction:column;gap:6px}.tga-no{padding:14px 0;text-align:center;font-size:.84rem;color:#8a6a58}
 @media (max-width:380px){.tga-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
@@ -46,7 +47,7 @@ export function tugAdminBox(el,{call,alive=()=>true}={}){const D=el.ownerDocumen
  const fill=()=>{const c=V.cfg||{},s=c.start?th(c.start):{d:'',h:0},e=c.end?th(c.end):{d:'',h:0};F={sd:s.d,sh:s.h,ed:e.d,eh:e.h};};
  const opts=v=>SLOTS.map(h=>'<option value="'+h+'"'+(h===Number(v)?' selected':'')+'>'+p2(h)+':00</option>').join('');
  function draw(){if(!V){el.innerHTML='<div class="tga"><div class="tga-no">'+(msg?esc(msg)+' <button class="tga-b" data-a="rf">ลองอีกครั้ง</button>':'กำลังโหลด… 🛷')+'</div></div>';return;}
-  const [sk,st]=tgaStatus(V),R=V.round,dis=busy?' disabled':'';
+  const [sk,st]=tgaStatus(V),R=V.round,Q=(R&&R.queue)||[],dis=busy?' disabled':'';
   let h='<div class="tga"><div class="tga-hd"><img src="images/tug-emblem.webp" alt=""><div><h3>ศึกชักเย่อเลื่อนซานต้า</h3><span class="tga-st '+sk+'" id="tgaSt">'+st+'</span></div><button class="tga-b" data-a="rf" aria-label="รีเฟรช"'+dis+'>🔄</button></div>'
    +'<div class="tga-msg'+(msgOk?' ok':'')+'" role="status" id="tgaMsg">'+esc(msg)+'</div>'
    +'<div class="tga-c"><h4>⚙️ เปิด-ปิดกิจกรรม <small style="font-weight:600;color:#8a6a58">(เวลาไทย)</small></h4><div class="tga-f">'
@@ -57,11 +58,12 @@ export function tugAdminBox(el,{call,alive=()=>true}={}){const D=el.ownerDocumen
   h+='<div class="tga-c"><h4>🏆 สรุปผู้ชนะแต่ละรอบ</h4>';
   if(!R)h+='<div class="tga-no">— ยังไม่มีรอบ (ตั้งวันเริ่มก่อน) —</div>';
   else{h+='<div class="tga-nav"><button class="tga-b" data-a="prev"'+(busy||R.rid<=V.first?' disabled':'')+' aria-label="รอบก่อน">◀</button><b id="tgaRd">รอบ '+tgaRoundLabel(R)+(R.live?' · กำลังแข่ง':'')+'</b><button class="tga-b" data-a="next"'+(busy||R.rid>=V.last?' disabled':'')+' aria-label="รอบถัดไป">▶</button></div>'
-    +'<div class="tga-k"><div><b>'+nf(R.arenas)+'</b><span>สนาม</span></div><div><b>'+nf(R.players)+'</b><span>ผู้เล่น</span></div><div><b>'+nf(R.eggs)+'</b><span>ไข่ที่ฟัก</span></div><div><b>'+nf(R.pile)+'</b><span>กองรวม (ชิ้น)</span></div></div>'
+    +'<div class="tga-k"><div><b>'+nf(R.arenas)+'</b><span>สนาม</span></div><div><b id="tgaPl">'+nf(R.players+Q.length)+'</b><span>เข้ารอบแล้ว (คน)</span></div><div><b>'+nf(R.eggs)+'</b><span>ไข่ที่ฟัก</span></div><div><b>'+nf(R.pile)+'</b><span>กองรวม (ชิ้น)</span></div></div>'
     +'<div class="tga-n">อากาศรอบนี้: '+(WX[R.wx]||WX[0])+'</div>'
     +'<div class="tga-ch" id="tgaCh">👑 แชมป์รอบรวม: '+(R.champ?esc(R.champ.n)+' · '+nf(R.champ.pts)+' คะแนน':'ไม่มี')+'<small>'+(R.live?'รอบยังไม่จบ ตัวเลขยังเปลี่ยนได้':R.champ?(R.decided?'ระบบจ่ายรางวัล '+nf(R.champPrize)+' ชิ้นแล้ว':'รางวัล '+nf(R.champPrize)+' ชิ้น (ระบบจ่ายให้ภายใน 5 นาทีหลังจบรอบ)'):'ไม่มีใครถึงเกณฑ์ของระบบ')+'</small></div>'
+    +(Q.length?'<div class="tga-q" id="tgaQ"><b>⏳ รอจับกลุ่ม '+nf(Q.length)+' คน</b><small>ครบ 6 คนเปิดสนามทันที · ไม่ครบ ระบบจัดให้หลังรอ 5 นาที · คนเดียวต้องรอคนที่สอง</small>'+Q.map(m=>'<div><span>'+esc(m.n)+'</span><b>'+nf(m.pts)+'</b><em>🥚'+nf(m.eggs)+' · รอ '+nf(m.min)+' นาที</em></div>').join('')+'</div>':'')
     +'<div class="tga-l">'+(R.list.length?R.list.map(a=>{const on=open.has(a.id);return '<button class="tga-r" data-o="'+esc(a.id)+'" aria-expanded="'+on+'"><span class="no">🏟️ สนาม '+a.no+'</span><span class="w">'+winTxt(a)+'</span><span class="pl">🧩 '+nf(a.pile)+'</span><span class="sc">🔴 '+nf(a.team[0].score)+' : 🔵 '+nf(a.team[1].score)+' <i>คะแนนทีม</i></span><span class="cp">⭐ แชมป์สนาม: '+(a.champ?'<b>'+esc(a.champ.n)+'</b> · '+nf(a.champ.pts)+' คะแนน':'<i>ไม่มี'+(a.mem[0]?' (สูงสุด '+esc(a.mem[0].n)+' '+nf(a.mem[0].pts)+')':'')+'</i>')+(a.settled||R.live?'':' <i>· ยังไม่มีคนกดรับผล</i>')+'</span></button>'
-      +(on?'<div class="tga-x">'+a.mem.map(m=>'<div>'+(m.side?'🔵':'🔴')+'<span>'+esc(m.n)+'</span><b>'+nf(m.pts)+'</b><em>🥚'+nf(m.eggs)+' · 🧩'+nf(m.share+m.champ)+'</em></div>').join('')+'</div>':'');}).join(''):'<div class="tga-no">— รอบนี้ไม่มีสนาม —</div>')+'</div>'
+      +(on?'<div class="tga-x">'+a.mem.map(m=>'<div>'+(m.side?'🔵':'🔴')+'<span>'+esc(m.n)+'</span><b>'+nf(m.pts)+'</b><em>🥚'+nf(m.eggs)+' · 🧩'+nf(m.share+m.champ)+'</em></div>').join('')+'</div>':'');}).join(''):'<div class="tga-no">'+(Q.length?'— ยังไม่มีสนาม (มีคนรอจับกลุ่มอยู่) —':R.live?'— ยังไม่มีใครกดเข้ารอบนี้ —':'— รอบนี้ไม่มีสนาม —')+'</div>')+'</div>'
     +'<div class="tga-bt"><button class="tga-b" data-a="cp">📋 คัดลอกสรุปรอบนี้</button></div>';}
   h+='</div></div>';el.innerHTML=h;}
  const read=()=>{const g=id=>el.querySelector('#'+id);if(g('tgaSd'))F={sd:g('tgaSd').value,sh:Number(g('tgaSh').value),ed:g('tgaEd').value,eh:Number(g('tgaEh').value)};};
@@ -81,4 +83,5 @@ export function tugAdminBox(el,{call,alive=()=>true}={}){const D=el.ownerDocumen
   else if(a==='off'){if(armed!=='off'){arm('off');return;}disarm();go({type:'cfg',start:0,end:0},'ปิดกิจกรรมแล้ว');}
   else if(a==='fin'){if(!V||!V.on||!V.cfg.start)return;if(armed!=='fin'){arm('fin');return;}disarm();const end=(Math.floor((Date.now()+TZ)/(3*H))+1)*3*H-TZ;go({type:'cfg',start:V.cfg.start,end},'ตั้งให้จบหลังรอบนี้แล้ว');}});
  draw();go({type:'view'});
+ /* fix170 ดูรอบที่กำลังแข่ง: อัปเดตเองทุก 30 วินาที (หยุดเมื่อออกจากหมวด · ไม่กวนตอนกำลังกรอกวันหรือกำลังยืนยันปุ่ม) */const tick=W.setInterval(()=>{if(!el.isConnected||!alive()){W.clearInterval(tick);return;}const ae=D.activeElement;if(busy||armed||D.hidden||!V||!V.round||!V.round.live||(ae&&el.contains(ae)&&/^(INPUT|SELECT)$/.test(ae.tagName)))return;go({type:'view',rid:V.round.rid});},30000);
  return {refresh:()=>go({type:'view',rid:V&&V.round?V.round.rid:0}),get view(){return V;}};}

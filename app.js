@@ -907,7 +907,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=506da012'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=63abf4ce'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1378,7 +1378,7 @@ async function tabBackup() {
 /* fix140 🎅 ครัวซานต้าชุมชน: เปิด/ปิด + อันดับบ้าน + คะแนนรายคน */
 /* fix150 🐟🏆 สรุปปลาทองรายวัน — หน้าในศูนย์แอดมิน */
 /* fix168 🛷🏆 ศึกชักเย่อ — หน้าในศูนย์แอดมิน (เปิด-ปิดกิจกรรม + สรุปผู้ชนะแต่ละรอบ) */
-function tabTug(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="tgaBox">กำลังโหลด… 🛷</div>';const el=$('#tgaBox');import('./tug-admin.js?h=37d79bb5').then(m=>{if(el.isConnected)m.tugAdminBox(el,{call:input=>httpsCallable(functions,'tugAdminCloud')({input}).then(r=>r.data),alive:()=>A.tab==='tug'&&el.isConnected});}).catch(e=>{el.textContent='🛷 โหลดหน้าศึกชักเย่อไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('tga',e&&e.message);});}
+function tabTug(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="tgaBox">กำลังโหลด… 🛷</div>';const el=$('#tgaBox');import('./tug-admin.js?h=b179dcd1').then(m=>{if(el.isConnected)m.tugAdminBox(el,{call:input=>httpsCallable(functions,'tugAdminCloud')({input}).then(r=>r.data),alive:()=>A.tab==='tug'&&el.isConnected});}).catch(e=>{el.textContent='🛷 โหลดหน้าศึกชักเย่อไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('tga',e&&e.message);});}
 function tabGfEvent(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="gfaBox">กำลังโหลด… 🐟</div>';const el=$('#gfaBox');import('./goldfish-admin.js?h=88c5d36d').then(m=>{if(el.isConnected)m.gfAdminBox(el,{call:input=>httpsCallable(functions,'gfEventAdminCloud')({input}).then(r=>r.data),alive:()=>A.tab==='gfevent'&&el.isConnected});}).catch(e=>{el.textContent='🐟 โหลดหน้าสรุปปลาทองไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('gfa',e&&e.message);});}
 function tabSanta(){const B=$('#aBody');if(!B)return;B.innerHTML='<div class="box" id="skAdminBox">กำลังโหลด… 🎅</div>';const el=$('#skAdminBox');import('./santa-admin.js?h=0ef2d9d0').then(m=>{if(el.isConnected)m.santaAdminBox(el,{call:input=>httpsCallable(functions,'santaKitchenAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{el.textContent='🎅 โหลดหน้าครัวซานต้าไม่สำเร็จ ลองกดหมวดนี้อีกครั้ง';console.log('sk',e&&e.message);});}
 async function tabSettings() {
