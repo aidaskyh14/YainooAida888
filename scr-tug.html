@@ -1,0 +1,189 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>ศึกชักเย่อเลื่อนซานต้า</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0;margin:0;padding:0}html,body{height:100%}[hidden]{display:none!important}
+body{font:700 14px Mali,"Sukhumvit Set",Thonburi,sans-serif;color:#6E4B3A;background:#5A0C20 radial-gradient(120% 62% at 50% 0%,#C2283E 0%,#8E1730 48%,#5A0C20 100%);overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+/* แอปมีปุ่มลอย「กลับฟาร์ม」+ ทางลัด อยู่มุมซ้ายบนของทุกหน้า → แถบของหน้านี้เว้นที่ซ้ายไว้ให้ ไม่วางอะไรทับ: เวลา · ตั้งค่า (แอดมิน) · กลับคอกกวาง */
+.hd{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:calc(env(safe-area-inset-top,0px) + 4px) 10px 4px 104px;background:linear-gradient(180deg,#A61E36,#7A1228);color:#FFF3D6;border-bottom:3px solid #F5C54A;box-shadow:0 2px 0 #A8751A}
+.hd i{flex:1}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#FFF8EF;color:#B3261E;border-radius:99px;padding:3px 10px;font-size:13px;border:2px solid #F5C54A;white-space:nowrap}
+.rb{height:32px;min-width:34px;padding:0 10px;border-radius:99px;background:linear-gradient(180deg,#FFF6C2,#FFD45A);color:#6A2A0A;display:grid;place-items:center;font-size:13px;flex:none;white-space:nowrap;box-shadow:0 2px 0 #9A5A12}
+#sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.sb{display:flex;align-items:center;padding:6px 8px;gap:6px;background:#FFF8EF;border-bottom:3px solid #F5C54A}
+.sb img{width:38px;height:38px;object-fit:contain}.sb .n{font-size:20px;line-height:1}.sb .l{font-size:10px;color:#9A7A68;font-weight:500}
+.tug{flex:1;height:14px;border-radius:9px;background:#3E7BE0;position:relative;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 2px #F3E9DE}
+.tug i{position:absolute;left:0;top:0;bottom:0;background:#E8404F;transition:width .6s}
+.ar{position:relative;width:100%;overflow:hidden;height:calc(250px*var(--k,1))}
+.arIn{position:absolute;left:0;top:0;width:375px;height:250px;transform-origin:0 0;transform:scale(var(--k,1));background:#cfd8ff url(images/tug-arena.webp) center 66%/auto 128%;overflow:hidden}
+.grp{position:absolute;inset:0;transition:transform .8s cubic-bezier(.3,1.3,.6,1)}
+.rope{position:absolute;left:-90px;width:555px;height:10px;top:152px;background:url(images/tug-rope.webp) 0 0/260px 10px repeat-x}
+.deer{position:absolute;width:64px;filter:drop-shadow(0 3px 2px rgba(60,40,90,.35));animation:pull 1.1s ease-in-out infinite alternate}
+.deer.b{animation-name:pullb}.deer:nth-of-type(2n){animation-delay:.35s}.deer:nth-of-type(3n){animation-delay:.7s}
+@keyframes pull{to{transform:translateX(-3px) rotate(-2deg)}}@keyframes pullb{to{transform:translateX(3px) rotate(2deg)}}
+.sl{position:absolute;filter:drop-shadow(0 5px 3px rgba(60,40,90,.4))}
+.pile{position:absolute;transform:translateX(-50%);background:#fff;border:3px solid #FFD45A;border-radius:99px;padding:2px 12px 2px 6px;font-size:17px;display:flex;align-items:center;gap:3px;color:#B5651D;box-shadow:0 3px 0 rgba(120,80,20,.25);white-space:nowrap}
+.pile img,.jg{width:20px;height:20px;border-radius:5px;object-fit:cover;box-shadow:0 0 0 1.5px rgba(90,50,20,.35);flex:none}
+.bell{position:absolute;top:6px;width:84px;text-align:center}.bell.s0{left:6px}.bell.s1{right:6px}
+.bell img{width:44px;display:block;margin:0 auto;background:rgba(255,255,255,.55);border-radius:50%;padding:4px;border:2px solid #fff}
+.bell.on img{animation:ring .5s ease-in-out infinite alternate}@keyframes ring{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+.bell.off img{filter:grayscale(.9) brightness(1.15);opacity:.7}
+.bell>span{display:block;margin-top:-4px;font-size:12px;white-space:nowrap;background:#FFD45A;color:#7A4A12;border-radius:99px;padding:1px 0;border:2px solid #fff}
+.hot{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:linear-gradient(180deg,#FF7A3D,#E8303A);color:#fff;border-radius:99px;padding:3px 14px 3px 4px;font-size:15px;border:3px solid #FFE48A;white-space:nowrap;text-shadow:0 1px 0 rgba(120,20,0,.5)}
+.hot img{width:36px;margin:-6px 0}
+.pn{padding:8px 8px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm{background:#FFF8EF;border-radius:16px;border:2px solid #F0C56B;padding:7px 8px;box-shadow:0 3px 0 rgba(40,0,10,.35)}.tm.r{border-color:#FFC2CB}.tm.b{border-color:#BCD6FF}
+.tm h4{display:flex;align-items:center;gap:5px;font-size:13px;margin-bottom:4px}.tm h4 img{width:24px;height:24px;object-fit:contain}
+.tm h4 em{margin-left:auto;font-style:normal;font-size:13px;color:#fff;border-radius:99px;padding:0 8px}.r h4 em{background:#E8404F}.b h4 em{background:#3E7BE0}
+.lamp{display:flex;gap:4px;margin:0 0 5px}.lamp u{flex:1;height:7px;border-radius:9px;background:#EFE6DC;text-decoration:none}.r .lamp u.on{background:#FF8A9A}.b .lamp u.on{background:#7FB0FF}
+.mb{display:flex;align-items:center;gap:5px;font-size:13px;padding:3px 5px;border-radius:9px;font-weight:500}.mb.me{background:#FFF0C9;font-weight:700}
+.mb s{text-decoration:none;width:16px;height:16px;border-radius:50%;font-size:10px;display:grid;place-items:center;color:#fff;background:#6CC9A8;flex:none}.mb s.no{background:#D9CCC0}
+.mb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mb b{margin-left:auto}
+.feed{margin:8px 8px 0;background:#FFF8EF;border-radius:14px;border:2px solid #F0C56B;box-shadow:0 3px 0 rgba(40,0,10,.35);padding:6px 10px;font-size:13px;font-weight:500;line-height:1.55;min-height:34px}.feed b{color:#C2456B}
+.me2{margin:8px 8px 0;display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FFF6C2,#FFE48A);border:2px solid #F5C54A;border-radius:16px;padding:7px 12px}
+.me2 .big{font-size:24px;line-height:1;color:#A8590F}.me2 small{font-size:11px;font-weight:500;color:#8A6A2A;display:block}
+.bt{flex:none;padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;gap:8px}
+.btn{flex:1;height:50px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;color:#6A2A0A;background:linear-gradient(180deg,#FFF6C2,#FFD45A 55%,#F0A93A);border-bottom:4px solid #9A5A12;box-shadow:0 0 0 2px #FFF3D6}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}.btn.g{flex:0 0 112px;background:linear-gradient(180deg,#fff,#FFE3EA);border-bottom-color:#7A1024;color:#B3261E;box-shadow:0 0 0 2px #F5C54A}
+.btn.off{filter:grayscale(.6);opacity:.7}
+.card{margin:10px 12px 0;background:#FFF8EF;border-radius:20px;border:2px solid #F0C56B;padding:12px;box-shadow:0 4px 0 rgba(40,0,10,.35)}
+.row{display:flex;align-items:center;gap:8px;font-size:15px;padding:6px 2px;border-bottom:2px dashed #F3E9DE}.row:last-child{border:0}
+.row b{margin-left:auto;display:flex;align-items:center;gap:4px;color:#B5651D}.row.t{font-size:19px}.row.t b{font-size:24px;color:#E2638A}
+.ttl{text-align:center;font-size:26px;line-height:1.15;color:#FFE48A;text-shadow:0 2px 0 #5A0C20,0 0 12px rgba(255,210,90,.55)}
+.xm-card .ttl{color:#DE3F6C;text-shadow:0 2px 0 #fff,0 -2px 0 #fff,2px 0 0 #fff,-2px 0 0 #fff,0 4px 0 #FFC2D2}.xm-card .sub{color:#9A7A68}
+.sub{text-align:center;font-size:13px;font-weight:500;color:#FFE3C2;margin-top:2px}
+.xm-sheet:not(.tgb) .sub{color:#9A7A68}
+.big2{text-align:center;font-size:40px;line-height:1.1;color:#FFF6C2;text-shadow:0 3px 0 #5A0C20,0 0 14px rgba(255,210,90,.5)}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 12px 0}
+.st div{background:#FFF8EF;border-radius:16px;border:2px solid #F0C56B;box-shadow:0 3px 0 rgba(40,0,10,.35);padding:8px 10px;font-size:12px;font-weight:500;color:#9A7A68}.st b{display:flex;align-items:center;gap:4px;font-size:20px;color:#6E4B3A}
+.bar{height:14px;border-radius:9px;background:#EFE6DC;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#FFB7C8,#F27E9B)}
+.tabs{display:flex;gap:6px;margin:0 0 8px}.tabs button{flex:1;text-align:center;font-size:14px;padding:7px 0;border-radius:14px;background:#fff;border:2px solid #F3E9DE;color:#9A7A68}.tabs button.on{background:#F27E9B;border-color:#E2638A;color:#fff}
+.rk{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:2px dashed #F3E9DE;font-size:15px;text-align:left}.rk:last-child{border:0}
+.rk i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#EFE6DC;display:grid;place-items:center;font-size:14px;flex:none}
+.rk.g1 i{background:#FFD45A}.rk.g2 i{background:#D9DEE6}.rk.g3 i{background:#F0B48A}.rk small{font-weight:500;color:#9A7A68;font-size:12px;display:block}
+.rk b{margin-left:auto;display:flex;align-items:center;gap:4px;color:#B5651D}.rk.me{background:#FFF0C9;border-radius:12px;border:0}
+.xm-sheet.tgb{background:radial-gradient(120% 70% at 50% 0%,#C2283E 0%,#8E1730 45%,#5A0C20 100%);color:#FFF3D6;box-shadow:0 -10px 34px rgba(0,0,0,.55),inset 0 0 0 3px #F5C54A,inset 0 0 0 6px #A8751A,inset 0 0 0 7px #FFE9A6;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+.tgb .x{z-index:8}.tgb>*{position:relative}
+.tgb .snow,#bgsnow{position:absolute;inset:0;pointer-events:none;overflow:hidden}.tgb .snow i,#bgsnow i{position:absolute;top:-6%;font-style:normal;color:#fff;animation:tgFall linear infinite}
+#app{position:relative}#sc,.hd,.bt{position:relative;z-index:1}
+@keyframes tgFall{to{transform:translateY(760px)}}
+.tgb .lights{position:absolute;left:18px;right:44px;top:12px;height:20px;display:flex;justify-content:space-between;pointer-events:none}
+.tgb .lights u{width:11px;height:14px;border-radius:50%/60% 60% 40% 40%;text-decoration:none;animation:tgBlink 1.6s steps(1) infinite}.tgb .lights u:nth-child(2n){animation-delay:.8s}
+@keyframes tgBlink{0%{opacity:1}50%{opacity:.4}}
+.tgb .emb{display:block;width:58px;margin:20px auto 0;filter:drop-shadow(0 4px 4px rgba(40,0,10,.5))}
+.xm-sheet.tgb h3{display:block;margin:2px 0 0;font-size:20px;text-align:center;color:#FFE48A;text-shadow:0 2px 0 #5A0C20,0 0 12px rgba(255,210,90,.55)}
+.tgb .chips{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.tgb .chip{background:linear-gradient(180deg,#FFF6C2,#FFD45A 55%,#F0A93A);color:#6A2A0A;border:0;padding:4px 14px;font-size:15px;box-shadow:0 0 0 2px #FFF3D6,0 3px 0 #9A5A12}
+.tgb .chip.r{background:linear-gradient(180deg,#fff,#FFE3EA);color:#B3261E;box-shadow:0 0 0 2px #F5C54A,0 3px 0 #7A1024}
+.plates{--cw:72px;display:grid;grid-template-columns:repeat(4,var(--cw));gap:8px 10px;margin:12px auto 4px;justify-content:center}
+.pl{position:relative;aspect-ratio:360/490;perspective:600px}
+.pl .f{position:absolute;inset:0;border-radius:8px;background:center/100% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.3,1);box-shadow:0 4px 5px rgba(30,0,8,.5)}
+.pl .bk{background-image:url(images/tug-card-back.webp)}.pl .fr{background-image:url(images/tug-card-front.webp);transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;line-height:1;color:#FFF6C2;text-shadow:0 2px 0 #5A0C20,0 -1px 0 #5A0C20,1px 0 0 #5A0C20,-1px 0 0 #5A0C20,0 0 8px #FFD45A}
+.pl .fr u{position:absolute;left:50%;top:40%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,200,90,.45) 45%,transparent 70%)}
+.pl .fr img{position:relative;width:44%;aspect-ratio:1;border-radius:7px;box-shadow:0 0 0 2px #fff,0 3px 4px rgba(40,0,10,.55)}.pl .fr span{position:relative}
+.pl.op .bk{transform:rotateY(180deg)}.pl.op .fr{transform:rotateY(0)}.pl.dim .f{filter:brightness(.6) saturate(.8)}.pl.dim .fr img{width:36%}
+.pl:not(.op):active .bk{transform:scale(.94)}.plates.lock .pl .bk{filter:brightness(.55) saturate(.7)}
+.pl.mine{z-index:2}.pl.mine::after{content:"";position:absolute;inset:-3px;border-radius:11px;box-shadow:0 0 14px 5px rgba(255,214,100,.85);pointer-events:none;animation:tgAura 1.3s ease-in-out infinite alternate}
+@keyframes tgAura{from{opacity:.55}to{opacity:1}}
+.pl.fx{z-index:9}.pl .e{position:absolute;left:50%;top:46%;pointer-events:none;border-radius:50%}
+.pl .e.fl{width:300px;height:300px;margin:-150px 0 0 -150px;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,226,140,.75) 28%,rgba(255,190,80,.25) 52%,transparent 70%);animation:tgFlash 1.2s ease-out forwards}
+.pl .e.ry{width:250px;height:250px;margin:-125px 0 0 -125px;background:repeating-conic-gradient(from 0deg,rgba(255,236,160,.95) 0 7deg,rgba(255,200,90,0) 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 0 22%,rgba(0,0,0,.7) 40%,transparent 68%);mask:radial-gradient(circle,#000 0 22%,rgba(0,0,0,.7) 40%,transparent 68%);animation:tgRays 1.25s ease-out forwards}
+.pl .e.rg{width:120px;height:120px;margin:-60px 0 0 -60px;border:5px solid #FFE48A;box-shadow:0 0 18px 6px rgba(255,214,100,.85),inset 0 0 14px 3px rgba(255,236,170,.8);z-index:4;animation:tgRing 1s ease-out forwards}.pl .e.rg.b{animation-delay:.22s;opacity:0}
+.pl .e.sk{width:auto;height:auto;border-radius:0;z-index:6;color:#FFF6C2;text-shadow:0 0 8px #FFD45A;animation:tgSpark 1.15s ease-out forwards}
+.pl .sh{position:absolute;inset:0;border-radius:8px;overflow:hidden;z-index:3;pointer-events:none}.pl .sh i{position:absolute;top:-20%;bottom:-20%;left:0;width:46%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9) 45%,rgba(255,240,190,.75) 55%,transparent);animation:tgShim .75s .25s ease-out both}
+@keyframes tgFlash{from{transform:scale(.35);opacity:1}to{transform:scale(1.6);opacity:0}}
+@keyframes tgRays{0%{transform:rotate(0) scale(.45);opacity:0}12%{opacity:1}100%{transform:rotate(150deg) scale(1.5);opacity:0}}
+@keyframes tgRing{from{transform:scale(.5);opacity:1}to{transform:scale(2.8);opacity:0}}
+@keyframes tgSpark{from{transform:translate(-50%,-50%) scale(1.15);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(220deg) scale(.5);opacity:0}}
+@keyframes tgShim{from{transform:translateX(-140%) skewX(-14deg)}to{transform:translateX(330%) skewX(-14deg)}}
+.tgb .foot{height:74px;margin:0 -14px;pointer-events:none;overflow:hidden}.tgb .foot img{position:absolute;bottom:2px}.tgb .foot .sl{left:50%;width:96px;transform:translateX(-50%)}.tgb .foot .d1{left:14px;width:54px}.tgb .foot .d2{right:14px;width:54px}
+.tgb .foot b{position:absolute;left:-20px;right:-20px;bottom:-44px;height:70px;background:#fff;border-radius:50%}
+.tgb #bdBtn .btn{background:linear-gradient(180deg,#FFF6C2,#FFD45A 55%,#F0A93A);border-bottom-color:#9A5A12;color:#6A2A0A;text-shadow:none;margin-bottom:8px}
+@media (max-height:640px){.plates{--cw:62px;gap:7px 8px;margin-top:10px}.tgb .emb{width:46px;margin-top:14px}.xm-sheet.tgb h3{font-size:18px}.tgb .foot{display:none}.pl .fr{font-size:14px}}
+@media (min-height:760px){.plates{--cw:78px}.tgb .emb{width:76px}.tgb .foot{height:96px}.tgb .foot .sl{width:120px}.tgb .foot .d1,.tgb .foot .d2{width:62px}}
+.adm{display:grid;gap:8px;text-align:left;font-size:13px}.adm label{display:grid;grid-template-columns:64px 1fr 90px;gap:6px;align-items:center}
+.adm input,.adm select{font:inherit;padding:6px;border-radius:10px;border:2px solid #F3E9DE;background:#fff;color:inherit;width:100%}
+@media (prefers-reduced-motion:reduce){.deer,.bell.on img,.tgb .snow i,#bgsnow i,.tgb .lights u,.pl.mine::after{animation:none}.pl .f,.grp,.tug i{transition:none}.pl .e,.pl .sh{display:none}}
+</style>
+<div id="app"><div id="bgsnow" aria-hidden="true"></div><div class="hd"><span class="chip" id="hTime" hidden></span><button class="chip" id="hWx" hidden style="padding:3px 7px"></button><i></i><button class="rb" id="hAdm" hidden aria-label="ตั้งค่า">⚙️</button><button class="rb" id="hX" aria-label="กลับคอกกวาง">🦌 คอกกวาง</button></div><div id="sc"></div><div class="bt" id="bt"></div></div>
+<script type="module">
+import {xmCss,xmPill,xmCard,xmSheet} from './xmas-ui.js?h=688c5347';
+const Host=parent.__HOST,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Math.floor(Number(n)||0).toLocaleString('en-US'),jg=c=>'<img class="jg" src="images/s5-jig-'+c+'.webp" alt="">',mix='<img class="jg" src="images/s5-jig-0.webp" alt=""><img class="jg" src="images/s5-jig-5.webp" alt=""><img class="jg" src="images/s5-jig-3.webp" alt="">';
+{const g=document.getElementById('bgsnow');g.innerHTML=Array.from({length:12},(_,k)=>'<i style="left:'+((k*41+7)%96)+'%;font-size:'+(8+(k*5)%10)+'px;opacity:'+(.16+((k*7)%5)/12)+';animation-duration:'+(11+(k*5)%9)+'s;animation-delay:-'+((k*4)%13)+'s;'+(k%4===0?'color:#FFD45A':'')+'">'+(k%4===0?'✦':'❄')+'</i>').join('');}
+xmCss();let R=null,V=null,OFF=0,BUSY=false,prev=null,feed=[],sheet=null,pollT=0,dead=false;const now=()=>Date.now()+OFF;
+/* แผ่นที่เปิดอยู่ (ปิดด้วยปุ่ม/แตะพื้นหลังก็รู้) */const cur=()=>{if(sheet&&!sheet.veil.isConnected)sheet=null;return sheet;},shut=()=>{const s=cur();if(s)s.close();sheet=null;};
+const hms=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');};
+async function call(input,quiet){if(BUSY)return null;BUSY=true;const sent=Date.now();try{const o=await Host.cloud('tug',input);if(o&&o.serverNow)OFF=o.serverNow-(sent+Date.now())/2;if(o&&o.tug)take(o);return o;}catch(e){if(!quiet)xmPill('<i>⚠️</i>'+esc(e.message||'ลองใหม่อีกครั้ง'),'bad',3000);return null;}finally{BUSY=false;}}
+function take(o){R=o;V=o.tug;if(V.arena)V.arena.t=[V.arena.t0||[],V.arena.t1||[]];const a=V.arena;
+ if(a&&prev&&prev.id===a.id){const old={};prev.t.flat().forEach(m=>old[m.n]=m.pts);for(const m of a.t.flat()){const d=m.pts-(old[m.n]||0);if(d>0&&!m.me)feed.unshift('🥚 <b>'+esc(m.n)+'</b> <b>+'+N(d)+'</b>');else if(d<0&&!m.me)feed.unshift('🌨️ <b>'+esc(m.n)+'</b> <b>−'+N(-d)+'</b>');}for(const s of [0,1])if(a.bell[s]>now()&&!(prev.bell[s]>now()))feed.unshift('🔔 <b>'+(s?'ทีมฟ้า':'ทีมแดง')+'</b> ฟักได้กวาง ระฆังดัง!');feed.length=Math.min(feed.length,2);}
+ prev=a?JSON.parse(JSON.stringify(a)):null;render();
+ if(o.got){if(o.got.rchamp)xmPill('<i>🌟</i><b>แชมป์รอบ +'+N(o.got.rchamp)+'</b>','good',4200);if(o.got.final)xmPill('<i>🏆</i><b>อันดับ '+o.got.final.rank+' +'+N(o.got.final.n)+'</b>','good',5200);}
+ if(o.last){let seen=0;try{seen=Number(localStorage.getItem('tugSeen'))||0;}catch(e){}if(o.last.rid>seen&&!cur()){try{localStorage.setItem('tugSeen',String(o.last.rid));}catch(e){}result(o.last);}}}
+const fit=()=>{const w=Math.min(560,document.documentElement.clientWidth||375);document.documentElement.style.setProperty('--k',(w/375).toFixed(4));};fit();addEventListener('resize',fit);
+/* ── หน้าหลัก ── */
+const WX=[['',''],['🌨️','พายุหิมะ'],['✨','คืนดาวทอง'],['🌌','แสงเหนือ']];
+function render(){const sc=$('#sc'),bt=$('#bt'),ht=$('#hTime');$('#hAdm').hidden=!(R&&R.cfg);
+ {const w=$('#hWx'),x=WX[(V&&V.on&&V.wx)||0]||WX[0];w.hidden=!x[0];w.textContent=x[0];w.setAttribute('aria-label',x[1]);w.onclick=()=>xmPill('<i>'+x[0]+'</i>รอบนี้ <b>'+x[1]+'</b>','good',2200);if(x[0]){let seen='';try{seen=sessionStorage.getItem('tugWx')||'';}catch(e){}if(seen!==String(V.rid)){try{sessionStorage.setItem('tugWx',String(V.rid));}catch(e){}xmPill('<i>'+x[0]+'</i>รอบนี้ <b>'+x[1]+'</b>','good',2600);}}}
+ if(!V||(!V.on&&!V.me)){ht.hidden=true;sc.innerHTML='<img src="images/tug-emblem.webp" alt="" style="display:block;width:170px;margin:40px auto 0"><div class="ttl" style="margin-top:10px">'+(V&&V.ended?'กิจกรรมจบแล้ว':'เร็วๆ นี้ 🎁')+'</div>';bt.innerHTML='<button class="btn" data-a="home">กลับคอกกวาง</button>';return;}
+ const me=V.me,pendRow='<div class="card" style="display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:14px">📬 จิ๊กซอว์รอรับ<b style="margin-left:auto;display:flex;align-items:center;gap:4px;color:#B5651D">'+mix+' '+N(me.pend)+'</b>'+(me.pend>0?'<button class="chip" data-a="board" style="background:#6CC9A8;color:#fff;border-color:#BFEBD9">รับ</button>':'')+'</div>';
+ const lad=V.ladder,ladRow='<div class="card"><div style="display:flex;font-size:13px"><span>🥚 ฟักสะสม</span><span style="margin-left:auto;display:flex;align-items:center;gap:4px;color:#B5651D">'+jg(3)+' '+N(lad.n)+'</span></div><div class="bar"><i style="width:'+Math.max(2,Math.min(100,(lad.have-lad.from)/Math.max(1,lad.need-lad.from)*100)).toFixed(1)+'%"></i></div><div style="font-size:13px">'+N(lad.have)+' / '+N(lad.need)+'</div></div>';
+ if(V.on){ht.hidden=false;ht.innerHTML='⏰ <span data-t="'+V.end+'">'+hms(V.end-now())+'</span>';}else ht.hidden=true;
+ if(V.arena&&!V.arena.done){arena(sc);bt.innerHTML='<button class="btn" data-a="hatch">🥚 ไปฟักไข่</button><button class="btn g" data-a="rank">🏆 อันดับ</button>';return;}
+ let h='';
+ if(V.ended||!V.on){h+='<img src="images/tug-emblem.webp" alt="" style="display:block;width:150px;margin:14px auto 0"><div class="ttl" style="margin-top:6px">กิจกรรมจบแล้ว</div>';}
+ else if(V.joined){h+='<div style="display:flex;justify-content:center;gap:10px;margin-top:22px"><img class="deer" src="images/tug-deer-red.webp" alt="" style="position:static;width:76px"><img class="deer b" src="images/tug-deer-blue.webp" alt="" style="position:static;width:76px"></div><div class="ttl" style="margin-top:8px">กำลังจับกลุ่ม…</div><div class="sub">รออยู่ '+N(V.wait)+' คน · ฟักไข่รอได้เลย คะแนนนับแล้ว</div><div class="me2" style="margin:12px"><div><small>คะแนนรอบนี้ของฉัน</small><div class="big">'+N(me.pts)+'</div></div></div>';}
+ else{h+='<img src="images/tug-emblem.webp" alt="" style="display:block;width:150px;margin:12px auto 0"><div class="sub" style="margin-top:6px">'+(V.hot?'รอบถัดไปเริ่มใน':'รอบนี้เหลือเวลา')+'</div><div class="big2" data-t="'+V.end+'">'+hms(V.end-now())+'</div><div style="display:flex;justify-content:center;gap:14px;margin-top:6px"><img src="images/tug-badge-red.webp" alt="" style="width:50px"><img src="images/tug-deer-red.webp" alt="" style="width:56px"><img src="images/tug-deer-blue.webp" alt="" style="width:56px"><img src="images/tug-badge-blue.webp" alt="" style="width:50px"></div>';}
+ h+='<div class="st"><div>ชนะแล้ว<b>'+N(me.wins)+' รอบ</b></div><div>จิ๊กซอว์ที่ได้<b>'+mix+' '+N(me.got)+'</b></div></div>'+ladRow+pendRow+'<div class="card" style="display:flex;font-size:14px"><span>⭐ คะแนนสะสมของฉัน</span><b style="margin-left:auto">'+N(me.sc)+(V.board&&V.board.me?' · อันดับ '+V.board.me.rank:'')+'</b></div>';
+ sc.innerHTML=h;bt.innerHTML=(V.on&&!V.joined?'<button class="btn'+(V.hot?' off':'')+'" data-a="join">🦌 เข้ารอบนี้</button>':V.on?'<button class="btn" data-a="hatch">🥚 ไปฟักไข่</button>':'<button class="btn" data-a="home">กลับคอกกวาง</button>')+'<button class="btn g" data-a="rank">🏆 อันดับ</button>';}
+function arena(sc){const a=V.arena,s0=a.score[0],s1=a.score[1],sum=s0+s1,pct=sum?Math.round(s0/sum*100):50,off=sum?Math.round(-(s0-s1)/sum*46):0,sl=a.pile>=400?['big',122,74]:a.pile>=100?['mid',110,102]:['small',104,102],t=now();
+ const red=(a.t[0].length>3?[-6,24,54,84]:[4,40,76]).slice(0,a.t[0].length).map(x=>'<img class="deer" src="images/tug-deer-red.webp" alt="" style="left:'+x+'px;top:128px">').join(''),blue=(a.t[1].length>3?[228,258,288,318]:[233,269,305]).slice(0,a.t[1].length).map(x=>'<img class="deer b" src="images/tug-deer-blue.webp" alt="" style="left:'+x+'px;top:131px">').join('');
+ const tm=(k,side)=>'<div class="tm '+k+'"><h4><img src="images/tug-badge-'+(side?'blue':'red')+'.webp" alt="">'+(side?'ทีมฟ้า':'ทีมแดง')+(a.side===side?' 💗':'')+(a.trail===side?' 🔥':'')+'<em>×'+a.mul[side]+'</em></h4><div class="lamp">'+a.t[side].map(m=>'<u class="'+(m.ok?'on':'')+'"></u>').join('')+'</div>'+a.t[side].map(m=>'<div class="mb '+(m.me?'me':'')+'"><s class="'+(m.ok?'':'no')+'">'+(m.ok?'✓':'…')+'</s><span>'+(m.me?'ฉัน':esc(m.n))+'</span><b>'+N(m.pts)+'</b></div>').join('')+'</div>';
+ const bell=s=>a.bell[s]>t?'<div class="bell on s'+s+'" style="'+(V.hot?'top:44px':'')+'"><img src="images/tug-bell.webp" alt=""><span>×2 · <span data-t="'+a.bell[s]+'">'+hms(a.bell[s]-t)+'</span></span></div>':(a.side===s?'<div class="bell off s'+s+'" style="'+(V.hot?'top:44px':'')+'"><img src="images/tug-bell.webp" alt=""></div>':'');
+ sc.innerHTML='<div class="sb"><img src="images/tug-badge-red.webp" alt=""><div><div class="n" style="color:#E8404F">'+N(s0)+'</div><div class="l">ทีมแดง'+(a.side===0?' (ทีมฉัน)':'')+'</div></div><div class="tug"><i style="width:'+pct+'%"></i></div><div style="text-align:right"><div class="n" style="color:#3E7BE0">'+N(s1)+'</div><div class="l">ทีมฟ้า'+(a.side===1?' (ทีมฉัน)':'')+'</div></div><img src="images/tug-badge-blue.webp" alt=""></div>'
+  +'<div class="ar"><div class="arIn"><div class="grp" style="transform:translateX('+off+'px)"><div class="rope"></div>'+red+'<img class="sl" src="images/tug-sleigh-'+sl[0]+'.webp" alt="" style="width:'+sl[1]+'px;left:'+(187-sl[1]/2)+'px;top:'+sl[2]+'px">'+blue+'<div class="pile" style="left:187px;top:'+(sl[2]-34)+'px">'+mix+' '+N(a.pile)+'</div></div>'
+  +(V.hot?'<div class="hot"><img src="images/tug-hot-clock.webp" alt="">ช่วงเดือด ×2 · <span data-t="'+V.end+'">'+hms(V.end-t)+'</span></div>':'')+bell(0)+bell(1)+'</div></div>'
+  +'<div class="pn">'+tm('r',0)+tm('b',1)+'</div><div class="feed">'+(feed.length?feed.join('<br>'):'🥚 ฟักไข่ให้ไว ดึงเลื่อนเข้าฝั่งเรา!')+'</div>'
+  +'<div class="me2"><div><small>คะแนนของฉัน</small><div class="big">'+N(V.me.pts)+'</div></div>'+(V.me.pend>0?'<button class="chip" data-a="board" style="margin-left:auto">'+mix+' รอรับ '+N(V.me.pend)+'</button>':'')+'<div style="margin-left:'+(V.me.pend>0?'8px':'auto')+';text-align:right"><small>อันดับในสนาม</small><div class="big">'+a.rank+'<span style="font-size:14px"> / '+a.size+'</span></div></div></div>';}
+/* ── ผลรอบ ── */
+function result(L){const win=L.won,img=win?'win':'lose';sheet=xmCard('<img src="images/tug-'+img+'.webp" alt="" style="display:block;width:78%;margin:0 auto 2px"><div class="ttl" style="'+(win?'':'color:#5B8FE0;text-shadow:0 2px 0 #fff,0 4px 0 #CFE0FF')+'">'+(win?'ทีมเราชนะ!':L.tie?'เสมอกัน!':'สู้ได้ดีมาก!')+'</div><div class="sub">กองจิ๊กซอว์รอบนี้ '+mix+' '+N(L.pile)+'</div>'
+ +'<div style="margin-top:8px;text-align:left"><div class="row">🎁 ส่วนแบ่งของฉัน<b>'+jg(0)+' +'+N(L.share)+'</b></div>'+(L.champ?'<div class="row">👑 แชมป์สนาม<b>'+jg(11)+' +'+N(L.champ)+'</b></div>':'')+(L.bonus?'<div class="row">🔥 ชนะติดกัน '+L.streak+' รอบ<b>'+jg(5)+' +'+N(L.bonus)+'</b></div>':'')+'<div class="row t">รวมที่ได้<b>'+mix+' '+N(L.total)+'</b></div>'+L.mates.map(m=>'<div class="row" style="font-size:13px">'+esc(m.n)+'<b>'+jg(1)+' +'+N(m.share)+'</b></div>').join('')+'</div>'
+ +'<button class="btn" id="rsTake" style="margin-top:10px;width:100%">🧩 รับจิ๊กซอว์</button>');sheet.el.querySelector('#rsTake').onclick=()=>{shut();board();};}
+/* ── รับจิ๊กซอว์: เปิดแผ่นป้าย ── */
+function board(){if(!V||!V.bd)return;shut();const LC=['#FFD45A','#FF6B8A','#7FD4FF','#9BE08A','#FFFFFF'];
+ const sh=xmSheet('<div class="snow">'+Array.from({length:14},(_,k)=>'<i style="left:'+((k*37+11)%97)+'%;font-size:'+(8+(k*7)%11)+'px;opacity:'+(.2+((k*13)%5)/10)+';animation-duration:'+(9+(k*5)%9)+'s;animation-delay:-'+((k*3)%11)+'s;'+(k%4===0?'color:#FFD45A':'')+'">'+(k%4===0?'✦':'❄')+'</i>').join('')+'</div><div class="lights">'+Array.from({length:11},(_,k)=>'<u style="background:'+LC[k%5]+';box-shadow:0 0 9px 2px '+LC[k%5]+'"></u>').join('')+'</div>'
+  +'<img class="emb" src="images/tug-emblem.webp" alt=""><h3>เปิดแผ่นป้ายรับจิ๊กซอว์</h3><div class="chips"><span class="chip">🧩 รอรับ <span id="bdPend"></span></span><span class="chip r" id="bdLeft"></span></div><div class="plates" id="bdGrid"></div><div id="bdBtn"></div><div class="foot"><b></b><img class="d1" src="images/tug-deer-red.webp" alt=""><img class="sl" src="images/tug-sleigh-big.webp" alt=""><img class="d2" src="images/tug-deer-blue.webp" alt=""></div>');sh.el.classList.add('tgb');sheet=sh;const hit=new Set(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const boom=b=>{if(still)return;b.classList.add('fx');const add=h=>b.insertAdjacentHTML('beforeend',h);add('<span class="e fl"></span><span class="e ry"></span><span class="e rg"></span><span class="e rg b"></span><span class="sh"><i></i></span>'+Array.from({length:12},(_,k)=>{const a=(k*30+15)*Math.PI/180,r=70+(k*29)%50,z=k%3===0?24:k%3===1?16:12;return '<span class="e sk" style="font-size:'+z+'px;--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r+26)+'px">'+(k%3===0?'✨':k%3===1?'✦':'⭐')+'</span>';}).join(''));
+  setTimeout(()=>{if(!b.isConnected)return;b.classList.remove('fx');b.querySelectorAll('.e,.sh').forEach(x=>x.remove());},1500);};
+ const draw=just=>{const bd=V.bd,op={};bd.open.forEach(o=>op[o.i]=o);sh.el.querySelector('#bdPend').textContent=N(V.me.pend);{const lf=sh.el.querySelector('#bdLeft'),wait=bd.next&&V.me.pend>0&&(bd.done||!bd.open.length);lf.innerHTML=wait?'⏳ กระดานถัดไปใน <span data-t="'+bd.next+'">'+hms(bd.next-now())+'</span>':bd.done?'เปิดครบแล้ว 🎉':V.me.pend>0?'เปิดได้อีก '+bd.left+' แผ่น':'รับครบแล้ว 🎉';sh.el.querySelector('#bdGrid').classList.toggle('lock',!!(wait&&!bd.open.length));}
+  sh.el.querySelector('#bdGrid').innerHTML=Array.from({length:bd.plates},(_,i)=>{const o=op[i],rev=!o&&bd.all?bd.all[i]:null;return '<button class="pl'+(o?' mine':'')+(o&&i!==just?' op':'')+(rev!==null?' op dim':'')+'" data-i="'+i+'" aria-label="แผ่นป้าย '+(i+1)+'"><span class="f bk"></span><span class="f fr">'+(o?'<u></u><img src="images/s5-jig-'+o.c+'.webp" alt=""><span>+'+N(o.n)+'</span>':rev!==null?'<img src="images/s5-jig-'+rev+'.webp" alt="">':'')+'</span></button>';}).join('');
+  if(just!==undefined)requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=sh.el.querySelector('.pl[data-i="'+just+'"]');if(b){b.classList.add('op');setTimeout(()=>{if(b.isConnected)boom(b);},200);}}));
+  sh.el.querySelector('#bdBtn').innerHTML=bd.done&&V.me.pend>0&&!bd.next?'<button class="btn" id="bdNew" style="width:100%">🎴 กระดานใหม่</button>':'';const nb=sh.el.querySelector('#bdNew');if(nb)nb.onclick=async()=>{const o=await call({type:'board'});if(o){hit.clear();draw();}};};
+ sh.el.querySelector('#bdGrid').onclick=async e=>{const b=e.target.closest('.pl');if(!b||b.classList.contains('op')||V.bd.done||V.me.pend<=0||BUSY)return;if(V.bd.next&&!V.bd.open.length){xmPill('<i>⏳</i>รอบนี้เปิดแผ่นป้ายไปแล้ว รอรอบถัดไปนะ','bad',2400);return;}const i=Number(b.dataset.i);if(hit.has(i)||V.bd.open.some(o=>o.i===i))return;hit.add(i);const o=await call({type:'flip',i});if(!o||!o.flip){hit.delete(i);return;}draw(i);if(!(o.flip.n>0))xmPill(jg(o.flip.c)+'<b>กระเป๋าสีนี้เต็ม</b>','bad',2400);};draw();}
+/* ── อันดับ ── */
+function rank(){if(!V)return;shut();let tab=V.arena&&!V.arena.done?'a':'e';const sh=xmSheet('<h3>🏆 อันดับ</h3><div class="tabs"><button data-k="a">สนามนี้</button><button data-k="r">รอบนี้</button><button data-k="e">ทั้งกิจกรรม</button></div><div id="rkBody"></div>');sheet=sh;
+ const row=(i,n,sub,right,me)=>'<div class="rk g'+i+(me?' me':'')+'"><i>'+i+'</i><div>'+esc(n)+(sub?'<small>'+sub+'</small>':'')+'</div>'+(right?'<b>'+right+'</b>':'')+'</div>',none='<div class="sub" style="padding:18px 0">ยังไม่มีอันดับ</div>';
+ const draw=()=>{sh.el.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));const B=V.board,body=sh.el.querySelector('#rkBody');let h='';
+  if(tab==='a'){const a=V.arena&&!V.arena.done?V.arena:null;h=a?a.t.flat().sort((x,y)=>y.pts-x.pts).map((m,i)=>row(i+1,m.me?'ฉัน':m.n,'',N(m.pts),m.me)).join(''):none;}
+  else if(tab==='r'){h=B&&B.cur.length?B.cur.map((m,i)=>row(i+1,m.me?'ฉัน':m.n,'',N(m.pts),m.me)).join(''):none;if(B&&B.champ.length)h+='<div class="sub" style="margin-top:8px">🌟 แชมป์รอบก่อน: '+B.champ.filter(c=>c.n).slice(0,3).map(c=>'<b>'+esc(c.me?'ฉัน':c.n)+'</b>').join(' · ')+'</div>';}
+  else{h=B&&B.all.length?B.all.map(m=>row(m.rank,m.me?'ฉัน':m.n,N(m.sc)+' คะแนน',m.prize?jg((m.rank*5)%12)+' '+N(m.prize):'',m.me)).join(''):none;if(B&&B.me&&!B.all.some(m=>m.me))h+=row(B.me.rank,'ฉัน',N(V.me.sc)+' คะแนน',B.me.prize?jg(11)+' '+N(B.me.prize):'',true);}
+  body.innerHTML=h;};sh.el.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;draw();}};draw();}
+/* ── แอดมิน: ตั้งช่วงกิจกรรม (เวลาไทย) ── */
+function admin(){if(!R||!R.cfg)return;shut();const th=ms=>{if(!ms)return ['',0];const d=new Date(ms+7*3600e3);return [d.toISOString().slice(0,10),d.getUTCHours()];},hs=v=>[0,3,6,9,12,15,18,21].map(h=>'<option value="'+h+'"'+(h===v?' selected':'')+'>'+String(h).padStart(2,'0')+':00</option>').join(''),[sd,shh]=th(R.cfg.start),[ed,ehh]=th(R.cfg.end);
+ const sh=xmCard('<h3>⚙️ ช่วงกิจกรรม (เวลาไทย)</h3><div class="adm" style="margin-top:8px"><label>เริ่ม<input type="date" id="aSd" value="'+sd+'"><select id="aSh">'+hs(shh)+'</select></label><label>จบ<input type="date" id="aEd" value="'+ed+'"><select id="aEh">'+hs(ehh)+'</select></label><div class="sub" id="aNow">'+(R.cfg.start?(V.on?'🟢 กำลังเปิด':V.ended?'⚪ จบแล้ว':'🟡 ตั้งเวลาไว้ ยังไม่ถึง'):'⚪ ปิดอยู่')+'</div><button class="btn" id="aSave">บันทึก</button><button class="btn g" id="aOff" style="flex:none;width:100%">ปิดกิจกรรม</button></div>');sheet=sh;
+ const ms=(d,h)=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+h)-7*3600e3:0;};
+ sh.el.querySelector('#aSave').onclick=async()=>{const start=ms($('#aSd').value,$('#aSh').value),end=ms($('#aEd').value,$('#aEh').value);if(!start||!end){xmPill('<i>⚠️</i>ใส่วันให้ครบ','bad');return;}const o=await call({type:'cfg',start,end});if(o){xmPill('<i>✅</i>บันทึกแล้ว','good');shut();}};
+ sh.el.querySelector('#aOff').onclick=async()=>{const o=await call({type:'cfg',start:0,end:0});if(o){xmPill('<i>✅</i>ปิดกิจกรรมแล้ว','good');shut();}};}
+/* ── ปุ่ม + เวลา + เช็กสถานะเบา ๆ ── */
+const go=n=>{try{parent.postMessage({go:n},'*');}catch(e){}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='home')go('reindeer');else if(a==='hatch'){try{sessionStorage.setItem('tugHatch','1');}catch(e){}go('reindeer');}else if(a==='rank')rank();else if(a==='board')board();
+ else if(a==='join'){if(V&&V.hot){xmPill('<i>⏰</i>รอบนี้ใกล้จบแล้ว รอรอบถัดไปนะ','bad',2600);return;}const o=await call({type:'join'});if(o&&o.tug&&o.tug.joined){xmPill('<i>🦌</i><b>เข้ารอบแล้ว!</b>','good',2200);/* บอกตัวเฝ้าของเกมให้เริ่มคอยดูว่าได้สนามหรือยัง (จะได้ขึ้นเม็ดแจ้งแม้ออกจากหน้านี้ไปแล้ว) */try{if(parent.__xm&&parent.__xm.poll)setTimeout(()=>{try{parent.__xm.poll();}catch(e){}},1200);}catch(e){}}}});
+$('#hX').onclick=()=>go('reindeer');$('#hAdm').onclick=admin;
+setInterval(()=>{if(document.hidden)return;const t=now();document.querySelectorAll('[data-t]').forEach(el=>{const v=hms(Number(el.dataset.t)-t);if(el.textContent!==v)el.textContent=v;});},1000);
+const poll=async()=>{clearTimeout(pollT);if(dead)return;if(!document.hidden&&!BUSY&&!(cur()&&sheet.el.querySelector('#bdGrid,.adm')))await call({type:'status'},true);
+ const fast=V&&V.on&&(V.joined||(V.arena&&!V.arena.done)),edge=V&&V.on&&V.end-now()<0;pollT=setTimeout(poll,edge?4000:fast?10000:30000);};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){clearTimeout(pollT);pollT=setTimeout(poll,300);}});addEventListener('pagehide',()=>{dead=true;clearTimeout(pollT);});
+render();poll();window.__tug={get V(){return V;},get R(){return R;},call};
+</script>
