@@ -86,6 +86,7 @@ input,select,textarea{font-size:16px}
 .toast.on{opacity:1}
 .savedot{position:fixed;right:.5rem;top:calc(env(safe-area-inset-top,0px) + 2.9rem);z-index:70;background:rgba(42,33,64,.85);color:#fff;border-radius:999px;font-size:.7rem;font-weight:700;padding:.2rem .6rem}
 .savedot.bad{background:#C8443D}
+/* fix160 */.savedot{max-width:min(72vw,19rem);line-height:1.25;border-radius:.9rem;overflow-wrap:anywhere;cursor:pointer}
 /* mail */
 .mail{display:flex;align-items:center;gap:.5rem;background:#fff;border:2px solid var(--line);border-radius:1rem;padding:.5rem .6rem;margin:.35rem 0}
 .mail .ic{font-size:1.5rem;width:2rem;text-align:center}.mail b{flex:1;font-size:.84rem}.mail small{display:block;color:var(--soft);font-size:.72rem;font-weight:600}

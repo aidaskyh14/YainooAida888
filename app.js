@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
 import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=872c2831';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=d520becd';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=4e63f2c8';
 import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=74520aa3';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=32250977';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=d762c48f';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
 import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=d9cb469c';
 import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=e506fe4c';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=5edab0ec';
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=9587bdb6';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=e8ae1e0b';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=17ef2f5f';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=9acf18f1';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -193,7 +193,7 @@ function change(field) {
 function addItem(key, n) { S.P.bag[key] = Math.max(0, (S.P.bag[key] || 0) + n); if (!S.P.bag[key]) delete S.P.bag[key]; change('bag'); }
 function sizeOf(o) { return new Blob([JSON.stringify(o)]).size; }
 let saveDotT;
-function showSave(t, bad) { if(!S.P&&!S.user)return;/* fix37: ยังไม่เข้าเกม ไม่ต้องโชว์ */const d = $('#saveDot');if(!d)return; d.hidden = false; d.textContent = t; d.classList.toggle('bad', !!bad); clearTimeout(saveDotT); if (!bad && t.includes('✓')) saveDotT = setTimeout(() => d.hidden = true, 1500); }
+function showSave(t, bad) { if(!S.P&&!S.user)return;/* fix37: ยังไม่เข้าเกม ไม่ต้องโชว์ */const d = $('#saveDot');if(!d)return; d.hidden = false; d.textContent = t; d.classList.toggle('bad', !!bad); clearTimeout(saveDotT); /* fix160: ทุกข้อความหายเอง · แตะเพื่อปิดได้ */ d.onclick = () => { d.hidden = true; }; saveDotT = setTimeout(() => d.hidden = true, (!bad && t.includes('✓')) ? 1500 : bad ? 5000 : 2600); }
 async function flush() {
   if (!S.user || !S.P || S.blocked || (!S.dirty.size && !campaignJobs.length)) return;
   if (S.saving) { await S.saving; return flush(); }
@@ -770,7 +770,7 @@ const HOST_BASE = {
     if (k === GAME_KEY) { if(S.P?.g)refillAdminInventory(S.P.g,S.admin,CATALOG);if(!S.P?.g)return null;const v=inventoryView(S.P.g);if(meritShift&&typeof v==='object')v.merit=(Number(v.merit)||0)-meritShift;window.__meritBase=Number(S.P.g.merit)||0;/* fix21 */window.__invBase=invSnap(v);/* fix27 */window.__gameRead=sceneGen;/* fix29 */return JSON.stringify(v); }
     if (SUBS[k]) { if(S.P?.g)refillAdminInventory(S.P.g,S.admin,CATALOG);return S.P?subGet(k):null; }
     if (k === 's3user') return JSON.stringify({ name: S.P ? S.P.name : '', admin: S.admin, uid: S.user ? S.user.uid : '' });/* fix38: uid ให้ s4store แยกสำรองต่อบัญชี */
-    const L = S.P && S.P.g && S.P.g._ls; /* fix43: จำโปรไฟล์ของจำเป็นของเลย์เอาต์ตอนอ่าน (ก่อนชิ้นใหม่ถูกเขียนทับ) */if(L&&/^s4deco-[^#]+$/.test(k)&&k in L){try{const MP=window.__s4mustProfHost||(window.__s4mustProfHost={});if(!MP[k]){const m=JSON.parse(L[k]||'{}');const lk=Object.keys(m).find(q=>/layout|decor/.test(q));let raw=lk?m[lk]:null;if(raw&&typeof raw==='object'&&raw.$chunks){let out='';for(let i=1;i<=raw.$chunks;i++){const p=L[k+'#'+lk+'#'+i];if(typeof p!=='string'){out=null;break;}out+=p;}raw=out;}if(typeof raw==='string'){const c={veg:0,house:0,barn:0,stall:0,mailbox:0,plot:0};const a=JSON.parse(raw);const rows=Array.isArray(a)?a:(a&&Array.isArray(a.d)?a.d:[]);const gh=rows.filter(r=>Array.isArray(r)&&r[0]==='ghouse');for(const r of rows){if(!Array.isArray(r))continue;const t=r[0];if(t in c&&t!=='veg')c[t]++;if(t==='plot'){const x=+r[1],z=+r[2];if(!gh.some(g=>x>=+g[1]&&z>=+g[2]&&x+3<=+g[1]+11&&z+3<=+g[2]+8))c.veg++;}}MP[k]=c;}}}catch(e){}}return L && k in L ? L[k] : null;
+    const L = S.P && S.P.g && S.P.g._ls; /* fix43: จำโปรไฟล์ของจำเป็นของเลย์เอาต์ตอนอ่าน (ก่อนชิ้นใหม่ถูกเขียนทับ) */if(L&&/^s4deco-[^#]+$/.test(k)&&k in L){try{const MP=window.__s4mustProfHost||(window.__s4mustProfHost={});if(!MP[k]){const m=JSON.parse(L[k]||'{}');const lk=Object.keys(m).find(q=>/layout|decor/.test(q));let raw=lk?m[lk]:null;if(raw&&typeof raw==='object'&&raw.$chunks){let out='';for(let i=1;i<=raw.$chunks;i++){const p=L[k+'#'+lk+'#'+i];if(typeof p!=='string'){out=null;break;}out+=p;}raw=out;}if(typeof raw==='string'){const c={veg:0,house:0,barn:0,stall:0,mailbox:0,plot:0};const a=JSON.parse(raw);const rows=Array.isArray(a)?a:(a&&Array.isArray(a.d)?a.d:[]);const gh=rows.filter(r=>Array.isArray(r)&&r[0]==='ghouse');for(const r of rows){if(!Array.isArray(r))continue;const t=r[0];if(t in c&&t!=='veg')c[t]++;if(t==='plot'){const x=+r[1],z=+r[2];if(!gh.some(g=>{const q=(+g[3]||0)%2,gw=q?8:11,gd=q?11:8;/* fix160 */return x>=+g[1]&&z>=+g[2]&&x+3<=+g[1]+gw&&z+3<=+g[2]+gd;}))c.veg++;}}MP[k]=c;}}}catch(e){}}return L && k in L ? L[k] : null;
   },
   set(k, v) { lastSetError = null; try { hostSet(k, v); } catch (e) { throw setFailed(e); } },
   get lastSetError() { return lastSetError; },
@@ -811,10 +811,11 @@ function hostSet(k, v, scope) {
     if (new TextEncoder().encode(String(v)).length > LS_CAP) { showSave('ข้อมูล '+k+' ใหญ่เกินขอบเขต ยังไม่ได้บันทึก', true); throw new Error('ข้อมูลระบบใหญ่เกินขอบเขต'); }
     S.P.g = S.P.g || {}; S.P.g._ls = S.P.g._ls || {};
     if(/^s4deco-/.test(k)&&!k.includes('#')){try{const cntL=x=>{try{const m=JSON.parse(x||'{}');const lk=Object.keys(m).find(q=>/layout|decor/.test(q));if(lk&&m[lk]&&typeof m[lk]==='object'&&m[lk].$chunks)return -1;/* fix36: เลย์เอาต์ถูกแบ่งชิ้น (s4store ตรวจเอง) */const a=lk?JSON.parse(m[lk]):null;return Array.isArray(a)?a.length:(a&&Array.isArray(a.d)?a.d.length:0);}catch(e){return 0;}};/* fix43: ของจำเป็น (แปลงผักนอกกรีนเฮาส์/บ้าน/โรงนา/แผง/ตู้) ลดลง → ไม่รับ ไม่ว่าโหมดไหน · เลย์เอาต์แบ่งชิ้น: ต่อชิ้นจาก _ls (ชิ้นใหม่ถูกเขียนก่อนคีย์หลักเสมอ) */
+    /* fix160: ชุดที่ s4store อนุมัติแล้ว (ระบบจัดเอง/สวนเดิม) มากับ $sys ค่าใหม่ → ไม่กันซ้ำ */let sys160=false;try{const HS=window.__s4hostSys||(window.__s4hostSys={});if(!(k in HS)){try{HS[k]=JSON.parse(S.P.g._ls[k]||'{}').$sys||'';}catch(e){HS[k]='';}}const y=JSON.parse(v||'{}').$sys||'';if(y&&y!==HS[k]){sys160=true;HS[k]=y;}}catch(e){}
     try{const MP=window.__s4mustProfHost||(window.__s4mustProfHost={});const rowsOf=x=>{try{const m=JSON.parse(x||'{}');const lk=Object.keys(m).find(q=>/layout|decor/.test(q));if(!lk)return null;let raw=m[lk];if(raw&&typeof raw==='object'&&raw.$chunks){let out='';for(let i=1;i<=raw.$chunks;i++){const p=S.P.g._ls[k+'#'+lk+'#'+i];if(typeof p!=='string')return null;out+=p;}raw=out;}return raw;}catch(e){return null;}};
-      const prof=x=>{const raw=rowsOf(x);if(raw==null)return null;const c={veg:0,house:0,barn:0,stall:0,mailbox:0,plot:0};const a=JSON.parse(raw);const rows=Array.isArray(a)?a:(a&&Array.isArray(a.d)?a.d:[]);const gh=rows.filter(r=>Array.isArray(r)&&r[0]==='ghouse');for(const r of rows){if(!Array.isArray(r))continue;const t=r[0];if(t in c&&t!=='veg')c[t]++;if(t==='plot'){const x=+r[1],z=+r[2];if(!gh.some(g=>x>=+g[1]&&z>=+g[2]&&x+3<=+g[1]+11&&z+3<=+g[2]+8))c.veg++;}}return c;};
-      const nm=prof(v);if(nm){const om=MP[k]||prof(S.P.g._ls[k]);if(om&&(om.plot||om.house)&&nm.plot+nm.house>0){const bad=[];for(const q of ['veg','house','barn','stall','mailbox'])if(nm[q]<om[q]&&!(q==='veg'&&(nm[q]>=24||(om[q]>24&&nm[q]>=23)))/* fix45 */)bad.push(q+' '+om[q]+'→'+nm[q]);if(bad.length){console.warn('host: ไม่บันทึกเลย์เอาต์ '+k+' ของจำเป็นหาย: '+bad.join(' · '));window.__s4hostMustBlocked=(window.__s4hostMustBlocked||0)+1;window.__s4hostBlocked=(window.__s4hostBlocked||0)+1;return;}}MP[k]=nm;}}catch(e){}
-    const o=cntL(S.P.g._ls[k]),n=cntL(v);let ue=false;try{ue=JSON.parse(v||'{}').$edit==='1';}catch(e){}/* fix41: ชุดจากโหมดแต่ง = ตั้งใจ */if(!ue&&o>=15&&n>=0&&n<o*.6){/* fix36: ยอมเมื่อยืนยันซ้ำ (จำนวนเท่าเดิม ≥3 ครั้ง ห่าง ≥6 วิ) */const B=window.__s4hostBlk||(window.__s4hostBlk={});const b=B[k],now=Date.now();if(b&&Math.abs(b.n-n)<=Math.max(2,n*.05)){if(now-b.at>=6000){b.times++;b.at=now;}if(b.times>=3){console.warn('host: ยอมบันทึกเลย์เอาต์ '+k+' ตามที่จัดใหม่ (ยืนยันซ้ำ)',o,'→',n);delete B[k];}else{window.__s4hostBlocked=(window.__s4hostBlocked||0)+1;return;}}else{B[k]={n,at:now,times:1};console.warn('host: ไม่บันทึกเลย์เอาต์ '+k+' ของหาย '+o+'→'+n);window.__s4hostBlocked=(window.__s4hostBlocked||0)+1;return;}}}catch(e){}}
+      const prof=x=>{const raw=rowsOf(x);if(raw==null)return null;const c={veg:0,house:0,barn:0,stall:0,mailbox:0,plot:0};const a=JSON.parse(raw);const rows=Array.isArray(a)?a:(a&&Array.isArray(a.d)?a.d:[]);const gh=rows.filter(r=>Array.isArray(r)&&r[0]==='ghouse');for(const r of rows){if(!Array.isArray(r))continue;const t=r[0];if(t in c&&t!=='veg')c[t]++;if(t==='plot'){const x=+r[1],z=+r[2];if(!gh.some(g=>{const q=(+g[3]||0)%2,gw=q?8:11,gd=q?11:8;/* fix160 */return x>=+g[1]&&z>=+g[2]&&x+3<=+g[1]+gw&&z+3<=+g[2]+gd;}))c.veg++;}}return c;};
+      const nm=prof(v);if(nm){const om=MP[k]||prof(S.P.g._ls[k]);if(om&&(om.plot||om.house)&&nm.plot+nm.house>0){const bad=[];for(const q of ['veg','house','barn','stall','mailbox'])if(nm[q]<om[q]&&!(q==='veg'&&(nm[q]>=24||(om[q]>24&&nm[q]>=23)))/* fix45 */)bad.push(q+' '+om[q]+'→'+nm[q]);if(bad.length&&!sys160){console.warn('host: ไม่บันทึกเลย์เอาต์ '+k+' ของจำเป็นหาย: '+bad.join(' · '));window.__s4hostMustBlocked=(window.__s4hostMustBlocked||0)+1;window.__s4hostBlocked=(window.__s4hostBlocked||0)+1;return;}}MP[k]=nm;}}catch(e){}
+    const o=cntL(S.P.g._ls[k]),n=cntL(v);let ue=false;try{ue=JSON.parse(v||'{}').$edit==='1';}catch(e){}/* fix41: ชุดจากโหมดแต่ง = ตั้งใจ */if(!ue&&!sys160&&o>=15&&n>=0&&n<o*.6){/* fix36: ยอมเมื่อยืนยันซ้ำ (จำนวนเท่าเดิม ≥3 ครั้ง ห่าง ≥6 วิ) */const B=window.__s4hostBlk||(window.__s4hostBlk={});const b=B[k],now=Date.now();if(b&&Math.abs(b.n-n)<=Math.max(2,n*.05)){if(now-b.at>=6000){b.times++;b.at=now;}if(b.times>=3){console.warn('host: ยอมบันทึกเลย์เอาต์ '+k+' ตามที่จัดใหม่ (ยืนยันซ้ำ)',o,'→',n);delete B[k];}else{window.__s4hostBlocked=(window.__s4hostBlocked||0)+1;return;}}else{B[k]={n,at:now,times:1};console.warn('host: ไม่บันทึกเลย์เอาต์ '+k+' ของหาย '+o+'→'+n);window.__s4hostBlocked=(window.__s4hostBlocked||0)+1;return;}}}catch(e){}}
     S.P.g._ls[k] = String(v); change('g');
 }
 /* fix36 🔔 กระดิ่งกุศลลด · fix37: การ์ดแจ้งเตือนน่ารัก มีรูปไอเทม/ไอคอน เด้งใต้กระดิ่ง ไม่บังจอ · แตะ = รายการย้อนหลัง (มีรูป) */
@@ -906,7 +907,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=6685c6d5'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=8efb2b87'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
