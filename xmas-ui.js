@@ -85,9 +85,10 @@ export function startXm(H){const D=document;xmCss(D);let OFF=0,view=null,iceUI=n
  const chips=D.createElement('div');chips.className='xm-chips';D.body.appendChild(chips);
  const call=async input=>{const sent=Date.now();const o=await H.cloud('xmas',input);if(o&&o.serverNow)OFF=o.serverNow-(sent+Date.now())/2;return o;};
  const evs=o=>{for(const e of (o&&o.ev)||[])if(e.t==='iceAuto')xmPill(img('s5-ice-crystal')+'<b>−'+fmt(e.lost)+'</b> 🥲','bad',4500);};
- async function poll(){if(stopped||busy)return;busy=true;try{const o=await call({type:'status'});if(o){evs(o);if(o.view)onView(o.view);tgN164(o.tugS);}}catch(e){}busy=false;}
+ async function poll(){if(stopped||busy)return;busy=true;try{const o=await call({type:'status'});if(o){evs(o);if(o.view)onView(o.view);tgN164(o.tugS);tgA169(o.tugA);}}catch(e){}busy=false;}
  function later(ms){clearTimeout(pollT);pollT=setTimeout(poll,Math.max(1500,Math.min(ms,5*60000)));}
  /* tug164 🛷 ตัวบอกศึกชักเย่อ (เม็ดเล็ก หายเอง ไม่บังจอ): รอบใหม่เปิด · ได้สนามแล้ว — จำว่าบอกไปแล้วรอบไหน ไม่บอกซ้ำ */
+ /* fix169 🛷📦 ไม่ต้องกดรับ: บอกครั้งเดียวด้วยเม็ดเล็ก แล้วหายเอง ไม่มีอะไรค้างจอ */function tgA169(a){if(!a||stopped)return;const f=n=>Math.floor(Number(n)||0).toLocaleString('en-US');if(a.give>0)xmPill('<i>🧩</i><b>จิ๊กซอว์ศึกชักเย่อเข้ากระเป๋าแล้ว +'+f(a.give)+'</b>','good',4200);else if(a.got>0)xmPill('<i>🛷</i><b>ผลศึกชักเย่อออกแล้ว +'+f(a.got)+' ชิ้น</b>','good',4200);}
  let tgT164=0;function tgN164(t){clearTimeout(tgT164);if(!t||stopped)return;const K='tugN:'+(H.uid||'');let m={};try{m=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}const save=()=>{try{localStorage.setItem(K,JSON.stringify(m));}catch(e){}};
   if(!t.joined&&!t.hot&&m.o!==t.rid){m.o=t.rid;save();xmPill('<i>🛷</i><b>ศึกชักเย่อรอบใหม่เปิดแล้ว!</b> <i>🦌 คอกกวาง</i>','good',5200);}
   const got=()=>{if(m.a!==t.rid){m.a=t.rid;save();xmPill('<i>🛷</i><b>ได้สนามแล้ว! ไปฟักไข่กัน</b>','good',5200);}};

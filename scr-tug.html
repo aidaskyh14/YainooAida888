@@ -108,14 +108,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 </style>
 <div id="app"><div id="bgsnow" aria-hidden="true"></div><div class="hd"><span class="chip" id="hTime" hidden></span><button class="chip" id="hWx" hidden style="padding:3px 7px"></button><i></i><button class="rb" id="hAdm" hidden aria-label="ตั้งค่า">⚙️</button><button class="rb" id="hX" aria-label="กลับคอกกวาง">🦌 คอกกวาง</button></div><div id="sc"></div><div class="bt" id="bt"></div></div>
 <script type="module">
-import {xmCss,xmPill,xmCard,xmSheet} from './xmas-ui.js?h=688c5347';
+import {xmCss,xmPill,xmCard,xmSheet} from './xmas-ui.js?h=e1cc8807';
 const Host=parent.__HOST,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const N=n=>Math.floor(Number(n)||0).toLocaleString('en-US'),jg=c=>'<img class="jg" src="images/s5-jig-'+c+'.webp" alt="">',mix='<img class="jg" src="images/s5-jig-0.webp" alt=""><img class="jg" src="images/s5-jig-5.webp" alt=""><img class="jg" src="images/s5-jig-3.webp" alt="">';
 {const g=document.getElementById('bgsnow');g.innerHTML=Array.from({length:12},(_,k)=>'<i style="left:'+((k*41+7)%96)+'%;font-size:'+(8+(k*5)%10)+'px;opacity:'+(.16+((k*7)%5)/12)+';animation-duration:'+(11+(k*5)%9)+'s;animation-delay:-'+((k*4)%13)+'s;'+(k%4===0?'color:#FFD45A':'')+'">'+(k%4===0?'✦':'❄')+'</i>').join('');}
 xmCss();let R=null,V=null,OFF=0,BUSY=false,prev=null,feed=[],sheet=null,pollT=0,dead=false;const now=()=>Date.now()+OFF;
 /* แผ่นที่เปิดอยู่ (ปิดด้วยปุ่ม/แตะพื้นหลังก็รู้) */const cur=()=>{if(sheet&&!sheet.veil.isConnected)sheet=null;return sheet;},shut=()=>{const s=cur();if(s)s.close();sheet=null;};
 const hms=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');};
-async function call(input,quiet){if(BUSY)return null;BUSY=true;const sent=Date.now();try{const o=await Host.cloud('tug',input);if(o&&o.serverNow)OFF=o.serverNow-(sent+Date.now())/2;if(o&&o.tug)take(o);return o;}catch(e){if(!quiet)xmPill('<i>⚠️</i>'+esc(e.message||'ลองใหม่อีกครั้ง'),'bad',3000);return null;}finally{BUSY=false;}}
+async function call(input,quiet){if(BUSY)return null;BUSY=true;const sent=Date.now();try{const o=await Host.cloud('tug',input);if(o&&o.serverNow)OFF=o.serverNow-(sent+Date.now())/2;if(o&&o.tug)take(o);if(o&&o.auto>0)xmPill('<i>🧩</i><b>จิ๊กซอว์เข้ากระเป๋าแล้ว +'+N(o.auto)+'</b>','good',3600);/* fix169 ไม่ต้องกดรับ */return o;}catch(e){if(!quiet)xmPill('<i>⚠️</i>'+esc(e.message||'ลองใหม่อีกครั้ง'),'bad',3000);return null;}finally{BUSY=false;}}
 function take(o){R=o;V=o.tug;if(V.arena)V.arena.t=[V.arena.t0||[],V.arena.t1||[]];const a=V.arena;
  if(a&&prev&&prev.id===a.id){const old={};prev.t.flat().forEach(m=>old[m.k]=m.pts);for(const m of a.t.flat()){const d=m.pts-(old[m.k]||0);if(d>0&&!m.me)feed.unshift('🥚 <b>'+anon(m,1)+'</b> <b>+'+N(d)+'</b>');else if(d<0&&!m.me)feed.unshift('🌨️ <b>'+anon(m,1)+'</b> <b>−'+N(-d)+'</b>');}for(const s of [0,1])if(a.bell[s]>now()&&!(prev.bell[s]>now()))feed.unshift('🔔 <b>'+(s?'ทีมฟ้า':'ทีมแดง')+'</b> ฟักได้กวาง ระฆังดัง!');feed.length=Math.min(feed.length,2);}
  prev=a?JSON.parse(JSON.stringify(a)):null;render();

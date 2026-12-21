@@ -42,7 +42,7 @@ const CSS=`
 /** วางหน้าในกล่อง el · call(input) = เรียก tugAdminCloud */
 export function tugAdminBox(el,{call,alive=()=>true}={}){const D=el.ownerDocument,W=D.defaultView;
  if(!D.getElementById('tgaCss')){const st=D.createElement('style');st.id='tgaCss';st.textContent=CSS;D.head.appendChild(st);}
- let V=null,busy=false,msg='',msgOk=false,F=null,armed=0,armT=0;const open=new Set();
+ let V=null,busy=false,msg='',msgOk=false,F=null,armed='',armT=0;const open=new Set();
  const fill=()=>{const c=V.cfg||{},s=c.start?th(c.start):{d:'',h:0},e=c.end?th(c.end):{d:'',h:0};F={sd:s.d,sh:s.h,ed:e.d,eh:e.h};};
  const opts=v=>SLOTS.map(h=>'<option value="'+h+'"'+(h===Number(v)?' selected':'')+'>'+p2(h)+':00</option>').join('');
  function draw(){if(!V){el.innerHTML='<div class="tga"><div class="tga-no">'+(msg?esc(msg)+' <button class="tga-b" data-a="rf">ลองอีกครั้ง</button>':'กำลังโหลด… 🛷')+'</div></div>';return;}
@@ -52,8 +52,8 @@ export function tugAdminBox(el,{call,alive=()=>true}={}){const D=el.ownerDocumen
    +'<div class="tga-c"><h4>⚙️ เปิด-ปิดกิจกรรม <small style="font-weight:600;color:#8a6a58">(เวลาไทย)</small></h4><div class="tga-f">'
    +'<span>เริ่ม</span><input type="date" id="tgaSd" value="'+esc(F.sd)+'"><select id="tgaSh" aria-label="เวลาเริ่ม">'+opts(F.sh)+'</select>'
    +'<span>จบ</span><input type="date" id="tgaEd" value="'+esc(F.ed)+'"><select id="tgaEh" aria-label="เวลาจบ">'+opts(F.eh)+'</select></div>'
-   +'<div class="tga-bt"><button class="tga-b" data-a="now"'+dis+'>⏱️ เริ่มรอบนี้เลย</button><button class="tga-b p" data-a="save"'+dis+'>💾 บันทึก</button><button class="tga-b d'+(armed?' arm':'')+'" data-a="off"'+dis+'>'+(armed?'กดอีกครั้งเพื่อปิด':'⛔ ปิดกิจกรรม')+'</button></div>'
-   +'<div class="tga-n">'+(V.cfg.start?'ตั้งไว้: '+th(V.cfg.start).dm+' '+th(V.cfg.start).hm+' ถึง '+th(V.cfg.end).dm+' '+th(V.cfg.end).hm+' · ':'')+'รอบละ 3 ชั่วโมง วันละ 8 รอบ · ตอนปิด ผู้เล่นเห็นแค่ "เร็วๆ นี้" · ปิดแล้วของรอรับของผู้เล่นยังอยู่</div></div>';
+   +'<div class="tga-bt"><button class="tga-b" data-a="now"'+dis+'>⏱️ เริ่มรอบนี้เลย</button><button class="tga-b p" data-a="save"'+dis+'>💾 บันทึก</button>'+(V.on?'<button class="tga-b d'+(armed==='fin'?' arm':'')+'" data-a="fin"'+dis+'>'+(armed==='fin'?'กดอีกครั้งเพื่อยืนยัน':'🏁 จบหลังรอบนี้')+'</button>':'')+'<button class="tga-b d'+(armed==='off'?' arm':'')+'" data-a="off"'+dis+'>'+(armed==='off'?'กดอีกครั้งเพื่อปิด':'⛔ ปิดทันที')+'</button></div>'
+   +'<div class="tga-n">'+(V.cfg.start?'ตั้งไว้: '+th(V.cfg.start).dm+' '+th(V.cfg.start).hm+' ถึง '+th(V.cfg.end).dm+' '+th(V.cfg.end).hm+' · ':'')+'รอบละ 3 ชั่วโมง วันละ 8 รอบ<br>🏁 จบหลังรอบนี้ = จบตามปกติ มีรางวัลอันดับ · ⛔ ปิดทันที = หยุดเดี๋ยวนี้ ไม่มีรางวัลอันดับ<br>จบหรือปิดแล้ว จิ๊กซอว์รอรับของผู้เล่นเข้ากระเป๋าให้เอง</div></div>';
   h+='<div class="tga-c"><h4>🏆 สรุปผู้ชนะแต่ละรอบ</h4>';
   if(!R)h+='<div class="tga-no">— ยังไม่มีรอบ (ตั้งวันเริ่มก่อน) —</div>';
   else{h+='<div class="tga-nav"><button class="tga-b" data-a="prev"'+(busy||R.rid<=V.first?' disabled':'')+' aria-label="รอบก่อน">◀</button><b id="tgaRd">รอบ '+tgaRoundLabel(R)+(R.live?' · กำลังแข่ง':'')+'</b><button class="tga-b" data-a="next"'+(busy||R.rid>=V.last?' disabled':'')+' aria-label="รอบถัดไป">▶</button></div>'
@@ -68,16 +68,17 @@ export function tugAdminBox(el,{call,alive=()=>true}={}){const D=el.ownerDocumen
  async function go(input,done){if(busy)return;read();busy=true;msg='';msgOk=false;if(V)draw();try{const r=await call(input);if(r&&r.cfg){const keep=V&&input.type==='view'?F:null;V=r;if(keep)F=keep;else fill();if(done){msg=done;msgOk=true;}}}catch(e){msg=(e&&e.message)||'โหลดไม่สำเร็จ ลองใหม่';msgOk=false;}busy=false;if(el.isConnected&&alive())draw();}
  async function copy(){const t=tgaText(V);let ok=false;try{await W.navigator.clipboard.writeText(t);ok=true;}catch(e){try{const ta=D.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-999px;top:0';D.body.appendChild(ta);ta.select();ok=D.execCommand('copy');ta.remove();}catch(_){}}
   msg=ok?'คัดลอกสรุปแล้ว':'คัดลอกไม่สำเร็จ ลองกดอีกครั้ง';msgOk=ok;read();draw();}
- const disarm=()=>{armed=0;W.clearTimeout(armT);};
+ const disarm=()=>{armed='';W.clearTimeout(armT);};const arm=k=>{read();armed=k;W.clearTimeout(armT);armT=W.setTimeout(()=>{armed='';if(el.isConnected&&alive()&&!busy){read();draw();}},4000);draw();};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-o]');if(!b||b.disabled||!el.contains(b)||busy)return;
   if(b.dataset.o){const id=b.dataset.o;open.has(id)?open.delete(id):open.add(id);read();draw();return;}
-  const a=b.dataset.a,rid=V&&V.round?V.round.rid:0;if(a!=='off')disarm();
+  const a=b.dataset.a,rid=V&&V.round?V.round.rid:0;if(a!==armed)disarm();
   if(a==='rf')go({type:'view',rid});
   else if(a==='prev')go({type:'view',rid:rid-1});
   else if(a==='next')go({type:'view',rid:rid+1});
   else if(a==='cp')copy();
   else if(a==='now'){read();const t=th(Math.floor((Date.now()+TZ)/(3*H))*3*H-TZ);F.sd=t.d;F.sh=t.h;msg='ใส่เวลาเริ่มเป็นรอบนี้แล้ว เลือกวันจบแล้วกด บันทึก';msgOk=true;draw();}
   else if(a==='save'){read();const start=toMs(F.sd,F.sh),end=toMs(F.ed,F.eh);if(!start||!end){msg='ใส่วันเริ่มและวันจบให้ครบ';msgOk=false;draw();return;}if(!(end>start)){msg='วันจบต้องอยู่หลังวันเริ่ม';msgOk=false;draw();return;}go({type:'cfg',start,end},'บันทึกแล้ว');}
-  else if(a==='off'){if(!armed){read();armed=1;armT=W.setTimeout(()=>{armed=0;if(el.isConnected&&alive()&&!busy){read();draw();}},4000);draw();return;}disarm();go({type:'cfg',start:0,end:0},'ปิดกิจกรรมแล้ว');}});
+  else if(a==='off'){if(armed!=='off'){arm('off');return;}disarm();go({type:'cfg',start:0,end:0},'ปิดกิจกรรมแล้ว');}
+  else if(a==='fin'){if(!V||!V.on||!V.cfg.start)return;if(armed!=='fin'){arm('fin');return;}disarm();const end=(Math.floor((Date.now()+TZ)/(3*H))+1)*3*H-TZ;go({type:'cfg',start:V.cfg.start,end},'ตั้งให้จบหลังรอบนี้แล้ว');}});
  draw();go({type:'view'});
  return {refresh:()=>go({type:'view',rid:V&&V.round?V.round.rid:0}),get view(){return V;}};}
