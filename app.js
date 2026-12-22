@@ -652,7 +652,7 @@ function watchAlerts(){alertStop?.();alertStop=null;demonStop?.();demonStop=null
  /* S4 นครยัยหนู: งานแต่ง/หย่า/นับถอยหลังประกวด เห็นทุกคนทุกหน้า (เอกสารเดียว เปลี่ยนเฉพาะมีเหตุการณ์) */cityStop=onSnapshot(doc(db,'world','city'),snap=>s4CityEvents(snap.exists()?snap.data():null),()=>{});
  /* fix19 🌳 ศึกโคมลอย: ทุกคน (รวมแอดมิน) */
  twStop=startTreeWar({watchState:fn=>onSnapshot(doc(db,'world','treeWar'),snap=>fn(snap.exists()?snap.data():null),()=>{}),watchMine:fn=>onSnapshot(doc(db,'players',S.user.uid,'gameViews','treeWar'),snap=>fn(snap.exists()?snap.data():null),()=>{}),call:input=>httpsCallable(functions,'treeWarActionCloud')({input}).then(r=>r.data),now:()=>Date.now()+serverOffset,toast,screen:()=>S.screen,go:n=>goScreen(n),ledger:()=>sceneSafeAction('ledger',{type:'login'}),hold:()=>RUMOR_HOLD.has(S.screen)||S.navigating||hwOpen()});
- /* fix136 *//* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=e1cc8807').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
+ /* fix136 *//* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=4c3e6888').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
  if(S.admin)return;
  /* fix17 🎭 ไอเทมปีศาจ: ฝั่งคนโดน + กระเป๋า 48 ชม. (อ่าน gameViews/demon ของตัวเองเท่านั้น) */
  demonStop=startDemon({watch:(name,fn)=>onSnapshot(doc(db,'players',S.user.uid,'gameViews',name),snap=>fn(snap.exists()?snap.data():null),()=>{}),act:(sys,input)=>hwOpen()||RUMOR_HOLD.has(S.screen)||S.navigating?cloudAction(sys,input):sys==='demon'&&['settle','sync','seal','pass'].includes(input?.type)&&S.frame&&S.screen?demonQuiet(sys,input):sceneSafeAction(sys,input),now:()=>Date.now()+serverOffset,game:()=>S.P?.g,x17:()=>S.P?.x17||{},uid:S.user.uid,roster:async()=>(await httpsCallable(functions,'gameRoster')({})).data,screen:()=>S.screen});
@@ -907,7 +907,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=63abf4ce'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=d5ff1830'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
