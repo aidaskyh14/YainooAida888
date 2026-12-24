@@ -15,8 +15,11 @@ export function charInfo(){let c=null;try{const H=host();const g=H&&JSON.parse(H
  return {tribe,wear,file:OUTFIT_FILE[wear],rolled:!!(c&&c.tribe)};}
 export function rememberChar(c){try{sessionStorage.setItem('s4char',JSON.stringify(c));}catch(e){}}
 /* ตัวดาวน์โหลด (เก็บผลไว้ต่อหน้า) */
-const BUF={};export function fetchGlb(url){return BUF[url]||(BUF[url]=fetch(url).then(r=>{if(!r.ok)throw new Error('โหลดไม่ได้ '+url);return r.arrayBuffer();}));}
-const PARSED={};export function parseGlb(loader,url,base){return PARSED[url]||(PARSED[url]=fetchGlb(url).then(ab=>new Promise((res,rej)=>loader.parse(ab,base,res,rej))));}
+/* fix176 📱 ดาวน์โหลดพลาดแล้วลบออกจากที่จำ → เรียกใหม่ = โหลดใหม่จริง (เดิมจำผลพลาดไว้จนกว่าจะปิดหน้า) · จดชื่อไฟล์ที่กำลังรอ/ที่พลาดไว้ให้ "รหัสตรวจ" ของหน้าฟาร์ม · ไม่ตั้งเวลาตัดตายตัว: เน็ตช้ายังโหลดจนจบได้เหมือนเดิม */
+const mark176=(u,v)=>{try{const D=window.__ldD;if(D)D.p[String(u).split('/').pop().replace(/\.glb.*$/,'')]=v;}catch(e){}};
+const BUF={};export function fetchGlb(url){if(BUF[url])return BUF[url];mark176(url,1);
+ const p=fetch(url).then(r=>{if(!r.ok)throw new Error('โหลดไม่ได้ '+url);return r.arrayBuffer();});BUF[url]=p;p.catch(()=>{mark176(url,0);try{window.__ldD.x=String(url).split('/').pop().replace(/\.glb.*$/,'');}catch(e){}if(BUF[url]===p)delete BUF[url];});return p;}
+const PARSED={};export function parseGlb(loader,url,base){if(PARSED[url])return PARSED[url];const p=fetchGlb(url).then(ab=>new Promise((res,rej)=>loader.parse(ab,base,res,rej)));PARSED[url]=p;p.then(()=>{mark176(url,0);},()=>{mark176(url,0);if(PARSED[url]===p)delete PARSED[url];});return p;}
 /* ท่ายืนตั้งต้นของทุกกระดูก · names = ชื่อกระดูกที่ต้องการ (ไฟล์ท่าทางล้วน เช่น moves2.glb ไม่มี skin กระดูกเลยเป็น Object3D ธรรมดา ต้องจับด้วยชื่อ) */
 export function restOf(THREE,root,names){root.updateMatrixWorld(true);const rest={};root.traverse(o=>{if(o===root||!o.parent)return;if(o.isBone||(names&&names.has(o.name)))rest[o.name]={p:o.position.clone(),w:o.getWorldQuaternion(new THREE.Quaternion()),pw:o.parent.getWorldQuaternion(new THREE.Quaternion())};});return rest;}
 const boneNames=root=>{const s=new Set();root.traverse(o=>{if(o.isBone)s.add(o.name);});return s;};
@@ -28,18 +31,22 @@ export function retargetClip(THREE,clip,S,Tr){if(!clip)return null;const tracks=
 const stripRoot=g=>{for(const c of g.animations)c.tracks=c.tracks.filter(t=>!(t.name.endsWith('.position')&&/BoneRoot|Armature/.test(t.name)));};
 /* โหลดตัวละคร + ท่าทางครบ (ท่าที่ไม่มีในไฟล์ = ไม่มีใน clips)
    base = path ไปโฟลเดอร์ ch/ จากหน้านี้ เช่น '../ch/' · wearId = ชุดที่ต้องการ (ไม่ใส่ = ชุดที่ใส่อยู่) */
-export async function loadCharacter({THREE,loader,base='../ch/',wear,tribe}={}){
- const info=charInfo();const id=wear&&OUTFIT_FILE[wear]?wear:info.wear;const file=OUTFIT_FILE[id];
- const [punk,mv2,own]=await Promise.all([parseGlb(loader,base+'pink-punk.glb',base),parseGlb(loader,base+'moves2.glb',base).catch(()=>null),file==='pink-punk'?null:parseGlb(loader,base+file+'.glb',base)]);
+export async function loadCharacter({THREE,loader,base='../ch/',wear,tribe,soft}={}){
+ const info=charInfo();const id=wear&&OUTFIT_FILE[wear]?wear:info.wear;let file=OUTFIT_FILE[id];
+ /* fix176 📱 soft = รอ "ชุดที่ใส่อยู่" ไม่เกินกี่มิลลิวินาที (นับจากเริ่มโหลด) · ชุดมาไม่ทัน/โหลดพลาด → คืนชุดพื้นฐาน (pink-punk ที่ต้องโหลดอยู่แล้ว) พร้อม late = สัญญาว่าชุดจริงจะมา ให้หน้านั้นสลับชุดเองทีหลัง */
+ const pOwn=file==='pink-punk'?null:parseGlb(loader,base+file+'.glb',base);let ownVal;if(pOwn)pOwn.then(v=>{ownVal=v;},()=>{ownVal='fail';});
+ const ownW=pOwn&&soft>0?Promise.race([pOwn.catch(()=>'fail'),new Promise(r=>setTimeout(()=>r('late'),soft))]):pOwn;
+ let [punk,mv2,own]=await Promise.all([parseGlb(loader,base+'pink-punk.glb',base),(soft>0?Promise.race([parseGlb(loader,base+'moves2.glb',base).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),Math.max(30000,soft)))]):parseGlb(loader,base+'moves2.glb',base).catch(()=>null)),ownW]);
+ if(own==='late'&&ownVal!==undefined)own=ownVal;/* ชุดมาทันระหว่างรอไฟล์ท่าทาง */let X176={};if(own==='late'||own==='fail'){X176={want:id,fallback:own,late:own==='late'?pOwn:null};own=null;file='pink-punk';}
  stripRoot(punk);if(mv2)stripRoot(mv2);
  const srcBody=punk.scene,body=own?own.scene.clone?cloneSkinned(THREE,own.scene):own.scene:cloneSkinned(THREE,punk.scene);
- /* แคชท่าต่อชุด: ตัวที่สองของชุดเดียวกัน (เพื่อนในนคร/บ่อ) ไม่ต้องย้ายท่าใหม่ → ไม่หน่วง */if(CLIPS_BY_FILE[file])return {body,clips:CLIPS_BY_FILE[file],tribe:info.tribe,wear:id,file,info};
+ /* แคชท่าต่อชุด: ตัวที่สองของชุดเดียวกัน (เพื่อนในนคร/บ่อ) ไม่ต้องย้ายท่าใหม่ → ไม่หน่วง */if(CLIPS_BY_FILE[file])return {body,clips:CLIPS_BY_FILE[file],tribe:info.tribe,wear:id,file,info,...X176};
  const clips={};const find=(list,p)=>list.find(c=>c.name.startsWith(p));
  const NAMES=boneNames(body);const TR=restOf(THREE,body);const SR=file==='pink-punk'?null:restOf(THREE,srcBody);const SR2=mv2?restOf(THREE,mv2.scene,NAMES):null;
  for(const [key,prefix] of Object.entries(MOVES)){let c=find(punk.animations,prefix),fromMv2=false;if(!c&&mv2){c=find(mv2.animations,prefix);fromMv2=true;}if(!c)continue;
   if(fromMv2){/* ท่าใหม่จาก moves2: ย้ายจากท่ายืนของไฟล์ท่าไปท่ายืนของชุดนี้ (รวมชุด punk เอง) */const rc=retargetClip(THREE,c,SR2,TR);if(rc&&rc.tracks.length)clips[key]=rc;}
   else if(SR){const rc=retargetClip(THREE,c,SR,TR);if(rc&&rc.tracks.length)clips[key]=rc;}else clips[key]=c;}
- CLIPS_BY_FILE[file]=clips;return {body,clips,tribe:info.tribe,wear:id,file,info};}
+ CLIPS_BY_FILE[file]=clips;return {body,clips,tribe:info.tribe,wear:id,file,info,...X176};}
 const CLIPS_BY_FILE={};
 function cloneSkinned(THREE,src){/* SkeletonUtils.clone แบบย่อ (ไม่ต้อง import เพิ่ม) */const srcBones=[];src.traverse(o=>{if(o.isBone)srcBones.push(o);});const clone=src.clone(true);const map=new Map();const dst=[];clone.traverse(o=>{if(o.isBone)dst.push(o);});srcBones.forEach((b,i)=>map.set(b,dst[i]));
  clone.traverse(o=>{if(!o.isSkinnedMesh)return;const sk=o.skeleton;const bones=sk.bones.map(b=>map.get(b)||b);o.bind(new THREE.Skeleton(bones,sk.boneInverses),o.bindMatrix);});return clone;}
