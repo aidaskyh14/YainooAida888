@@ -101,7 +101,7 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
   function open(h,dark,locked){sheet.className='dm-sheet'+(dark?' dark':'');sheet.innerHTML=h;void sheet.offsetWidth;sheet.classList.add('on');shade.classList.add('on');lock=!!locked;}
   function close(){sheet.classList.remove('on');shade.classList.remove('on');lock=false;}
   shade.onclick=()=>{if(!lock)close();};
-  async function run(input,quiet,wait){if(busy&&wait){for(let i=0;i<80&&busy;i++)await new Promise(r=>setTimeout(r,250));}if(busy){if(wait&&!quiet)tt(null,'⏳ ระบบกำลังบันทึกรายการอื่น ลองกดอีกครั้งนะ','');return wait?{busy:true}:null;}busy=true;/* fix20: ส่งต่อหัวใจรอรายการอัตโนมัติจบก่อน (เดิมชนกันแล้วขึ้น 'ตอนนี้ไม่ได้') */try{const out=await act('demon',input);if(out?.view){view=out.view;paint();}boomNotice(out?.boom);return out;}catch(e){if(!quiet)tt(null,'🎭 '+esc(e.message||'ลองใหม่อีกครั้ง'),'');return null;}finally{busy=false;}}
+  async function run(input,quiet,wait){if(busy&&wait){for(let i=0;i<80&&busy;i++)await new Promise(r=>setTimeout(r,250));}if(busy){if(wait&&!quiet)tt(null,'⏳ ระบบกำลังบันทึกรายการอื่น ลองกดอีกครั้งนะ','');return wait?{busy:true}:null;}busy=true;/* fix20: ส่งต่อหัวใจรอรายการอัตโนมัติจบก่อน (เดิมชนกันแล้วขึ้น 'ตอนนี้ไม่ได้') */try{const out=await act('demon',input);if(out?.view){view=out.view;paint();}boomNotice(out?.boom,out?.serverNow);return out;}catch(e){if(!quiet)tt(null,'🎭 '+esc(e.message||'ลองใหม่อีกครั้ง'),'');return null;}finally{busy=false;}}
   /* ---------- กระเป๋า 48 ชม. ---------- */
   const bag=()=>{const b=game?.()?.bag?.demon||{};return Object.fromEntries(Object.keys(IT).map(k=>[k,Math.max(0,Math.floor(Number(b[k])||0))]));};
   const lots=()=>{const L=x17?.()?.dm?.b;return Array.isArray(L)?L:[];};
@@ -132,10 +132,12 @@ export function startDemon({watch,act,now,game,x17,uid,roster,screen}){
       const tl=(()=>{try{return demonTossLeft(x17?.()||{},Date.now());}catch(e){return 0;}})();open('<img class="dm-bigimg" src="'+it.img+'" alt=""><h3>🗑️ ทิ้ง'+it.n+'ลงบ่อ?</h3><div class="dm-hint">'+(tl>0?'🆓 วันนี้ทิ้งฟรีได้อีก <b>'+tl+'/'+DEMON_TOSS_FREE+'</b> ชิ้น (ไม่เสียกุศล)':'วันนี้ใช้สิทธิ์ทิ้งฟรี '+DEMON_TOSS_FREE+' ชิ้นครบแล้ว · ทิ้งชิ้นนี้เสีย −'+fmt(it.toss)+' กุศล')+'</div><div class="dm-row"><button class="dm-big devil" id="dmTossGo">🗑️ ทิ้งเลย</button><button class="dm-big dark" id="dmTossNo">ไม่ทิ้ง</button></div>');
       sheet.querySelector('#dmTossNo').onclick=bagSheet;sheet.querySelector('#dmTossGo').onclick=async e=>{e.currentTarget.disabled=true;const out=await run({type:'toss',kind:k});if(out?.toss){close();const [cx,cy]=center();fxt(cx,cy,out.toss.free?'🗑️ ฟรี':'🗑️ −'+fmt(out.toss.amt));tt(it,'ทิ้ง'+it.n+'ลงบ่อแล้ว',out.toss.free?'ฟรี · เหลือฟรีอีก '+out.toss.freeLeft+' ชิ้นวันนี้':'−'+fmt(out.toss.amt));seenDl();}else bagSheet();};});}
   /* ระเบิด/ทิ้งของตัวเอง (x17.dm.dl) */
-  const dlKey='dmDl:'+uid;
-  function seenDl(){const dl=x17?.()?.dm?.dl||[];if(dl[0])ls.set(dlKey,String(dl[0].at));}
-  function boomNotice(list){if(!list?.length)return;const [cx,cy]=center();let tot=0;for(const b of list){tot+=b.amt;tt(IT[b.k],'💥 '+IT[b.k].n+(b.n>1?' ×'+b.n:'')+' ระเบิด (เกิน 48 ชม.)','−'+fmt(b.amt));}boom(cx,cy);fxt(cx,cy,'💥 −'+fmt(tot));seenDl();}
-  function dlCheck(){const dl=x17?.()?.dm?.dl||[],last=Number(ls.get(dlKey)||0);const fresh=dl.filter(r=>r.at>last&&r.w==='boom');if(fresh.length)boomNotice(fresh.map(r=>({k:r.k,n:r.n,amt:r.amt})));else if(dl[0]&&dl[0].at>last)seenDl();}
+  const dlKey='dmDl:'+uid;/* fix175 📱 เครื่องที่เขียน localStorage ไม่ได้ (เต็ม/ถูกปิดกั้น) เคยแจ้งซ้ำทุกวินาที → จำไว้ในหน่วยความจำของหน้า + คุกกี้สำรองด้วย */
+  let dlMem=0;const dlCk='dmDl_'+String(uid).replace(/[^\w]/g,''),ckGet=()=>{try{const m=document.cookie.match(new RegExp('(?:^|; )'+dlCk+'=(\\d+)'));return m?Number(m[1]):0;}catch(e){return 0;}},ckSet=v=>{try{document.cookie=dlCk+'='+v+';path=/;max-age=2592000;SameSite=Lax';}catch(e){}};
+  const dlLast=()=>Math.max(dlMem,Number(ls.get(dlKey)||0)||0,ckGet());
+  function seenDl(at){const dl=x17?.()?.dm?.dl||[];const t=Math.max(Number(at)||0,dl[0]?Number(dl[0].at)||0:0,dlMem);if(!t)return;dlMem=t;if((Number(ls.get(dlKey)||0)||0)<t)ls.set(dlKey,String(t));if(ckGet()<t)ckSet(t);}
+  function boomNotice(list,at){if(!list?.length)return;const [cx,cy]=center();let tot=0;for(const b of list){tot+=b.amt;tt(IT[b.k],'💥 '+IT[b.k].n+(b.n>1?' ×'+b.n:'')+' ระเบิด (เกิน 48 ชม.)','−'+fmt(b.amt));}boom(cx,cy);fxt(cx,cy,'💥 −'+fmt(tot));seenDl(at);}
+  function dlCheck(){const dl=x17?.()?.dm?.dl||[],last=dlLast();const fresh=dl.filter(r=>r.at>last&&r.w==='boom');if(fresh.length)boomNotice(fresh.map(r=>({k:r.k,n:r.n,amt:r.amt})),Math.max(...fresh.map(r=>Number(r.at)||0)));else if(dl[0]&&dl[0].at>last)seenDl();}
   /* ---------- ฝั่งคนโดน ---------- */
   const seenKey='dmSeen:'+uid;let seenAt=Number(ls.get(seenKey)||0),firstView=true;
   const rowKey=r=>r.at+'|'+r.k+'|'+r.w+'|'+(r.n||0)+'|'+(r.amt||0);
