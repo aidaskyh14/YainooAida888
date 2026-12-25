@@ -77,25 +77,25 @@ xmCss();let V=null,J=null,OFF=0,BUSY=false,sel=0,open=null,inv=[],pend=[],flushT
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
 const bit=(hex,i)=>((parseInt(hex[i>>2],16)>>(i&3))&1)===1;
 async function call(input,quiet){if(BUSY)return null;BUSY=true;const sent=Date.now();try{const o=await Host.cloud('xmas',input);if(o&&o.serverNow)OFF=o.serverNow-(sent+Date.now())/2;if(o&&o.view)take(o.view);return o;}catch(e){if(!quiet)xmPill('<i>⚠️</i>'+esc(e.message||'ลองใหม่อีกครั้ง'),'bad',3000);return null;}finally{BUSY=false;}}
-function take(v){V=v;J=v.jig;if(J.open){open=new Uint8Array(1024);for(let i=0;i<1024;i++)open[i]=bit(J.open,i)?1:0;inv=J.inv.slice();}for(const i of pend){if(open&&!open[i]){const c=parseInt(J.grid[i],16);if(inv[c]>0){open[i]=1;inv[c]--;}}}paint();}
+function take(v){V=v;J=v.jig;if(J.open){open=new Uint8Array(1024);for(let i=0;i<1024;i++)open[i]=bit(J.open,i)?1:0;inv=J.inv.slice();}for(const i of pend){if(open&&!open[i]){const c=parseInt(J.grid[i],16);if(inv[c]>=K()){open[i]=1;inv[c]-=K();}}}paint();}
 /* ── กระดาน (canvas เดียว เบาเครื่อง) ── */
 const cv=$('#bd'),cx=cv.getContext('2d');let CS=0;const fade=h=>{const n=parseInt(h.slice(1),16),f=v=>Math.round(v*.2+228*.8);return 'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')';};const FADE=COL.map(fade);
 function drawBoard(pop){if(!J||!J.grid||!open)return;const w=cv.clientWidth||320,dpr=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)){cv.width=cv.height=Math.round(w*dpr);}CS=cv.width/32;cx.clearRect(0,0,cv.width,cv.height);
  for(let i=0;i<1024;i++){const c=parseInt(J.grid[i],16),x=(i%32)*CS,y=Math.floor(i/32)*CS;cx.fillStyle=open[i]?COL[c]:FADE[c];cx.fillRect(x,y,CS+.5,CS+.5);if(!open[i]&&c===sel){cx.strokeStyle='rgba(255,95,134,.55)';cx.lineWidth=Math.max(1,CS*.08);cx.strokeRect(x+CS*.12,y+CS*.12,CS*.76,CS*.76);}}
  if(pop)for(const i of pop){const x=(i%32)*CS,y=Math.floor(i/32)*CS;cx.fillStyle='rgba(255,255,255,.75)';cx.fillRect(x-CS*.2,y-CS*.2,CS*1.4,CS*1.4);}}
 let popT=0;function flash(cells){drawBoard(cells);clearTimeout(popT);popT=setTimeout(()=>drawBoard(),140);}
-const nOpen=()=>{let n=0;for(let i=0;i<1024;i++)n+=open[i];return n;};
-function paint(){if(!J)return;$('#load').hidden=true;$('#main').hidden=false;const fin=J.lv>J.max;$('#lvp').textContent=fin?'🏆 '+J.max+'/'+J.max:'🧩 '+J.lv+'/'+J.max;
+const nOpen=()=>{let n=0;for(let i=0;i<1024;i++)n+=open[i];return n;};/* fix177 🧩 ชิ้นต่อช่องของภาพนี้ (เซิร์ฟเวอร์บอก · ไม่บอก = 1) */const K=()=>Math.max(1,(J&&J.per)|0);
+function paint(){if(!J)return;$('#load').hidden=true;$('#main').hidden=false;const fin=J.lv>J.max;$('#lvp').textContent=fin?'🏆 '+J.max+'/'+J.max:'🧩 '+J.lv+'/'+J.max+(K()>1?' · ช่องละ ×'+K():'');
  if(fin){$('#pB').innerHTML='<div class="panel" style="text-align:center;font-size:60px;margin-top:20px">🏆<div style="font-size:22px">'+J.max+'/'+J.max+' 🎉</div></div>';}
  else if(open){drawBoard();const n=nOpen();$('#cnt').textContent=n+'/1024';$('#pb').style.width=(n/1024*100)+'%';$('#rw').textContent='+'+J.reward;tray();if(J.done&&!pend.length)win();}
  mach();}
 function leftOf(c){let n=0;for(let i=0;i<1024;i++)if(!open[i]&&parseInt(J.grid[i],16)===c)n++;return n;}
-function tray(){$('#tr').innerHTML=COL.map((_,c)=>'<div class="tl'+(c===sel?' on':'')+(inv[c]?'':' zero')+'" data-s="'+c+'"><img src="'+I('s5-jig-'+c)+'" alt="'+TILE_N[c]+'"><b>'+inv[c]+'</b></div>').join('');
- const n=Math.min(leftOf(sel),inv[sel]);$('#put').innerHTML='<img src="'+I('s5-jig-'+sel)+'" alt=""> ×'+n;$('#put').disabled=!n;}
+function tray(){$('#tr').innerHTML=COL.map((_,c)=>'<div class="tl'+(c===sel?' on':'')+(inv[c]>=K()?'':' zero')+'" data-s="'+c+'"><img src="'+I('s5-jig-'+c)+'" alt="'+TILE_N[c]+'"><b>'+inv[c]+'</b></div>').join('');
+ const n=Math.min(leftOf(sel),Math.floor(inv[sel]/K()));$('#put').innerHTML='<img src="'+I('s5-jig-'+sel)+'" alt=""> ×'+n;$('#put').disabled=!n;}
 $('#tr').onclick=e=>{const t=e.target.closest('[data-s]');if(!t)return;sel=+t.dataset.s;tray();drawBoard();};
 cv.addEventListener('pointerdown',e=>{if(!J||!J.grid||J.done||winOn)return;const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*32),y=Math.floor((e.clientY-r.top)/r.height*32);if(x<0||x>31||y<0||y>31)return;const i=y*32+x;if(open[i])return;const c=parseInt(J.grid[i],16);
- if(c!==sel){sel=c;tray();drawBoard();return;}if(inv[c]<1){xmPill('<img src="'+I('s5-jig-'+c)+'" alt=""><b>0</b> 🥲','bad',1600);return;}
- open[i]=1;inv[c]--;pend.push(i);flash([i]);tray();const n=nOpen();$('#cnt').textContent=n+'/1024';$('#pb').style.width=(n/1024*100)+'%';clearTimeout(flushT);flushT=setTimeout(flush,650);});
+ if(c!==sel){sel=c;tray();drawBoard();return;}if(inv[c]<K()){xmPill('<img src="'+I('s5-jig-'+c)+'" alt=""><b>'+inv[c]+(K()>1?'/'+K():'')+'</b> 🥲','bad',1600);return;}
+ open[i]=1;inv[c]-=K();pend.push(i);flash([i]);tray();const n=nOpen();$('#cnt').textContent=n+'/1024';$('#pb').style.width=(n/1024*100)+'%';clearTimeout(flushT);flushT=setTimeout(flush,650);});
 async function flush(){if(!pend.length)return;if(BUSY){flushT=setTimeout(flush,400);return;}const cells=pend.slice();const o=await call({type:'jigPut',cells},true);pend=pend.filter(i=>!cells.includes(i));if(!o){await call({type:'status',full:1},true);}else if(pend.length)flushT=setTimeout(flush,300);}
 $('#put').onclick=async()=>{if(BUSY)return;clearTimeout(flushT);if(pend.length)await flush();const before=open.slice();const o=await call({type:'jigPut',all:1,color:sel});if(o&&o.put){const cells=[];for(let i=0;i<1024;i++)if(open[i]&&!before[i])cells.push(i);flash(cells);xmPill('<img src="'+I('s5-jig-'+sel)+'" alt=""><b>×'+o.put.n+'</b> ✨','good',1800);}};
 /* ── ต่อครบภาพ ── */
