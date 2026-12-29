@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
 import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=d1b4b962';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=95094f07';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=3396d51b';
 import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=66a4348c';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=5a1c62db';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=858d3493';
 import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=0aaa6cf4';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
-import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=20939e1e';
+import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=cc5e34a6';
 import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=d48ae17e';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=31763db9';
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=be182238';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=e8ae1e0b';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=e065e097';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=00d9fff0';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -358,12 +358,12 @@ function renderLogin() {
   const openCard = (x, y) => { if (card.classList.contains('open')) return; tro.classList.remove('on'); hofOn = false; const r = card.getBoundingClientRect(); FX.light(x ?? r.left + r.width / 2, y ?? r.top + r.height / 2); card.classList.add('open'); start.classList.add('hide'); };
   /* ท่าเปิด: วาดวงกลม (กวาดมุมรอบจุดกึ่งกลางเส้น ≥ ~300°) หรือแตะรัว 5 ครั้งใน 2.5 วิ · ช่วงปิดซีซั่น = ขึ้นข้อความ (แอดมิน: กดค้าง 3 วิ) */
   const isCircle = p => { if (p.length < 10) return false; let cx = 0, cy = 0; for (const q of p) { cx += q[0]; cy += q[1]; } cx /= p.length; cy /= p.length; let rs = 0; for (const q of p) rs += Math.hypot(q[0] - cx, q[1] - cy); if (rs / p.length < 16) return false; let sw = 0, pa = Math.atan2(p[0][1] - cy, p[0][0] - cx); for (let i = 1; i < p.length; i++) { const a = Math.atan2(p[i][1] - cy, p[i][0] - cx); let d = a - pa; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; sw += d; pa = a; } return Math.abs(sw) >= 5.2; };
-  const trigger = (x, y) => { if (S4_CLOSED) loadSettings().then(() => { if (S4_CLOSED) showMsg(); else openCard(x, y); }); else openCard(x, y); };
+  const trigger = (x, y) => openCard(x, y);/* s6: วาดวงกลม/แตะ 3 ครั้ง เปิดกรอบล็อกอินได้เสมอ เหมือนซีซั่น 5 */
   let path = null, holdT = 0; const TAPS = [];
   start.addEventListener('pointerdown', e => { path = [[e.clientX, e.clientY]]; try { start.setPointerCapture(e.pointerId); } catch (_) {} clearTimeout(holdT); if (S4_CLOSED) holdT = setTimeout(() => { path = null; openCard(e.clientX, e.clientY); }, 3000); });
   start.addEventListener('pointermove', e => { if (!path) return; const l = path[path.length - 1]; if (Math.hypot(e.clientX - l[0], e.clientY - l[1]) < 4) return; if (path.length > 6) clearTimeout(holdT); path.push([e.clientX, e.clientY]); FX.trail(e.clientX, e.clientY); if (path.length > 400) path.shift();
     if (isCircle(path)) { let cx = 0, cy = 0; for (const q of path) { cx += q[0]; cy += q[1]; } cx /= path.length; cy /= path.length; path = null; clearTimeout(holdT); trigger(cx, cy); } });
-  const endP = () => { clearTimeout(holdT); if (path && path.length < 4) { const n = performance.now(), q = path[path.length - 1]; TAPS.push(n); while (TAPS.length && n - TAPS[0] > 2500) TAPS.shift(); if (TAPS.length >= 5) { TAPS.length = 0; trigger(q[0], q[1]); } } path = null; };
+  const endP = () => { clearTimeout(holdT); if (path && path.length < 4) { const n = performance.now(), q = path[path.length - 1]; TAPS.push(n); while (TAPS.length && n - TAPS[0] > 2500) TAPS.shift(); if (TAPS.length >= 3) { TAPS.length = 0; trigger(q[0], q[1]); } } path = null; };
   start.addEventListener('pointerup', endP); start.addEventListener('pointercancel', endP); start.addEventListener('contextmenu', e => e.preventDefault());
   $('#lclose').onclick = () => { card.classList.remove('open'); start.classList.remove('hide'); };
   // หอเกียรติยศ
@@ -819,7 +819,7 @@ function hostSet(k, v, scope) {
 }
 /* fix36 🔔 กระดิ่งกุศลลด · fix37: การ์ดแจ้งเตือนน่ารัก มีรูปไอเทม/ไอคอน เด้งใต้กระดิ่ง ไม่บังจอ · แตะ = รายการย้อนหลัง (มีรูป) */
 window.__s4bell=(()=>{const PIC=w=>/กล่องดนตรี/.test(w)?'images/prank-musicbox.webp':/นาฬิกา/.test(w)?'images/prank-hourglass.webp':/หีบ/.test(w)?'images/prank-coffin.webp':/หัวใจ/.test(w)?'images/prank-heart.webp':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'images/s5mk-poison-1.webp':/แกล้ง|ปีศาจ|จอมแสบ/.test(w)?'images/prank-bat.webp':null;
- const ICON=w=>/ระเบิด/.test(w)?'💥':/ปีศาจ|จอมแสบ|หีบของขวัญ|กล่องดนตรี|นาฬิกาทราย|หัวใจทับทิม|แกล้ง/.test(w)?'😈':/ปล้น/.test(w)?'🏴‍☠️':/ตัด/.test(w)?'🪓':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'❄️':/โคม|ศึก/.test(w)?'🏮':/นคร|ของขวัญ|แต่งงาน/.test(w)?'🏙️':/เรือ|แข่ง/.test(w)?'🚣':'📉';
+ const ICON=w=>/ระเบิด/.test(w)?'💥':/ปีศาจ|จอมแสบ|หีบของขวัญ|หีบของเล่น|กล่องดนตรี|นาฬิกาทราย|หัวใจทับทิม|แกล้ง/.test(w)?'😈':/ปล้น/.test(w)?'🏴‍☠️':/ตัด/.test(w)?'🪓':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'❄️':/โคม|ศึก/.test(w)?'🏮':/นคร|ของขวัญ|แต่งงาน/.test(w)?'🏙️':/เรือ|แข่ง/.test(w)?'🚣':'📉';
  const TITLE=w=>/ระเบิดคาตัว/.test(w)?'ระเบิดคาตัว!':/โดนแกล้ง/.test(w)?'โดนแกล้งแล้ว!':/ปล้น/.test(w)?'โดนปล้น!':/ตัด/.test(w)?'โดนตัดต้นไม้!':/ขวด|ยาพิษ|ของแกล้ง|โดนปา/.test(w)?'โดนของแกล้ง!':'กุศลถูกหัก';
  const seenKey=()=>'s4bell-seen-'+(S.user&&S.user.uid||'');let rows=[],lastAt=0;
  const label=x=>{let txt='',d=x.delta;if(x.note)txt=x.note;else if(x.why&&x.why.length){const w=x.why[0];txt=w.t+' '+(w.msg||'');d=w.m||x.delta;}else txt=x.src==='client'?'กุศลลดจากเครื่องผู้เล่น ('+(x.system||'หน้าเกม')+')':'ระบบ '+(x.system||'')+' '+(x.type||'');
@@ -906,7 +906,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=61e9e0ab'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=e099dd72'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1333,16 +1333,36 @@ async function tabReset(){/* s6reset 🧹 รีเซ็ตเริ่มซ�
  const rem=r=>{const a=Object.entries(r.removed||{}).map(([k,n])=>esc(GN[k]||k)+' <b>'+fmt(n)+'</b>');return a.length?a.join('<br>'):(r.admin?'👑 ของแอดมินอยู่ครบ':'-');},cards=r=>{const n=Object.values(r.cards||{}).reduce((a,b)=>a+(Number(b)||0),0);return n?fmt(n)+' ใบ':'-';},mail=r=>{const m=r.mail||{};return m.n?(m.kusal?'กุศล '+fm(m.kusal)+' ':'')+(m.coins?'เหรียญ '+fmt(m.coins)+' ':'')+(m.items?'ของ '+fmt(m.items)+' ชิ้น ':'')+'('+m.n+' ซอง)':'-';};
  const head='<tr><th>ชื่อ</th><th>กุศล → 0</th><th>เหรียญ → 0</th><th>ของคริสต์มาส/ปีใหม่ที่จะเป็น 0</th><th>บัตร ATM เก่า</th><th>ในจดหมายที่ยังไม่รับ</th><th>รายการค้าง</th><th>ของอื่นในเซฟ</th></tr>';
  const line=r=>'<tr><td>'+esc(r.name)+(r.admin?' 👑':'')+(r.done?' <small>(ทำแล้ว)</small>':'')+'</td><td>'+fm(r.merit||0)+'</td><td>'+(r.admin?'ไม่แตะ':fmt(r.coins||0))+'</td><td style="font-size:.78rem">'+rem(r)+'</td><td>'+cards(r)+'</td><td style="font-size:.78rem">'+mail(r)+'</td><td>'+(r.ledger||0)+'</td><td'+(r.ok===false?' class="warn">✗ '+esc(String(r.why||'')):'>ครบ ✓')+'</td></tr>';
+ /* s6rod 🎣 รีเซ็ตเบ็ดตกปลา (เบ็ด 4 คันของซีซั่น 6 เป็นของใหม่ ไม่ต่อจากของเดิม) — ทุกคนยกเว้นแอดมิน · แตะเฉพาะเบ็ด */
+ let rodPv=null,rodRes=null;const RODK=['bamboo','moon','honey','sakura'];
+ const rodHead='<tr><th>ชื่อ</th><th>ดาวคาร์นิวัล</th><th>ม้าหมุน</th><th>ป๊อปคอร์น</th><th>ลูกกวาดสายรุ้ง</th><th>ในจดหมายที่ยังไม่รับ</th><th>ของอื่นในเซฟ</th></tr>';
+ const rodLine=r=>'<tr><td>'+esc(r.name)+'</td>'+RODK.map(k=>'<td>'+fmt((r.rods||{})[k]||0)+'</td>').join('')+'<td>'+(r.mail?fmt(r.mail)+' อัน':'-')+'</td><td'+(r.ok===false?' class="warn">✗ '+esc(String(r.why||'')):'>ครบ ✓')+'</td></tr>';
+ const rodBox=()=>'<div class="box" id="rodBox6"><h3>🎣 รีเซ็ตเบ็ดตกปลา (เบ็ดใหม่ซีซั่น 6)</h3>'
+  +'<p class="note">เบ็ด 4 คันของซีซั่น 6 เป็นของใหม่ ไม่ต่อจากเบ็ดซีซั่น 5 → <b>เบ็ดในกระเป๋าทุกคน → 0</b> และ<b>เบ็ดในจดหมายที่ยังไม่รับ</b>ถูกเอาออก · <b>ยกเว้นแอดมิน</b> (ไม่แตะ)<br>ไม่แตะ: กุศล เหรียญ ปลา ของอื่นทุกชิ้น · คนที่ไม่มีเบ็ดเลยไม่ถูกแตะ · คนที่ถูกล้างเบ็ดต้องเข้าเกมใหม่ 1 ครั้ง<br>ทำได้ครั้งเดียว (กันกดซ้ำแล้วไปล้างเบ็ดใหม่ที่ผู้เล่นได้มาทีหลัง) · สำรองจำนวนเดิมไว้ที่ resetBackups6 ก่อนทุกครั้ง</p>'
+  +(st.rodAt?'<p class="warn">✅ รีเซ็ตเบ็ดทำไปแล้วเมื่อ '+when(st.rodAt)+' ('+(st.rodCount||0)+' คน)</p>':'<p class="note">ยังไม่เคยรีเซ็ตเบ็ด</p>')
+  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rodPv6">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rodOut6" style="margin-top:.5rem"></div></div>';
+ const rodOut=()=>{const o=$('#rodOut6');if(!o)return;
+  if(rodRes){o.innerHTML='<h4>✅ ล้างเบ็ดแล้ว '+rodRes.rows.length+' คน · เบ็ด '+fmt(rodRes.rows.reduce((a,r)=>a+(r.n||0),0))+' อัน · ในจดหมาย '+fmt(rodRes.rows.reduce((a,r)=>a+(r.mail||0),0))+' อัน'+(rodRes.errors.length?' · ❌ ผิดพลาด '+rodRes.errors.length:'')+'</h4>'+(rodRes.rows.length?'<div style="max-height:18rem;overflow:auto"><table class="pl">'+rodHead+rodRes.rows.map(rodLine).join('')+'</table></div>':'')+rodRes.errors.map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join('');return;}
+  if(!rodPv)return;const p=rodPv,t=p.tot||{};
+  o.innerHTML='<h4>ขั้น 1 ผล: ผู้เล่น '+p.total+' คน (ไม่รวมแอดมิน) · '+(t.people?'<span class="warn">มีเบ็ดซีซั่น 5: '+t.people+' คน</span> · ในกระเป๋า '+fmt(t.rods||0)+' อัน · ในจดหมาย '+fmt(t.mail||0)+' อัน':'✅ ไม่มีใครมีเบ็ดเหลือแล้ว')+(t.bad?' · <span class="warn">⚠️ เซฟไม่ตรง/อ่านไม่ได้ '+t.bad+' คน (จะไม่แตะคนนั้น)</span>':'')+'</h4>'
+   +(p.rows.length?'<div style="max-height:18rem;overflow:auto"><table class="pl">'+rodHead+p.rows.map(rodLine).join('')+'</table></div>':'')
+   +(t.people?'<div style="margin-top:.6rem;border-top:2px dashed #F3E9DE;padding-top:.5rem"><b>ขั้น 2 ล้างเบ็ดจริง</b><p class="note">พิมพ์คำว่า <b>รีเซ็ตเบ็ด</b> แล้วกดปุ่ม · ย้อนกลับเองไม่ได้ (มีสำรองใน resetBackups6)</p><div class="row" style="gap:.4rem;flex-wrap:wrap"><input id="rodC6" placeholder="พิมพ์ รีเซ็ตเบ็ด" style="padding:.4rem .6rem;border:2px solid #F3E9DE;border-radius:.6rem;font:inherit"><button class="btn sm" id="rodGo6" style="background:#e23c3c;color:#fff">🎣 ล้างเบ็ดจริง ทุกคน</button>'+(st.rodAt?'<label style="font-size:.75rem"><input type="checkbox" id="rodF6"> ทำซ้ำอีกรอบ (จะล้างเบ็ดที่ได้มาหลังรอบแรกด้วย)</label>':'')+'</div></div>':'');
+  const g=$('#rodGo6');if(!g)return;g.onclick=async()=>{if(g.disabled)return;const c=$('#rodC6').value.trim();if(c!=='รีเซ็ตเบ็ด')return toast('พิมพ์คำว่า รีเซ็ตเบ็ด ก่อน');if(st.rodAt&&!($('#rodF6')&&$('#rodF6').checked))return toast('รีเซ็ตเบ็ดทำไปแล้ว ถ้าจะทำซ้ำให้ติ๊ก ทำซ้ำอีกรอบ');
+   g.disabled=true;g.textContent='⏳ กำลังล้างเบ็ด… ห้ามปิดหน้า';const force=!!($('#rodF6')&&$('#rodF6').checked),acc={rows:[],errors:[]};let after='';
+   try{for(let n=0;n<400;n++){const r=await call({type:'rods',confirm:c,force,max:25,after,prevErrors:acc.errors.length>0,prevCount:acc.rows.length});acc.rows.push(...(r.rows||[]));acc.errors.push(...(r.errors||[]));after=r.next||'';if(!(r.left>0)||!after)break;g.textContent='⏳ กำลังล้างเบ็ด… '+((r.total||0)-r.left)+'/'+(r.total||0)+' คน ห้ามปิดหน้า';}
+    rodRes=acc;rodPv=null;toast('🎣 ล้างเบ็ดเสร็จ '+acc.rows.length+' คน');try{st=await call({type:'status'});}catch(e){}draw();}
+   catch(e){g.disabled=false;g.textContent='🎣 ล้างเบ็ดจริง ทุกคน';toast(acc.rows.length?'ทำไปแล้ว '+acc.rows.length+' คน แล้วสะดุด ('+thaiError(e)+') · กดอีกครั้งเพื่อทำต่อ':thaiError(e));}};};
+ const rodWire=()=>{const b=$('#rodPv6');if(!b)return;b.onclick=async()=>{const o=$('#rodOut6');if(b.disabled)return;b.disabled=true;o.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{rodPv=await call({type:'rods-preview'});rodRes=null;rodOut();}catch(e){o.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}b.disabled=false;};rodOut();};
  const draw=()=>{B.innerHTML='<div class="box"><h3>🧹 รีเซ็ตเริ่มซีซั่น 6</h3>'
   +'<p class="note"><b>กุศล → 0</b> ทุกคน (รวมหน้าอันดับ) · <b>เหรียญ → 0</b> และ <b>ของคริสต์มาส/ปีใหม่ในกระเป๋า → 0</b> ทุกคนยกเว้นแอดมิน · <b>บัตร ATM ซีซั่น 5 และก่อนหน้า</b> ลบทุกคน + ล้าง PIN/ประวัติตู้<br>กันกุศลเด้งกลับ: กุศล/เหรียญ/ของคริสต์มาส/บัตรเก่า ใน<b>จดหมายที่ยังไม่รับ</b>ถูกเอาออก · ล้างรายการค้างและสถานะกิจกรรมซีซั่น 5 (จิ๊กซอว์เดิม กวาง ปลาทอง ชักเย่อ สลาก ฯลฯ) · เครื่องที่เปิดเกมค้างต้องเข้าเกมใหม่<br>ไม่แตะ: ของอื่นทุกชิ้นในกระเป๋า · ของตกแต่ง · ชุด · สัตว์ · ฟาร์ม · เลเวล · ตัวละคร<br>ตรวจเซฟทุกคนก่อนเขียน (ต่างจากเดิมเฉพาะรายการข้างบน) · สำรองเซฟเดิมไว้ที่ resetBackups6 ก่อนทุกครั้ง</p>'
   +(st.resetAt?'<p class="warn">✅ รีเซ็ตทั้งหมดทำไปแล้วเมื่อ '+when(st.resetAt)+' ('+st.resetCount+' คน)</p><p class="note">ก่อนเปิดซีซั่น: กด <b>ดูก่อน</b> อีกครั้ง ถ้ามีใครยังไม่เป็น 0 (เช่น มีรางวัลค้างส่งเข้ามาทีหลัง) ให้ติ๊ก <b>กวาดซ้ำทุกคน</b> แล้วรีเซ็ตอีกรอบ · สำรองชุดแรกไม่ถูกทับ</p>':'<p class="note">ยังไม่เคยรีเซ็ตทั้งหมดในซีซั่นนี้</p>')
   +(st.open?'<p class="warn">⚠️ ตอนนี้ซีซั่นเปิดให้ผู้เล่นอยู่ — รีเซ็ตทั้งหมด/กวาดซ้ำทำไม่ได้จนกว่าจะปิดซีซั่น (ตั้งค่า → ปิดซีซั่น 6) · รีเซ็ตรายคนยังทำได้</p>':'')
   +'<div class="row" style="gap:.4rem;flex-wrap:wrap;margin:.4rem 0"><label><input type="radio" name="rsM" value="all" '+(mode==='all'?'checked':'')+'> ทุกคน (รวมแอดมิน)</label><label><input type="radio" name="rsM" value="one" '+(mode==='one'?'checked':'')+'> รายคน</label>'
   +'<select id="rsU" '+(mode==='one'?'':'disabled')+' style="padding:.35rem;border-radius:.5rem;border:2px solid #F3E9DE;font:inherit">'+roster.map(x=>'<option value="'+esc(x.uid)+'">'+esc(x.name)+(x.admin?' 👑':'')+'</option>').join('')+'</select></div>'
-  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>';
+  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>'+rodBox();
   B.querySelectorAll('[name=rsM]').forEach(r=>r.onchange=()=>{mode=r.value;preview=null;result=null;draw();});
   $('#rsPv').onclick=async()=>{const o=$('#rsOut'),b=$('#rsPv');if(b.disabled)return;b.disabled=true;o.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{preview=await call({type:'preview',all:mode==='all',uid:$('#rsU').value});result=null;drawOut();}catch(e){o.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}b.disabled=false;};
-  drawOut();};
+  rodWire();drawOut();};
  const drawOut=()=>{const o=$('#rsOut');if(!o)return;
   if(result){o.innerHTML='<h4>✅ รีเซ็ตแล้ว '+result.rows.length+' คน'+(result.skipped?' · ข้ามคนที่ทำแล้ว '+result.skipped:'')+(result.clean?' · เป็น 0 อยู่แล้ว '+result.clean+' คน':'')+(result.errors.length?' · ❌ ผิดพลาด '+result.errors.length:'')+'</h4><div style="max-height:18rem;overflow:auto"><table class="pl">'+head+result.rows.map(line).join('')+'</table></div>'+result.errors.map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join('')
    +(result.rows.some(r=>r.uid===S.user.uid)?'<p class="warn" id="rsRl">⚠️ บัญชีแอดมินถูกรีเซ็ตด้วย เครื่องนี้ยังถือข้อมูลก่อนรีเซ็ตอยู่ → กดโหลดเกมใหม่ 1 ครั้งก่อนทำอย่างอื่น (ส่งบัตร ATM / ดูก่อนซ้ำ / เปิดซีซั่น)</p><button class="btn sm" id="rsReload">🔄 โหลดเกมใหม่</button>':'');
@@ -1364,10 +1384,10 @@ async function tabReset(){/* s6reset 🧹 รีเซ็ตเริ่มซ�
 function s6Dirty(r){const m=r.mail||{};return r.ok===false||(Number(r.merit)||0)!==0||(!r.admin&&(Number(r.coins)||0)!==0)||Object.values(r.removed||{}).some(n=>Number(n)>0)||Object.values(r.cards||{}).some(n=>Number(n)>0)||(Number(m.n)||0)>0||(Number(r.ledger)||0)>0||(Number(r.dm)||0)!==0;}/* สถานะกิจกรรม (x17) ไม่นับ: แค่เปิดหน้ากิจกรรมก็ถูกสร้างใหม่เป็นค่าเริ่มต้น */
 /* s6: ก่อนเปิดซีซั่น ตรวจจากเซิร์ฟเวอร์ว่าทุกคนเริ่มที่ 0 จริง (อ่านอย่างเดียว ไม่แก้อะไร) → ข้อความสำหรับกล่องยืนยัน */
 async function s6OpenCheck(){const call=input=>httpsCallable(functions,'adminResetCloud',{timeout:540000})({...input,s6:1,session:S.sessionId}).then(r=>r.data);
- const st=await call({type:'status'});if(!st.resetAt)return '<p class="warn">⚠️ ยังไม่ได้รีเซ็ตเริ่มซีซั่น 6 (ศูนย์แอดมิน → 🧹 รีเซ็ต) — ถ้าเปิดตอนนี้ ผู้เล่นจะเข้ามาพร้อมกุศลและของซีซั่น 5</p>';
+ const st=await call({type:'status'});if(!st.resetAt)return '<p class="warn">⚠️ ยังไม่ได้รีเซ็ตเริ่มซีซั่น 6 (ศูนย์แอดมิน → 🧹 เริ่มศูนย์) — ถ้าเปิดตอนนี้ ผู้เล่นจะเข้ามาพร้อมกุศลและของซีซั่น 5</p>';
  const pv=await call({type:'preview',all:true}),bad=(pv.rows||[]).filter(s6Dirty);
  if(!bad.length)return '<p class="ok">✅ ตรวจแล้ว '+pv.rows.length+' คน: กุศล เหรียญ ของคริสต์มาส บัตรเก่า จดหมาย เป็น 0 ครบ พร้อมเปิด</p>';
- return '<p class="warn">⚠️ มี '+bad.length+' คนที่ยังไม่เป็น 0 (มีของเข้ามาหลังรีเซ็ต): '+bad.slice(0,6).map(r=>esc(r.name)).join(', ')+(bad.length>6?' …':'')+'<br>แนะนำ: กดยกเลิก → 🧹 รีเซ็ต → ดูก่อน → ติ๊ก กวาดซ้ำทุกคน → รีเซ็ต แล้วค่อยกลับมาเปิด</p>';}
+ return '<p class="warn">⚠️ มี '+bad.length+' คนที่ยังไม่เป็น 0 (มีของเข้ามาหลังรีเซ็ต): '+bad.slice(0,6).map(r=>esc(r.name)).join(', ')+(bad.length>6?' …':'')+'<br>แนะนำ: กดยกเลิก → 🧹 เริ่มศูนย์ → ดูก่อน → ติ๊ก กวาดซ้ำทุกคน → รีเซ็ต แล้วค่อยกลับมาเปิด</p>';}
 async function tabInventory() {
   const B = $('#aBody'); B.textContent = 'กำลังโหลดรายชื่อ…';
   try {

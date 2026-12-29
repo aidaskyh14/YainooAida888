@@ -2,7 +2,7 @@
    · วันละ 2 รอบ (เวลาไทย): 03:00–12:00 และ 15:00–24:00 (พัก 3 ชม.) · จบรอบ +5 นาทีเปิดการ์ด เลือกภายใน 10 นาที · ที่เหลือเป็นพักเบรก
    · แต้มจากกิจกรรม 1–10 แต้มต่อครั้ง (ไม่จำกัดต่อคน) · ต้นไม้ 12 ขั้นตามแต้มสูงสุดของบ้านในรอบ (โดนขวานต้นไม่หด)
    · บ้านชนะ: ทุกคนเลือกแผ่นป้ายกุศลคว่ำ 1 ใบ · สุ่ม 1 คนเปิดการ์ดแกล้ง 1 ใบ (ปล้นเสบียง/ตัดบ้าน/ตัดทุกบ้าน/ตัด 4 คน) */
-import {FISH} from './fishing-catalog.js?h=c46f0b72';
+import {FISH} from './fishing-catalog.js?h=cd5292ce';
 import {FOOD_RECIPES} from './food-craft-engine.js?h=2b900dc0';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const TW_TH=[0,150,400,750,1200,1800,2600,3600,4800,6200,7800,9600];
@@ -67,7 +67,7 @@ export const TW_ROB_PATHS=['bag.item.boxdog','bag.box.cat','bag.box.hamster','ba
  'bag.rod.bamboo','bag.rod.moon','bag.rod.honey','bag.rod.sakura','bag.boost.bait','bag.fishing.crab'];
 export const TW_ROB_NAME={'bag.item.boxdog':'กล่องสุ่มหมา','bag.box.cat':'กล่องสุ่มแมว','bag.box.hamster':'กล่องสุ่มแฮมสเตอร์','bag.box.plant':'กล่องสุ่มพืช','bag.box.fruit':'กล่องสุ่มผลไม้','bag.box.mahakusal':'กล่องสุ่มมหากุศล','bag.birdbox.ostrich':'กล่องสุ่มนกกระจอกเทศ','bag.birdbox.dodo':'กล่องสุ่มโดโด้','sub.alpaca.bag.box':'กล่องสุ่มอัลปาก้า',
  'bag.item.hat':'หมวกกะลาสี','sub.alpaca.bag.wool':'ขนอัลปาก้า','bag.item.musicbox':'กล่องดนตรี','bag.item.battery':'แบตเตอรี่โรงงาน','bag.item.pestle':'สากกะเบือ','bag.item.cake':'เค้ก','bag.item.coconut':'มะพร้าว','bag.wine.moon':'ไวน์จันทร์','bag.wine.rose':'ไวน์กุหลาบ','bag.wine.blood':'ไวน์ทับทิม','bag.wine.eclipse':'ไวน์สุริยคราส',
- 'bag.rod.bamboo':'เบ็ดพลุทอง','bag.rod.moon':'เบ็ดเกล็ดหิมะ','bag.rod.honey':'เบ็ดขนมปังขิง','bag.rod.sakura':'เบ็ดไม้เท้าลูกกวาด','bag.boost.bait':'เหยื่อวิเศษ','bag.fishing.crab':'กรรไกรปู',coins:'เหรียญวันเด็ก'};
+ 'bag.rod.bamboo':'เบ็ดดาวคาร์นิวัล','bag.rod.moon':'เบ็ดม้าหมุน','bag.rod.honey':'เบ็ดป๊อปคอร์น','bag.rod.sakura':'เบ็ดลูกกวาดสายรุ้ง','bag.boost.bait':'เหยื่อวิเศษ','bag.fishing.crab':'กรรไกรปู',coins:'เหรียญวันเด็ก'};
 const getP=(g,p)=>{const v=p.split('.').reduce((o,k)=>o?.[k],g);return Number.isSafeInteger(v)&&v>0?v:0;};
 const setP=(g,p,n)=>{const ks=p.split('.'),last=ks.pop();let o=g;for(const k of ks){o[k] ||= {};o=o[k];}o[last]=n;};
 /* เอาของออกรวมไม่เกิน need ชิ้น · แต่ละชนิดไม่เกินครึ่งหนึ่งของที่มี (ครั้งนี้) · coins = เหรียญวันเด็กบนบัญชี */

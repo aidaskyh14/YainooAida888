@@ -27,11 +27,11 @@
       const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),20000);
       let response,html;
       try {
-        response=await fetch('scr-farm.html?v=ss4-nakorn1&h=f8aedd99',{signal:ctrl.signal});
-        if(!response.ok)throw new Error('scr-farm.html?h=f8aedd99');html=await response.text();
+        response=await fetch('scr-farm.html?v=ss4-nakorn1&h=cc0aea08',{signal:ctrl.signal});
+        if(!response.ok)throw new Error('scr-farm.html?h=cc0aea08');html=await response.text();
       } finally { clearTimeout(timer); }
       const urls=[...new Set([...html.matchAll(/images\/[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g|gif)/g)].map(m=>m[0]))];
-      urls.push('images/s5-load-pig-toss-4x4.webp');
+      urls.push('images/s6-load-pig-4x4.webp');/* s6: น้องผึ้งนั่งรถไฟเหาะ */
       const failures=[];let next=0,done=1;const total=urls.length+1;
       progress(done,total,'🖼️ กำลังโหลดภาพในสวน…');
       await Promise.all(Array.from({length:Math.min(6,urls.length)},async()=>{

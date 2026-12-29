@@ -9,8 +9,8 @@ const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศล�
  worm:{n:'ปล่อยหนอน',icon:'🪱',img:'prank-worm',pay:['candy',20],merit:1.25,broom:50,plot:true,desc:'หนอนกินผัก แปลงนี้หยุดโตและเก็บไม่ได้'},
  dry:{n:'ดินแห้งแตกระแหง',icon:'🏜️',img:'prank-dry',pay:['candle',15],merit:1.25,broom:50,plot:true,desc:'ดินแห้ง ผักหยุดโต'},
  snail:{n:'หอยทากเกาะแปลง',icon:'🐌',img:'prank-snail',pay:['web',15],merit:1.5,broom:75,plot:true,desc:'หอยทากเกาะ ผักหยุดโต'},
- pumpkin:{n:'ก้อนหิมะยักษ์ทับแปลง',icon:'☃️',img:'prank-pumpkin',pay:['pumpkin',5],merit:2,broom:125,plot:true,desc:'ก้อนหิมะยักษ์นั่งทับ เก็บ/ถอนไม่ได้'},
- bat:{n:'พายุหิมะบังสวน',icon:'🌨️',img:'prank-bat',pay:['bat',20],merit:1.5,broom:75,plot:false,desc:'สวนมืดสนิท ฟ้าผ่าเป็นระยะ'},
+ pumpkin:{n:'ไข่ไดโนเสาร์ยักษ์ทับแปลง',icon:'🥚',img:'prank-pumpkin',pay:['pumpkin',5],merit:2,broom:125,plot:true,desc:'ไข่ไดโนเสาร์ยักษ์นั่งทับ เก็บ/ถอนไม่ได้'},
+ bat:{n:'พายุฝนจอมซนบังสวน',icon:'⛈️',img:'prank-bat',pay:['bat',20],merit:1.5,broom:75,plot:false,desc:'สวนมืดสนิท ฟ้าผ่าเป็นระยะ'},
  sign:{n:'ปักป้ายแซว',icon:'🪧',img:'prank-sign',pay:['candy',5],merit:1,broom:25,plot:false,desc:'เจ้าของสวนต้องเปิดอ่าน'}};
 export const HW_NAMES={candy:'อมยิ้มสายรุ้ง',candle:'ลูกโป่งดาว',web:'เป้ผจญภัย',pumpkin:'กล่องของเล่น',bat:'กังหันลมวิเศษ',broom:'จรวดทอง'};
 export const PRANK_MSGS=['ปลูกบ้างนะผักอ่ะเล่นแต่มินิเกม','นอนบ้างนะจ๊ะ จะชนะให้ได้เลยมั้ง','อย่างอแงค่ะ','จุ๊กกรู้วววว มีใครอยู่บ้างไหม ร้างหมดแล้วบ้าน','สวนอะไรดูเหมือนไม่ได้รับการดูแลมานาน','ไม่เลิศ','ว่างๆ ปลูกผักบ้างเด้อ','ซีซั่นนี้ยังเล่นอยู่ไหม ถ้า ไม่ จะได้ไปแจ้งความคนหายสาปสูญ','ป๊าาาาาดนอนดึกเกินไปป๊ะ','เห็นเล่นตลอด แต่แอ๊บ ทำเป็นไม่ค่อยได้เล่น รู้ทันนะ','แหมๆๆ เก่งทุกอย่าง ยกเว้นการปลูกผัก','เติมโปรบ้างนะ จะได้เอาไอเท็มมาปลูกผัก ไม่ใช่เติมแต่โปรเหรียญ'];
@@ -37,7 +37,7 @@ export function prankAction(actor,target,own,ctx,input){
   const farm=input.farm??1,arr=target.farms?.[farm]||[],i=input.index;if(!Number.isInteger(i)||i<0||i>=arr.length)fail('แปลงไม่ถูกต้อง');const p=arr[i];
   if(!p||!p.c)fail('แปลงว่าง แกล้งไม่ได้');if(p.pk)fail('แปลงนี้โดนแกล้งอยู่แล้ว');if(p.magicUntil>now)fail('แปลงมีมนต์จันทร์อยู่');
   p.pk={k,at:now};where={farm,index:i,crop:p.c};
- } else if(k==='bat'){if(st.bat)fail('สวนนี้มีพายุหิมะอยู่แล้ว');st.bat={at:now};}
+ } else if(k==='bat'){if(st.bat)fail('สวนนี้มีพายุฝนจอมซนอยู่แล้ว');st.bat={at:now};}
  else {const m=input.msg;if(!Number.isInteger(m)||!PRANK_MSGS[m])fail('เลือกข้อความบนป้าย');if(st.signs.length>=SIGN_MAX)fail('สวนนี้มีป้ายครบ '+SIGN_MAX+' ป้ายแล้ว');st.signs.push({m,at:now});}
  actor.bag.halloween[item]=have-q;own.pranks=num(own.pranks)+1;st.day.n=num(st.day.n)+1;st.last=now;
  return {prank:k,where,paid:{item,q}};
@@ -62,7 +62,7 @@ export function prankFix(game,ctx,input){
   else for(const [k,n]of Object.entries(need)){const r=pay(game,PRANKS[k],n,input.how);out.merit+=r.merit||0;out.broom+=r.broom||0;}
   for(const p of plots)unfreeze(p,now);return {fixed:plots.length,...out};
  }
- if(kind==='bat'){if(!st.bat)fail('ไม่มีพายุหิมะแล้ว');const r=pay(game,PRANKS.bat,1,input.how,input.alt);st.bat=null;return {fixed:1,...r};}
+ if(kind==='bat'){if(!st.bat)fail('ไม่มีพายุฝนจอมซนแล้ว');const r=pay(game,PRANKS.bat,1,input.how,input.alt);st.bat=null;return {fixed:1,...r};}
  if(kind==='sign'){
   const ids=input.all?st.signs.map((_,i)=>i):Array.isArray(input.ids)?[...new Set(input.ids)]:[];if(!ids.length||ids.some(i=>!Number.isInteger(i)||!st.signs[i]))fail('เลือกป้ายที่จะถอน');
   const r=pay(game,PRANKS.sign,ids.length,input.how,input.alt);st.signs=st.signs.filter((_,i)=>!ids.includes(i));return {fixed:ids.length,...r};

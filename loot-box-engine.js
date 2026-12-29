@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=e065e097';
+import {CATALOG} from './catalog.js?h=00d9fff0';
 import {BOXES,BOX_QUANTITIES,getBoxCount,MERIT_TABLE,SPEED_TABLE} from './loot-box-catalog.js?h=d1b4b962';
 import {decorBoxPool} from './decor-prices.js?h=d4a6f818';
 import {OUTFITS,BOX_CLASS} from './outfit-catalog.js?h=2a42788e';

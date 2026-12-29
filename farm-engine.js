@@ -1,7 +1,7 @@
 export const GTM={waterspinach:25,lettuce:35,pea:40,mango:45,carrot:50,chili:55,corn:60,potato:65,pumpkin:70,cucumber:75,tomato:80,cabbage:80,lychee:85,strawberry:100,watermelon:110,grape:115,banana:130,gooseberry:150,mushroom:160,melon:180,bamboo:200,plankton:240};
 const SPR={waterspinach:.00002,lettuce:.00002,pea:.00006,mango:.00006,carrot:.00006,chili:.0001,corn:.0001,potato:.0001,pumpkin:.0001,cucumber:.00016,tomato:.00016,cabbage:.00016,lychee:.00016,strawberry:.0002,watermelon:.0002,grape:.00024,banana:.00024,gooseberry:.0003,mushroom:.00036,melon:.0004,bamboo:.0005,plankton:.0006},NOWORM=new Set(['waterspinach','lettuce','mango','bamboo','plankton']);
 const fail=m=>{throw new Error(m);};
-import {prankAction,prankFix,prankS5} from './prank-engine.js?h=66b1159e';
+import {prankAction,prankFix,prankS5} from './prank-engine.js?h=b745ad45';
 import {decorPrice,decorStep,THEME_SETS,BOOK_REWARD,bookReward} from './decor-prices.js?h=d4a6f818';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export function farmTick(p,now,fortune){if(!p)return p;if(p.pk)return p;if(p.magicUntil>now)return p;if(p.magicUntil){p.t+=3*3600000;delete p.magicUntil;}const ms=(GTM[p.c]||30)*60000;if(p.ph==='g1'&&now-p.t>=ms*.4*(fortune?.i===1&&fortune.day===new Date(now).toDateString()?.7:1)){p.ph='water';p.t=now;}if(p.ph==='worm'&&now-p.t>=300000){p.ph='g2';p.wormPenalty=true;p.t+=300000;}if(p.ph==='g2'&&now-p.t>=ms*.6){p.ph='ready';p.t=now;}return p;}
