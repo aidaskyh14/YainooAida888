@@ -10,7 +10,7 @@ export const ATM_MIN=1,ATM_MAX=10000/* fix153 */,ATM_PEOPLE=3,ATM_PER=5,ATM_PIN_
    · ธนาคารเด่นตามเวลา: ดอกบัวบาน 06–18 / พระจันทร์ยิ้ม 18–06 → เรทแลก +5%
    · ✨ ชั่วโมงทอง: เซิร์ฟเวอร์สุ่ม 1 ธนาคารต่อชั่วโมง → เรทแลก +10% + ค่าธรรมเนียมโอน 10% (ปกติ 12%)
    · ใช้ครบทุก 100 ครั้งต่อธนาคาร (โอน+แลก) → 100,000 กุศลเข้าไปรษณีย์ · โอนได้ 15 ครั้ง/วัน (รวมทุกธนาคาร กี่คนก็ได้) */
-export const BANKS={lotus:{n:'ธนาคารซานต้าใจดี',ic:'🎅',card:'atmsanta',cardName:'บัตรซานต้าใจดี',h0:6,h1:18}/* s5bank: รหัสภายในยังเป็น lotus/moon (สถิติ/เรท/ช่วงเวลาเดิมทุกอย่าง) */,moon:{n:'ธนาคารต้นสนนำโชค',ic:'🎄',card:'atmpine',cardName:'บัตรต้นสนนำโชค',h0:18,h1:6}};
+export const BANKS={lotus:{n:'ธนาคารไดโนน้อยออมเก่ง',ic:'🦖',card:'atmdino',cardName:'บัตรไดโนน้อยออมเก่ง',h0:6,h1:18}/* s6bank · s5bank: รหัสภายในยังเป็น lotus/moon (สถิติ/เรท/ช่วงเวลาเดิมทุกอย่าง) */,moon:{n:'ธนาคารจรวดดาวนำโชค',ic:'🚀',card:'atmrocket',cardName:'บัตรจรวดดาวนำโชค',h0:18,h1:6}};
 export const ATM_CARD='atmcard';/* S3 (เลิกใช้) */
 export const ATM_PER_DAY=15,ATM_BONUS_EVERY=100,ATM_BONUS=.1;
 export const ATM_FEE=.05,ATM_FEE_GOLD=.05/* fix153 */;
@@ -44,7 +44,7 @@ export function atmCheckPin(priv,pin,now,hash){
  priv.fails=0;return true;}
 export function atmRecord(priv,now,to){const d=atmDay(now);if(priv.day!==d){priv.day=d;priv.sent={};}priv.sent[to]=(priv.sent[to]||0)+1;}
 export function atmPushHist(priv,row){priv.hist=[row,...(Array.isArray(priv.hist)?priv.hist:[])].slice(0,ATM_HIST);}
-/* fix19 💱 แลกเงิน: เหรียญปีใหม่ 1 + พลุปีใหม่ทอง 1 = กุศลตามเรท (ทศนิยม 2 ตำแหน่ง) · เรทเปลี่ยนทุกชั่วโมงไทย ทุกคนเห็นเท่ากัน
+/* fix19 💱 แลกเงิน: เหรียญวันเด็ก 1 + เข็มทิศทอง 1 = กุศลตามเรท (ทศนิยม 2 ตำแหน่ง) · เรทเปลี่ยนทุกชั่วโมงไทย ทุกคนเห็นเท่ากัน
    · ปกติ 13,000–18,000 · 🏮 18:00–22:00 18,000–25,000 · fix24: แลกได้ไม่จำกัด ไม่มีค่าธรรมเนียม · กุศลเข้าไปรษณีย์ (ยอด = ชุด × เรท ปัดเศษทิ้ง) */
 export const FX_PER_DAY=1e9,FX_MAX=100000000;
 const fxHash=s=>{let h=2166136261>>>0;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}h^=h>>>13;h=Math.imul(h,0x5bd1e995)>>>0;h^=h>>>15;return h>>>0;};
@@ -60,8 +60,8 @@ export function fxToday(priv,now){return priv?.fxDay===atmDay(now)?Number(priv.f
 export function fxCheck(n,coins,cauldron,priv,now){
  if(!Number.isSafeInteger(n)||n<1||n>FX_MAX)fail('แลกได้ครั้งละ 1–'+FX_MAX.toLocaleString('en-US')+' ชุด');
  if(fxToday(priv,now)>=FX_PER_DAY)fail('วันนี้แลกครบ '+FX_PER_DAY+' ครั้งแล้ว');
- if((Number(coins)||0)<n)fail('เหรียญปีใหม่ไม่พอ (มี '+(Number(coins)||0).toLocaleString('en-US')+')');
- if((Number(cauldron)||0)<n)fail('พลุปีใหม่ทองไม่พอ (มี '+(Number(cauldron)||0).toLocaleString('en-US')+')');}
+ if((Number(coins)||0)<n)fail('เหรียญวันเด็กไม่พอ (มี '+(Number(coins)||0).toLocaleString('en-US')+')');
+ if((Number(cauldron)||0)<n)fail('เข็มทิศทองไม่พอ (มี '+(Number(cauldron)||0).toLocaleString('en-US')+')');}
 export function fxRecord(priv,now){const d=atmDay(now);if(priv.fxDay!==d){priv.fxDay=d;priv.fxN=0;}priv.fxN=(priv.fxN||0)+1;}
 
 /* fix114 */

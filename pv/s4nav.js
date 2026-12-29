@@ -16,7 +16,7 @@
   ['barn','🐔 โรงเรือนสัตว์','ไก่ วัว หมู ปลา เม่น',()=>{closeAll();window.__S4B&&window.__S4B.zone('barn');},'ani'],
   ['safari','🦒 ซาฟารี','นกกระจอกเทศ · โดโด้',G('birds'),'ani'],
   ['petcare','🐾 Pet Care','หมา · แมว · แฮมสเตอร์',G('pets')/* fix120b */,'ani'],
-  ['reindeer','🦌 กวางเรนเดียร์','คอกกวาง · สมุดกวาง',G('reindeer'),'ani'],/* fix135 */['goldfish','🐟 ปลาทอง 2027','ตู้ปลา · ให้อาหาร · ภารกิจ',G('goldfish'),'ani'],/* fix147 */['jigsaw','🧩 จิ๊กซอว์','ภาพยัยหนู · เครื่องสกัดสี',G('jigsaw'),'place'],/* fix122 */
+  /* s6cut: ตัดกวางเรนเดียร์ *//* fix135 */['goldfish','🐟 ปลาทอง 2027','ตู้ปลา · ให้อาหาร · ภารกิจ',G('goldfish'),'ani'],/* fix147 *//* s6: จิ๊กซอว์แบบเดิมปิดแล้ว (รอระบบใหม่) *//* fix122 */
   ['alpaca','🦙 ทุ่งอัลปาก้า','ตัดขน · โรงงาน 2 แห่ง',G('alpaca'),'ani'],
   ['fishing','🎣 ตกปลา','20 แท่น · VIP',G('fishing'),'place'],
   ['shop','📈 ตลาดสวน','หุ้น · รับซื้อ',G('shop'),'place'],
@@ -34,7 +34,7 @@
 #places .s4i b{display:block;font-size:.66rem;line-height:1.25;padding:.22rem .15rem .3rem;color:#5a3412;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #places .s4i.soon img{filter:saturate(.35) brightness(.85)}#places .s4i.soon::after{content:'เร็วๆ นี้';position:absolute;top:.3rem;right:.3rem;font-size:.55rem;font-weight:800;background:#ff8fb3;color:#fff;border-radius:999px;padding:.05rem .4rem}
 #s4hub{position:fixed;inset:0;z-index:2147482500;background:linear-gradient(#14224f,#1d3a4f 45%,#1f4a3a);display:none;flex-direction:column}
-#s4hub::before{content:'';position:absolute;inset:0 0 auto 0;height:11.5rem;background:url(images/s5p-x-fireworks.webp) center 22%/cover;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);opacity:.9;pointer-events:none}
+#s4hub::before{content:'';position:absolute;inset:0 0 auto 0;height:11.5rem;background:url(farm3d/s6bd_day.webp) center 34%/cover;/* s6: ป้ายเมนูเป็นภาพภูเขาไฟแทนพลุ */-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);opacity:.9;pointer-events:none}
 #s4hub .hd,#s4hub .gr{position:relative}
 #s4hub.on{display:flex}#s4hub .hd{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + .7rem) 1rem .5rem;color:#fff}
 #s4hub .hd{min-height:4.6rem;align-items:flex-end}#s4hub .hd b{font-size:1.12rem;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.5)}#s4hub .hd button{border:0;border-radius:50%;width:2.1rem;height:2.1rem;background:rgba(255,255,255,.18);color:#fff;font-size:1rem}
@@ -53,7 +53,7 @@
  const dh=document.querySelector('#drawer h3');if(dh)dh.textContent='🗺️ ทางลัด';
  // 🌾 หน้ารวมระบบ
  const hub=document.createElement('div');hub.id='s4hub';document.body.appendChild(hub);
- hub.innerHTML='<div class="hd"><b>🎄 ในสวนของยัยหนู · ซีซัน 5</b><button type="button" aria-label="ปิด">✕</button></div><div class="gr">'+
+ hub.innerHTML='<div class="hd"><b>🎈 ในสวนของยัยหนู · ซีซั่น 6</b><button type="button" aria-label="ปิด">✕</button></div><div class="gr">'+
   SYS.map(s=>'<button type="button" class="c'+(s[5]?' soon':'')+'" data-k="'+s[0]+'"><img src="'+img(s[0])+'" alt=""><b>'+s[1]+'</b><small>'+s[2]+'</small></button>').join('')+'</div>';
  hub.onclick=e=>{if(e.target.closest('.hd button')){hub.classList.remove('on');return;}const b=e.target.closest('[data-k]');if(!b)return;hub.classList.remove('on');const s=SYS.find(x=>x[0]===b.dataset.k);s&&s[3]();};
  const fb=$('farmBtn');if(fb)fb.onclick=()=>{closeAll();hub.classList.add('on');};

@@ -1,8 +1,8 @@
 export const GTM={waterspinach:25,lettuce:35,pea:40,mango:45,carrot:50,chili:55,corn:60,potato:65,pumpkin:70,cucumber:75,tomato:80,cabbage:80,lychee:85,strawberry:100,watermelon:110,grape:115,banana:130,gooseberry:150,mushroom:160,melon:180,bamboo:200,plankton:240};
 const SPR={waterspinach:.00002,lettuce:.00002,pea:.00006,mango:.00006,carrot:.00006,chili:.0001,corn:.0001,potato:.0001,pumpkin:.0001,cucumber:.00016,tomato:.00016,cabbage:.00016,lychee:.00016,strawberry:.0002,watermelon:.0002,grape:.00024,banana:.00024,gooseberry:.0003,mushroom:.00036,melon:.0004,bamboo:.0005,plankton:.0006},NOWORM=new Set(['waterspinach','lettuce','mango','bamboo','plankton']);
 const fail=m=>{throw new Error(m);};
-import {prankAction,prankFix,prankS5} from './prank-engine.js?h=55cd7959';
-import {decorPrice,decorStep,THEME_SETS,BOOK_REWARD,bookReward} from './decor-prices.js?h=ee67560d';
+import {prankAction,prankFix,prankS5} from './prank-engine.js?h=66b1159e';
+import {decorPrice,decorStep,THEME_SETS,BOOK_REWARD,bookReward} from './decor-prices.js?h=d4a6f818';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export function farmTick(p,now,fortune){if(!p)return p;if(p.pk)return p;if(p.magicUntil>now)return p;if(p.magicUntil){p.t+=3*3600000;delete p.magicUntil;}const ms=(GTM[p.c]||30)*60000;if(p.ph==='g1'&&now-p.t>=ms*.4*(fortune?.i===1&&fortune.day===new Date(now).toDateString()?.7:1)){p.ph='water';p.t=now;}if(p.ph==='worm'&&now-p.t>=300000){p.ph='g2';p.wormPenalty=true;p.t+=300000;}if(p.ph==='g2'&&now-p.t>=ms*.6){p.ph='ready';p.t=now;}return p;}
 export const FRUIT_TREES={peach:{grow:2,every:1,life:3,nF:3,pF:1},apple:{grow:3,every:2,life:4,nF:4,pF:2},orange:{grow:4,every:3,life:4,nF:5,pF:2},cherry:{grow:6,every:4,life:5,nF:6,pF:3}};
@@ -42,14 +42,14 @@ export function farmAction(account,ctx,input,rng=Math.random){
  }
  const harvested=[];/* fix19: แปลงที่เก็บจริง (สุกระหว่างรายการนี้ก็นับ) */
  for(const i of indices){const p=arr[i];if(!p||p.magicUntil>ctx.now||p.pk)continue;
- if(input.type==='harvest'&&p.ph==='ready'){harvested.push({c:p.c,bz:p.bz?1:0});const q=p.angel?10:1;game.bag.crop[p.c]=(game.bag.crop[p.c]||0)+q;items[p.c]=(items[p.c]||0)+q;if(p.c==='grape')pump++;/* S5 🍇 แคมเปญองุ่นปีใหม่ (ตรงกับ PUMP_CROP) */arr[i]=null;count++;}
+ if(input.type==='harvest'&&p.ph==='ready'){harvested.push({c:p.c,bz:p.bz?1:0});const q=p.angel?10:1;game.bag.crop[p.c]=(game.bag.crop[p.c]||0)+q;items[p.c]=(items[p.c]||0)+q;if(p.c==='grape')pump++;/* S5 🍇 แคมเปญองุ่นวันเด็ก (ตรงกับ PUMP_CROP) */arr[i]=null;count++;}
  else if(input.type==='water'&&p.ph==='water'){p.ph=!NOWORM.has(p.c)&&rng()<.35?'worm':'g2';p.t=ctx.now;count++;}
  else if(input.type==='worm'&&p.ph==='worm'&&(game.merit||0)>=.00002){game.merit=R2(game.merit-.00002);p.ph='g2';p.t=ctx.now;count++;}
  else if(input.type==='boost'&&p.ph!=='ready'&&['cake','coconut'].includes(input.item)&&(game.bag.item[input.item]||0)>0){game.bag.item[input.item]--;p.ph='ready';p.t=ctx.now;p.bz=1;/* fix19 ศึกโคมลอย: เร่งโต = แต้มน้อยลง */count++;}
  else if(input.type==='angel'&&!p.angel&&(game.bag.item.angel||0)>0){game.bag.item.angel--;p.angel=true;count++;}
  else if(input.type==='dig'){arr[i]=null;count++;}
  }
- /* S4 ข้อ 100: เก็บผัก → สุ่มได้ของปีใหม่ (8 ชนิด) แปลงละ 3% · วันละไม่เกิน 5 ชิ้น (เวลาไทย) · ผมตัดสินใจระดับปานกลาง–ยาก 4 พ.ย. */
+ /* S4 ข้อ 100: เก็บผัก → สุ่มได้ของวันเด็ก (8 ชนิด) แปลงละ 3% · วันละไม่เกิน 5 ชิ้น (เวลาไทย) · ผมตัดสินใจระดับปานกลาง–ยาก 4 พ.ย. */
  if(input.type==='harvest'&&harvested.length){const LK=['candy','bat','candle','web','hat','broom','pumpkin','cauldron'];const day=new Date(ctx.now+7*3600000).toISOString().slice(0,10);const st=game.lkdrop ||= {};if(st.d!==day){st.d=day;st.n=0;}
   for(let j=0;j<harvested.length&&st.n<5;j++){if(rng()<.03){const k=LK[Math.floor(rng()*LK.length)];game.bag.halloween ||= {};game.bag.halloween[k]=(game.bag.halloween[k]||0)+1;items['lk-'+k]=(items['lk-'+k]||0)+1;st.n++;}}}
  /* fix36 🪽 บอกเหตุผลที่ใส่ปีกนางฟ้าไม่ได้ให้ชัด */if(!count&&input.type==='angel'){const ps=indices.map(i=>arr[i]);if(!ps.some(Boolean))fail('แปลงว่าง ปลูกผักก่อนค่อยใส่ปีกนางฟ้า');if((game.bag.item.angel||0)<1)fail('ไม่มีปีกนางฟ้าในกระเป๋า');if(ps.some(p=>p&&p.pk))fail('แปลงนี้โดนแกล้งอยู่ แก้ก่อนค่อยใส่ปีกนางฟ้า');if(ps.some(p=>p&&p.magicUntil>ctx.now))fail('แปลงมีมนต์จันทร์อยู่ รอหมดเวลาก่อน');fail('แปลงนี้มีปีกนางฟ้าอยู่แล้ว');}

@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=9acf18f1';
+import {CATALOG} from './catalog.js?h=e065e097';
 import {rainLogic,rainScore,RAIN_MS,RAIN_WARN,RAIN_LEVELS,RAIN_SETTLE,RAIN_LATE,RAIN_TEAM_MIN,RAIN_TEAM_POS,RAIN_TEAM_BACK,RAIN_ANCHOR_BACK,RAIN_PLUS_CAP} from './rain-engine.js?h=a1f2cb7c';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 /* กติกาเลื่อนเป็นฟังก์ชันล้วน: ใช้กับ transaction บนคลาวด์ ไม่สร้างผู้เล่นจำลอง */
@@ -343,7 +343,7 @@ const dLeft=d=>Number.isInteger(d?.left)?d.left:1;
 const mmOn=r=>!!(r.mm&&Array.isArray(r.mm.a)&&!r.mm.done);
 export const mmIndex=(r,uid)=>mmOn(r)?r.mm.a.findIndex(x=>x.uid===uid):-1;
 /* fix35: คลังนาง 10 ตน · รอบละ 3 ตน (mm.k = คีย์นางของแต่ละที่นั่ง) · ผู้แพ้หลายคน (mm.lost = รายการที่นั่งที่สลาย · mm.lose = คนแรกเพื่อหน้าเก่า) */
-export const BOAT_NANG=[['snowfairy','นางฟ้าหิมะ'],['santa','มิสซิสซานต้า'],['elf','เอลฟ์สาว'],['sugarplum','นางฟ้าลูกกวาด'],['mermaid','เงือกน้ำแข็ง'],['reindeer','เจ้าหญิงเรนเดียร์'],['starangel','นางฟ้าดวงดาว'],['nutcracker','เจ้าหญิงนัทแครกเกอร์'],['gingerbread','สาวขนมปังขิง'],['newyear','เทพีปีใหม่']];
+export const BOAT_NANG=[['snowfairy','นางฟ้าหิมะ'],['santa','มิสซิสซานต้า'],['elf','เอลฟ์สาว'],['sugarplum','นางฟ้าลูกกวาด'],['mermaid','เงือกน้ำแข็ง'],['reindeer','เจ้าหญิงเรนเดียร์'],['starangel','นางฟ้าดวงดาว'],['nutcracker','เจ้าหญิงนัทแครกเกอร์'],['gingerbread','สาวขนมปังขิง'],['newyear','เทพีวันเด็ก']];
 export const mmKeys=mm=>Array.isArray(mm?.k)&&mm.k.length?mm.k:['manora','bussaba'];
 export const mmName=(mm,i)=>{const k=mmKeys(mm)[i];const f=BOAT_NANG.find(x=>x[0]===k);return f?f[1]:'นางฟ้าคริสต์มาส';};
 export const mmLost=(mm,i)=>!!mm&&(Array.isArray(mm.lost)?mm.lost.includes(i):mm.lose===i);

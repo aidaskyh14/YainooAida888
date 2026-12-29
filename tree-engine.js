@@ -10,7 +10,7 @@ export const TW_TREES=7,TW_PICK_OPEN=5*60000,TW_PICK_TIME=10*60000;
 export const TW_MERIT=[.5,.5,1,1,3,5];
 export const TW_PRANKS=['rob','cut1','cutAll','cut4'],TW_CUT={cut1:1,cutAll:.3,cut4:1.5},TW_ROB=[1000,5000],TW_ROB_HOUSES=3,TW_CUT4=4;
 export const TW_SURPRISE=['supply','shield','merit'],TW_SURPRISE_MERIT=1.5,TW_SHIELD_DROP=.2;
-export const TW_SUPPLY=[['box','กล่องสุ่ม',500],['item.pestle','สากกะเบือ',1000],['item.angel','ปีกนางฟ้า',999],['item.coconut','มะพร้าว',999],['item.cake','เค้ก',999],['wine','ไวน์',100],['halloween.cauldron','พลุปีใหม่ทอง',30],['item.hat','หมวกกะลาสี',999],['item.musicbox','กล่องดนตรี',999],['coins','เหรียญปีใหม่',199]];
+export const TW_SUPPLY=[['box','กล่องสุ่ม',500],['item.pestle','สากกะเบือ',1000],['item.angel','ปีกนางฟ้า',999],['item.coconut','มะพร้าว',999],['item.cake','เค้ก',999],['wine','ไวน์',100],['halloween.cauldron','เข็มทิศทอง',30],['item.hat','หมวกกะลาสี',999],['item.musicbox','กล่องดนตรี',999],['coins','เหรียญวันเด็ก',199]];
 export const TW_AXES={w:5,s:10,g:20},TW_CATS=['veg','fish','pet','honey','cook'];
 /* ---------- เวลา ---------- */
 const H=3600000,thai=now=>now+7*H;
@@ -67,10 +67,10 @@ export const TW_ROB_PATHS=['bag.item.boxdog','bag.box.cat','bag.box.hamster','ba
  'bag.rod.bamboo','bag.rod.moon','bag.rod.honey','bag.rod.sakura','bag.boost.bait','bag.fishing.crab'];
 export const TW_ROB_NAME={'bag.item.boxdog':'กล่องสุ่มหมา','bag.box.cat':'กล่องสุ่มแมว','bag.box.hamster':'กล่องสุ่มแฮมสเตอร์','bag.box.plant':'กล่องสุ่มพืช','bag.box.fruit':'กล่องสุ่มผลไม้','bag.box.mahakusal':'กล่องสุ่มมหากุศล','bag.birdbox.ostrich':'กล่องสุ่มนกกระจอกเทศ','bag.birdbox.dodo':'กล่องสุ่มโดโด้','sub.alpaca.bag.box':'กล่องสุ่มอัลปาก้า',
  'bag.item.hat':'หมวกกะลาสี','sub.alpaca.bag.wool':'ขนอัลปาก้า','bag.item.musicbox':'กล่องดนตรี','bag.item.battery':'แบตเตอรี่โรงงาน','bag.item.pestle':'สากกะเบือ','bag.item.cake':'เค้ก','bag.item.coconut':'มะพร้าว','bag.wine.moon':'ไวน์จันทร์','bag.wine.rose':'ไวน์กุหลาบ','bag.wine.blood':'ไวน์ทับทิม','bag.wine.eclipse':'ไวน์สุริยคราส',
- 'bag.rod.bamboo':'เบ็ดพลุทอง','bag.rod.moon':'เบ็ดเกล็ดหิมะ','bag.rod.honey':'เบ็ดขนมปังขิง','bag.rod.sakura':'เบ็ดไม้เท้าลูกกวาด','bag.boost.bait':'เหยื่อวิเศษ','bag.fishing.crab':'กรรไกรปู',coins:'เหรียญปีใหม่'};
+ 'bag.rod.bamboo':'เบ็ดพลุทอง','bag.rod.moon':'เบ็ดเกล็ดหิมะ','bag.rod.honey':'เบ็ดขนมปังขิง','bag.rod.sakura':'เบ็ดไม้เท้าลูกกวาด','bag.boost.bait':'เหยื่อวิเศษ','bag.fishing.crab':'กรรไกรปู',coins:'เหรียญวันเด็ก'};
 const getP=(g,p)=>{const v=p.split('.').reduce((o,k)=>o?.[k],g);return Number.isSafeInteger(v)&&v>0?v:0;};
 const setP=(g,p,n)=>{const ks=p.split('.'),last=ks.pop();let o=g;for(const k of ks){o[k] ||= {};o=o[k];}o[last]=n;};
-/* เอาของออกรวมไม่เกิน need ชิ้น · แต่ละชนิดไม่เกินครึ่งหนึ่งของที่มี (ครั้งนี้) · coins = เหรียญปีใหม่บนบัญชี */
+/* เอาของออกรวมไม่เกิน need ชิ้น · แต่ละชนิดไม่เกินครึ่งหนึ่งของที่มี (ครั้งนี้) · coins = เหรียญวันเด็กบนบัญชี */
 export function twRobTake(game,need,coins=0){const have=TW_ROB_PATHS.map(p=>[p,getP(game,p)]).filter(x=>x[1]>1);if(coins>1)have.push(['coins',coins]);
  const taken={};let left=Math.max(0,Math.floor(need));
  for(let pass=0;pass<200&&left>0;pass++){const open=have.filter(([p,n])=>Math.floor(n/2)-(taken[p]||0)>0);if(!open.length)break;const share=Math.max(1,Math.ceil(left/open.length));

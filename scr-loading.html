@@ -66,7 +66,7 @@ size();addEventListener('resize',size);
 const P=[],FW=[],COINS=[],LL=[];const lx=()=>Math.random()<.5?R(.02,.18):R(.82,.98);
 for(let i=0;i<46;i++)LL.push({x:Math.random(),y:R(.1,.75),s:R(.4,1.2),vy:R(12,30),ph:R(0,7)});
 const burst=(x,y,n,sp,spd)=>{for(let i=0;i<n;i++){const a=i/n*6.283+R(-.1,.1),s=spd*R(.55,1);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:R(.55,.85),r:R(2,3.6),sp:sp||pick(FWC),tw:Math.random()<.4});}};
-const firework=(x,y,big)=>FW.push({x,y:H+10,ty:y,vy:-R(520,700),trail:[],big});
+const firework=(x,y,big)=>0&&FW.push({/* s6: ไม่มีพลุบนหน้าโหลดแล้ว */x,y:H+10,ty:y,vy:-R(520,700),trail:[],big});
 let prog=0,shown=0,t=0,pf=0,pft=0,fwT=.6,finished=false;
 const pctEl=$('pct');new MutationObserver(()=>{prog=parseInt(pctEl.textContent)||0;}).observe(pctEl,{childList:true,characterData:true,subtree:true});
 // ถ้าโหลดไม่สำเร็จ ให้เห็นข้อความจริงจาก loading.js
@@ -109,4 +109,4 @@ if(RM){frame(0);setInterval(()=>frame(.1),300);}else requestAnimationFrame(loop)
  window.__s4set=(p,t)=>{const e=document.getElementById('pct');const v=Math.max(0,Math.min(100,Math.floor(p)))+'%';if(e&&e.textContent!==v)e.textContent=v;if(t)window.__s4say=t;};
  window.__s4done=()=>{const l=document.getElementById('load');if(l)l.classList.add('done');};
  const p0=+q.get('p')||0;window.__s4set(p0);})();</script>
-<script src="loading.js?v=ss4-nakorn1&h=e79dfd84"></script></body></html>
+<script src="loading.js?v=ss4-nakorn1&h=a96f1183"></script></body></html>

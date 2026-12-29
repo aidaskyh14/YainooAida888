@@ -68,7 +68,7 @@ body{font:700 14px Mali,"Sukhumvit Set",Thonburi,sans-serif;color:#5a2a1e;backgr
  </div>
 </div>
 <script type="module">
-import {xmCss,xmPill,xmSheet,xmCard,xmBurst,TILE_N} from './xmas-ui.js?h=4c3e6888';
+import {xmCss,xmPill,xmSheet,xmCard,xmBurst,TILE_N} from './xmas-ui.js?h=7ebd88c5';
 const Host=parent.__HOST,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I=n=>'images/'+n+'.webp',COL=['#d8303a','#f58fb0','#f58a24','#ffd23c','#6cbc3a','#55b8f0','#2b3a8c','#a46ad8','#f4f1ec','#f3d6b0','#7a4a2b','#e8b52a'];
 const FLN=['rose','tulip','hibiscus','sunflower','marigold','daisy','plumeria','lotus','orchid','lavender','butterflypea','hydrangea'];
@@ -120,7 +120,7 @@ function mach(){if(!J)return;const on=J.mach;ms.classList.toggle('off',!on);let 
  const ex=J.ex||[],t=now(),running=ex.filter(e=>e&&t<e.until),ready=ex.filter(e=>e&&t>=e.until).length;$('#tMn').hidden=!ready;$('#tMn').textContent='✨';ms.classList.toggle('run',on&&running.length>0);
  const key=running.length?running[0].f:'';if(key!==dripKey){dripKey=key;ms.querySelectorAll('.drip').forEach(d=>d.remove());if(key){const cols=FLC[key];SP.forEach(([x,y],j)=>{const d=document.createElement('i');d.className='drip';d.style.left=x+'%';d.style.top=y+'%';d.style.background=COL[cols[j%cols.length]];d.style.animationDelay=(j*.33)+'s';ms.appendChild(d);});}}
  const pages=Math.max(mN(),Math.ceil(ex.length/8)||1);if(msel>=pages)msel=0;const mt=$('#mt');mt.hidden=pages<2;mt.innerHTML=pages<2?'':Array.from({length:pages},(_,m)=>'<button data-m="'+m+'" class="'+(m===msel?'on':'')+'">⚗️ '+(m+1)+(ex.slice(m*8,m*8+8).some(x=>x&&t>=x.until)?'<span class="rd">✨</span>':'')+'</button>').join('');
- const B8=msel*8,op=mOp(msel);$('#sl').innerHTML=Array.from({length:8},(_,q)=>{const k=B8+q,e=ex[k];if(q>=op&&!e)return '<button class="slot lock" data-k="'+k+'">'+(q===op&&msel<mN()?'<img src="'+I('s5-santa-ticket-1')+'" alt=""><span class="tm">'+((J.cost||[])[q]||'')+'</span>':'🔒')+'</button>';
+ const B8=msel*8,op=mOp(msel);$('#sl').innerHTML=Array.from({length:8},(_,q)=>{const k=B8+q,e=ex[k];if(q>=op&&!e)return '<button class="slot lock" data-k="'+k+'">'+(q===op&&msel<mN()?'<img src="'+I('s6kd-ticket-1')+'" alt=""><span class="tm">'+((J.cost||[])[q]||'')+'</span>':'🔒')+'</button>';
   if(!e)return '<button class="slot" data-k="'+k+'">＋</button>';const done=t>=e.until,p=done?100:Math.max(0,Math.min(100,(t-e.at)/(e.until-e.at)*100));return '<button class="slot'+(done?' done':'')+'" data-k="'+k+'"><i class="f" style="height:'+p+'%"></i><img src="'+I('flower-'+e.f)+'" alt=""><span class="tm">'+(done?'✨':mmss(e.until-t))+'</span></button>';}).join('');
  const F=J.flowers||{};$('#fl').innerHTML=FLN.map((f,i)=>'<button data-f="'+i+'" class="'+(i===fsel?'on':'')+((F[f]||0)<NEED?' zero':'')+'"><img src="'+I('flower-'+f)+'" alt=""><small>'+(F[f]||0)+'</small></button>').join('');}
 $('#fl').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fsel=+b.dataset.f;mach();};
@@ -128,7 +128,7 @@ $('#mt').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!J)return;msel=
 var NEED=200;/* fix137 ดอกไม้ต่อการสกัด 1 ครั้ง (ฟังก์ชันด้านบนใช้ค่านี้ตอนถูกเรียก) */
 $('#sl').onclick=async e=>{const s=e.target.closest('.slot');if(!s||!J)return;const k=+s.dataset.k;if(!J.mach){xmPill('<i>🔒</i><img src="'+I('s5-jig-machine')+'" alt="">','bad',1800);return;}
  if(calm)return;const q=k%8,m=Math.floor(k/8),op=mOp(m);
- if(s.classList.contains('lock')){if(q!==op||m>=mN())return;if(unlockAsk!==k+1){unlockAsk=k+1;xmPill('<img src="'+I('s5-santa-ticket-1')+'" alt=""><b>−'+J.cost[q]+'</b> → 🔓 ?','',2600);setTimeout(()=>{if(unlockAsk===k+1)unlockAsk=0;},2600);return;}unlockAsk=0;const o=await call({type:'exUnlock',m:m});if(o&&o.exo){calm=true;tapAt=Date.now();xmPill('<i>🔓</i><b>+1</b>','good');}return;}
+ if(s.classList.contains('lock')){if(q!==op||m>=mN())return;if(unlockAsk!==k+1){unlockAsk=k+1;xmPill('<img src="'+I('s6kd-ticket-1')+'" alt=""><b>−'+J.cost[q]+'</b> → 🔓 ?','',2600);setTimeout(()=>{if(unlockAsk===k+1)unlockAsk=0;},2600);return;}unlockAsk=0;const o=await call({type:'exUnlock',m:m});if(o&&o.exo){calm=true;tapAt=Date.now();xmPill('<i>🔓</i><b>+1</b>','good');}return;}
  const e2=(J.ex||[])[k];if(!e2){const f=FLN[fsel];if(((J.flowers||{})[f]||0)<NEED){xmPill('<img src="'+I('flower-'+f)+'" alt=""><b>&lt;'+NEED+'</b> 🥲','bad',1800);return;}await call({type:'exStart',slot:k,f});return;}
  if(now()<e2.until){/* fix151 ⚡ */boostSheet(k,e2);return;}
  const r=s.getBoundingClientRect();const o=await call({type:'exTake',slot:k});if(o&&o.exGot){exShow(o,r);}};

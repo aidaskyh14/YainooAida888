@@ -229,7 +229,7 @@ body.sub #scr{top:calc(env(safe-area-inset-top,0px) + 2.4rem);height:calc(100% -
 @keyframes asPop{from{transform:scale(.2)}}
 @media (prefers-reduced-motion:reduce){.asd *,.as-ok{animation:none!important;transition:none!important}}
 
-/* ---------- หน้าล็อกอิน ซีซัน 5 (คริสต์มาส+ปีใหม่): วิดีโอเต็มจอ · โลโก้ · วาดวงกลมที่ท้องฟ้าขวาบน = กรอบล็อกอินปรากฏจากแสง ---------- */
+/* ---------- หน้าล็อกอิน ซีซัน 5 (คริสต์มาส+วันเด็ก): วิดีโอเต็มจอ · โลโก้ · วาดวงกลมที่ท้องฟ้าขวาบน = กรอบล็อกอินปรากฏจากแสง ---------- */
 .s5l{position:fixed;inset:0;z-index:5;overflow:hidden;background:#0c1440;color:#fff;font-family:'Mali','Itim',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .s5l-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:1}
 .s5l-vid{z-index:2;opacity:0;transition:opacity .8s}.s5l-vid.on{opacity:1}
@@ -293,3 +293,28 @@ body.sub #scr{top:calc(env(safe-area-inset-top,0px) + 2.4rem);height:calc(100% -
 #s4drive .t{position:absolute;top:calc(env(safe-area-inset-top,0px) + 30px);left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:1.2rem;text-shadow:0 2px 8px #000}#s4drive .car{font-size:96px;animation:s4drv .9s ease-in-out infinite alternate;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}@keyframes s4drv{from{transform:translateX(-24px) rotate(-2deg)}to{transform:translateX(24px) rotate(2deg)}}@keyframes s4fade{from{opacity:0}}#s4drive .f{position:absolute;bottom:8vh;left:0;right:0;text-align:center;color:#ffd27a;font-weight:800;text-shadow:0 2px 6px #000}
 
 /* fix29: จุดแดงที่ปุ่มทางลัดเมื่อมีคำเชิญเนเบอร์ฮูด */#gnav.nbinv{position:relative}#gnav.nbinv::after{content:'';position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:#ff4d6d;border:2px solid #fff;box-shadow:0 0 6px rgba(255,77,109,.8)}
+
+/* s6login 🌸 หน้าล็อกอินซีซั่น 6: กรอบใหญ่ขึ้น โปร่งใสเห็นวิดีโอ · โลโก้อยู่ในวิดีโอแล้ว · หอเกียรติยศโทนชมพูเข้ม + ป้ายเลเวลจิ๊กซอว์ */
+.s6l .s5l-pic{object-position:50% 30%}.s6l .s5l-vign{background:none}
+.s6l .s5l-hof{border-color:#fff1c4;background:radial-gradient(circle at 35% 30%,#fff0b8,#ffc857 45%,#e08a2c);box-shadow:0 0 14px rgba(255,200,87,.8)}
+.s6l .s5l-zone{width:58%}
+.s6l .s5l-msg{background:#fff1c4;border-color:#ffc857;color:#8a2b45}
+.s6l .s5l-card{top:calc(env(safe-area-inset-top,0px) + 70px);width:clamp(224px,60vw,320px);padding:0 14px 14px;border-radius:24px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(90,40,60,.22),inset 0 0 0 1px rgba(255,214,150,.55)}
+.s6l .s5l-ribbon{margin:-15px auto 10px;padding:8px 18px 9px;font:700 17px/1 'Mali','Itim',system-ui,sans-serif;color:#fff7e0;background:linear-gradient(180deg,#ff9db0,#f26a8d 55%,#c4546e);border:2px solid #ffe2a0;border-radius:14px;box-shadow:0 3px 0 rgba(156,58,85,.85)}
+.s6l .s5l-close{width:32px;height:32px;border-color:#ffe2a0;background:rgba(255,255,255,.92);font-size:14px;box-shadow:0 2px 0 rgba(156,58,85,.45)}
+.s6l .s5l-field{gap:8px;background:rgba(255,255,255,.52);border:1.5px solid rgba(255,255,255,.95);border-radius:14px;padding:0 12px;margin-top:9px}
+.s6l .s5l-field:focus-within{border-color:#ffc857;box-shadow:0 0 0 3px rgba(255,200,87,.45);background:rgba(255,255,255,.78)}
+.s6l .s5l-field span{font-size:17px}
+.s6l .s5l-field input{font:600 17px 'Mali',system-ui,sans-serif;padding:13px 0}
+.s6l .s5l-field input::placeholder{color:#6b3f30;font-size:15px;font-weight:700;opacity:1}
+.s6l .s5l-err{font-size:12.5px;font-weight:700;color:#a3122c;background:rgba(255,255,255,.86);border-radius:10px;padding:4px 8px;margin:6px 0 0}
+.s6l .s5l-go{margin-top:11px;border-radius:15px;padding:12px 6px;font:700 18px/1.15 'Mali','Itim',system-ui,sans-serif;color:#fff8e2;background:linear-gradient(180deg,rgba(255,157,176,.74),rgba(242,106,141,.74) 60%,rgba(196,84,110,.78));box-shadow:0 4px 0 rgba(156,58,85,.6);text-shadow:0 1px 2px rgba(120,30,60,.8)}
+.s6l .s5l-go:active{box-shadow:0 2px 0 rgba(156,58,85,.9)}
+.s6l .s5l-go.s5l-reg{background:linear-gradient(180deg,rgba(143,220,174,.74),rgba(63,174,120,.74) 60%,rgba(42,125,85,.78));box-shadow:0 4px 0 rgba(28,90,60,.6);text-shadow:0 1px 2px rgba(10,60,40,.8);font-size:16px}
+.s6l .s5l-go.s5l-reg:active{box-shadow:0 2px 0 rgba(28,90,60,.9)}
+.s6l .s5l-foot{font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(60,20,40,.9),0 0 6px rgba(60,20,40,.6);margin:10px 0 0}.s6l .s5l-foot a{color:#fff3b0;text-decoration:underline}
+.s6l .s5l-tro{background:linear-gradient(180deg,rgba(122,34,78,.94),rgba(74,18,56,.94));border-color:#ffd27a;box-shadow:0 0 22px rgba(255,220,140,.55)}
+.s6l .s5l-seg button{font-size:11.5px;padding:2px 7px;white-space:nowrap;border-color:rgba(255,210,122,.6);color:#f6e2bb}
+.s6l .s5l-dates{color:#f0cfa6}.s6l .s5l-row{background:rgba(255,255,255,.1)}.s6l .s5l-row small{color:#f3dcae}
+.s6l-jg{display:inline-block;margin:2px 0 1px;background:linear-gradient(90deg,#ff9cc0,#ffd36b);color:#5a2a1e;border-radius:99px;padding:0 6px;font:800 10.5px/16px 'Mali',system-ui,sans-serif;font-style:normal;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.s6l .s5l-row{animation:none}}

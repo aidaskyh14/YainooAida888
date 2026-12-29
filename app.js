@@ -1,17 +1,17 @@
 import {quantity,inventoryIssues,inventoryView,assertInventory} from './inventory-integrity.js?v=ss3-fix17&h=3eda517a';
-import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=872c2831';
+import {BOXES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=d1b4b962';
 import {lurePen} from './bird-lure-engine.js?v=ss3-fix17&h=0d1af33c';
-import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=4e63f2c8';
-import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=74520aa3';
+import {showLootBoxes} from './loot-boxes.js?v=ss4-nakorn1&h=95094f07';
+import {observeGameplay} from './campaign-progress.js?v=ss3-fix17&h=66a4348c';
 import {getFunctions,httpsCallable,connectFunctionsEmulator} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 import { deliverAdminGift } from './admin-mail.js?v=ss3-recovery6&h=a11eb208';
 import { refillAdminInventory, consolidatePending } from './admin-inventory.js?v=ss3-recovery6&h=6c90d59e';
-import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=d762c48f';
-import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=16c6fd2f';
+import {startRumors} from './rumor-ui.js?v=ss4-nakorn1&h=5a1c62db';
+import {startAlerts} from './alerts-ui.js?v=ss4-nakorn1&h=0aaa6cf4';
 import {startTreeWar} from './tw-alerts.js?v=ss3-fix19&h=f3341317';
-import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=2fd5c691';
-import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=e506fe4c';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
-import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=9587bdb6';
+import {startDemon} from './demon-ui.js?v=ss3-fix23b&h=20939e1e';
+import './mahakusal-ui.js?v=ss3-fix18&h=ce6a98e4';import './atm-ui.js?v=ss3-fix24&h=d48ae17e';/* fix19 🏧 *//* fix17c: เปิดกล่องมหากุศลจากกระเป๋าได้ทุกหน้า */
+import {RUMOR_GOOD,RUMOR_BAD} from './rumor-engine.js?v=ss4-nakorn1&h=31763db9';
 // ในสวนของยัยหนู ซีซั่น 3 — ชุดที่ 1 (รากฐาน)
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -19,7 +19,7 @@ import { getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc
 import { SplitSaveStore } from './save-store.js?v=ss4-nakorn1&h=abd818ce';
 import { splitGame,joinGame } from './save-schema.js?v=ss3-fix17&h=eef4832b';
 import { installBackupUI } from './save-backup.js?v=ss3-fix17&h=e8ae1e0b';
-import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=9acf18f1';
+import { CATALOG } from './catalog.js?v=ss4-nakorn1&h=e065e097';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyAwg72Kj2gMsv9cOCCwmLiEY6CioF_1b64',
@@ -41,7 +41,7 @@ const functions=getFunctions(app,'us-central1');
 const db = getFirestore(app);
 const CAT = Object.fromEntries(CATALOG.map(c => [c.k, c]));
 const IMG = n => /^(data:|https?:|\.\.\/)/.test(String(n||''))?n:'images/' + n;
-const COIN_IMG = IMG('s5ny-coin.webp');
+const COIN_IMG = IMG('s6kd-coin.webp');
 
 // ---------- เครื่องมือหน้าจอ ----------
 const $ = s => document.querySelector(s);
@@ -327,30 +327,29 @@ async function enter(user) {
 
 // ---------- หน้าล็อกอิน ซีซั่น 5 (วิดีโอคริสต์มาส + วาดวงกลมเปิดกรอบ) · ช่วงรอเปิดซีซั่น 5: ผู้เล่นเข้าไม่ได้ แอดมินเท่านั้น ----------
 let S4_CLOSED = true;/* S4: แอดมินกดเปิดในศูนย์แอดมิน (settings/global.s4open) */   // เปิดซีซั่น 5 แล้ว เปลี่ยนเป็น false
-const S4_CLOSED_MSG = 'ซีซั่น4 เร็วๆนี้น๊า อย่ามาส่องบ่อย';
-const HOF = { 4: { d: '9 – 28 พ.ย. 2569', r: [['มิลิน', '1,547,166,854,725'], ['ไหม', '1,352,499,652,490'], ['เอมมี', '718,275,434,809']] },/* ซีซั่น 4: 3 อันดับแรก (ยัยหนูส่งมา 30 พ.ย.) */ 3: { d: '9 – 30 ต.ค. 2569', r: [['Orn', '17,574,185,545'], ['Milin', '14,281,819,499'], ['Porpla', '13,564,468,060']] },
+const S4_CLOSED_MSG = 'ซีซั่น 6 เร็ว ๆ นี้น๊า อย่ามาส่องบ่อย';
+const HOF = { /* s6: ผู้ชนะซีซั่น 5 (ยัยหนูส่งมา 28 ธ.ค.) · ช่องที่ 3 = เลเวลจิ๊กซอว์ */5: { d: '4 – 28 ธ.ค. 2569', r: [['ไหม', '2,618,086.29377', 130], ['มิลิน', '2,465,121.98966', 130], ['เอมมี', '1,361,580.82237', 130]] }, 4: { d: '9 – 28 พ.ย. 2569', r: [['มิลิน', '1,547,166,854,725'], ['ไหม', '1,352,499,652,490'], ['เอมมี', '718,275,434,809']] },/* ซีซั่น 4: 3 อันดับแรก (ยัยหนูส่งมา 30 พ.ย.) */ 3: { d: '9 – 30 ต.ค. 2569', r: [['Orn', '17,574,185,545'], ['Milin', '14,281,819,499'], ['Porpla', '13,564,468,060']] },
   2: { d: '4 ก.ย. – 2 ต.ค. 2569', r: [['Porpla', '7,850,112'], ['Kongkwan', '7,496,899'], ['Earn', '6,838,263']] },
   1: { d: '7 – 26 ส.ค. 2569', r: [['Earn', '369,245'], ['Porpla', '359,478'], ['Kongkwan', '341,483']] } };
 let waterOn = false, s4Closed = false;
 function renderLogin() {
   /* ซีซัน 5: วิดีโอคริสต์มาสเต็มจอ · ไม่มีปุ่มเข้าสวน — วาดนิ้วเป็นวงกลม (หรือแตะรัว 5 ครั้ง) ที่ท้องฟ้าขวาบน กรอบล็อกอินจึงปรากฏ */
-  $('#app').innerHTML = `<div class="s5l" id="s4l">
-    <img class="s5l-pic" src="images/s5-login-poster.webp" alt="ในสวนของยัยหนู ซีซัน 5">
-    <video class="s5l-pic s5l-vid" id="s4vid" src="images/s5-login-loop.mp4" poster="images/s5-login-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  $('#app').innerHTML = `<div class="s5l s6l" id="s4l">
+    <img class="s5l-pic" src="images/s6-login-poster.webp" alt="ในสวนของยัยหนู ซีซั่น 6">
+    <video class="s5l-pic s5l-vid" id="s4vid" src="images/s6-login-loop.mp4" poster="images/s6-login-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <canvas class="s5l-fx" id="s4fx"></canvas><div class="s5l-vign"></div>
-    <div class="s5l-logo"><img src="images/s5-logo.webp" alt=""><i style="left:6%;top:22%">✨</i><i style="right:4%;top:12%;animation-delay:.5s">✨</i><i style="left:44%;top:2%;animation-delay:.9s">✦</i><i style="right:10%;bottom:14%;animation-delay:1.3s">✨</i><i style="left:12%;bottom:8%;animation-delay:.3s">✦</i></div>
     <button class="s5l-hof" id="hofBtn" aria-label="หอเกียรติยศ">🏆</button>
     <div class="s5l-zone" id="lstart"></div><div class="s5l-flash" id="s5flash"></div>
     <div class="s5l-tro" id="s4tro" role="dialog" aria-label="หอเกียรติยศ"><h3>🏆 หอเกียรติยศ</h3>
-      <div class="s5l-seg" id="s4seg"><button data-s="4">ซีซั่น 4</button><button data-s="3">ซีซั่น 3</button><button data-s="2">ซีซั่น 2</button><button data-s="1">ซีซั่น 1</button></div>
+      <div class="s5l-seg" id="s4seg"><button data-s="5">ซีซั่น 5</button><button data-s="4">ซีซั่น 4</button><button data-s="3">ซีซั่น 3</button><button data-s="2">ซีซั่น 2</button><button data-s="1">ซีซั่น 1</button></div>
       <div class="s5l-dates" id="hofD"></div><div class="s5l-rows" id="pod"></div></div>
     <div class="s5l-msg" id="s4msg"></div>
-    <main class="s5l-card" id="lcard"><button class="s5l-close" id="lclose" aria-label="ปิด">✕</button><div class="s5l-ribbon">🎄 ยินดีต้อนรับ 🎁</div>
+    <main class="s5l-card" id="lcard"><button class="s5l-close" id="lclose" aria-label="ปิด">✕</button><div class="s5l-ribbon">🌸 ยินดีต้อนรับ 🎈</div>
       <label class="s5l-lab" for="ln">ชื่อในเกม</label><div class="s5l-field"><span>🌱</span><input id="ln" placeholder="ชื่อในเกม" autocomplete="username" maxlength="10"></div>
       <label class="s5l-lab" for="lp">รหัสผ่าน</label><div class="s5l-field"><span>🔑</span><input id="lp" type="password" placeholder="รหัสผ่าน" autocomplete="current-password"></div>
       <div id="lp2w" hidden><label class="s5l-lab" for="lp2">ยืนยันรหัสผ่าน</label><div class="s5l-field"><span>🔁</span><input id="lp2" type="password" placeholder="ยืนยันรหัส" autocomplete="new-password"></div></div>
       <div class="s5l-err" id="lerr"></div>
-      <button class="s5l-go" id="lgo">⛄ เข้าสวนเลย</button><button class="s5l-go s5l-reg" id="lreg">✨ สมัครสมาชิกใหม่</button><p class="s5l-foot" id="lfoot">ลืมรหัสผ่าน? ทักแอดมินได้เลยจ้า</p></main>
+      <button class="s5l-go" id="lgo">🍑 เข้าสวนเลย</button><button class="s5l-go s5l-reg" id="lreg">✨ สมัครสมาชิกใหม่</button><p class="s5l-foot" id="lfoot">ลืมรหัสผ่าน? ทักแอดมินได้เลยจ้า</p></main>
   </div>`;
   const card = $('#lcard'), go = $('#lgo'), start = $('#lstart'), msgEl = $('#s4msg'), tro = $('#s4tro'); let hofOn = false;
   let msgT = 0;
@@ -369,9 +368,9 @@ function renderLogin() {
   $('#lclose').onclick = () => { card.classList.remove('open'); start.classList.remove('hide'); };
   // หอเกียรติยศ
   const showHof = n => { const x = HOF[n], M = ['🥇', '🥈', '🥉']; $('#hofD').textContent = x.d;
-    $('#pod').innerHTML = x.r && x.r.length ? x.r.map((r, i) => `<div class="s5l-row r${i + 1}"><span class="md">${M[i]}</span><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div>`).join('') : '<div class="s5l-wait">⏳ รอสรุปผลตอนปิดซีซั่น</div>';
+    $('#pod').innerHTML = x.r && x.r.length ? x.r.map((r, i) => `<div class="s5l-row r${i + 1}"><span class="md">${M[i]}</span><b>${esc(r[0])}</b>${r[2] ? `<i class="s6l-jg">🧩 Lv.${r[2] | 0}</i>` : ''}<small>${esc(r[1])}</small></div>`).join('') : '<div class="s5l-wait">⏳ รอสรุปผลตอนปิดซีซั่น</div>';
     document.querySelectorAll('#s4seg button').forEach(b => b.classList.toggle('on', b.dataset.s == n)); };
-  $('#hofBtn').onclick = e => { e.stopPropagation(); hofOn = !tro.classList.contains('on'); if (hofOn) { card.classList.remove('open'); start.classList.remove('hide'); } tro.classList.toggle('on', hofOn); if (hofOn) showHof(HOF[4] && HOF[4].r && HOF[4].r.length ? 4 : 3); };
+  $('#hofBtn').onclick = e => { e.stopPropagation(); hofOn = !tro.classList.contains('on'); if (hofOn) { card.classList.remove('open'); start.classList.remove('hide'); } tro.classList.toggle('on', hofOn); if (hofOn) showHof(5); };
   document.querySelectorAll('#s4seg button').forEach(b => b.onclick = () => showHof(b.dataset.s));
   $('#s4l').addEventListener('pointerdown', e => { if (hofOn && !e.target.closest('#s4tro,#hofBtn')) { tro.classList.remove('on'); hofOn = false; } });
   const doGo = async () => {
@@ -380,7 +379,7 @@ function renderLogin() {
     if (pw.length < 6) { err.textContent = '🐷 รหัสผ่านต้องมีอย่างน้อย 6 ตัวนะ'; return; }
     err.textContent = ''; busy(go, true, 'กำลังเข้าสวน…');
     try { const email = await emailFor(name); await signInWithEmailAndPassword(auth, email, pw); }
-    catch (e) { err.textContent = '🐷 ' + thaiError(e); busy(go, false, '⛄ เข้าสวนเลย'); }
+    catch (e) { err.textContent = '🐷 ' + thaiError(e); busy(go, false, '🍑 เข้าสวนเลย'); }
   };
   go.onclick = doGo;
   /* สมัครสมาชิกใหม่ (กดปุ่มครั้งแรก = เปิดช่องยืนยันรหัส · ครั้งที่สอง = สมัคร) */
@@ -498,7 +497,7 @@ function s4RollScreen(){return new Promise(resolve=>{
    setTimeout(()=>{send({t:'stop',tribe});setTimeout(showResult,6500);/* ถ้าเวทีไม่ตอบ ก็โชว์ผลเอง */},Math.max(0,1800-(Date.now()-t0)));};
 });}
 function renderClosed() {
-  $('#app').innerHTML = `<div class="home"><div class="soon"><h2>🌙 สวนกำลังจะเปิด</h2><p>ยัยหนูกำลังเตรียมซีซั่น 5 อยู่ เข้าระบบไว้แล้ว รอประกาศในกลุ่มได้เลย</p>
+  $('#app').innerHTML = `<div class="home"><div class="soon"><h2>🌙 สวนกำลังจะเปิด</h2><p>ยัยหนูกำลังเตรียมซีซั่น 6 อยู่ เข้าระบบไว้แล้ว รอประกาศในกลุ่มได้เลย</p>
     <div class="grid2"><button class="tile" id="tMail"><span>📮</span>ไปรษณีย์</button><button class="tile" id="tOut"><span>🚪</span>ออกจากระบบ</button></div></div></div>`;
   $('#tMail').onclick = openMail; $('#tOut').onclick = logout;
 }
@@ -652,7 +651,7 @@ function watchAlerts(){alertStop?.();alertStop=null;demonStop?.();demonStop=null
  /* S4 นครยัยหนู: งานแต่ง/หย่า/นับถอยหลังประกวด เห็นทุกคนทุกหน้า (เอกสารเดียว เปลี่ยนเฉพาะมีเหตุการณ์) */cityStop=onSnapshot(doc(db,'world','city'),snap=>s4CityEvents(snap.exists()?snap.data():null),()=>{});
  /* fix19 🌳 ศึกโคมลอย: ทุกคน (รวมแอดมิน) */
  twStop=startTreeWar({watchState:fn=>onSnapshot(doc(db,'world','treeWar'),snap=>fn(snap.exists()?snap.data():null),()=>{}),watchMine:fn=>onSnapshot(doc(db,'players',S.user.uid,'gameViews','treeWar'),snap=>fn(snap.exists()?snap.data():null),()=>{}),call:input=>httpsCallable(functions,'treeWarActionCloud')({input}).then(r=>r.data),now:()=>Date.now()+serverOffset,toast,screen:()=>S.screen,go:n=>goScreen(n),ledger:()=>sceneSafeAction('ledger',{type:'login'}),hold:()=>RUMOR_HOLD.has(S.screen)||S.navigating||hwOpen()});
- /* fix136 *//* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=4c3e6888').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
+ /* fix136 *//* fix135 ❄️ ผลึกน้ำแข็ง/ของหาย/เม็ดแจ้งเตือน */try{if(window.__xm)window.__xm.stop();}catch(e){}import('./xmas-ui.js?h=7ebd88c5').then(m=>{window.__xm=m.startXm({cloud:cloudAction,toast,uid:S.user.uid,admin:!!S.admin,go:n=>goScreen(n),watch:fn=>onSnapshot(doc(db,'world','lost'),sn=>fn(sn.exists()?sn.data():null),()=>{})});}).catch(e=>console.log('xm',e&&e.message));
  if(S.admin)return;
  /* fix17 🎭 ไอเทมปีศาจ: ฝั่งคนโดน + กระเป๋า 48 ชม. (อ่าน gameViews/demon ของตัวเองเท่านั้น) */
  demonStop=startDemon({watch:(name,fn)=>onSnapshot(doc(db,'players',S.user.uid,'gameViews',name),snap=>fn(snap.exists()?snap.data():null),()=>{}),act:(sys,input)=>hwOpen()||RUMOR_HOLD.has(S.screen)||S.navigating?cloudAction(sys,input):sys==='demon'&&['settle','sync','seal','pass'].includes(input?.type)&&S.frame&&S.screen?demonQuiet(sys,input):sceneSafeAction(sys,input),now:()=>Date.now()+serverOffset,game:()=>S.P?.g,x17:()=>S.P?.x17||{},uid:S.user.uid,roster:async()=>(await httpsCallable(functions,'gameRoster')({})).data,screen:()=>S.screen});
@@ -798,7 +797,7 @@ function sceneHost(ids){
   return h;
 }
 window.__HOST = sceneHost(null);
-window.__rdCatch=async o=>{try{const m=await import('./reindeer-catch.js');m.openCatch({Host:window.__HOST,goPen:()=>{try{goScreen('reindeer');}catch(e){}},...o});}catch(e){console.log('rdCatch',e&&e.message);}};/* fix122 */
+window.__rdCatch=async o=>{return;/* s6cut: ไม่มีระบบจับกวางแล้ว */try{const m=await import('./reindeer-catch.js');m.openCatch({Host:window.__HOST,goPen:()=>{try{goScreen('reindeer');}catch(e){}},...o});}catch(e){console.log('rdCatch',e&&e.message);}};/* fix122 */
 /* fix129save */const s4PartId=k=>'module-'+encodeURIComponent(String(k)).replaceAll('.','%2E');
 function s4ChunkIds(g){const out=[];try{const L=(g&&g._ls)||{};for(const [k,v] of Object.entries(L)){if(!/^s4deco-/.test(k)||k.includes('#'))continue;let m=null;try{m=JSON.parse(v||'{}');}catch(e){}if(!m||typeof m!=='object')continue;for(const [kk,x] of Object.entries(m))if(x&&typeof x==='object'&&x.$chunks>0)for(let i=1;i<=Math.min(40,Number(x.$chunks)||0);i++)out.push(s4PartId(k+'#'+kk+'#'+i));}}catch(e){}return out;}
 function s4ChunkEnsure(k){try{if(!store||!store.activeIds||!/^s4deco-[^#]*#/.test(k))return;const id=s4PartId(k);if(store.activeIds.has(id))return;if(store.loadedIds.has(id)){store.activeIds.add(id);return;}const A=store.activeIds;store.loadIds([id]).then(()=>{if(store.activeIds===A){A.add(id);change('g');}}).catch(e=>console.warn('s4chunk',e&&e.message));}catch(e){}}
@@ -844,7 +843,7 @@ function renderGame(screen) {
     $('#gback').onclick = () => goScreen('farm');
     /* S4 ข้อ 40: ทุกหน้ามีทางลัดไประบบอื่นตรง ไม่ต้องผ่านฟาร์มหลัก */
     $('#gnav').onclick = () => { const P=$('#s4navP'); if(!P.hidden){P.hidden=true;return;}
-      const SYS=[['farm','🌾','ฟาร์ม'],['house','🏠','บ้าน'],['backyard','🍳','หลังบ้าน'],['barn','🐔','โรงเรือนสัตว์'],['birds','🦒','ซาฟารี'],['pets','🐾','สัตว์เลี้ยง'],['reindeer','🦌','กวางเรนเดียร์'],['jigsaw','🧩','จิ๊กซอว์'],['goldfish','🐟','ปลาทอง 2027'],/* fix146 */['alpaca','🦙','ทุ่งอัลปาก้า'],['fishing','🎣','ตกปลา'],['shop','📈','ตลาดสวน'],['neighborhood','🏘️','เนเบอร์ฮูด'],['boat','🛷','แข่งเลื่อนหิมะ'],['phrai','🧝','ศึกเอลฟ์ชิงดาว'],/* fix50 */['campaigns','🏅','แคมเปญ']];
+      const SYS=[['farm','🌾','ฟาร์ม'],['house','🏠','บ้าน'],['backyard','🍳','หลังบ้าน'],['barn','🐔','โรงเรือนสัตว์'],['birds','🦒','ซาฟารี'],['pets','🐾','สัตว์เลี้ยง'],/* s6cut-nav: ตัดกวางเรนเดียร์ออกจากเมนูไปที่ *//* s6: ปิดจิ๊กซอว์เดิม */['goldfish','🐟','ปลาทอง 2027'],/* fix146 */['alpaca','🦙','ทุ่งอัลปาก้า'],['fishing','🎣','ตกปลา'],['shop','📈','ตลาดสวน'],['neighborhood','🏘️','เนเบอร์ฮูด'],['boat','🛷','แข่งเลื่อนหิมะ'],['phrai','🧝','ศึกเอลฟ์ชิงดาว'],/* fix50 */['campaigns','🏅','แคมเปญ']];
       P.innerHTML='<div class="s4navB"><h3>🗺️ ไปที่…</h3><div class="s4navG">'+SYS.map(x=>'<button data-g="'+x[0]+'"><i>'+x[1]+'</i><span>'+x[2]+'</span></button>').join('')+'</div></div>';P.hidden=false;
       P.onclick=e=>{const b=e.target.closest('[data-g]');if(b){P.hidden=true;goScreen(b.dataset.g);}else if(e.target===P)P.hidden=true;}; };
     S.frame = $('#scr');
@@ -858,8 +857,8 @@ setTimeout(__updCheck,60000);setInterval(__updCheck,300000);
 async function goScreen(n) {
   /* fix119 🐾 สวนหมา/สวนแมว = หน้ารวมสัตว์เลี้ยง (เปิดแผงของชนิดที่กดมา) */if(n==='dog'||n==='catpen'){try{sessionStorage.setItem('petsSp',n==='dog'?'dog':'cat');}catch(e){}n='pets';}
   if(__upd){try{sessionStorage.setItem('s4go',n);window.__s4logReload('อัปเดตเวอร์ชันใหม่ → '+n);}catch(e){}location.reload();return;}/* fix30: แอดมินก็อัปเดต */
-  /* S4: ซีซั่นลอยกระทงไม่มีแรลลี่ (แรลลี่ฟักทองอยู่เฉพาะโหมดฮาโลวีน) */if(n==='funrun'){toast('🪷 ซีซั่นนี้ไม่มีแรลลี่นะ');return;}
-  if (n === 'admin') { if (S.admin) openAdminOverlay(); return; }
+  /* S4: ซีซั่นลอยกระทงไม่มีแรลลี่ (แรลลี่ฟักทองอยู่เฉพาะโหมดฮาโลวีน) */if(n==='funrun'){toast('🪷 ซีซั่นนี้ไม่มีแรลลี่นะ');return;}if(n==='jigsaw'){toast('🧩 จิ๊กซอว์แบบเดิมปิดแล้ว รอระบบใหม่นะ');return;}/* s6 */
+  if(n==='reindeer'||n==='tug'){toast('🎈 กิจกรรมนี้ปิดไปแล้วนะ');return;}/* s6cut-go */if (n === 'admin') { if (S.admin) openAdminOverlay(); return; }
   if (n === 'login') { logout(); return; }
   /* S4 นครยัยหนู: ผ่านประตูก่อน (ชุด 5 · บ้าน Lv.2 · รถ · น้ำมัน) → ฉากรถวิ่ง → เข้านคร */if(n==='city'&&S.screen!=='city'&&!S4CITY.pass){return s4CityGo();}if(n==='city')S4CITY.pass=false;
   /* S4: หน้า 2D ซีซัน 3 ของบ้าน/ป่า/โรงเรือน ไม่ใช่หน้าที่ผู้เล่นเข้าได้อีก (ระบบอยู่ในฟาร์ม 3D แล้ว) */
@@ -907,7 +906,7 @@ function showScene(screen,ids,nav,extra){if(nav!==sceneNav||!S.frame)return fals
   const L=window.__s4ld;if(L&&screen!=='loading'&&screen!=='farm'&&!L.on){try{L.show();L.set(8,'🚶 กำลังเดินไป…');}catch(e){}
     const f=S.frame;const onld=()=>{setTimeout(()=>{try{const w=f.contentWindow;if(L.on&&!(w&&w.__s4zl)&&!window.__s4zl)L.finish();}catch(e){if(L.on)L.finish();}},1200);};f.addEventListener('load',onld,{once:true});setTimeout(()=>{if(L.on&&!window.__s4zl)L.finish();},25000);}
   window.__s4zl=0;
-  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=2dcd2742'+extra);return true;}
+  frameGo(S.frame,'scr-'+screen+'.html?v=ss4-nakorn1&h=61e9e0ab'+extra);return true;}
 /* S4 P1: หลังทำรายการคลาวด์ ไม่โหลดหน้าฉากใหม่ทั้งหน้า (ฟาร์ม 3D โหลด 10–60 วิ ทำให้กล่องสุ่ม/ATM ช้าและค้าง)
    → ส่งค่าล่าสุดเข้าหน้าที่เปิดอยู่แทน (__s4reload ใน scr-farm/scr-house/scr-forest + ฉาก 3D อ่านผ่าน bridge เอง) · โหลดใหม่เฉพาะหน้าที่ไม่รองรับ */
 function sceneApplyLive(){try{const w=S.frame&&S.frame.contentWindow;if(!w)return false;let ok=false;
@@ -1010,7 +1009,7 @@ function renderAdmin() {
   const host = $('#ov') && !$('#ov').hidden ? $('#ov') : $('#app');
   host.innerHTML = `<div class="home" style="background:#FFF4EA"><div class="page">
     <div class="row"><button class="btn sm gray" id="aBack">‹ กลับ</button><b style="font-size:1.05rem">👑 ศูนย์แอดมิน</b></div>
-    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม'], ['santa', '🎅 ครัวซานต้า'], ['gfevent', '🐟 สรุปปลาทอง'], ['tug', '🛷 ศึกชักเย่อ']].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="atabs">${[['approvals', '📋 สมาชิกใหม่ ('+pendingCount+')'], ['send', '🎁 ส่งของ'], ['nb', '🏘️ เนเบอร์ฮูด'], ['rumor', '📰 ข่าวลือ'], ['demon', '🎭 บันทึกแกล้ง'], ['atm', '🏧 ATM'], ['stats', '📊 สถิติ'], ['char', '🎭 ตัวละครผู้เล่น'], ['city', '🏙️ นคร/ประกวด'], ['players', '👥 ผู้เล่น'], ['reset', '🧹 เริ่มศูนย์'], ['inventory', '🎒 ตรวจของ'], ['backup', '💾 สำรอง/กู้คืน'], ['settings', '⚙️ ตั้งค่าเกม'], ['santa', '🎅 ครัวซานต้า'], ['gfevent', '🐟 สรุปปลาทอง']/* s6cut: ไม่มีแท็บชักเย่อ */].map(([k, t]) => `<button data-t="${k}" class="${A.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div id="aBody"></div></div></div>`;
   $('#aBack').onclick = () => { const o = $('#ov'); if (o && !o.hidden) { o.hidden = true; o.innerHTML = ''; reloadScreen(); } else renderClosed(); };
   document.querySelectorAll('.atabs button').forEach(b => b.onclick = () => { A.tab = b.dataset.t; renderAdmin(); });
@@ -1073,9 +1072,9 @@ async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#
   <div class="row" style="margin-top:.4rem"><label>ชุด <input id="cOut" type="number" min="0" max="20" value="${W.entry.outfits}" style="width:4rem"></label><label>บ้าน Lv. <input id="cLv" type="number" min="1" max="3" value="${W.entry.houseLv}" style="width:3.5rem"></label><button class="btn sm" id="cSet">บันทึกเกณฑ์</button></div>
   <div class="row" style="margin-top:.4rem"><input id="cMsg" placeholder="ประกาศในนคร (ทุกคนเห็น)" style="flex:1"><button class="btn sm" id="cAnn">📢 ประกาศ</button></div>
   ${st.inside.length?`<div class="ppl" style="margin-top:.4rem">${st.inside.map(x=>`<button data-kick="${esc(x.uid)}">${esc(x.name)} ✕</button>`).join('')}</div><p class="note">แตะชื่อเพื่อเตะออกจากนคร</p>`:''}</div>
- <div class="box" id="rdBox">${rdAdminHtml()}</div>
+ <!-- s6cut: ไม่มีกล่องกวางในศูนย์แอดมิน -->
  <div class="box" id="xmLostBox"></div>
- <div class="box" id="gyAdminBox"></div>
+ <!-- s6cut: ไม่มีกล่องระบบวางของขวัญในศูนย์แอดมิน -->
  <div class="box"><h3>👑 เวทีประกวดเทพีคริสต์มาส</h3><p>สถานะ: <b>${ST[P.state]||P.state}</b>${P.startAt?' · เริ่ม '+when(P.startAt):''} · ผู้ประกวด ${P.n||0} คน (เหลือ ${alive})${P.round?' · โชว์รอบ '+P.round+'/3':''}${P.quiz?' · กำลังถาม: '+esc(P.quiz.q):''}</p>
   ${P.state==='idle'?`<div class="row"><input id="pgAt" type="datetime-local" style="flex:1"><button class="btn" id="pgSch">🗓️ ตั้งเวลาประกวด</button></div><p class="note">ตั้งแล้ว: ป้ายนับถอยหลังขึ้นทุกคน · ก่อนเริ่ม 3 นาทีเปิดแย่งโพเดียม · วันนั้นเข้านครฟรี</p>`:''}
   ${['announce','podium'].includes(P.state)?`<div class="row"><button class="btn" id="pgStart" style="background:#6B3FA0;color:#fff">🎬 เริ่มประกวด (รอบดับไฟ)</button><button class="btn sm gray" id="pgCancel">ยกเลิกการประกวด</button></div>`:''}
@@ -1091,7 +1090,7 @@ async function tabCity(quiet){const B=$('#aBody');if(!quiet||!B.querySelector('#
   <div style="max-height:40vh;overflow:auto;margin-top:.4rem">${Q.map(q=>`<div style="display:flex;gap:.4rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid #f1e3cf"><span style="flex:1"><b>${esc(q.q)}</b> <small>(${q.kind==='general'?'ทั่วไป':'ยัยหนู'})</small><br><small>${q.a.map((a,i)=>(i===q.correct?'✅ ':'')+esc(a)).join(' · ')}</small></span><button data-qd="${esc(q.id)}" class="btn sm gray">ลบ</button></div>`).join('')}</div></div>`;
  if(KEEP59)s4Restore(B,KEEP59);
  const run=async(fn,ok)=>{try{await fn();if(ok)toast(ok);}catch(e){toast(thaiError(e));}tabCity(true);};
- const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn;};rdAdminWire();rdAdminLoad();{let n136=0;const xb136=()=>{try{const el=$('#xmLostBox');if(!el||el.firstChild)return;if(window.__xm&&window.__xm.adminBox)window.__xm.adminBox(el);else if(++n136<12)setTimeout(xb136,700);}catch(e){}};xb136();}{const gy138=$('#gyAdminBox');if(gy138)import('./gift-admin.js?h=5d5d9032').then(m=>{if(gy138.isConnected)m.giftAdminBox(gy138,{call:input=>httpsCallable(functions,'giftAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{gy138.textContent='🎁 โหลดหน้ารวมของขวัญไม่สำเร็จ ลองปิดแล้วเปิดศูนย์แอดมินใหม่';console.log('gy',e&&e.message);});}
+ const on=(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn;};/* s6cut: ไม่มีกล่องกวางในศูนย์แอดมิน */{let n136=0;const xb136=()=>{try{const el=$('#xmLostBox');if(!el||el.firstChild)return;if(window.__xm&&window.__xm.adminBox)window.__xm.adminBox(el);else if(++n136<12)setTimeout(xb136,700);}catch(e){}};xb136();}{const gy138=$('#gyAdminBox');if(gy138)import('./gift-admin.js?h=5d5d9032').then(m=>{if(gy138.isConnected)m.giftAdminBox(gy138,{call:input=>httpsCallable(functions,'giftAdminCloud')({input}).then(r=>r.data)});}).catch(e=>{gy138.textContent='🎁 โหลดหน้ารวมของขวัญไม่สำเร็จ ลองปิดแล้วเปิดศูนย์แอดมินใหม่';console.log('gy',e&&e.message);});}
  on('cClose',()=>modal('<h2>ปิดนคร</h2><div>ทุกคนในนครจะเด้งกลับฟาร์มทันที</div>',[{t:'ยกเลิก',c:'gray'},{t:'ปิดนคร',f:()=>run(()=>cA({type:'kickAll'}),'⛔ ปิดนครแล้ว')}]));
  on('cOpen',()=>run(()=>cA({type:'open'}),'✅ เปิดนครแล้ว'));on('cFree',()=>run(()=>cA({type:'settings',free:!W.free})));on('cHungry',()=>run(()=>cA({type:'settings',hungry:!W.hungry})));
  on('cSet',()=>run(()=>cA({type:'settings',outfits:+$('#cOut').value,houseLv:+$('#cLv').value}),'บันทึกเกณฑ์แล้ว'));on('cAnn',()=>{const m=$('#cMsg').value.trim();if(m)run(()=>cA({type:'announce',msg:m}),'📢 ประกาศแล้ว');});
@@ -1163,7 +1162,7 @@ async function tabSend(){
  const COL=['#F2A23A','#5BB6D4','#B07CC6','#F27E9B','#6CC9A8','#E07A5F','#7C9CE0','#D4A017'],TINT=['#FFEBD9','#EFE6FF','#E4F7EF','#FFF5D6','#FFE3EC','#E3F1FB'];
  const colOf=uid=>COL[Math.max(0,ps.findIndex(p=>p.uid===uid))%COL.length],ini=s=>esc([...String(s||'?')][0].toUpperCase()),nameOf=uid=>ps.find(p=>p.uid===uid)?.name||uid;
  const filt=CATALOG.filter(c=>!['car-small','car-luxury'].includes(c.k)&&!/^decor-h_/.test(c.k)&&/* fix29: รถรุ่นเก่าไม่โชว์ (แปลงเป็นรถเขียว/ม่วงอัตโนมัติแล้ว) · fix30: ของค้างเก่า decor-h_* 16 ชิ้นไม่โชว์ */(A.category==='favorites'?A.favorites.includes(c.k):A.q?true:(A.category===DECO||A.category===OUTF)?c.g===SUBPFX+A.sub:c.g===A.category)&&(!A.q||c.n.includes(A.q)||c.k.includes(A.q.toLowerCase())));
- const parts=(n=1)=>[g.kusal?['<span class="as-e">💛</span>','กุศล',g.kusal*n,1]:null,g.coins?['<span class="as-e">🪙</span>','เหรียญปีใหม่',g.coins*n,1]:null,...Object.entries(g.items).filter(([k])=>CAT[k]).map(([k,q])=>[`<img class="as-e" src="${IMG(CAT[k].i)}" alt="">`,CAT[k].n,q*n,0,k])].filter(Boolean);
+ const parts=(n=1)=>[g.kusal?['<span class="as-e">💛</span>','กุศล',g.kusal*n,1]:null,g.coins?['<span class="as-e">🪙</span>','เหรียญวันเด็ก',g.coins*n,1]:null,...Object.entries(g.items).filter(([k])=>CAT[k]).map(([k,q])=>[`<img class="as-e" src="${IMG(CAT[k].i)}" alt="">`,CAT[k].n,q*n,0,k])].filter(Boolean);
  const line=n=>parts(n).map(([e,nm,v])=>`${esc(nm)} ×${fmt(v)}`).join(' · ')||'แพ็กยังว่าง';
  const tplCard=(t,i)=>{const b=t.body||{},its=Object.keys(b.items||{}).filter(k=>CAT[k]);return `<button class="as-tpl${i===A.tpl?' on':''}" style="--tint:${TINT[i%TINT.length]}" data-template="${i}"><span class="as-bi">${its[0]?`<img src="${IMG(CAT[its[0]].i)}" alt="">`:esc(b.icon||'🎁')}</span><b>${esc(t.name)}</b><span class="as-mini">${its.slice(1,5).map(k=>`<img src="${IMG(CAT[k].i)}" alt="">`).join('')}</span><span class="as-ks">${b.kusal?'💛 '+fmt(b.kusal):b.coins?'🪙 '+fmt(b.coins):'📦 '+its.length+' อย่าง'}</span><i data-del-template="${i}" aria-label="ลบแพ็ก">✕</i></button>`;};
  B.innerHTML=`<div class="asd">
@@ -1172,7 +1171,7 @@ async function tabSend(){
  <section class="as-card"><div class="as-ch"><span class="as-n">2</span><div class="as-grow"><h2>ของใน 1 แพ็ก</h2><small>${esc(g.icon||'🎁')} ${esc(g.title)}</small></div><button class="as-link" id="asEdit">${A.editOpen?'✓ เสร็จ':'✏️ แก้ไข'}</button></div>
   <div class="as-items">${parts().map(([e,nm,v,k,key])=>`<div class="as-it${k?' k':''}">${e}<span>${esc(nm)}</span>${A.editOpen&&key?`<input type="number" min="0" data-k="${key}" value="${v}" aria-label="จำนวน ${esc(nm)}"><button class="as-x" data-rm="${key}" aria-label="ลบ">✕</button>`:`<b>×${fmt(v)}</b>`}</div>`).join('')||'<div class="as-empty" style="grid-column:1/-1"><b>📦</b>แตะ ✏️ แก้ไข เพื่อใส่ของ</div>'}</div>
   <div class="as-editor" ${A.editOpen?'':'hidden'}>
-   <div class="as-form"><label>📝 หัวข้อ<input id="gT" value="${esc(g.title)}"></label><label>💬 ข้อความ<input id="gM" value="${esc(g.msg)}"></label><label>💛 กุศล<input id="gK" type="number" min="0" value="${g.kusal||0}"></label><label>🪙 เหรียญปีใหม่<input id="gC" type="number" min="0" value="${g.coins||0}"></label></div>
+   <div class="as-form"><label>📝 หัวข้อ<input id="gT" value="${esc(g.title)}"></label><label>💬 ข้อความ<input id="gM" value="${esc(g.msg)}"></label><label>💛 กุศล<input id="gK" type="number" min="0" value="${g.kusal||0}"></label><label>🪙 เหรียญวันเด็ก<input id="gC" type="number" min="0" value="${g.coins||0}"></label></div>
    <div class="as-srch">🔍<input id="gQ" placeholder="ค้นหาไอเทมทุกหมวด" value="${esc(A.q)}"></div>
    <div class="as-cats"><button data-cat="favorites" class="${A.category==='favorites'?'on':''}">⭐ โปรด</button>${categories.map(c=>`<button data-cat="${esc(c)}" class="${A.category===c&&!A.q?'on':''}">${esc(c)}</button>`).join('')}</div>${(A.category===DECO||A.category===OUTF)&&!A.q?`<div class="as-cats as-subs">${subs.map(c=>`<button data-sub="${esc(c)}" class="${A.sub===c?'on':''}">${esc(c)}</button>`).join('')}</div>`:''}
    <div class="as-pick">${filt.map(c=>`<div><img src="${IMG(c.i)}" loading="lazy" alt=""><span>${esc(c.n)}</span><button class="star" data-favorite="${c.k}" aria-label="รายการโปรด">${A.favorites.includes(c.k)?'★':'☆'}</button><button data-add="${c.k}" aria-label="เพิ่ม">＋</button></div>`).join('')||'<p class="note">หมวดนี้ยังไม่มีรายการ</p>'}</div>
@@ -1181,7 +1180,7 @@ async function tabSend(){
   <div class="as-srch">🔍<input id="asQ" placeholder="ค้นหาชื่อผู้เล่น" autocomplete="off" value="${esc(A.pq)}"><button class="as-link" id="sAll">ทุกคน</button><button class="as-link" id="sReload" aria-label="โหลดรายชื่อใหม่">🔄</button></div>
   <div class="as-chips" id="asChips"></div></section>
  <section class="as-card"><div class="as-ch"><span class="as-n">4</span><div class="as-grow"><h2>จำนวนแพ็กของแต่ละคน</h2><small>ระบบคูณยอดให้เอง</small></div></div><div id="asSel"></div></section>
- <details class="as-card as-hist"><summary>📜 ประวัติส่งล่าสุด ${A.history.length} รายการ</summary>${A.history.filter(h=>h.type==='gift').map(h=>`<div class="hist"><b>${esc(h.title)}</b><small> · ${h.at?new Date(typeof h.at==='number'?h.at:h.at.toMillis()).toLocaleString('th-TH'):''}</small><p>${esc((h.to||[]).join(', '))} (${h.count} คน)</p><div class="items">${itemsHtml(h.items||{})}</div><p>กุศลต่อแพ็ก ${fmt(h.kusal)} · เหรียญปีใหม่ ${fmt(h.coins)}</p>${h.packs?'<p>แพ็ก: '+Object.entries(h.packs).map(([uid,n])=>esc(nameOf(uid))+' ×'+n).join(' · ')+'</p>':''}</div>`).join('')||'ยังไม่มีประวัติ'}</details>
+ <details class="as-card as-hist"><summary>📜 ประวัติส่งล่าสุด ${A.history.length} รายการ</summary>${A.history.filter(h=>h.type==='gift').map(h=>`<div class="hist"><b>${esc(h.title)}</b><small> · ${h.at?new Date(typeof h.at==='number'?h.at:h.at.toMillis()).toLocaleString('th-TH'):''}</small><p>${esc((h.to||[]).join(', '))} (${h.count} คน)</p><div class="items">${itemsHtml(h.items||{})}</div><p>กุศลต่อแพ็ก ${fmt(h.kusal)} · เหรียญวันเด็ก ${fmt(h.coins)}</p>${h.packs?'<p>แพ็ก: '+Object.entries(h.packs).map(([uid,n])=>esc(nameOf(uid))+' ×'+n).join(' · ')+'</p>':''}</div>`).join('')||'ยังไม่มีประวัติ'}</details>
  <div class="as-dock"><div class="in"><div class="as-stack" id="asStack"></div><div class="as-sum" id="asSum"></div><button class="as-go" id="gSend">ตรวจยอด →</button></div></div>
  <div class="as-modal" id="asModal"><div class="as-sheet" id="asSheet"></div></div></div>`;
  const keep=()=>{const v=id=>B.querySelector('#'+id);if(v('gT')){g.title=v('gT').value.trim()||'ของขวัญจากยัยหนู';g.msg=v('gM').value.trim();g.kusal=Math.max(0,Math.floor(Number(v('gK').value)||0));g.coins=Math.max(0,Math.floor(Number(v('gC').value)||0));}B.querySelectorAll('[data-k]').forEach(i=>{const n=Math.floor(Number(i.value)||0);if(n>0)g.items[i.dataset.k]=n;else delete g.items[i.dataset.k];});};
@@ -1322,37 +1321,53 @@ async function tabPlayers() {
   const pct=p=>Math.round(p._size/LS_CAP*100),cls=p=>pct(p)>=90?'warn':pct(p)>=70?'near':'';
   const big = ps.filter(p => pct(p)>=90),near=ps.filter(p=>pct(p)>=70&&pct(p)<90);
   B.innerHTML = `<style>.pl td.near{background:#fff3c4;color:#8a5a00;font-weight:800}.pl td.warn{background:#ffd9d9;color:#b00020;font-weight:800}.pl .bar{display:inline-block;width:60px;height:8px;border-radius:4px;background:#eee;vertical-align:middle;margin-left:4px;overflow:hidden}.pl .bar i{display:block;height:100%;background:#58b368}.pl td.near .bar i{background:#f0a500}.pl td.warn .bar i{background:#e23c3c}</style><div class="box"><h3>👥 ผู้เล่นทั้งหมด ${ps.length} คน</h3>${big.length ? `<p class="warn">⚠️ เซฟใกล้เต็ม (≥90% ของ 128KB) ${big.length} คน</p>` : ''}${near.length?`<p class="note">🟡 เซฟเกิน 70%: ${near.length} คน</p>`:''}${!big.length&&!near.length?'<p class="ok">✅ ขนาดเซฟทุกคนปกติ</p>':''}
-    <table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 เหรียญปีใหม่</th><th>เซฟ (ส่วนใหญ่สุด / ขีด 128KB)</th><th>เข้าล่าสุด</th></tr>${[...ps].sort((a,b)=>b._size-a._size).map(p => `<tr><td>${esc(p.name)}</td><td>${fmt(p.g && p.g.merit)}</td><td>${fmt(p.coins)}</td><td class="${cls(p)}">${(p._size / 1024).toFixed(1)}KB · ${pct(p)}%${p.maxPartName?` · ${esc(p.maxPartName)}`:''}<span class="bar"><i style="width:${Math.min(100,pct(p))}%"></i></span></td><td>${p.lastLogin && p.lastLogin.toDate ? p.lastLogin.toDate().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td></tr>`).join('')}</table>
+    <table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 เหรียญวันเด็ก</th><th>เซฟ (ส่วนใหญ่สุด / ขีด 128KB)</th><th>เข้าล่าสุด</th></tr>${[...ps].sort((a,b)=>b._size-a._size).map(p => `<tr><td>${esc(p.name)}</td><td>${fmt(p.g && p.g.merit)}</td><td>${fmt(p.coins)}</td><td class="${cls(p)}">${(p._size / 1024).toFixed(1)}KB · ${pct(p)}%${p.maxPartName?` · ${esc(p.maxPartName)}`:''}<span class="bar"><i style="width:${Math.min(100,pct(p))}%"></i></span></td><td>${p.lastLogin && p.lastLogin.toDate ? p.lastLogin.toDate().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '-'}</td></tr>`).join('')}</table>
     <p class="note">หน้านี้อ่านข้อมูลเฉพาะตอนกดเปิด ไม่อ่านค้าง</p></div>`;
 }
 /* S4 ข้อ 162/162b/157 🧹 เริ่มศูนย์ผู้เล่น: ดูก่อน (ขนาดก่อน→หลัง · กระเป๋าตรงทุกชิ้น) → พิมพ์ "รีเซ็ต" → ล้างจริง (สำรองก่อน) · ทั้งหมดครั้งเดียวต่อซีซั่น */
-async function tabReset(){const B=$('#aBody');B.innerHTML='<div class="box">กำลังโหลด…</div>';const call=input=>httpsCallable(functions,'adminResetCloud',{timeout:540000})({...input,session:S.sessionId}).then(r=>r.data);/* s5bank: หน้าเว็บรอได้ 9 นาที เท่าเซิร์ฟเวอร์ (เดิมรอ 70 วิ แล้วขึ้นผิดพลาดทั้งที่ยังทำอยู่) */
- const kb=n=>(n/1024).toFixed(1)+'KB',when=t=>t?new Date(t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'-';
+async function tabReset(){/* s6reset 🧹 รีเซ็ตเริ่มซีซั่น 6 (กติกาอยู่ที่ admin-reset6.js ฝั่งเซิร์ฟเวอร์) */const B=$('#aBody');B.innerHTML='<div class="box">กำลังโหลด…</div>';const call=input=>httpsCallable(functions,'adminResetCloud',{timeout:540000})({...input,s6:1,session:S.sessionId}).then(r=>r.data);
+ const when=t=>t?new Date(t).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'-';const fm=n=>(Math.round((Number(n)||0)*1e5)/1e5).toLocaleString('en-US',{maximumFractionDigits:5});
  let st;try{st=await call({type:'status'});}catch(e){B.innerHTML='<div class="box">'+esc(thaiError(e))+'</div>';return;}
  let roster=[];try{roster=((await httpsCallable(functions,'gameRoster')({})).data||[]).filter(x=>x&&x.uid).sort((a,b)=>String(a.name).localeCompare(String(b.name),'th'));}catch(e){}
- let mode='all',preview=null,result=null;
- const draw=()=>{B.innerHTML='<div class="box"><h3>🧹 รีเซ็ตแต้มกุศล ซีซัน 5</h3>'/* s5reset */
-  +'<p class="note">เปลี่ยน 3 อย่าง: <b>กุศล → 0</b> (รวมหน้าอันดับ) · <b>ลบกระทงโลมา 4 แบบ</b>ออกจากกระเป๋า · <b>สัตว์ที่วางในคอกแล้วหาย</b> (หมา แมว แฮมสเตอร์ อัลปาก้า นก ลิง · สัตว์ในกระเป๋าไม่หาย · โรงเรือนสัตว์ไม่แตะ)<br>ไม่แตะ: กระเป๋า · ของตกแต่งที่วาง · พื้นที่/เลเวล · ตัวละคร/เสื้อผ้า · บ้าน/สัตว์/แปลง · หุ้น · เหรียญ · จดหมาย<br>ล้างรายการค้างจากซีซันก่อนที่จะตามมาหักกุศล/หักของ (ปลาไหลช็อต ของแกล้ง คำสาปจอมแสบ ปล้นเสบียง) + <b>ไอเทมจอมแสบที่ค้างในกระเป๋า/จดหมาย</b> (ถือไว้ 48 ชม. ระเบิดหักกุศล)<br>ล้างประวัติที่ทำให้ข้อมูลโต: บันทึกกุศลย้อนหลัง · สถิติรายวัน · ชุดสำรองเก่า (เก็บ 3 ชุดล่าสุด)<br>สำรองเซฟเดิมไว้ที่ resetBackups ก่อนทุกครั้ง · เครื่องที่เปิดเกมค้างอยู่ต้องเข้าเกมใหม่ · หลังรีเซ็ต กุศลนับขึ้นใหม่ตามปกติ</p>'
-  +(st.resetAt?'<p class="warn">✅ รีเซ็ตทั้งหมดทำไปแล้วเมื่อ '+when(st.resetAt)+' ('+st.resetCount+' คน) — ทำได้ครั้งเดียวต่อซีซั่น (รายคนยังทำได้)</p>':'<p class="note">ยังไม่เคยรีเซ็ตทั้งหมดในซีซั่นนี้</p>')
+ const dirty=s6Dirty;let mode='all',preview=null,result=null;const GN=Object.fromEntries((st.groups||[]).map(g=>[g.id,g.name]));
+ const rem=r=>{const a=Object.entries(r.removed||{}).map(([k,n])=>esc(GN[k]||k)+' <b>'+fmt(n)+'</b>');return a.length?a.join('<br>'):(r.admin?'👑 ของแอดมินอยู่ครบ':'-');},cards=r=>{const n=Object.values(r.cards||{}).reduce((a,b)=>a+(Number(b)||0),0);return n?fmt(n)+' ใบ':'-';},mail=r=>{const m=r.mail||{};return m.n?(m.kusal?'กุศล '+fm(m.kusal)+' ':'')+(m.coins?'เหรียญ '+fmt(m.coins)+' ':'')+(m.items?'ของ '+fmt(m.items)+' ชิ้น ':'')+'('+m.n+' ซอง)':'-';};
+ const head='<tr><th>ชื่อ</th><th>กุศล → 0</th><th>เหรียญ → 0</th><th>ของคริสต์มาส/ปีใหม่ที่จะเป็น 0</th><th>บัตร ATM เก่า</th><th>ในจดหมายที่ยังไม่รับ</th><th>รายการค้าง</th><th>ของอื่นในเซฟ</th></tr>';
+ const line=r=>'<tr><td>'+esc(r.name)+(r.admin?' 👑':'')+(r.done?' <small>(ทำแล้ว)</small>':'')+'</td><td>'+fm(r.merit||0)+'</td><td>'+(r.admin?'ไม่แตะ':fmt(r.coins||0))+'</td><td style="font-size:.78rem">'+rem(r)+'</td><td>'+cards(r)+'</td><td style="font-size:.78rem">'+mail(r)+'</td><td>'+(r.ledger||0)+'</td><td'+(r.ok===false?' class="warn">✗ '+esc(String(r.why||'')):'>ครบ ✓')+'</td></tr>';
+ const draw=()=>{B.innerHTML='<div class="box"><h3>🧹 รีเซ็ตเริ่มซีซั่น 6</h3>'
+  +'<p class="note"><b>กุศล → 0</b> ทุกคน (รวมหน้าอันดับ) · <b>เหรียญ → 0</b> และ <b>ของคริสต์มาส/ปีใหม่ในกระเป๋า → 0</b> ทุกคนยกเว้นแอดมิน · <b>บัตร ATM ซีซั่น 5 และก่อนหน้า</b> ลบทุกคน + ล้าง PIN/ประวัติตู้<br>กันกุศลเด้งกลับ: กุศล/เหรียญ/ของคริสต์มาส/บัตรเก่า ใน<b>จดหมายที่ยังไม่รับ</b>ถูกเอาออก · ล้างรายการค้างและสถานะกิจกรรมซีซั่น 5 (จิ๊กซอว์เดิม กวาง ปลาทอง ชักเย่อ สลาก ฯลฯ) · เครื่องที่เปิดเกมค้างต้องเข้าเกมใหม่<br>ไม่แตะ: ของอื่นทุกชิ้นในกระเป๋า · ของตกแต่ง · ชุด · สัตว์ · ฟาร์ม · เลเวล · ตัวละคร<br>ตรวจเซฟทุกคนก่อนเขียน (ต่างจากเดิมเฉพาะรายการข้างบน) · สำรองเซฟเดิมไว้ที่ resetBackups6 ก่อนทุกครั้ง</p>'
+  +(st.resetAt?'<p class="warn">✅ รีเซ็ตทั้งหมดทำไปแล้วเมื่อ '+when(st.resetAt)+' ('+st.resetCount+' คน)</p><p class="note">ก่อนเปิดซีซั่น: กด <b>ดูก่อน</b> อีกครั้ง ถ้ามีใครยังไม่เป็น 0 (เช่น มีรางวัลค้างส่งเข้ามาทีหลัง) ให้ติ๊ก <b>กวาดซ้ำทุกคน</b> แล้วรีเซ็ตอีกรอบ · สำรองชุดแรกไม่ถูกทับ</p>':'<p class="note">ยังไม่เคยรีเซ็ตทั้งหมดในซีซั่นนี้</p>')
+  +(st.open?'<p class="warn">⚠️ ตอนนี้ซีซั่นเปิดให้ผู้เล่นอยู่ — รีเซ็ตทั้งหมด/กวาดซ้ำทำไม่ได้จนกว่าจะปิดซีซั่น (ตั้งค่า → ปิดซีซั่น 6) · รีเซ็ตรายคนยังทำได้</p>':'')
   +'<div class="row" style="gap:.4rem;flex-wrap:wrap;margin:.4rem 0"><label><input type="radio" name="rsM" value="all" '+(mode==='all'?'checked':'')+'> ทุกคน (รวมแอดมิน)</label><label><input type="radio" name="rsM" value="one" '+(mode==='one'?'checked':'')+'> รายคน</label>'
   +'<select id="rsU" '+(mode==='one'?'':'disabled')+' style="padding:.35rem;border-radius:.5rem;border:2px solid #F3E9DE;font:inherit">'+roster.map(x=>'<option value="'+esc(x.uid)+'">'+esc(x.name)+(x.admin?' 👑':'')+'</option>').join('')+'</select></div>'
-  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>'
-  +'<div class="box"><h3>💳 ลบบัตร ATM ซีซั่นก่อน</h3><p class="note">ลบ <b>บัตรดอกบัวบาน · บัตรพระจันทร์ยิ้ม · บัตร ATM ซีซั่น 3</b> ออกจากกระเป๋าและจดหมายที่ยังไม่รับของทุกคน · ของอย่างอื่นไม่แตะ · กุศลไม่แตะ<br>บัตรซีซั่น 5 (ซานต้าใจดี · ต้นสนนำโชค) เป็นของใหม่ ไม่ได้แปลงมาจากบัตรเก่า · คนที่ไม่มีบัตรเก่าจะไม่ถูกแตะเซฟเลย · คนที่ถูกลบบัตรต้องเข้าเกมใหม่หนึ่งครั้ง</p><div class="row" style="gap:.4rem;flex-wrap:wrap"><button class="btn sm" id="cdPv">👀 ดูก่อน (ไม่แก้อะไร)</button><input id="cdC" placeholder="พิมพ์ ลบบัตร" style="padding:.4rem .6rem;border:2px solid #F3E9DE;border-radius:.6rem;font:inherit;width:8rem"><button class="btn sm" id="cdGo" style="background:#e23c3c;color:#fff">💳 ลบจริง ทุกคน</button></div><div id="cdOut" style="margin-top:.5rem"></div></div>';
-  {const co=$('#cdOut');const tbl=(d,run)=>'<h4>'+(run?'✅ ลบแล้ว ':'จะลบ ')+d.rows.filter(r=>r.n||r.mail).length+' คน จาก '+d.total+' คน · บัตรรวม '+d.rows.reduce((a,r)=>a+r.n,0)+' ใบ'+(d.errors&&d.errors.length?' · ❌ ผิดพลาด '+d.errors.length:'')+'</h4><div style="max-height:14rem;overflow:auto"><table class="pl"><tr><th>ชื่อ</th><th>ดอกบัวบาน</th><th>พระจันทร์ยิ้ม</th><th>บัตร S3</th><th>ในจดหมาย</th><th>ของอื่น</th></tr>'+d.rows.filter(r=>r.n||r.mail||!r.ok).map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+(r.lotus||0)+'</td><td>'+(r.moon||0)+'</td><td>'+(r.old||0)+'</td><td>'+(r.mail||0)+'</td><td'+(r.ok?'>ครบ ✓':' class="warn">✗ '+esc(String(r.why||'')))+'</td></tr>').join('')+'</table></div>'+((d.errors||[]).map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join(''));
-   $('#cdPv').onclick=async()=>{co.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{co.innerHTML=tbl(await call({type:'cardPreview'}),false);}catch(e){co.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}};
-   $('#cdGo').onclick=async()=>{if($('#cdC').value.trim()!=='ลบบัตร'){toast('พิมพ์คำว่า ลบบัตร ก่อน');return;}const b=$('#cdGo');b.disabled=true;b.textContent='⏳ กำลังลบ… ห้ามปิดหน้า';try{const d=await call({type:'cardRun',confirm:'ลบบัตร'});co.innerHTML=tbl(d,true);toast('💳 ลบบัตรเก่าแล้ว '+d.rows.filter(r=>r.n||r.mail).length+' คน');}catch(e){toast(thaiError(e));}b.disabled=false;b.textContent='💳 ลบจริง ทุกคน';};}
-  B.querySelectorAll('[name=rsM]').forEach(r=>r.onchange=()=>{mode=r.value;preview=null;draw();});
-  $('#rsPv').onclick=async()=>{const o=$('#rsOut');o.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{preview=await call({type:'preview',all:mode==='all',uid:$('#rsU').value});result=null;drawOut();}catch(e){o.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}};
+  +'<div class="row" style="gap:.4rem"><button class="btn sm" id="rsPv">👀 ขั้น 1 ดูก่อน (ไม่แก้อะไร)</button></div><div id="rsOut" style="margin-top:.5rem"></div></div>';
+  B.querySelectorAll('[name=rsM]').forEach(r=>r.onchange=()=>{mode=r.value;preview=null;result=null;draw();});
+  $('#rsPv').onclick=async()=>{const o=$('#rsOut'),b=$('#rsPv');if(b.disabled)return;b.disabled=true;o.innerHTML='<p class="note">กำลังอ่านเซฟทุกคน…</p>';try{preview=await call({type:'preview',all:mode==='all',uid:$('#rsU').value});result=null;drawOut();}catch(e){o.innerHTML='<p class="warn">'+esc(thaiError(e))+'</p>';}b.disabled=false;};
   drawOut();};
  const drawOut=()=>{const o=$('#rsOut');if(!o)return;
-  if(result){o.innerHTML='<h4>✅ ล้างแล้ว '+result.rows.length+' คน'+(result.errors.length?' · ❌ ผิดพลาด '+result.errors.length:'')+'</h4><table class="pl"><tr><th>ชื่อ</th><th>กุศลเดิม</th><th>เซฟ ก่อน→หลัง</th><th>ส่วน</th><th>ของในกระเป๋า</th><th>บันทึกกุศลที่ล้าง</th><th>สัตว์ในคอก</th><th>🐬</th></tr>'+result.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.merit)+'</td><td>'+kb(r.before)+' → '+kb(r.after)+'</td><td>'+r.nBefore+'→'+r.nAfter+'</td><td>'+r.bagN+' ชนิด ✓</td><td>'+r.mails+'</td><td>−'+(r.pets||0)+'</td><td>−'+(r.dol||0)+'</td></tr>').join('')+'</table>'+result.errors.map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join('');return;}
+  if(result){o.innerHTML='<h4>✅ รีเซ็ตแล้ว '+result.rows.length+' คน'+(result.skipped?' · ข้ามคนที่ทำแล้ว '+result.skipped:'')+(result.clean?' · เป็น 0 อยู่แล้ว '+result.clean+' คน':'')+(result.errors.length?' · ❌ ผิดพลาด '+result.errors.length:'')+'</h4><div style="max-height:18rem;overflow:auto"><table class="pl">'+head+result.rows.map(line).join('')+'</table></div>'+result.errors.map(e=>'<p class="warn">'+esc(e.name)+': '+esc(e.error)+'</p>').join('')
+   +(result.rows.some(r=>r.uid===S.user.uid)?'<p class="warn" id="rsRl">⚠️ บัญชีแอดมินถูกรีเซ็ตด้วย เครื่องนี้ยังถือข้อมูลก่อนรีเซ็ตอยู่ → กดโหลดเกมใหม่ 1 ครั้งก่อนทำอย่างอื่น (ส่งบัตร ATM / ดูก่อนซ้ำ / เปิดซีซั่น)</p><button class="btn sm" id="rsReload">🔄 โหลดเกมใหม่</button>':'');
+   const rb=$('#rsReload');if(rb)rb.onclick=()=>{rb.disabled=true;location.reload();};return;}
   if(!preview)return;const p=preview;
-  o.innerHTML='<h4>ขั้น 1 ผล: '+p.tot.n+' คน · เซฟรวม '+kb(p.tot.before)+' → '+kb(p.tot.after)+(p.tot.bad?' · <span class="warn">⚠️ กระเป๋าไม่ตรง/อ่านไม่ได้ '+p.tot.bad+' คน (จะไม่ล้างคนนั้น)</span>':' · กระเป๋าตรงทุกชิ้นทุกคน ✓')+'</h4>'
-   +'<div style="max-height:16rem;overflow:auto"><table class="pl"><tr><th>ชื่อ</th><th>กุศล</th><th>🪙 เหรียญปีใหม่</th><th>เซฟ ก่อน→หลัง</th><th>ส่วน</th><th>กระเป๋า</th><th>จดหมาย</th><th>สัตว์ในคอกที่จะหาย</th><th>🐬 ที่จะลบ</th><th>😈 จอมแสบ</th></tr>'+p.rows.map(r=>r.error?'<tr><td>'+esc(r.name)+'</td><td colspan="6" class="warn">'+esc(r.error)+'</td></tr>':'<tr><td>'+esc(r.name)+'</td><td>'+fmt(r.merit)+'</td><td>'+fmt(r.coins)+'</td><td>'+kb(r.before)+' → '+kb(r.after)+'</td><td>'+r.nBefore+'→'+r.nAfter+'</td><td'+(r.ok?'>'+r.bagN+' ชนิด ✓':' class="warn">✗ '+esc(r.diff.map(d=>d[0]+' '+d[1]+'→'+d[2]).join(', '))+'</td>')+'<td>'+r.mails+'</td><td>'+(r.pets||0)+'</td><td>'+(r.dol||0)+'</td><td>'+(r.demon||0)+'</td></tr>').join('')+'</table></div>'
-   +'<div style="margin-top:.6rem;border-top:2px dashed #F3E9DE;padding-top:.5rem"><b>ขั้น 2 ล้างจริง</b><p class="note">พิมพ์คำว่า <b>รีเซ็ต</b> แล้วกดปุ่ม · ย้อนกลับไม่ได้ (มีสำรองใน resetBackups)</p><div class="row" style="gap:.4rem"><input id="rsC" placeholder="พิมพ์ รีเซ็ต" style="padding:.4rem .6rem;border:2px solid #F3E9DE;border-radius:.6rem;font:inherit"><button class="btn sm" id="rsGo" style="background:#e23c3c;color:#fff">🧹 ล้างจริง'+(mode==='all'?' ทุกคน':'')+'</button>'+(mode==='all'&&st.resetAt?'<label style="font-size:.75rem"><input type="checkbox" id="rsF"> ทำซ้ำทั้งที่เคยทำแล้ว</label>':'')+'</div></div>';
-  $('#rsGo').onclick=async()=>{const c=$('#rsC').value.trim();if(c!=='รีเซ็ต')return toast('พิมพ์คำว่า รีเซ็ต ก่อน');if(!confirm('ยืนยันล้างข้อมูล '+(mode==='all'?'ผู้เล่นทุกคน':'ผู้เล่นคนนี้')+' (เก็บกระเป๋า) ?'))return;
-   const b=$('#rsGo');b.disabled=true;b.textContent='⏳ กำลังล้าง… ห้ามปิดหน้า';try{result=await call({type:'run',all:mode==='all',uid:$('#rsU').value,confirm:c,force:!!($('#rsF')&&$('#rsF').checked)});toast('🧹 เริ่มศูนย์เสร็จ '+result.rows.length+' คน');try{st=await call({type:'status'});}catch(e){}draw();}catch(e){b.disabled=false;b.textContent='🧹 ล้างจริง';toast(thaiError(e));}};};
+  const nd=p.rows.filter(dirty).length;
+  o.innerHTML='<h4>ขั้น 1 ผล: '+p.tot.n+' คน · '+(nd?'<span class="warn">ยังไม่เป็น 0: '+nd+' คน</span>':'✅ เป็น 0 ครบทุกคนแล้ว')+' · กุศลรวมที่จะเป็น 0: '+fm(p.tot.merit)+' · เหรียญรวม: '+fmt(p.tot.coins)+(p.tot.bad?' · <span class="warn">⚠️ เซฟไม่ตรง/อ่านไม่ได้ '+p.tot.bad+' คน (จะไม่รีเซ็ตคนนั้น)</span>':' · ของอื่นในเซฟตรงทุกชิ้นทุกคน ✓')+'</h4>'
+   +'<div style="max-height:18rem;overflow:auto"><table class="pl">'+head+p.rows.map(line).join('')+'</table></div>'
+   +'<div style="margin-top:.6rem;border-top:2px dashed #F3E9DE;padding-top:.5rem"><b>ขั้น 2 รีเซ็ตจริง</b><p class="note">พิมพ์คำว่า <b>รีเซ็ต</b> แล้วกดปุ่ม · ย้อนกลับเองไม่ได้ (มีสำรองใน resetBackups6)</p><div class="row" style="gap:.4rem;flex-wrap:wrap"><input id="rsC" placeholder="พิมพ์ รีเซ็ต" style="padding:.4rem .6rem;border:2px solid #F3E9DE;border-radius:.6rem;font:inherit"><button class="btn sm" id="rsGo" style="background:#e23c3c;color:#fff">🧹 รีเซ็ตจริง'+(mode==='all'?' ทุกคน':'')+'</button>'+(mode==='all'&&st.resetAt?'<label style="font-size:.75rem"><input type="checkbox" id="rsF"> กวาดซ้ำทุกคน (ใช้ก่อนเปิดซีซั่น)</label>':'')+'</div></div>';
+  $('#rsGo').onclick=async()=>{const b=$('#rsGo');if(b.disabled)return;const c=$('#rsC').value.trim();if(c!=='รีเซ็ต')return toast('พิมพ์คำว่า รีเซ็ต ก่อน');if(mode==='all'&&st.open)return toast('ปิดซีซั่นก่อน แล้วค่อยรีเซ็ตทั้งหมด');
+   /* ทำเป็นช่วง ช่วงละไม่เกิน 25 คน (ผู้เล่นเยอะก็ไม่หมดเวลา) · สะดุดกลางทางกดซ้ำได้ คนที่ทำแล้วไม่ทำซ้ำ */
+   b.disabled=true;b.textContent='⏳ กำลังรีเซ็ต… ห้ามปิดหน้า';const all=mode==='all',u=$('#rsU').value,force=!!($('#rsF')&&$('#rsF').checked),acc={rows:[],errors:[],skipped:0,clean:0};let after='';
+   try{for(let n=0;n<400;n++){const r=await call({type:'run',all,uid:u,confirm:c,force,max:25,after,prevErrors:acc.errors.length>0});acc.rows.push(...(r.rows||[]));acc.errors.push(...(r.errors||[]));acc.skipped+=r.skipped||0;acc.clean+=r.clean||0;after=r.next||'';
+     if(!(r.left>0)||!after)break;b.textContent='⏳ กำลังรีเซ็ต… '+((r.total||0)-r.left)+'/'+(r.total||0)+' คน ห้ามปิดหน้า';}
+    result=acc;toast('🧹 รีเซ็ตเสร็จ '+acc.rows.length+' คน');try{st=await call({type:'status'});}catch(e){}draw();}
+   catch(e){b.disabled=false;b.textContent='🧹 รีเซ็ตจริง';toast(acc.rows.length?'ทำไปแล้ว '+acc.rows.length+' คน แล้วสะดุด ('+thaiError(e)+') · กดรีเซ็ตอีกครั้งเพื่อทำต่อ คนที่ทำแล้วไม่ทำซ้ำ':thaiError(e));}};};
  draw();}
+/* s6: คนนี้ "ยังไม่เป็น 0" ไหม (ใช้ทั้งหน้ารีเซ็ต และตอนกดเปิดซีซั่น) */
+function s6Dirty(r){const m=r.mail||{};return r.ok===false||(Number(r.merit)||0)!==0||(!r.admin&&(Number(r.coins)||0)!==0)||Object.values(r.removed||{}).some(n=>Number(n)>0)||Object.values(r.cards||{}).some(n=>Number(n)>0)||(Number(m.n)||0)>0||(Number(r.ledger)||0)>0||(Number(r.dm)||0)!==0;}/* สถานะกิจกรรม (x17) ไม่นับ: แค่เปิดหน้ากิจกรรมก็ถูกสร้างใหม่เป็นค่าเริ่มต้น */
+/* s6: ก่อนเปิดซีซั่น ตรวจจากเซิร์ฟเวอร์ว่าทุกคนเริ่มที่ 0 จริง (อ่านอย่างเดียว ไม่แก้อะไร) → ข้อความสำหรับกล่องยืนยัน */
+async function s6OpenCheck(){const call=input=>httpsCallable(functions,'adminResetCloud',{timeout:540000})({...input,s6:1,session:S.sessionId}).then(r=>r.data);
+ const st=await call({type:'status'});if(!st.resetAt)return '<p class="warn">⚠️ ยังไม่ได้รีเซ็ตเริ่มซีซั่น 6 (ศูนย์แอดมิน → 🧹 รีเซ็ต) — ถ้าเปิดตอนนี้ ผู้เล่นจะเข้ามาพร้อมกุศลและของซีซั่น 5</p>';
+ const pv=await call({type:'preview',all:true}),bad=(pv.rows||[]).filter(s6Dirty);
+ if(!bad.length)return '<p class="ok">✅ ตรวจแล้ว '+pv.rows.length+' คน: กุศล เหรียญ ของคริสต์มาส บัตรเก่า จดหมาย เป็น 0 ครบ พร้อมเปิด</p>';
+ return '<p class="warn">⚠️ มี '+bad.length+' คนที่ยังไม่เป็น 0 (มีของเข้ามาหลังรีเซ็ต): '+bad.slice(0,6).map(r=>esc(r.name)).join(', ')+(bad.length>6?' …':'')+'<br>แนะนำ: กดยกเลิก → 🧹 รีเซ็ต → ดูก่อน → ติ๊ก กวาดซ้ำทุกคน → รีเซ็ต แล้วค่อยกลับมาเปิด</p>';}
 async function tabInventory() {
   const B = $('#aBody'); B.textContent = 'กำลังโหลดรายชื่อ…';
   try {
@@ -1363,7 +1378,7 @@ async function tabInventory() {
       const uid=$('#iPlayer').value;if(!uid)return;$('#iResult').textContent='กำลังอ่านคลาวด์…';
       try {
         const data=await store.readFull(uid), G=data.g||{};
-        $('#iResult').innerHTML='<p>✨ กุศล '+fmt(G.merit)+' · เหรียญปีใหม่ '+fmt(data.coins)+'</p><p class="note">กุศล: wallet · เหรียญ: ข้อมูลบัญชีผู้เล่น · ของและสัตว์รอวาง: inventory</p><table class="pl"><tr><th>ของ</th><th>จำนวน</th><th>เซฟหลัก</th></tr>'+CATALOG.map(c=>{
+        $('#iResult').innerHTML='<p>✨ กุศล '+fmt(G.merit)+' · เหรียญวันเด็ก '+fmt(data.coins)+'</p><p class="note">กุศล: wallet · เหรียญ: ข้อมูลบัญชีผู้เล่น · ของและสัตว์รอวาง: inventory</p><table class="pl"><tr><th>ของ</th><th>จำนวน</th><th>เซฟหลัก</th></tr>'+CATALOG.map(c=>{
           const v=getp(G,c.p.startsWith('sub.')||c.p.startsWith('pend.')?c.p:'bag.'+c.p)||0;
           return '<tr><td>'+esc(c.n)+'</td><td>'+fmt(v)+'</td><td>inventory</td></tr>';
         }).join('')+'</table>';
@@ -1385,11 +1400,11 @@ async function tabSettings() {
   await loadSettings();
   $('#aBody').innerHTML = `<div class="box"><h3>⚙️ เปิด/ปิดเกม</h3><p>ตอนนี้: ${S.settings.open ? '<span class="ok">🟢 เปิดให้ผู้เล่นเข้า</span>' : '<span class="warn">🔴 ปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p>
     <button class="btn ${S.settings.open ? 'pink' : ''}" id="tOpen">${S.settings.open ? 'ปิดเกม' : 'เปิดเกมให้ทุกคน'}</button><p class="note">ตอนปิด ผู้เล่นเข้าระบบได้แต่เห็นหน้า "สวนกำลังจะเปิด"</p></div>
-    <div class="box"><h3>🎄 ซีซั่น 5</h3><p>ตอนนี้: ${S.settings.s4open ? '<span class="ok">🟢 เปิดแล้ว ผู้เล่นทุกคนเข้าได้</span>' : '<span class="warn">🔴 ยังไม่เปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p><button class="btn ${S.settings.s4open ? 'pink' : ''}" id="tS4">${S.settings.s4open ? 'ปิดซีซั่น 5 (กลับเป็นแอดมินเท่านั้น)' : 'เปิดซีซั่น 5 ให้ผู้เล่นทุกคน'}</button><p class="note">ก่อนเปิด ผู้เล่นจะเห็น “ซีซั่น4 เร็วๆนี้” และล็อกอินไม่ได้ · กดเปิดแล้วผู้เล่นล็อกอินได้ทันที</p></div>
+    <div class="box"><h3>🎈 ซีซั่น 6</h3><p>ตอนนี้: ${S.settings.s4open ? '<span class="ok">🟢 เปิดแล้ว ผู้เล่นทุกคนเข้าได้</span>' : '<span class="warn">🔴 ยังไม่เปิด (เข้าได้เฉพาะแอดมิน)</span>'}</p><button class="btn ${S.settings.s4open ? 'pink' : ''}" id="tS4">${S.settings.s4open ? 'ปิดซีซั่น 6 (กลับเป็นแอดมินเท่านั้น)' : 'เปิดซีซั่น 6 ให้ผู้เล่นทุกคน'}</button><p class="note">ก่อนเปิด ผู้เล่นจะเห็น “ซีซั่น 6 เร็ว ๆ นี้” และล็อกอินไม่ได้ · กดเปิดแล้วผู้เล่นล็อกอินได้ทันที</p></div>
     
     <div class="box"><h3>ℹ️ ข้อมูลเครื่องนี้</h3><p class="note">รหัสบัญชีของคุณ (ใช้ตั้งสิทธิ์แอดมิน): <b>${S.user.uid}</b><br>ขนาดข้อมูลในหน่วยความจำ: ${(sizeOf(S.P) / 1024).toFixed(1)}KB • ข้อมูลเกมใน Firebase แยกตามระบบแล้ว</p></div>`;
   $('#tOpen').onclick = async () => { try { await setDoc(doc(db, 'settings', 'global'), { open: !S.settings.open, at: serverTimestamp() }, { merge: true }); toast('บันทึกแล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } };
-  $('#tS4').onclick = () => { const on = !S.settings.s4open; modal('<h2>' + (on ? '🎄 เปิดซีซั่น 5?' : 'ปิดซีซั่น 5?') + '</h2><div>' + (on ? 'ผู้เล่นทุกคนล็อกอินเข้าซีซั่น 5 ได้ทันที' : 'ผู้เล่นจะล็อกอินไม่ได้ (เห็นข้อความ ซีซั่น4 เร็วๆนี้) เหลือแอดมินเท่านั้น') + '</div>', [{ t: 'ยกเลิก', c: 'gray' }, { t: on ? 'เปิดเลย' : 'ปิด', f: async () => { try { await setDoc(doc(db, 'settings', 'global'), { s4open: on, s4at: serverTimestamp() }, { merge: true }); await loadSettings(); toast(on ? '🎄 เปิดซีซั่น 5 แล้ว' : 'ปิดซีซั่น 5 แล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } } }]); };
+  $('#tS4').onclick = async () => { const on = !S.settings.s4open, b6 = $('#tS4'); if (b6.disabled) return; let chk6 = ''; if (on) { b6.disabled = true; const t6 = b6.textContent; b6.textContent = '⏳ กำลังตรวจว่าทุกคนเป็น 0…'; try { chk6 = await s6OpenCheck(); } catch (e) { chk6 = '<p class="warn">⚠️ ตรวจสถานะรีเซ็ตไม่ได้ (' + esc(thaiError(e)) + ')</p>'; } b6.disabled = false; b6.textContent = t6; } modal('<h2>' + (on ? '🎈 เปิดซีซั่น 6?' : 'ปิดซีซั่น 6?') + '</h2><div>' + (on ? 'ผู้เล่นทุกคนล็อกอินเข้าซีซั่น 6 ได้ทันที' : 'ผู้เล่นจะล็อกอินไม่ได้ (เห็นข้อความ ซีซั่น 6 เร็ว ๆ นี้) เหลือแอดมินเท่านั้น') + '</div>' + chk6, [{ t: 'ยกเลิก', c: 'gray' }, { t: on ? 'เปิดเลย' : 'ปิด', f: async () => { try { await setDoc(doc(db, 'settings', 'global'), { s4open: on, s4at: serverTimestamp() }, { merge: true }); await loadSettings(); toast(on ? '🎈 เปิดซีซั่น 6 แล้ว' : 'ปิดซีซั่น 6 แล้ว'); tabSettings(); } catch (e) { toast(thaiError(e)); } } }]); };
 }
 // ---------- เริ่มต้น ----------
 window.addEventListener('error', () => { });

@@ -1,4 +1,4 @@
-import {FISH_EVENTS} from './campaigns-engine.js?h=d74e1371';
+import {FISH_EVENTS} from './campaigns-engine.js?h=af98c471';
 import {FISH,RODS,RK,VIPL,SETS,LADDER,MERIT,PONDS} from './fishing-catalog.js?h=c46f0b72';
 import {useBoost,boostUsed,boostHave,BOOST_LIMIT,BOOST_CUT} from './boost-engine.js?h=4e7979ab';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
@@ -8,7 +8,7 @@ const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศล�
 export const FISH_TOP=[3,1,.5,.3,.15],FISH_STREAK=.01;
 export const VIP_CUT_COST=10,VIP_CUT_MAX=100,CUT_MSG_TTL=15*60000;
 /* fix17 ⚡🏮 ปลาไหลไฟฟ้าผี: ช็อตเพื่อนในบ่อเดียวกัน −35,000 + เบ็ดขาด 3 นาที (VIP ใช้ 3 ตัว หลุดจากห้อง) · ไม่บอกชื่อ
-   คนหนึ่งโดนได้ 50 ครั้ง/วัน · ปล่อยได้ 20 ตัว/วัน · ได้จาก: ตกได้ปลาไหลแถม 5% (21:00–07:00 = 10%) · คราฟ (กรรไกรปู 20 + เทียนคริสต์มาส 10 + เกล็ดหิมะวิเศษ 10 + เหล็ก 5) สำเร็จ 50% */
+   คนหนึ่งโดนได้ 50 ครั้ง/วัน · ปล่อยได้ 20 ตัว/วัน · ได้จาก: ตกได้ปลาไหลแถม 5% (21:00–07:00 = 10%) · คราฟ (กรรไกรปู 20 + ลูกโป่งดาว 10 + กังหันลมวิเศษ 10 + เหล็ก 5) สำเร็จ 50% */
 export const EEL_MERIT=3.5,EEL_VICTIM_MAX=50,EEL_USER_MAX=20,EEL_VIP_COST=3,EEL_DROP=.05,EEL_DROP_NIGHT=.10,EEL_CRAFT=.5;
 export const EEL_RECIPE=[['fishing','crab',20],['halloween','candle',10],['halloween','bat',10],['forest','steel',5]];
 export const fishNight=now=>{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(now));return h>=21||h<7;};

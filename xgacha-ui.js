@@ -1,8 +1,8 @@
-/* fix144 🎰 กาชาปองปีใหม่ที่ตลาดในสวน — ปุ่มเข้า (มุมซ้ายล่างของหน้าตลาด) + หน้าตู้เต็มจอ
+/* fix144 🎰 กาชาปองวันเด็กที่ตลาดในสวน — ปุ่มเข้า (มุมซ้ายล่างของหน้าตลาด) + หน้าตู้เต็มจอ
    · กติกาทั้งหมดอยู่ที่เซิร์ฟเวอร์ หน้านี้แสดงแค่ผลที่เซิร์ฟเวอร์ส่งมา
    · ไม่มีอะไรวิ่งค้างตอนไม่ได้หมุน (ภาพนิ่ง) · ขยับเฉพาะช่วงหมุน ~2 วิ · แตะระหว่างหมุน = ข้ามไปดูผล
    · รูปตกแต่ง (พื้นหลัง/กรอบรางวัล/แสงแจ็คพอต/ป้าย/ตุ๊กตาหิมะหลับ) มีก็ใช้ ไม่มีก็วาดด้วย CSS */
-import {CATALOG} from './catalog.js?h=9acf18f1';
+import {CATALOG} from './catalog.js?h=e065e097';
 const D=document,P='images/gx-',IMG=n=>/^(data:|https?:|\.\.\/)/.test(String(n||''))?n:'images/'+n;
 const CAT=Object.fromEntries(CATALOG.map(c=>[c.p,c]));
 const nf=n=>Number(n||0).toLocaleString('en-US'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -91,7 +91,7 @@ const ball=i=>P+'ball-'+i+'.webp';
 function css(){if(D.getElementById('gxCss'))return;const st=D.createElement('style');st.id='gxCss';st.textContent=CSS;D.head.appendChild(st);}
 /* รูปตกแต่ง: โหลดได้ก็ใช้ โหลดไม่ได้ก็ใช้แบบวาดเอง · พื้นหลัง+ป้ายโหลดล่วงหน้าเบา ๆ หลังหน้าตลาดนิ่งแล้ว ที่เหลือโหลดตอนเปิดตู้ครั้งแรก */
 const asked={};function decor(ks){for(const k of ks){if(asked[k])continue;asked[k]=1;const im=new Image();im.onload=()=>{if(im.naturalWidth>8){opt[k]=im.src;apply();}};im.src=P+k+'.webp';}}
-function apply(){if(!page)return;page.classList.toggle('has-bg',!!opt.bg);page.classList.toggle('has-ribbon',!!opt.ribbon);if(opt.bg)$('.gx-bg').style.backgroundImage='url("'+opt.bg+'")';if(opt.ribbon){const t=$('#gxTitle');t.style.backgroundImage='url("'+opt.ribbon+'")';t.textContent='กาชาปองปีใหม่';}if(opt.sleep&&S.view&&S.view.done&&!$('#gxSleep img'))paintFoot();fit();}
+function apply(){if(!page)return;page.classList.toggle('has-bg',!!opt.bg);page.classList.toggle('has-ribbon',!!opt.ribbon);if(opt.bg)$('.gx-bg').style.backgroundImage='url("'+opt.bg+'")';if(opt.ribbon){const t=$('#gxTitle');t.style.backgroundImage='url("'+opt.ribbon+'")';t.textContent='กาชาปองวันเด็ก';}if(opt.sleep&&S.view&&S.view.done&&!$('#gxSleep img'))paintFoot();fit();}
 /* จัดรูปพื้นหลังให้ "เวทีไม้" อยู่ใต้ฐานตู้พอดี ไม่ว่าจอสูง/เตี้ยแค่ไหน (รูปพื้นหลังสัดส่วน 9:16 · เวทีอยู่ราว 72.5% จากบน) */
 function fit(){if(!page||!S.open||!opt.bg)return;const b=$('.gx-bg'),m=$('#gxM');if(!b||!m)return;const P=page.getBoundingClientRect(),M=m.getBoundingClientRect();if(!(P.height>50)||!(M.height>50))return;
  const A=.5625,PY=.725,W=P.width,Hh=P.height,t=Math.min(.95,Math.max(.3,(M.bottom-P.top-M.height*.035)/Hh)),k=Math.max(1,W/(A*Hh),t/PY,(1-t)/(1-PY)),bh=k*Hh,off=PY*bh-t*Hh;
@@ -102,12 +102,12 @@ async function call(input){try{return await H.cloud('xgacha',input);}catch(e){ms
 function paintFoot(){const f=$('#gxFoot');if(!f)return;const v=S.view,c=coins();$('#gxCoin').textContent=nf(c);
  if(!v){f.innerHTML='<div class="gx-sleep"><span>⏳</span></div>';fit();return;}
  if(v.done){f.innerHTML='<div class="gx-sleep" id="gxSleep">'+(opt.sleep?'<img src="'+opt.sleep+'" alt="">':'<i>😴⛄</i>')+'<span>วันนี้หมุนครบแล้ว พรุ่งนี้มาใหม่น้า 💤</span></div><button class="gx-info" id="gxInfo">🎁 ในตู้มีอะไรบ้าง</button>';$('#gxInfo').onclick=info;fit();return;}
- const cost=Number(v.cost)||0,coin='<img src="images/s5ny-coin.webp" alt="">';
+ const cost=Number(v.cost)||0,coin='<img src="images/s6kd-coin.webp" alt="">';
  f.innerHTML='<div class="gx-row"><button class="gx-go'+(c<cost?' off':'')+'" id="gxGo1">หมุน 1 ครั้ง<small>'+coin+nf(cost)+'</small></button><button class="gx-go g10'+(c<cost*10?' off':'')+'" id="gxGo10">หมุน 10 ครั้ง<small>'+coin+nf(cost*10)+'</small></button></div><button class="gx-info" id="gxInfo">🎁 ในตู้มีอะไรบ้าง</button>';
  $('#gxGo1').onclick=()=>spin(1);$('#gxGo10').onclick=()=>spin(10);$('#gxInfo').onclick=info;fit();}
 function build(){page=D.createElement('div');page.className='gx-page';page.id='gxPage';
- page.innerHTML='<div class="gx-bg"></div><div class="gx-top"><button class="gx-back" id="gxBack" aria-label="กลับ">‹</button><div class="gx-title" id="gxTitle">🎄 กาชาปองปีใหม่ 🎄</div><div class="gx-sp"></div></div>'
-  +'<div class="gx-stage" id="gxStage"><div class="gx-coin"><img src="images/s5ny-coin.webp" alt="เหรียญปีใหม่"><b id="gxCoin">…</b></div><div class="gx-m" id="gxM"><div class="gx-balls" id="gxBalls">'+G.pile.map((p,i)=>'<div class="gx-b" style="left:'+p[0]+'%;top:'+p[1]+'%;transform:rotate('+((i*47)%50-25)+'deg)"><img src="'+ball(G.kinds[i])+'" alt=""></div>').join('')+'</div><img class="gx-mi" src="'+P+'machine.webp" alt="ตู้กาชาปอง"><img class="gx-knob" id="gxKnob" src="'+P+'knob.webp" alt=""><div class="gx-out" id="gxOut"></div></div></div><div class="gx-foot" id="gxFoot"></div>';
+ page.innerHTML='<div class="gx-bg"></div><div class="gx-top"><button class="gx-back" id="gxBack" aria-label="กลับ">‹</button><div class="gx-title" id="gxTitle">🎄 กาชาปองวันเด็ก 🎄</div><div class="gx-sp"></div></div>'
+  +'<div class="gx-stage" id="gxStage"><div class="gx-coin"><img src="images/s6kd-coin.webp" alt="เหรียญวันเด็ก"><b id="gxCoin">…</b></div><div class="gx-m" id="gxM"><div class="gx-balls" id="gxBalls">'+G.pile.map((p,i)=>'<div class="gx-b" style="left:'+p[0]+'%;top:'+p[1]+'%;transform:rotate('+((i*47)%50-25)+'deg)"><img src="'+ball(G.kinds[i])+'" alt=""></div>').join('')+'</div><img class="gx-mi" src="'+P+'machine.webp" alt="ตู้กาชาปอง"><img class="gx-knob" id="gxKnob" src="'+P+'knob.webp" alt=""><div class="gx-out" id="gxOut"></div></div></div><div class="gx-foot" id="gxFoot"></div>';
  D.body.appendChild(page);apply();if(!S.rz){S.rz=true;window.addEventListener('resize',()=>{if(S.open)fit();});}
  $('#gxBack').onclick=()=>{if(S.busy||quiet())return;close();};
  /* กันนิ้วรัวทะลุ: หลังเปิดหน้า/ปิดหน้าต่าง ปุ่มหมุนจะติดก็ต่อเมื่อหยุดแตะสักแป๊บก่อน (นิ้วที่ยังรัวอยู่จะไม่เผลอหมุนเสียเหรียญ) · แตะระหว่างหมุน = ข้ามไปดูผล */
@@ -128,7 +128,7 @@ async function drop(n,skipped){const o=$('#gxOut');if(!o)return;o.innerHTML='<im
  if(skipped())return;try{await o.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(2.3) rotate(-7deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(2.45) rotate(7deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(2.3) rotate(-5deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(2.6) rotate(0)'}],{duration:300,fill:'forwards'}).finished;}catch(e){}}
 function clearOut(){const o=$('#gxOut');if(o){o.getAnimations().forEach(a=>a.cancel());o.style.opacity='0';o.innerHTML='';}}
 async function spin(n,sure){if(!S.open||S.busy||quiet()||(S.calm&&!sure)||page.querySelector('.gx-veil'))return;S.calm=false;const v=S.view;if(!v||v.done)return;
- if(coins()<(Number(v.cost)||0)*n){msg('เหรียญปีใหม่ไม่พอน้า 🪙');hush(250);return;}
+ if(coins()<(Number(v.cost)||0)*n){msg('เหรียญวันเด็กไม่พอน้า 🪙');hush(250);return;}
  S.busy=true;S.last=n;let skip=false,gate=null;const skipped=()=>skip;page.querySelectorAll('.gx-go').forEach(b=>b.classList.add('off'));
  const anims=crank(),req=call({type:'spin',n}),t0=Date.now();
  S.skip=()=>{if(Date.now()-t0<250)return;skip=true;if(gate)gate();};
@@ -170,6 +170,6 @@ function info(){if(S.busy||quiet()||page.querySelector('.gx-veil'))return;hush(3
  lift(veil);page.appendChild(veil);veil.querySelector('#gxOk').onclick=()=>{if(quiet())return;veil.remove();hush(300);calm();};}
 /** เรียกจากหน้าตลาดในสวน: สร้างปุ่มเข้าตู้ */
 export function gachaButton(Host){if(!Host||D.getElementById('gxBtn'))return;H=Host;css();setTimeout(()=>decor(['bg','ribbon']),1800);
- const b=D.createElement('button');b.className='gx-fab';b.id='gxBtn';b.setAttribute('aria-label','กาชาปองปีใหม่');b.innerHTML='<img src="'+P+'ball-8.webp" alt="">';D.body.appendChild(b);
+ const b=D.createElement('button');b.className='gx-fab';b.id='gxBtn';b.setAttribute('aria-label','กาชาปองวันเด็ก');b.innerHTML='<img src="'+P+'ball-8.webp" alt="">';D.body.appendChild(b);
  let t=0;b.onclick=()=>{const n=Date.now();if(n-t<500)return;t=n;open();};
  window.__gx={state:()=>({open:S.open,busy:S.busy,view:S.view,last:S.last,decor:Object.keys(opt)}),open,close};}

@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=9acf18f1';import {BOAT_ALPACA,BOAT_STAR_MERIT,BOAT_STAY_TIME,BOAT_STAY_GAIN,BOAT_STAY_MULT,BOAT_BURN_NEED,BOAT_MM_POKE,BOAT_MM_POKE_CD,BOAT_MM_GOAL,mmKeys,mmName,mmLost,BOAT_MM_STEP,BOAT_MM_SEND,BOAT_LINES,BOAT_COOLDOWN,BOAT_SHIELD,BOAT_SWIM_TIME,BOAT_SWIM_GAIN,BOAT_SWIM_FAIL,BOAT_BIRD_ITEMS,stayCost,burnNeed} from './boat-engine.js?v=ss4-nakorn1&h=9884ecbb';import {mountRain} from './boat-rain.js?v=ss3-fix17&h=5e030605';
+import {CATALOG} from './catalog.js?h=e065e097';import {BOAT_ALPACA,BOAT_STAR_MERIT,BOAT_STAY_TIME,BOAT_STAY_GAIN,BOAT_STAY_MULT,BOAT_BURN_NEED,BOAT_MM_POKE,BOAT_MM_POKE_CD,BOAT_MM_GOAL,mmKeys,mmName,mmLost,BOAT_MM_STEP,BOAT_MM_SEND,BOAT_LINES,BOAT_COOLDOWN,BOAT_SHIELD,BOAT_SWIM_TIME,BOAT_SWIM_GAIN,BOAT_SWIM_FAIL,BOAT_BIRD_ITEMS,stayCost,burnNeed} from './boat-engine.js?v=ss4-nakorn1&h=fefb4e1e';import {mountRain} from './boat-rain.js?v=ss3-fix17&h=5e030605';
 
 const IMG={"bg": "images/sled-race-bg.webp", "box": "images/boat-box.webp", "boxopen": "images/boat-box-open.webp", "back": "images/sled-card-back.webp", "happy": "images/honey-face-happy.webp", "oops": "images/honey-face-oops.webp", "b1": "images/sled-1.webp", "b2": "images/sled-2.webp", "b3": "images/sled-3.webp", "b4": "images/sled-4.webp", "b5": "images/sled-5.webp", "c-supply": "images/sled-card-supply.webp", "c-cut": "images/sled-card-cut.webp", "c-merit": "images/sled-card-merit.webp", "c-stop": "images/sled-card-stop.webp", "c-kick": "images/sled-card-kick.webp","c2-supply": "images/sled-card2-supply.webp","c2-cut": "images/sled-card2-cut.webp","c2-merit": "images/sled-card2-merit.webp","c2-stop": "images/sled-card2-stop.webp","c2-kick": "images/sled-card2-kick.webp","c2-pull": "images/sled-card2-pull.webp","c2-swap": "images/sled-card2-swap.webp","c2-revive": "images/sled-card2-revive.webp","c2-ink": "images/sled-card2-ink.webp","c2-freeze": "images/sled-card2-freeze.webp","c2-crab": "images/sled-card2-crab.webp","c2-burn": "images/sled-card2-burn.webp", "f1": "images/food-01.webp", "f2": "images/food-02.webp", "f9": "images/food-09.webp", "f10": "images/food-10.webp"};const W=941,H=1672,$=id=>document.getElementById(id);
 const BOATS=[['ลูกกวาด','#C23A78','#F27BAE'],['ขนมปังขิง','#C2620A','#FFA62B'],['คริสตัล','#2F6FA8','#7CC0F0'],['ดวงดาว','#7A2FB0','#B25BE0'],['ซานต้า','#B5162A','#E8414F']];
@@ -204,8 +204,8 @@ function showTarget(id){const keepTgt=$('popBody')?.querySelector('.tgt')?.scrol
   return useCard(id,on('t')[0]?{uid:on('t')[0]}:{});};
  refresh();}
 /* fix15 ข้อเสนออยู่ต่อ: โดนเตะแล้วมี 2 นาที (บังคับตอบ ไม่มีปุ่มปิด) */
-const STAY_IMG={merit:'images/honey-face-happy.webp',hat:'images/honey-sailorhat.webp',mb:'images/animals-item-musicbox.webp',wool:'images/alpaca-mat-wool.webp',pestle:'images/animals-item-pestle.webp',coin:'images/s5ny-coin.webp'};
-const STAY_NAME={merit:'กุศล',hat:'หมวกทีม',mb:'กล่องดนตรี',wool:'ขนอัลปาก้า',pestle:'สากกะเบือ',coin:'เหรียญปีใหม่'};
+const STAY_IMG={merit:'images/honey-face-happy.webp',hat:'images/honey-sailorhat.webp',mb:'images/animals-item-musicbox.webp',wool:'images/alpaca-mat-wool.webp',pestle:'images/animals-item-pestle.webp',coin:'images/s6kd-coin.webp'};
+const STAY_NAME={merit:'กุศล',hat:'หมวกทีม',mb:'กล่องดนตรี',wool:'ขนอัลปาก้า',pestle:'สากกะเบือ',coin:'เหรียญวันเด็ก'};
 let stayAsked=0,stayOpen=false;
 function myBag(){const g=JSON.parse(Host.get('s3all-v1')||'{}');return {merit:g.merit||0,hat:Number(g.bag?.item?.hat)||0,mb:Number(g.bag?.item?.musicbox)||0,wool:Number(g.sub?.alpaca?.bag?.wool)||0,pestle:Number(g.bag?.item?.pestle)||0,coin:Number(Host.coins)||0,raw:g};}
 /* fix18: ย่อหน้าต่างข้อเสนอไว้ก่อน (ไปเปิดกล่องสุ่ม/หาของได้) · ปุ่มเม็ดเล็กนับถอยหลัง แตะเพื่อกลับมาตัดสินใจ */
@@ -340,7 +340,7 @@ async function tickServer(){const out=await action({type:'tick'},true);if(out?.e
 async function initialize(){try{roster=await Host.roster();const stop=Host.watchWorld('boat',world=>{if(world)setRace(world,'world');else update();const reward=(R.credits?.[ME]||0)-(R.claimedCredits?.[ME]||0);if(reward>0&&!acting)action({type:'claimCredit'},true);});addEventListener('pagehide',stop,{once:true});update();action({type:'status'},true);}catch(e){ann(e.message,true);}}
 
 /* ---------- fix15f: เผาเลื่อน ---------- */
-const NEED_ICON={merit:['🙏','กุศล'],hat:['🎩','หมวกทีม'],mb:['🎵','กล่องดนตรี'],wool:['🦙','ขนอัลปาก้า'],pestle:['🥣','สากกะเบือ'],coin:['🪙','เหรียญปีใหม่']};
+const NEED_ICON={merit:['🙏','กุศล'],hat:['🎩','หมวกทีม'],mb:['🎵','กล่องดนตรี'],wool:['🦙','ขนอัลปาก้า'],pestle:['🥣','สากกะเบือ'],coin:['🪙','เหรียญวันเด็ก']};
 const kf=n=>n>=1000?(Math.round(n/100)/10).toLocaleString('en-US')+'k':String(n);
 const rescueEl=(()=>{try{const d=document.createElement('div');d.id='rescue';d.className='rescue';d.hidden=true;document.body.appendChild(d);return d;}catch(e){return {hidden:true,dataset:{}};}})();
 function burnsUpdate(now){const burns=R.burns||{};

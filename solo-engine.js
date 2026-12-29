@@ -1,8 +1,8 @@
-import {seeded,bkkHour} from './campaigns-engine.js?h=d74e1371';
+import {seeded,bkkHour} from './campaigns-engine.js?h=af98c471';
 import {moleRound,moleHits,moleResult,MOLE} from './mole-engine.js?h=6f9747eb';
 import {basketRound,basketSend,basketResult,BASKET} from './basket-engine.js?h=a3cb21d0';
-import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=975089a9';
-import {candyStart,candyCheckpoint,candyFinish,candyAbandon} from './candy-engine.js?h=b9dd255f';
+import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=ba5f2764';
+import {candyStart,candyCheckpoint,candyFinish,candyAbandon} from './candy-engine.js?h=e199c0f3';
 const fail=m=>{throw new Error(m);},choose=(r,a)=>a[Math.floor(r()*a.length)],int=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const shuffle=(r,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,num=n=>Math.round(n).toLocaleString('en-US');
@@ -53,7 +53,7 @@ export const MG_CD={bs:45,mole:40,witch:40,pk:35,basket:25,candy:20};          /
 export const MG_MIN={bs:30000,mole:15000,witch:60000,pk:25000,basket:20000,candy:20000};
 export const MG_MAX_MS={witch:30*60000,candy:15*60000};                           // an active round older than this is settled as abandoned
 export const MG_HOURS={pk:[19,5],bs:[10,18]};
-export const MG_NAMES={bs:'ยิงนกลอยกระทง',mole:'ตุ่นบุกสวน!',witch:'น้ำผึ้งซิ่งระฆังทอง',pk:'จิ้มกระทง',basket:'จัดกระทงให้นางนพมาศ',candy:'โรงงานขนมไทย',kang:'ไพ่แคง'};
+export const MG_NAMES={bs:'ยิงนกลอยกระทง',mole:'ตุ่นบุกสวน!',witch:'น้ำผึ้งซิ่งจรวดทอง',pk:'จิ้มกระทง',basket:'จัดกระทงให้นางนพมาศ',candy:'โรงงานขนมไทย',kang:'ไพ่แคง'};
 export const MG_EMERGENCY='ขออภัย ระบบปิดฉุกเฉิน แวะมาใหม่โอกาสหน้า';
 const LEGACY_FEE={pk:2,bs:3,mole:3,basket:3};
 export const inHours=(hour,[a,b])=>a<b?hour>=a&&hour<b:hour>=a||hour<b;

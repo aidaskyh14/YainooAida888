@@ -3,7 +3,7 @@
    · นางในวรรณคดี: players/{uid}/gameViews/mermaid = {round,active,earn,check:{n,at,until},dismiss:[{boat,until,crew}],notice}
      เช็กอิน (ตอบใน 5 นาที) · เลือกคนจ้างออกเส้น 350 · ประกาศรับตำแหน่ง/ตัวปลอม/ค่าประกอบวิชาชีพ
    อ่านเอกสารของตัวเองเท่านั้น (กฎ gameViews เดิม) · ทุกการกดส่งผ่านคลาวด์ */
-const POISON=[['ลูกบอลหิมะ','#A6E22E'],['ประทัดปีใหม่','#FFA33A'],['พลุจรวด','#B66CFF'],['ระเบิดหิมะยักษ์','#FF3A55']];
+const POISON=[['ลูกบอลหิมะ','#A6E22E'],['ประทัดวันเด็ก','#FFA33A'],['พลุจรวด','#B66CFF'],['ระเบิดหิมะยักษ์','#FF3A55']];
 const CSS=`
 .ax-wrap{position:fixed;z-index:9000;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);display:grid;justify-items:center;gap:8px;pointer-events:none;font-family:'Mali',system-ui,sans-serif}
 .ax-card{pointer-events:auto;width:min(calc(100vw - 32px),22rem);box-sizing:border-box;background:#FFFBF5;color:#6E4B3A;border:3px solid #fff;border-radius:1.3rem;padding:.75rem .85rem .85rem;position:relative;overflow:hidden;box-shadow:0 0 0 3px var(--glow,#C79BFF),0 0 26px var(--glow,#C79BFF),0 12px 28px rgba(0,0,0,.45);animation:axin .55s cubic-bezier(.2,1.5,.4,1) both}

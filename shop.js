@@ -1,4 +1,4 @@
-import {ST,NEWS,WINES,TICK,DAY,marketMath,HW_ITEMS,HW_CHEST_COST,hwHaunting,hwPrice,HW_POISON,HW_ANTI} from './market-engine.js?v=ss4-nakorn1&h=9f2a1754';
+import {ST,NEWS,WINES,TICK,DAY,marketMath,HW_ITEMS,HW_CHEST_COST,hwHaunting,hwPrice,HW_POISON,HW_ANTI} from './market-engine.js?v=ss4-nakorn1&h=3646eb9c';
 const __H=parent.__HOST;if(!__H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');const __LS={getItem:k=>__H.get(k),setItem:(k,v)=>{__H.set(k,String(v));if(__H.admin){const fresh=JSON.parse(__H.get(k)||'null');if(fresh)Object.assign(S,fresh)}},removeItem:k=>__H.del(k)};
 
 const IMG={"shop-bg":"images/shop-bg.webp","item-coinbag":"images/shop-item-coinbag.webp","stock-veg":"images/shop-stock-veg.webp","stock-fruit":"images/shop-stock-fruit.webp","stock-fish":"images/shop-stock-fish.webp","stock-wine":"images/shop-stock-wine.webp","stock-alpaca":"images/shop-stock-alpaca.webp","stock-bee":"images/shop-stock-bee.webp","wine-rose":"images/house-wine-rose.webp","wine-moon":"images/house-wine-moon.webp","wine-blood":"images/house-wine-blood.webp","wine-eclipse":"images/house-wine-eclipse.webp"};
@@ -27,7 +27,7 @@ const held=i=>S.lots.filter(l=>l.i===i).reduce((a,l)=>a+l.q,0);
 function render(){fit();document.documentElement.style.setProperty('--bg',`url(${IMG['shop-bg']})`);const st=$('stage');st.style.backgroundImage=`url(${IMG['shop-bg']})`;
  const last=S.news[S.news.length-1];const tk=[...newsUpTo(tnow(),tnow()-96).slice(-3).reverse().map(n=>`📰 ${n.e} ${n.txt}`),'📈 ตลาดหุ้นสวนยัยหนู · ราคาเปลี่ยนทุก 15 นาที · ปันผลสุ่มทุก 2 ทุ่ม'].join('   ✦   ');
  st.innerHTML=`<div class="board"><div class="ticker"><span>${tk}</span></div>${ST.map((s,i)=>{const c=chg(i);return`<div class="srow" data-i="${i}"><img src="${IMG['stock-'+s.k]}" alt=""><b>${s.n}</b><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="${c>=0?'#8EF0B5':'#FFA3B5'}" stroke-width="1.6" points="${spark(i,96,100,28)}"/></svg><span class="p">${nf(price(i,tnow()))}</span><span class="c ${c>=0?'up':'dn'}">${c>=0?'▲':'▼'}${Math.abs(c).toFixed(1)}%</span></div>`}).join('')}</div>
- <div class="counter"><button class="cbtn" id="b1"><img src="${IMG['wine-moon']}" alt="">รับซื้อของ</button><button class="cbtn" id="b2"><img src="${IMG['item-coinbag']}" alt="">พอร์ตของฉัน</button></div><div class="counter" style="top:80.5%"><button class="cbtn" id="b3">📰 ข่าวตลาด</button><button class="cbtn" id="b4" style="background:linear-gradient(#6A3F9E,#3B2357);color:#FFE08A;box-shadow:0 1.2cqw 0 #24143a,0 2cqw 4cqw rgba(0,0,0,.35)">🎄 มุมปีใหม่</button></div>`;
+ <div class="counter"><button class="cbtn" id="b1"><img src="${IMG['wine-moon']}" alt="">รับซื้อของ</button><button class="cbtn" id="b2"><img src="${IMG['item-coinbag']}" alt="">พอร์ตของฉัน</button></div><div class="counter" style="top:80.5%"><button class="cbtn" id="b3">📰 ข่าวตลาด</button><button class="cbtn" id="b4" style="background:linear-gradient(#6A3F9E,#3B2357);color:#FFE08A;box-shadow:0 1.2cqw 0 #24143a,0 2cqw 4cqw rgba(0,0,0,.35)">🎄 มุมวันเด็ก</button></div>`;
  st.querySelectorAll('.srow').forEach(r=>r.onclick=()=>stock(+r.dataset.i));
  $('b1').onclick=sellShop;$('b2').onclick=port;$('b3').onclick=newsList;$('b4').onclick=hwOpen;renderTop()}
 function renderTop(){const adm=S.role==='admin';const d=new Date(now());
@@ -90,8 +90,8 @@ function admin(){const sl0=Math.floor(tnow()/SLOT),sent=S.news.some(n=>Math.floo
  $('f1').hidden=$('f24').hidden=true;$('dv').textContent='ตรวจปันผล 20:00 เวลาไทย';$('dv').onclick=async()=>{const out=await marketCloud({type:'dividend'});if(out){ann(out.dividend?'รับปันผล '+nf(out.dividend)+' กุศลแล้ว':'ปันผลตรวจตามเวลาไทยวันละหนึ่งครั้ง');render();}};
 }
 
-/* ---------- fix14 มุมปีใหม่ ---------- */
-const HW_IMG=k=>'images/s5ny-'+k+'.webp',HW_RAR={candy:['ธรรมดา','#A3A3B5','#FFE3F0'],bat:['ธรรมดา','#A3A3B5','#EDE3FF'],candle:['ธรรมดา','#A3A3B5','#FFF3D6'],web:['ไม่ค่อยเจอ','#5BB6D4','#EEF0F4'],hat:['หายาก','#8E6BE8','#EFE3FF'],broom:['หายาก','#8E6BE8','#FFF0D9'],pumpkin:['หายากมาก','#E0582A','#FFE6CF'],cauldron:['ตำนาน','#E8A21A','#E8FAD0']};
+/* ---------- fix14 มุมวันเด็ก ---------- */
+const HW_IMG=k=>'images/s6kd-'+k+'.webp',HW_RAR={candy:['ธรรมดา','#A3A3B5','#FFE3F0'],bat:['ธรรมดา','#A3A3B5','#EDE3FF'],candle:['ธรรมดา','#A3A3B5','#FFF3D6'],web:['ไม่ค่อยเจอ','#5BB6D4','#EEF0F4'],hat:['หายาก','#8E6BE8','#EFE3FF'],broom:['หายาก','#8E6BE8','#FFF0D9'],pumpkin:['หายากมาก','#E0582A','#FFE6CF'],cauldron:['ตำนาน','#E8A21A','#E8FAD0']};
 const HW_PRIZE_IMG={'boost-bait':'boost-bait.webp','boost-lens':'boost-lens.webp','boost-gear':'boost-gear.webp','wine-rose':'house-wine-rose.webp','wine-moon':'house-wine-moon.webp','wine-blood':'house-wine-blood.webp','wine-eclipse':'house-wine-eclipse.webp','box-plant':'boxes-box-clover.webp','box-fruit':'boxes-box-berry.webp',musicbox:'animals-item-musicbox.webp',hat:'honey-sailorhat.webp',cake:'item-cake.webp',wings:'item-angelwings.webp',coconut:'item-coconut.webp',fertfruitP:'fruit-fert-fruit-premium.webp'};
 const HW_PRIZE_NAME={'boost-bait':'เหยื่อวิเศษ','boost-lens':'แว่นขยายนักวิจัย','boost-gear':'เฟืองเร่งเครื่อง','box-plant':'กล่องสุ่มพืช','box-fruit':'กล่องสุ่มผลไม้',musicbox:'กล่องดนตรี',hat:'หมวกกะลาสี',cake:'เค้ก',wings:'ปีกนางฟ้า',coconut:'มะพร้าว',fertfruitP:'ปุ๋ยผลไม้พรีเมียม'};
 const HW_ODDS=[['💛 กุศล 0.3–3',15],['⚡ ไอเทมบูสต์ 1–3 ชิ้น',3],['🍷 ไวน์ 2–10 ขวด (สุ่ม 1 ชนิด)',8],['🍲 อาหารสวน 2–5 ชิ้น (สุ่ม 1 เมนู)',8],['📦 กล่องสุ่มพืช/ผลไม้ 10 กล่อง',8],['🎵 กล่องดนตรี 50',7],['🎩 หมวกกะลาสี 50',7],['🍰 เค้ก 100',7],['🪽 ปีกนางฟ้า 100',7],['🥥 มะพร้าว 100',6],['🧪 ปุ๋ยผลไม้พรีเมียม 100',4],['🧪 ของแกล้งซานตา (ต้องปาใส่เพื่อนทันที)',20]];
@@ -101,7 +101,7 @@ const ME_UID=__H.uid;let PZQ=[],PB=null,pbAll=false,hwOdds=false,friends=null;
 const pvEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pvDay=()=>new Date(now()+7*3600000).toISOString().slice(0,10);
 
-/* fix16 น้ำมนต์กันแกล้ง: คู่กับของแกล้ง 1:1 · คราฟสำเร็จ 100% (เหรียญ + ของปีใหม่ + สากกะเบือ) */
+/* fix16 น้ำมนต์กันแกล้ง: คู่กับของแกล้ง 1:1 · คราฟสำเร็จ 100% (เหรียญ + ของวันเด็ก + สากกะเบือ) */
 const ANTI=HW_ANTI.map((a,i)=>({...a,img:'images/anti-'+(i+1)+'.webp',glow:['#7FE0B8','#7CC8FF','#9FD8FF','#F2B6FF'][i],tint:['#E6FBF3','#E4F3FF','#EAF6FF','#FBEBFF'][i]}));
 const anHave=i=>{const n=Number(hwGame().bag?.antidote?.['a'+i]);return Number.isFinite(n)&&n>0?Math.floor(n):0};
 const anPestle=()=>{const n=Number(hwGame().bag?.item?.pestle);return Number.isFinite(n)&&n>0?Math.floor(n):0};
@@ -109,11 +109,11 @@ const anCoins=()=>Number(__H.coins)||0;
 const anCan=a=>anCoins()>=a.coin&&anPestle()>=a.pestle&&Object.entries(a.items).every(([k,q])=>hwHave(k)>=q);
 function antiCraft(){return `<section class="card"><div class="ch"><h2>🧪 คราฟท์น้ำมนต์กันแกล้ง</h2><span class="pill p-grape">🛡️ กันได้เฉพาะคู่ของมัน</span></div>
  <div class="note">💡 โดนขวดไหน ต้องใช้น้ำมนต์คู่ของขวดนั้น · โดนแล้วกดใช้ได้ทันที กุศลไม่ถูกหัก</div>
- <div class="anbal"><span><img src="images/s5ny-coin.webp" alt="">เหรียญปีใหม่ <b>${nf(anCoins())}</b></span><span><img src="images/animals-item-pestle.webp" alt="">สากกะเบือ <b>${nf(anPestle())}</b></span></div>
+ <div class="anbal"><span><img src="images/s6kd-coin.webp" alt="">เหรียญวันเด็ก <b>${nf(anCoins())}</b></span><span><img src="images/animals-item-pestle.webp" alt="">สากกะเบือ <b>${nf(anPestle())}</b></span></div>
  ${ANTI.map((a,i)=>{const P=POISON[i],ok=anCan(a);return `<div class="an" style="--g:${a.glow};--t:${a.tint}">
   <div class="anpic"><img src="${a.img}" alt="${a.n}"><span class="anhave">×${anHave(i)}</span></div>
   <div class="anbody"><b>${a.n}</b><div class="pair"><img src="${P.img}" alt="">คู่กับ ${P.n}</div><div class="pair"><i>🛡️ กันได้ ${nf(P.d)} กุศล</i></div>
-   <div class="anreq"><span class="${anCoins()>=a.coin?'ok':'no'}"><img src="images/s5ny-coin.webp" alt="เหรียญ">${a.coin}</span>${Object.entries(a.items).map(([k,q])=>`<span class="${hwHave(k)>=q?'ok':'no'}"><img src="${HW_IMG(k)}" alt="">${q}</span>`).join('')}<span class="${anPestle()>=a.pestle?'ok':'no'}"><img src="images/animals-item-pestle.webp" alt="สาก">${a.pestle}</span></div></div>
+   <div class="anreq"><span class="${anCoins()>=a.coin?'ok':'no'}"><img src="images/s6kd-coin.webp" alt="เหรียญ">${a.coin}</span>${Object.entries(a.items).map(([k,q])=>`<span class="${hwHave(k)>=q?'ok':'no'}"><img src="${HW_IMG(k)}" alt="">${q}</span>`).join('')}<span class="${anPestle()>=a.pestle?'ok':'no'}"><img src="images/animals-item-pestle.webp" alt="สาก">${a.pestle}</span></div></div>
   <button class="anbtn" data-anc="${i}" ${ok&&!hwBusy?'':'disabled'}>✨ คราฟท์</button></div>`}).join('')}</section>`;}
 async function anCraft(i){const a=ANTI[i];if(hwBusy||!anCan(a))return ann('วัตถุดิบยังไม่พอ',false);hwBusy=true;
  try{const out=await marketCloud({type:'anti-craft',k:i,qty:1});if(out?.crafted){const fx=document.createElement('div');fx.className='anfx';fx.style.setProperty('--g',a.glow);fx.innerHTML=`<div class="anfx-in"><img src="${a.img}" alt=""><b>✨ คราฟท์สำเร็จ!</b><span>${a.n} ×1 · มีทั้งหมด ${nf(out.crafted.have)} ขวด</span></div>`;document.body.append(fx);fx.onclick=()=>fx.remove();setTimeout(()=>fx.remove(),2200);}}
@@ -133,16 +133,16 @@ function hwRender(){
  const haunt=hwHaunting(now()),merit=hwGame().merit??S.merit,can=Math.min(...HW_ITEMS.map(([k])=>Math.floor(hwHave(k)/HW_CHEST_COST)));
  $('hw').innerHTML=`<div class="bats">${[0,1,2].map(i=>`<span class="bat" style="top:${8+i*22}%;animation-duration:${14+i*5}s;animation-delay:${-i*4}s">✨</span>`).join('')}</div><div class="wrap">
  <div class="hbar"><button class="back" id="hwBack">‹ กลับตลาด</button><span class="mchip">💛 ${nf(merit)}</span></div>
- <div class="banner" role="img" aria-label="น้องน้ำผึ้งชุดซานตาในตลาดคืนปีใหม่"><div class="tt"><h1><span>🎄 มุม</span>ปีใหม่</h1><p><i>🏪 ขายของต้องมนต์</i><i>🎁 หีบของขวัญซานตา</i></p></div><span class="spark" style="left:8%;top:14%">✦</span><span class="spark" style="left:34%;top:10%;animation-delay:.8s">✦</span><span class="spark" style="left:22%;top:84%;animation-delay:1.5s">✦</span></div>
+ <div class="banner" role="img" aria-label="น้องน้ำผึ้งชุดซานตาในตลาดคืนวันเด็ก"><div class="tt"><h1><span>🎄 มุม</span>วันเด็ก</h1><p><i>🏪 ขายของต้องมนต์</i><i>🎁 หีบของเล่นวันเด็ก</i></p></div><span class="spark" style="left:8%;top:14%">✦</span><span class="spark" style="left:34%;top:10%;animation-delay:.8s">✦</span><span class="spark" style="left:22%;top:84%;animation-delay:1.5s">✦</span></div>
  <div class="haunt ${haunt?'on':''}"><span class="g">🎄</span><div><b>${haunt?'🎄 ช่วงไฟคริสต์มาสมาแล้ว!':'ช่วงไฟคริสต์มาส 18:00–22:00'}</b><span>${haunt?'ราคาขายทุกชิ้น +20% ถึง 22:00':'ราคาขาย +20% ทุกวัน'}</span></div></div>
- <section class="card"><div class="ch"><h2>🎁 หีบของขวัญซานตา</h2><span class="pill p-grape">${can?'แลกได้ '+nf(can)+' ใบ':'ของยังไม่ครบ'}</span></div>
-  <div class="chest"><img src="images/s5mk-chest.webp" alt="หีบของขวัญซานตา"><div><div style="font-size:.72rem;font-weight:700;margin-bottom:.3rem">ใช้ของครบ 8 ชนิด ชนิดละ ${HW_CHEST_COST}</div><div class="req">${HW_ITEMS.map(([k,n])=>`<span class="rq ${hwHave(k)>=HW_CHEST_COST?'ok':'no'}" title="${n}"><img src="${HW_IMG(k)}" alt="">${Math.min(hwHave(k),99)}/${HW_CHEST_COST}</span>`).join('')}</div></div></div>
-  <button class="bigp" id="hwOpenBtn" ${can?'':'disabled'}>✨ แลกหีบของขวัญซานตา</button>
+ <section class="card"><div class="ch"><h2>🎁 หีบของเล่นวันเด็ก</h2><span class="pill p-grape">${can?'แลกได้ '+nf(can)+' ใบ':'ของยังไม่ครบ'}</span></div>
+  <div class="chest"><img src="images/s5mk-chest.webp" alt="หีบของเล่นวันเด็ก"><div><div style="font-size:.72rem;font-weight:700;margin-bottom:.3rem">ใช้ของครบ 8 ชนิด ชนิดละ ${HW_CHEST_COST}</div><div class="req">${HW_ITEMS.map(([k,n])=>`<span class="rq ${hwHave(k)>=HW_CHEST_COST?'ok':'no'}" title="${n}"><img src="${HW_IMG(k)}" alt="">${Math.min(hwHave(k),99)}/${HW_CHEST_COST}</span>`).join('')}</div></div></div>
+  <button class="bigp" id="hwOpenBtn" ${can?'':'disabled'}>✨ แลกหีบของเล่นวันเด็ก</button>
   <details class="odds" id="hwOdds"${hwOdds?' open':''}><summary>🎲 ดูโอกาสได้ของ</summary><table>${HW_ODDS.map(([a,b])=>`<tr><td>${a}</td><td>${b}%</td></tr>`).join('')}</table></details></section>
  ${antiCraft()}
  <section class="card" id="pboard"></section>
- <section class="card"><div class="ch"><h2>🏪 ขายของปีใหม่</h2><span class="pill ${haunt?'p-grape':'p-pump'}">${haunt?'🎄 +20%':'ราคาปกติ'}</span></div>
-  <div class="note">💡 ของปีใหม่ใช้ลงขันสร้างเนเบอร์ฮูด และแลกหีบของขวัญซานตาได้ด้วยนะ</div>
+ <section class="card"><div class="ch"><h2>🏪 ขายของวันเด็ก</h2><span class="pill ${haunt?'p-grape':'p-pump'}">${haunt?'🎄 +20%':'ราคาปกติ'}</span></div>
+  <div class="note">💡 ของวันเด็กใช้ลงขันสร้างเนเบอร์ฮูด และแลกหีบของเล่นวันเด็กได้ด้วยนะ</div>
   ${HW_ITEMS.map(([k,n,p])=>{const have=hwHave(k),q=Math.max(1,Math.min(have||1,hwQty[k]||1)),r=HW_RAR[k];return `<div class="it"><span class="ic" style="--tint:${r[2]}"><img src="${HW_IMG(k)}" alt=""></span><div style="min-width:0"><b>${n}<span class="rar" style="--r:${r[1]}">${r[0]}</span></b><small>มี ${nf(have)} · <span class="price">${haunt?`<s>${nf(p)}</s>`:''}${nf(hwPrice(k,now()))}</span>/ชิ้น</small></div><div class="act"><div class="step"><button data-hdec="${k}" aria-label="ลด">−</button><input data-hq="${k}" type="number" min="1" value="${q}" inputmode="numeric" aria-label="จำนวน ${n}"><button data-hinc="${k}" aria-label="เพิ่ม">＋</button></div><button class="sell" data-hsell="${k}" ${have?'':'disabled'}>ขาย</button></div></div>`}).join('')}
  </section></div>`;
  $('hwBack').onclick=hwClose;$('hwOpenBtn').onclick=hwChest;document.querySelectorAll('[data-anc]').forEach(b=>b.onclick=()=>anCraft(+b.dataset.anc));$('hwOdds').ontoggle=e=>{hwOdds=e.target.open;};boardRefresh();
@@ -154,12 +154,12 @@ function hwPrizeView(p){if(p.kind==='merit')return {img:null,e:'💛',amt:'+'+nf
 /* S5 🎁 เปิดหีบเป็นภาพเคลื่อนไหว 16 ช่อง (ไฟล์เดียว) */function s5Chest(f){const i=$('hwcimgI');if(i)i.style.backgroundPosition=(f%4)*100/3+'% '+Math.floor(f/4)*100/3+'%';}
 function s5ChestOpen(){return new Promise(r=>{let f=3;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){s5Chest(15);return r();}}catch(e){}const step=()=>{s5Chest(++f);if(f<15)setTimeout(step,f<8?85:65);else r();};step();});}
 async function hwChest(){if(hwBusy)return;if(PZQ.length)return poisonResume();if(HW_ITEMS.some(([k])=>hwHave(k)<HW_CHEST_COST))return ann('ของยังไม่ครบ 8 ชนิด ชนิดละ '+HW_CHEST_COST,false);hwBusy=true;
- const st=$('hwst');st.innerHTML=`<div class="rays"></div><h3 id="hwsh">🎅 กำลังเปิดหีบของขวัญซานตา…</h3><div class="cimg s5sp" id="hwcimg"><i id="hwcimgI"></i></div><div class="prize" id="hwprize"></div><div class="row" id="hwsrow" hidden><button class="btn gray" id="hwsClose">ปิด</button><button class="btn" id="hwsAgain">✨ เปิดอีก</button></div>`;
+ const st=$('hwst');st.innerHTML=`<div class="rays"></div><h3 id="hwsh">🎅 กำลังเปิดหีบของเล่นวันเด็ก…</h3><div class="cimg s5sp" id="hwcimg"><i id="hwcimgI"></i></div><div class="prize" id="hwprize"></div><div class="row" id="hwsrow" hidden><button class="btn gray" id="hwsClose">ปิด</button><button class="btn" id="hwsAgain">✨ เปิดอีก</button></div>`;
  st.classList.add('on');const c=$('hwcimg');c.classList.add('shake');
  let out=null;try{[out]=await Promise.all([marketCloud({type:'hw-chest',count:1}),new Promise(r=>setTimeout(r,900))]);}finally{hwBusy=false;}
  if(!out?.prizes?.length){st.classList.remove('on');hwRender();return;}
  if(out.prizes[0].kind==='poison')return poisonGot(out.prizes[0].p);
- const v=hwPrizeView(out.prizes[0]);c.className='cimg s5sp';hwBusy=true;try{await s5ChestOpen();}finally{hwBusy=false;}$('hwsh').textContent='✨ ได้ของจากหีบของขวัญซานตา!';
+ const v=hwPrizeView(out.prizes[0]);c.className='cimg s5sp';hwBusy=true;try{await s5ChestOpen();}finally{hwBusy=false;}$('hwsh').textContent='✨ ได้ของจากหีบของเล่นวันเด็ก!';
  $('hwprize').innerHTML=(v.img?`<img class="e" src="${v.img}" alt="">`:`<span class="e">${v.e}</span>`)+`<b>${v.amt}</b><small>${v.name}</small>`;$('hwprize').className='prize on';$('hwsrow').hidden=false;
  for(let i=0;i<26;i++){const f=document.createElement('span');f.className='cf';f.textContent=['✨','❄️','⭐','🎁','✨'][i%5];f.style.left=Math.random()*100+'%';f.style.setProperty('--dx',(Math.random()*80-40)+'px');f.style.animationDelay=Math.random()*.5+'s';st.append(f);setTimeout(()=>f.remove(),3200)}
  $('hwsAgain').disabled=HW_ITEMS.some(([k])=>hwHave(k)<HW_CHEST_COST);$('hwsAgain').onclick=hwChest;$('hwsClose').onclick=()=>{st.classList.remove('on');hwRender();};

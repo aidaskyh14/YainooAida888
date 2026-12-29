@@ -86,7 +86,7 @@ body.s4sheet .sk-fab,body.s4dedit .sk-fab{display:none}
 @keyframes skFall{to{transform:translateY(420px) rotate(260deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sk-fab,.sk-sheet,.sk-res,.sk-pill{animation:none}.sk-dot{display:none}}`;D.head.appendChild(s);}
 
-/* เม็ดแจ้งเตือนคริสต์มาส–ปีใหม่ (ขึ้นแล้วหายเอง ทีละเม็ด) */
+/* เม็ดแจ้งเตือนคริสต์มาส–วันเด็ก (ขึ้นแล้วหายเอง ทีละเม็ด) */
 export function skPill(text,icon='s5-sk-bell.webp',ms=2600){css();D.querySelectorAll('.sk-pill').forEach(e=>e.remove());const p=D.createElement('div');p.className='sk-pill s4ov';p.dataset.s4z='1';p.setAttribute('role','status');const im=D.createElement('img');im.alt='';im.src=IM(icon);const t=D.createElement('span');t.textContent=text;p.append(im,t);D.body.appendChild(p);clearTimeout(pillT);pillT=setTimeout(()=>p.remove(),ms);return p;}
 
 const myRank=()=>{const rs=ranks(),id=S.st&&S.st.nbId;const i=id?rs.findIndex(r=>r.id===id):-1;return {rs,i,me:i>=0?rs[i]:null};};
