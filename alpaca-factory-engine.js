@@ -1,7 +1,7 @@
 /* fix21 🏭 โรงงานแปรรูปอัลปาก้า — คิดบนเซิร์ฟเวอร์ (สั่งงาน / รับของ) · ไฟล์นี้อยู่ฝั่งเซิร์ฟเวอร์เท่านั้น (โอกาสผีสิงไม่ส่งไปหน้าเว็บ)
    ของในเกม: คีย์แคตตาล็อก → ที่เก็บจริง (bag.* / sub.*) · คีย์ที่ไม่อยู่ในแคตตาล็อก (ของที่แปรรูปได้) = sub.alpaca.bag.<คีย์>
    'wine' = ไวน์ทุกชนิดรวมกัน (หักกองใหญ่ก่อน) · 'anyflower' = ดอกไม้กองที่มากที่สุดกองเดียว — เหมือนหน้าโรงงานเดิมทุกอย่าง */
-import {CATALOG} from './catalog.js?h=00d9fff0';
+import {CATALOG} from './catalog.js?h=54762598';
 import {ALPACA_MB} from './alpaca-menu.js?h=8bc42399';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const GHOST_ODDS={old:.5,hw:.5},JOBS_MAX=100,ORDER_MAX=10,HOUR=3600e3,GEAR_KEY='boost-gear',GEAR_CUT=.7,CLAIM_BONUS=1.2;
@@ -29,7 +29,7 @@ function adopt(a,x17,now,rng){if(x17.afm)return;x17.afm=1;const af=x17.af;let i=
    const s='old'+now.toString(36)+Math.floor(rng()*1e9).toString(36)+'-'+(i++);af.push({s,id:x.id,m,st,e});j.sk=s;}}
 /* สั่งงาน: หักวัตถุดิบ (+เฟือง) ทันที · ลงเครื่องที่ว่างก่อน (ขน 0–1 / เนื้อ 2–3) */
 export function factoryOrder(game,x17,input,now,rng){const x=menu(input?.id),q=input?.q;if(!x)fail('ไม่พบเมนูนี้');
-  if(!Number.isSafeInteger(q)||q<1||q>ORDER_MAX)fail('จำนวนไม่ถูกต้อง (1–'+ORDER_MAX+')');if(x.deer){/* เมนูกวาง: ทุกคนใช้โรงงานได้ แม้ยังไม่เคยเข้าฟาร์มอัลปาก้า */game.sub ||= {};game.sub.alpaca ||= {};}const a=alp(game),af=reg(x17);
+  if(!Number.isSafeInteger(q)||q<1||q>ORDER_MAX)fail('จำนวนไม่ถูกต้อง (1–'+ORDER_MAX+')');if(x.deer)fail('เมนูนี้ไม่มีแล้วน้า');/* s6deer: ตัดเมนูกวาง */if(x.deer){/* เมนูกวาง: ทุกคนใช้โรงงานได้ แม้ยังไม่เคยเข้าฟาร์มอัลปาก้า */game.sub ||= {};game.sub.alpaca ||= {};}const a=alp(game),af=reg(x17);
   adopt(a,x17,now,rng);syncJobs(a,af);if(a.jobs.length+q>JOBS_MAX)fail('งานเต็ม '+JOBS_MAX+' แล้ว กดรับก่อนนะ');
   if(Object.entries(x.need).some(([k,n])=>have(game,k)<n*q))fail('วัตถุดิบไม่พอ');
   const g=input.gear===true?q:0;if(g&&getQ(game,GEAR_KEY)<g)fail('⚙️ เฟืองมีไม่พอ ลดจำนวนงานหรือปิดเฟือง');

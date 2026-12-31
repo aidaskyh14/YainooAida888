@@ -21,3 +21,4 @@ export const decorBoxPool=id=>{const c=decorClass(id);if(c==='normal')return dec
 export const decorSellPrice=id=>{if(XMAS_DECOR[id]!==undefined)return XMAS_DECOR[id];const c=decorClass(id);if(!c)return 0;if(c==='theme')return 1;if(c==='house')return 2;if(c==='rare')return 1.5;if(c==='normal')return Math.max(.001,Math.round(decorPrice(id)*500)/1000);return .001;};
 
 /* fix114 */
+/* s6kid 🎠 ของตกแต่งวันเด็กจากนคร: ขายไม่ได้ (ราคา 0) */Object.assign(XMAS_DECOR,{"s6k_ferris":0,"s6k_carousel":0,"s6k_bouncy":0,"s6k_swing":0,"s6k_elephant":0,"s6k_balloonarch":0,"s6k_train":0,"s6k_icecart":0,"s6k_horse":0,"s6k_chest":0,"s6k_balloons":0,"s6k_pinwheel":0});

@@ -1,6 +1,6 @@
 /* fix135 ❄️ หน้าจอระบบคริสต์มาสชุดใหญ่ (แจ้งเตือนเม็ดเล็ก · ผลึกน้ำแข็ง · ของหาย · แถบโล่/ปาหิมะ/ห้องฟักไข่ในคอกกวาง · คราฟที่ตลาด)
    กติกา/ตัวเลขทั้งหมดอยู่ที่เซิร์ฟเวอร์ — ไฟล์นี้มีแต่หน้าจอ · ตัวหนังสือน้อย ใช้รูป/อีโมจิ */
-import * as S5P from './s5plus-ui.js?h=dcb2beb7';/* fix146 */
+import * as S5P from './s5plus-ui.js?h=d2334b09';/* fix146 */
 const I=n=>'images/'+n+'.webp';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>(Math.round((Number(n)||0)*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -226,7 +226,7 @@ export function penTools(Host,opt={}){const D=document;xmCss(D);const S5K={xmPil
 /* ══════════ ตลาดในสวน: คราฟของกวาง ══════════ */
 const CRAFT=[['blanket','ผ้าห่มขนกวาง','s5-rd-blanket','🛡️ +100'],['lantern','โคมส่องกวาง','s5-rd-lantern','🏮 🌙'],['warmfire','ไฟอุ่นละลายน้ำแข็ง','s5-rd-warmfire','🔥 🧊']];
 const ING_IMG=p=>{const k=p.split('.').pop();return p.startsWith('halloween.')?(NY_IMG[k]||'s6kd-candy'):'animals-item-'+k;};
-export function craftButton(Host){const D=document;xmCss(D);const b=D.createElement('button');b.className='xm-ib';b.id='xmCraftBtn';b.style.cssText='position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:11;width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 3px #E7B43A,0 6px 14px rgba(60,10,40,.35)';b.innerHTML='<img src="'+I('s5-rd-lantern')+'" style="width:44px;height:44px" alt="คราฟของกวาง">';D.body.appendChild(b);let BUSY=false;
+export function craftButton(Host){return;/* s6deer: ไม่มีคราฟของกวางแล้ว ปุ่มที่ตลาดไม่ขึ้น */const D=document;xmCss(D);const b=D.createElement('button');b.className='xm-ib';b.id='xmCraftBtn';b.style.cssText='position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:11;width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 3px #E7B43A,0 6px 14px rgba(60,10,40,.35)';b.innerHTML='<img src="'+I('s5-rd-lantern')+'" style="width:44px;height:44px" alt="คราฟของกวาง">';D.body.appendChild(b);let BUSY=false;
  b.onclick=async()=>{if(BUSY)return;BUSY=true;let v=null;try{const o=await Host.cloud('xmas',{type:'status',full:1});v=o&&o.view;}catch(e){xmPill('<i>⚠️</i>'+esc(e.message||'ลองใหม่'),'bad');}BUSY=false;if(!v||!v.craft)return;
   const sh=xmSheet('<h3>'+img('s5-rd-lantern')+'คราฟของกวาง</h3><div id="xmFz"></div><div id="xmCr"></div>');
   /* fix147 🧊 ลูกแก้วแช่แข็ง (ศึกเอลฟ์ชิงดาว): ไข่กวางคละสี + เหรียญวันเด็ก · เลือกจำนวนได้ · กดรัวได้ ส่งรายการเดียว */let fz=null,fq=1;

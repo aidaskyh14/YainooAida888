@@ -1,4 +1,4 @@
-import {seeded,bkkHour} from './campaigns-engine.js?h=af98c471';
+import {seeded,bkkHour} from './campaigns-engine.js?h=76693563';
 import {moleRound,moleHits,moleResult,MOLE} from './mole-engine.js?h=6f9747eb';
 import {basketRound,basketSend,basketResult,BASKET} from './basket-engine.js?h=a3cb21d0';
 import {witchStart,witchCheckpoint,witchFinish,witchAbandon} from './witch-engine.js?h=ba5f2764';

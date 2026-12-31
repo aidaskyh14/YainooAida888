@@ -2,7 +2,7 @@
    เก็บใน game.sub.char = {tribe, wear, rolledAt, by} · ชุดอยู่ใน game.bag.outfit[id] (จำนวน · ซ้ำได้)
    กติกา (บรีฟข้อ 3.2 3.5 3.11): สุ่มครั้งเดียวตลอดชีพ 25% เท่ากัน · ได้ชุดเริ่มต้น 1 ชุด · เปลี่ยนตัวละครได้ด้วยบัตรศัลยกรรมเท่านั้น
    ศัลยกรรม: ชุดเดิมทุกชุด (รวมที่ใส่อยู่) ขายคืนอัตโนมัติ 20% ของราคาคลาส · คลาสยัยหนูส่งเท่านั้นคืน 1/ชุด · ได้ชุดเริ่มต้นของตัวละครใหม่ */
-import {OUTFITS,TRIBES,TRIBE_IDS,CLASS,SURGERY_REFUND} from './outfit-catalog.js?h=2a42788e';
+import {OUTFITS,TRIBES,TRIBE_IDS,CLASS,SURGERY_REFUND} from './outfit-catalog.js?h=e5a5dc53';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 const fail=m=>{throw new Error(m);};
 export const charOf=game=>{const c=game.sub?.char;return c&&TRIBES[c.tribe]?c:null;};
@@ -26,7 +26,7 @@ export function charAction(game,ctx,input,rng=Math.random){
   const have=Number(game.bag?.outfit?.[id])||0;if(have<1&&!(ctx.admin&&(o.cls==='q'||o.tribe===c.tribe)))fail('ยังไม่มีชุดนี้ในตู้');
   if(ctx.admin&&have<1)give(game,id,1);c.wear=id;c.wearAt=ctx.now;return {view:charView(game,ctx)};}
  if(type==='sell'){const id=String(input.id||''),n=Math.max(1,Math.min(999,Number(input.n)||1));const o=OUTFITS[id];if(!o)fail('ไม่มีชุดนี้');
-  if(ctx.admin)fail('บัญชีแอดมินไม่ขายชุด');const price=CLASS[o.cls].sell;if(!price)fail('ชุดนี้ขายไม่ได้');
+  if(ctx.admin)fail('บัญชีแอดมินไม่ขายชุด');const price=o.sell||CLASS[o.cls].sell;/* s6kid ขายชุดวันเด็ก */if(!price)fail('ชุดนี้ขายไม่ได้');
   const have=Number(game.bag?.outfit?.[id])||0;const keep=c.wear===id?1:0;if(have-keep<n)fail(keep?'ชุดที่ใส่อยู่ต้องเหลือ 1 ชุด ขายได้เฉพาะชุดซ้ำ':'ชุดซ้ำไม่พอ');
   game.bag.outfit[id]=have-n;game.merit=R2((game.merit||0)+price*n);return {view:charView(game,ctx),sold:{id,n,merit:R2(price*n)}};}
  if(type==='surgery'){if(ctx.admin)fail('บัญชีแอดมินเปลี่ยนตัวละครได้จากศูนย์แอดมิน');const to=String(input.tribe||'');if(!TRIBES[to])fail('เลือกตัวละคร');if(to===c.tribe)fail('เป็นตัวละครนี้อยู่แล้ว');

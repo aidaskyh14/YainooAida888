@@ -1,4 +1,4 @@
-import {FISH_EVENTS} from './campaigns-engine.js?h=af98c471';
+import {FISH_EVENTS} from './campaigns-engine.js?h=76693563';
 import {FISH,RODS,RK,VIPL,SETS,LADDER,MERIT,PONDS} from './fishing-catalog.js?h=cd5292ce';
 import {useBoost,boostUsed,boostHave,BOOST_LIMIT,BOOST_CUT} from './boost-engine.js?h=4e7979ab';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */

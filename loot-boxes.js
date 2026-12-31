@@ -1,5 +1,5 @@
 import {BOXES,BOX_QUANTITIES,getBoxCount} from './loot-box-catalog.js?v=ss4-nakorn1&h=d1b4b962';
-import {CATALOG} from './catalog.js?v=ss4-nakorn1&h=00d9fff0';
+import {CATALOG} from './catalog.js?v=ss4-nakorn1&h=54762598';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('th-TH');
 const itemFor=box=>CATALOG.find(c=>c.k===box.key)||{n:'กล่องสุ่ม',i:box.image};

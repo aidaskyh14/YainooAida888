@@ -30,3 +30,4 @@
   invalidate:()=>{cache=null;},
   rules:S4FREE};
 })();
+/* s6kid 🎠 ของตกแต่งวันเด็กจากนคร: ไม่มีฟรี (ได้จากการแลกของในนคร/ยัยหนูส่ง) */try{Object.assign(window.S4OWN.rules,{s6k_ferris:0,s6k_carousel:0,s6k_bouncy:0,s6k_swing:0,s6k_elephant:0,s6k_balloonarch:0,s6k_train:0,s6k_icecart:0,s6k_horse:0,s6k_chest:0,s6k_balloons:0,s6k_pinwheel:0,});window.S4OWN.invalidate();}catch(e){}

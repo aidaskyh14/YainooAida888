@@ -1,39 +1,39 @@
-import {rumorAction,RUMOR_GOOD,RUMOR_BAD,RUMOR_TIME} from './rumor-engine.js?h=be182238';
+import {rumorAction,RUMOR_GOOD,RUMOR_BAD,RUMOR_TIME} from './rumor-engine.js?h=935e786a';
 import {foodCraftAction,luxFeedAction} from './food-craft-engine.js?h=2b900dc0';
 import {safariAction} from './safari-engine.js?h=74154f3c';
-import {adminCenter} from './admin-center-engine.js?h=7a506ac4';
+import {adminCenter} from './admin-center-engine.js?h=0f01aaf8';
 import {adminReset} from './admin-reset.js?h=3d706e5e';
-import {openLootBoxes} from './loot-box-engine.js?h=d3902ccb';
-import {farmDropsAction} from './farm-drops-engine.js?h=74274d8f';
+import {openLootBoxes} from './loot-box-engine.js?h=e645cd75';
+import {farmDropsAction} from './farm-drops-engine.js?h=60bdcdec';
 import {onSchedule} from 'firebase-functions/v2/scheduler';
-import {farmAction,friendAction} from './farm-engine.js?h=a842b581';
+import {farmAction,friendAction} from './farm-engine.js?h=d93e9021';
 import {splitGame,joinGame} from './save-schema.js?h=eef4832b';
-import {observeGameplay} from './campaign-progress.js?h=66a4348c';
-import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=c64aaa78';
-import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=1d9e987d';
+import {observeGameplay} from './campaign-progress.js?h=acdfeeb6';
+import {marketAction,HW_POISON,HW_ANTI,HW_DECIDE,antiHave,poisonApply,poisonExpired,poisonStartClocks} from './market-engine.js?h=735a1df8';
+import {soloAction,soloPublic,minigameRules,minigameConfigure,feeMailItems} from './solo-engine.js?h=97c5bd85';
 import {kangAction,freshKang,kangPublic,kangFeePaid,kangItemsPaid,kangClear} from './kang-engine.js?h=82312623';
-import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=af98c471';
+import {recordCampaign,FISH_EVENTS,honeyMultiplier} from './campaigns-engine.js?h=76693563';
 import {randomUUID,randomInt,createHash} from 'node:crypto';
 import {ATM_CARD,BANKS,bankOk,bankPrime,bankGold,bankBonus,atmFeeRate,atmUses,atmUse,atmSentN,ATM_PER_DAY,ATM_BONUS_EVERY,ATM_BONUS,atmHasCard,atmToday,atmCanSend,atmCheckAmount,atmPinOk,atmCheckPin,atmRecord,atmPushHist,atmDay,FX_PER_DAY,FX_MAX,fxRateCents,fxPay,fxToday,fxCheck,fxRecord} from './atm-engine.js?h=34106202';
-import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=ef9f6fa3';
-import {outingsAction} from './outings-engine.js?h=68d713f8';
+import {fishingAction,freshFishing,fishingPublic} from './fishing-engine.js?h=941b64dd';
+import {outingsAction} from './outings-engine.js?h=19ffd9ab';
 import {farmshopAction,freshFarmshop} from './farmshop-engine.js?h=828d58da';
-import {CATALOG as CATALOG_ALL} from './catalog.js?h=00d9fff0';
+import {CATALOG as CATALOG_ALL} from './catalog.js?h=54762598';
 import {NB_HOUSE_UP,NB_THEMES,NB_DECO_MAX,bagTotal,bagTake,nbHouseOf,nbHousesTick,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_FINE,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,bagGet,bagPut,costDone,cleanName} from './nb-engine.js?h=b9135cd1';
 import {nbDay} from './nb-quest.js?h=a335d66e';
 import {funrunAction,funrunPublic} from './funrun-engine.js?h=1b7cf80b';
 import {initializeApp} from 'firebase-admin/app';
 import {getFirestore,FieldValue,FieldPath,Timestamp} from 'firebase-admin/firestore';
 import {onCall,HttpsError} from 'firebase-functions/v2/https';
-import {createCloudCore,refuse} from './cloud-core.js?h=65f6191d';
-import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=c08b9cb6';
+import {createCloudCore,refuse} from './cloud-core.js?h=12e4f6a7';
+import {boatAction,freshBoat,publicBoat,myPicks} from './boat-engine.js?h=a640423e';
 import {rainLogic,rainGoldOpen,RAIN_MS,RAIN_GOLD_MAX} from './rain-engine.js?h=a1f2cb7c';
 import {TW_TH,TW_TREES,TW_PICK_OPEN,TW_PICK_TIME,TW_MERIT,TW_PRANKS,TW_CUT,TW_ROB,TW_ROB_HOUSES,TW_CUT4,TW_SURPRISE,TW_SURPRISE_MERIT,TW_SHIELD_DROP,TW_AXES,TW_CATS,TW_BAT_MS,TW_BAT_WARN,TW_BAT_SETTLE,TW_BAT_LEVELS,twRoundAt,twNextRound,twHouseScore,twRank,twShuffle,twSupply,twBatLogic,twBatScore,TW_ROB_PAY,twRobGive} from './tree-engine.js?h=517fa513';
 import {hwmAction} from './hwmini-engine.js?h=5509f378';
 import {mahakusalAction,mkBoxCounts,MK_FISH_DROP} from './mahakusal-engine.js?h=3a1e9b7d';
 import {DEMON,DEMON_NOPE,PET_BOXES,dmView,dmActive,demonSync,demonSend,demonToss,petRoll,boxRoll,victimSettle,coffinOpen,hourFlip,heartPass,heartPay,ghostGive,ghostSend,ghostClear} from './demon-engine.js?h=9aa52a76';
-import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=fc573799';
-import {charAction,charAdminSet,charOf} from './char-engine.js?h=575702ec';import {TRIBES,TRIBE_IDS} from './outfit-catalog.js?h=2a42788e';
+import {factoryOrder,factoryClaim,factoryBattery} from './alpaca-factory-engine.js?h=aad1bdf7';
+import {charAction,charAdminSet,charOf} from './char-engine.js?h=47d4d077';import {TRIBES,TRIBE_IDS} from './outfit-catalog.js?h=e5a5dc53';
 import {cityAction,cityAdmin,cityView,publicWorld,manState} from './city-engine.js?h=44c22f95';import {pageantAdmin,pageantAction,pageantView,garland,questionDoc} from './pageant-engine.js?h=57a4a41c';import {YAINOO_QUESTIONS,GENERAL_QUESTIONS} from './city-questions.js?h=10246fe6';import {MAX_IN_CITY,MAN} from './city-catalog.js?h=d68f3e58';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 initializeApp();
@@ -126,7 +126,7 @@ export const boatActionCloud=callable(async req=>{
    } else {delete input.roster;delete input.names;}
    if(input.type==='supply'&&input.group!=='alpaca') {
      const path=(input.group==='food'?'food.':input.group==='drink'?'drink.':'gfood.')+input.food;
-     const {CATALOG}=await import('./catalog.js?h=00d9fff0');
+     const {CATALOG}=await import('./catalog.js?h=54762598');
      if(!CATALOG.some(c=>c.p===path))refuse('อาหารไม่ถูกต้อง','invalid-argument');
    }
    if(input.type==='card'){const box=(current.boxes||[]).find(b=>b.id===input.box);if(box){const card=box.deck?.[input.index];input.target=['cut','cut1','burn','ink','crab'].includes(card)?input.targetBoat:input.targetPerson;}}
@@ -202,7 +202,7 @@ export const fishingActionCloud=callable(async req=>core.action({uid:req.auth.ui
 }}));
 
 export const eventsActionCloud=callable(async req=>core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'events',worldIds:['world/topspenders'],apply:async(game,worlds,ctx,tx)=>{
- const {rollGacha,topSpenders}=await import('./events-engine.js?h=d2df4291');const input=req.data?.input||{},writes={},updates={};
+ const {rollGacha,topSpenders}=await import('./events-engine.js?h=230731ea');const input=req.data?.input||{},writes={},updates={};
  if(input.type==='spin'){
    /* S4 ข้อ 47: หมุนละ 10 เหรียญ */if(ctx.coins<10)refuse('ต้องใช้เหรียญวันเด็ก 10 เหรียญ');const reward=rollGacha();
    if(reward.type!=='none'){const ref=db.doc('mail/'+ctx.uid+'/items/gacha-rewards'),prior=await tx.get(ref),old=prior.exists?prior.data():{},items={...(old.items||{})};for(const[k,n]of Object.entries(reward.items||{}))items[k]=(items[k]||0)+n;writes[ref.path]={title:'รางวัลลัคกี้กาชาปองสะสม',msg:reward.extra||'จากตู้กาชาปอง',icon:'🎁',kusal:(old.kusal||0)+(reward.k||0),coins:0,items,createdAt:FieldValue.serverTimestamp(),from:'กาชาปอง'};if(!prior.exists)updates['players/'+ctx.uid]={mailCount:FieldValue.increment(1)};reward.mailNew=!prior.exists;}
@@ -231,7 +231,7 @@ export const campaignsActionCloud=callable(async req=>{
  const rebuild=['start','stop'].includes(input.type)||!prior.exists||Date.now()-(prior.data().updatedAt||0)>=RANK_STALE;
  const scores=rebuild?await collectCampaignScores():null;
  return core.action({uid:req.auth.uid,session:req.data?.session,id:req.data?.id,seq:req.data?.seq,input:req.data?.input,system:'campaigns',partIds:['wallet','animals-campaigns'],worldIds:['world/campaigns','world/campaign-ranks'],apply:async(game,worlds,ctx,tx)=>{
- const {campaignControl,claimCampaign,buildBoards}=await import('./campaigns-engine.js?h=af98c471'),config=worlds['world/campaigns']||{},writes={};let reward=0;
+ const {campaignControl,claimCampaign,buildBoards}=await import('./campaigns-engine.js?h=76693563'),config=worlds['world/campaigns']||{},writes={};let reward=0;
  if(['start','stop','news'].includes(input.type))writes['world/campaigns']=campaignControl(config,input,ctx);
  else if(input.type==='claim')reward=claimCampaign(game,config,input);
  else if(input.type!=='status')refuse('รายการไม่ถูกต้อง');

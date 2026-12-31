@@ -21,7 +21,7 @@
   ['fishing','🎣 ตกปลา','20 แท่น · VIP',G('fishing'),'place'],
   ['shop','📈 ตลาดสวน','หุ้น · รับซื้อ',G('shop'),'place'],
   ['neighborhood','🏘️ เนเบอร์ฮูด','ภารกิจทีม · ชุมชน',G('neighborhood'),'place'],
-  ['boat','🛷 แข่งเลื่อนหิมะ','5 ทีม · เสบียง · การ์ด',G('boat'),'place'],
+  ['boat','🚗 แข่งรถของเล่น','5 ทีม · เสบียง · การ์ด',G('boat'),'place'],
   
   
   ['campaigns','🏅 แคมเปญ','รางวัล 10 ขั้น',G('campaigns'),'place'],

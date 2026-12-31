@@ -94,7 +94,7 @@ function ranks(){const nb=(S.world&&S.world.nb)||{};return Object.entries(nb).ma
 const canMake=m=>Math.max(0,Math.min(...m.need.map(n=>Math.floor((Number(n.have)||0)/n.n))));
 const maxQ=m=>Math.max(1,Math.min(10,canMake(m)));
 
-function paintFab(){if(!fab)return;if(S.on){const im=fab.firstChild;if(im&&!im.getAttribute('src'))im.src=IM('s5-sk-pot.webp');}fab.hidden=!(S.on&&S.ready);}/* รูปปุ่มโหลดเฉพาะตอนครัวเปิด */
+function paintFab(){if(!fab)return;if(S.on){const im=fab.firstChild;if(im&&!im.getAttribute('src'))im.src=IM('s5-sk-pot.webp');}fab.hidden=true;/* s6deer: ไม่มีครัวซานต้าแล้ว ปุ่มไม่ขึ้น */}/* รูปปุ่มโหลดเฉพาะตอนครัวเปิด */
 function page(){if(root)return root;css();root=D.createElement('div');root.className='sk-page s4ov';root.id='skPage';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','ครัวซานต้าของชุมชน');
  root.innerHTML='<div class="sk-hd"><h1 id="skTitle">ครัวซานต้า</h1><button class="sk-x sk-bk" id="skBack" aria-label="กลับ" hidden>‹</button><button class="sk-x" id="skClose" aria-label="ปิด">✕</button></div><div class="sk-body" id="skBody"><div class="sk-wrap" id="skWrap"></div></div><div class="sk-foot" id="skFoot" hidden></div>';
  D.body.appendChild(root);$('skClose').onclick=closePage;$('skBack').onclick=()=>{S.view='menu';paint();};

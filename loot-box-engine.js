@@ -1,7 +1,7 @@
-import {CATALOG} from './catalog.js?h=00d9fff0';
+import {CATALOG} from './catalog.js?h=54762598';
 import {BOXES,BOX_QUANTITIES,getBoxCount,MERIT_TABLE,SPEED_TABLE} from './loot-box-catalog.js?h=d1b4b962';
-import {decorBoxPool} from './decor-prices.js?h=d4a6f818';
-import {OUTFITS,BOX_CLASS} from './outfit-catalog.js?h=2a42788e';
+import {decorBoxPool} from './decor-prices.js?h=c9563e10';
+import {OUTFITS,BOX_CLASS} from './outfit-catalog.js?h=e5a5dc53';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 let POOLS=null;const pools=()=>{if(POOLS)return POOLS;POOLS={};for(const c of CATALOG){if(!c.p.startsWith('decor.'))continue;const k=decorBoxPool(c.p.slice(6));if(k)(POOLS[k] ||= []).push(c);}return POOLS;};
 const fullPath=c=>/^(sub|pend)\./.test(c.p)?c.p:'bag.'+c.p;

@@ -1,7 +1,7 @@
 <!doctype html><html><head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
 <script src="../pv/s4icon.js?h=37261d11"></script><script src="../pv/s4lite.js?h=33656e11"></script><script src="../pv/s4loop.js?h=1d122e4f"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="../pv/s4fit.js?h=7d03d256"></script></head><body>
 <meta charset="utf-8">
-<title>ฟาร์ม 3D</title><script src="../pv/s4store.js?h=9906acaa"></script><script src="../pv/s4own.js?h=84303e6f"></script>
+<title>ฟาร์ม 3D</title><script src="../pv/s4store.js?h=9906acaa"></script><script src="../pv/s4own.js?h=be430a61"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap">
 <style>
@@ -330,8 +330,8 @@ body.roomedit #rbag.mini{display:none}
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import {loadCharacter,charInfo,rememberChar,auraBurst,MOVES as S4MOVES} from '../pv/s4char.js?h=2bdb82c5';
-import {openWardrobe,closeWardrobe,wardrobeOpen} from '../pv/s4wardrobe.js?h=b04cefab';
+import {loadCharacter,charInfo,rememberChar,auraBurst,MOVES as S4MOVES} from '../pv/s4char.js?h=b90720fb';
+import {openWardrobe,closeWardrobe,wardrobeOpen} from '../pv/s4wardrobe.js?h=275e4843';
 import {mergeVertices,mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const ICON_BACK="<svg viewBox=\"0 0 24 24\" class=\"ln\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5.5 9.5V20h13V9.5\"/></svg>",ICON_CAM="<svg viewBox=\"0 0 24 24\" class=\"ln\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M8.5 7l1.5-2.5h4L15.5 7\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.6\"/></svg>",ICON_CHECK="<svg viewBox=\"0 0 24 24\" class=\"ln\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>",ICON_MENU="<svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"2.2\"/><circle cx=\"12\" cy=\"6\" r=\"2.2\"/><circle cx=\"18\" cy=\"6\" r=\"2.2\"/><circle cx=\"6\" cy=\"12\" r=\"2.2\"/><circle cx=\"12\" cy=\"12\" r=\"2.2\"/><circle cx=\"18\" cy=\"12\" r=\"2.2\"/><circle cx=\"6\" cy=\"18\" r=\"2.2\"/><circle cx=\"12\" cy=\"18\" r=\"2.2\"/><circle cx=\"18\" cy=\"18\" r=\"2.2\"/></svg>";
 function say(t){if(now.dataset.t===t)return;now.dataset.t=t;now.textContent=t;now.style.opacity=1;clearTimeout(say.h);say.h=setTimeout(()=>{now.style.opacity=0;},2600);}
@@ -1293,7 +1293,7 @@ for(const [k,name,w,d,hv,glow,blk,sink,kind] of S6TDEF){const H=hv/(1-sink),dy=-
     /* เนินหิมะนุ่มรองใต้ฐาน (ติดไปกับของตอนย้าย) → ฐานกลืนกับพื้น */try{const R=kind==='t'?2.5:Math.max(w,d)*.62+1.3,m=new THREE.Mesh(new THREE.CircleGeometry(R,28),new THREE.MeshLambertMaterial({map:GLOWTEX,color:0xf6f8ff,emissive:0x30344a,transparent:true,opacity:1,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,.031,.2);m.renderOrder=2;m.raycast=()=>{};g.add(m);}catch(e){}
     if(kind==='t')try{s6tSoil(g,H*(k==='crystaltree'?.25:.19));}catch(e){}
     try{s6tAnim(g,k,kind,H,dy);}catch(e){}return g;}};}
-/* 🎈 หมวดของผู้เล่นในกระเป๋าตกแต่งฟาร์ม: ของตกแต่งธีมวันเด็ก (ไดโนเสาร์ + ทะเล) · วางได้เท่าที่ยัยหนูส่งให้ */function S6XCAT(){return {id:'s6x',name:'ของตกแต่งธีมวันเด็ก',icon:'🎈',items:Object.keys(T).filter(t=>/^s6[do]_/.test(t))};}
+/* 🎈 หมวดของผู้เล่นในกระเป๋าตกแต่งฟาร์ม: ของตกแต่งธีมวันเด็ก (ไดโนเสาร์ + ทะเล) · วางได้เท่าที่ยัยหนูส่งให้ */function S6XCAT(){return {id:'s6x',name:'ของตกแต่งธีมวันเด็ก',icon:'🎈',items:Object.keys(T).filter(t=>/^s6[dok]_/.test(t))};}
 /* ผังเริ่มต้น [ชนิด, กลาง x, กลาง z] · หลักจัด: ของสูงอยู่หลัง ของเตี้ยอยู่หน้า (ไม่บังกัน) · ต้นไม้ปลูกเป็นดง · สัตว์ตัวใหญ่เป็นตัวเอกของแต่ละจุด */
 const S6TLAY=[
  /* แนวหลังสุด: อาคารใหญ่ 3 หลังเป็นฉาก */['s6d_eggcastle',-13.5,-29.5],['s6d_fortress',1,-30],['s6d_volcano',14.5,-29.5],
@@ -1328,7 +1328,18 @@ function s6tBuild(G,vis){
   s6tSeed(vis);try{lawnSoon();}catch(e){}
   /* บ่อปลาในส่วนบน: ไอน้ำลอยแบบบ่อน้ำร้อน */const stm=()=>{try{for(const it of items)if(it.t==='penfish'&&it.z<8&&it.obj&&!it.obj.userData.s6st){it.obj.userData.s6st=1;s6tSteam(it.obj,0,0,[[0,0,1.9,1.9]],6);}}catch(e){}};stm();setTimeout(stm,5000);}
 const S5ADMCAT={id:'s5adm',name:'ของตกแต่ง (แอดมิน)',icon:'🦖',items:(()=>{const seen=new Set(),out=[];for(const t of Object.keys(T)){if(!T[t].adm)continue;const k=T[t].name+'|'+T[t].w+'x'+T[t].d;if(seen.has(k))continue;seen.add(k);out.push(t);}return out;})()};
-/* fix122 *//* 🎄 หมวดคริสต์มาสของผู้เล่น: 25 ชิ้นที่ได้จากซานต้า/ยัยหนูส่ง · วางได้เท่าที่มีในกระเป๋า */const S5XCAT={id:'s5x',name:'คริสต์มาส',icon:'🎄',items:["s5h_gazebo", "s5h_xtree", "s5h_bridge", "s5h_snowman", "s5h_tree", "s5h_ptree", "s5d_tree_round_1", "s5d_tree_round_2", "s5d_tree_purple", "s5d_tree_pine", "s5h_lamp", "s5d_street_light_garland", "s5d_pier_lantern", "s5d_bench_wood", "s5d_mailbox_red", "s5d_signpost", "s5d_flower_bed", "s5d_flower_bed_2", "s5d_fence_white", "s5d_barrel", "s5h_bush", "s5h_bush_s", "s5d_bush_1", "s5d_bush_2", "s5h_candy","s5h_ymachine","s5h_yigloo","s5h_yfireplace","s5h_ysleigh","s5h_ysanta","s5h_ypbsleigh","s5h_ymoonbear","s5h_ybear","s5h_yxbear3","s5h_yxbear2","s5h_yxbear1","s5h_ypbear","s5h_ypenguin","s5h_ydeer2","s5h_ysnowman2"].filter(t=>T[t])};for(const t of S5XCAT.items)if(!T[t].th)T[t].th='../images/s5x-'+t+'.webp';/* fix161 */const S5DEERCAT={id:'s5deer',name:'ธีมกวาง',icon:'🦌',items:["s5h_ycarousel","s5h_ymermaid","s5h_ycandy","s5h_ycave","s5h_yegg","s5h_ythrone","s5h_ypond"].filter(t=>T[t])};for(const t of S5DEERCAT.items)if(!T[t].th)T[t].th='../images/s5x-'+t+'.webp';
+/* fix122 *//* 🎄 หมวดคริสต์มาสของผู้เล่น: 25 ชิ้นที่ได้จากซานต้า/ยัยหนูส่ง · วางได้เท่าที่มีในกระเป๋า *//* s6kid 🎠 ของตกแต่งวันเด็ก 12 ชนิด (โมเดลของยัยหนู 30 ธ.ค.): ได้จากการแลกของกับตัวละครในนคร หรือยัยหนูส่งให้ · ซื้อ/ขายไม่ได้
+   [ชื่อไฟล์, ชื่อ, กว้าง, ลึก (ช่องที่กันเดิน), สูงที่เห็น, แสงเรือง, กันเดิน] */
+const S6KDEF=[
+  ['ferris','🎡 ชิงช้าสวรรค์ดาวทอง',6,3,11,2.4,1],['carousel','🎠 ม้าหมุนวันเด็ก',6,6,8.6,2.4,1],['bouncy','🏰 ปราสาทเป่าลม',7,6,7.4,0,1],['swing','👑 ชิงช้ามงกุฎคู่',6,3,7,0,1],
+  ['elephant','🐘 สไลเดอร์ช้างน้อย',6,7,6.4,0,1],['balloonarch','🎈 ซุ้มลูกโป่งดาวทอง',6,2,7,0,0],['train','🚂 รถไฟปาร์ตี้',7,2,3,0,1],['icecart','🍦 รถเข็นไอศกรีม',4,4,5,1.2,1],
+  ['horse','🐴 ม้าโยกแผงชมพู',3,2,3,0,1],['chest','🧸 หีบของเล่น',2,2,2.6,0,1],['balloons','🎈 ช่อลูกโป่ง',2,2,4,0,0],['pinwheel','🌀 กังหันลมสี่สี',1,1,2.6,0,0]];
+for(const [k,name,w,d,H,glow,blk] of S6KDEF){
+  T['s6k_'+k]={w,d,must:1,adm:1,th:'../images/s6x-s6k_'+k+'.webp',icon:name.split(' ')[0],block:blk,name,make:()=>{const g=S5MMAKE('s6c_k'+k,w,d,H,0,glow,0,0,0)/* ไฟล์โมเดลใช้ชื่อขึ้นต้น s6c_ → ตัวโหลดเลือกชุดเบาชุดเดียวเหมือนของธีมวันเด็กชุดอื่น */;
+    /* เนินหิมะนุ่มรองใต้ฐาน (ติดไปกับของตอนย้าย) → ฐานกลืนกับพื้น */try{const R=Math.max(w,d)*.62+(w>2?1.3:.7),m=new THREE.Mesh(new THREE.CircleGeometry(R,28),new THREE.MeshLambertMaterial({map:GLOWTEX,color:0xf6f8ff,emissive:0x30344a,transparent:true,opacity:1,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,.031,.2);m.renderOrder=2;m.raycast=()=>{};g.add(m);}catch(e){}
+    /* กังหัน/ช่อลูกโป่ง: ไหวเบา ๆ */if(k==='pinwheel'||k==='balloons')try{const ph=Math.random()*6;let o=null;g.userData.ready.then(()=>{o=g.children[g.children.length-1];});ANIMS.push({ty:'fn',A:g,f:(dt,tt)=>{if(!o||!g.parent||GFXLOW)return;o.rotation.z=Math.sin(tt*1.5+ph)*.035;}});}catch(e){}
+    return g;}};}
+const S5XCAT={id:'s5x',name:'คริสต์มาส',icon:'🎄',items:["s5h_gazebo", "s5h_xtree", "s5h_bridge", "s5h_snowman", "s5h_tree", "s5h_ptree", "s5d_tree_round_1", "s5d_tree_round_2", "s5d_tree_purple", "s5d_tree_pine", "s5h_lamp", "s5d_street_light_garland", "s5d_pier_lantern", "s5d_bench_wood", "s5d_mailbox_red", "s5d_signpost", "s5d_flower_bed", "s5d_flower_bed_2", "s5d_fence_white", "s5d_barrel", "s5h_bush", "s5h_bush_s", "s5d_bush_1", "s5d_bush_2", "s5h_candy","s5h_ymachine","s5h_yigloo","s5h_yfireplace","s5h_ysleigh","s5h_ysanta","s5h_ypbsleigh","s5h_ymoonbear","s5h_ybear","s5h_yxbear3","s5h_yxbear2","s5h_yxbear1","s5h_ypbear","s5h_ypenguin","s5h_ydeer2","s5h_ysnowman2"].filter(t=>T[t])};for(const t of S5XCAT.items)if(!T[t].th)T[t].th='../images/s5x-'+t+'.webp';/* fix161 */const S5DEERCAT={id:'s5deer',name:'ธีมกวาง',icon:'🦌',items:["s5h_ycarousel","s5h_ymermaid","s5h_ycandy","s5h_ycave","s5h_yegg","s5h_ythrone","s5h_ypond"].filter(t=>T[t])};for(const t of S5DEERCAT.items)if(!T[t].th)T[t].th='../images/s5x-'+t+'.webp';
 /* ครั้งเดียว · ฟาร์มยัยหนูเอง (ยัยหนูสั่งให้จัดใหม่): เคลียร์พื้นที่หน้าคอก (ต้นไม้/ของตกแต่งที่ย้ายได้ → กลับเข้ากระเป๋า ไม่ลบ · คอก ศูนย์ดูแลสัตว์ บ้าน แปลง ไม่แตะ) แล้วขยับบ่อปลา 2 บ่อมาด้านหน้า · จดรายการที่เก็บไว้ใน farm1-farm5 */
 /* s5home 🏡 พื้นฟาร์มหลัก: ลานหิมะ + ทางเดินหินรูปตัว Y + ลานกลมเกล็ดหิมะ (ผืนเดียว ตามหมุด s5m_floorH) · บ่อน้ำแข็ง (ตามหมุด s5m_pondH) */
 S5O.h=[0,0,1];S5O.p=[0,0,1];

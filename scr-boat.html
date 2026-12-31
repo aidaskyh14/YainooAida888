@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><head><script>/* fix114num: ตัวเลขทศนิยม (กุศล) แสดงได้ถึง 5 ตำแหน่ง */(function(){var o=Number.prototype.toLocaleString;Number.prototype.toLocaleString=function(l,opt){if(opt===undefined&&!Number.isInteger(+this))return o.call(this,l||'en-US',{maximumFractionDigits:5});return o.apply(this,arguments);};})();</script>
-<script src="pv/s4icon.js?h=37261d11"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>แข่งเลื่อนหิมะ – ในสวนของยัยหนู</title><link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,900&family=Mali:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+<script src="pv/s4icon.js?h=37261d11"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>แข่งรถของเล่น – ในสวนของยัยหนู</title><link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,900&family=Mali:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
 :root{--cocoa:#6E4B3A;--soft:#9A7A68;--aqua:#5BB6D4;--mint:#BDEBDD;--pig:#F6A9BD;--cream:#FFFBF5}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -186,7 +186,7 @@ h3{margin:0 0 .3rem;font-size:1.02rem;text-align:center}.hint{font-size:.7rem;co
 .fxtrophy.out{transition:.5s;opacity:0;transform:translate(-50%,40%)}
 @keyframes tro{from{transform:translate(-50%,120%) scale(.5);opacity:0}}
 @keyframes trb{50%{transform:rotate(-10deg) scale(1.15)}}
-/* ป้ายจบการแข่งอยู่ล่างจอ ไม่บังเลื่อนที่เส้นชัย */
+/* ป้ายจบการแข่งอยู่ล่างจอ ไม่บังรถที่เส้นชัย */
 .boat .win{top:auto;bottom:128%;z-index:4;font-size:.9em;box-shadow:0 0 .8em rgba(255,216,107,.9);animation:wb 1.4s ease-in-out infinite}
 @keyframes wb{50%{transform:translateX(-50%) translateY(-12%)}}
 .lock.fin{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + .5rem);background:linear-gradient(rgba(70,40,110,.94),rgba(40,25,70,.94));border-color:#FFD86B;box-shadow:0 0 22px rgba(255,216,107,.55)}
@@ -272,7 +272,7 @@ h3{margin:0 0 .3rem;font-size:1.02rem;text-align:center}.hint{font-size:.7rem;co
 .kmode small{display:block;font-weight:600;font-size:.66rem;opacity:.8}
 @media (prefers-reduced-motion:reduce){.bx,.bx *,.bx-ink,.bx-frost{animation-duration:.01ms!important}}
 
-/* fix15f: เผาเลื่อน */
+/* fix15f: เผารถ */
 .boat .fire{position:absolute;left:50%;top:-30%;width:180%;height:120%;transform:translateX(-50%);pointer-events:none;display:none;z-index:2}
 .boat.burning .fire{display:block}
 .boat.burning img.hull{filter:brightness(.55) sepia(.6) saturate(2.2) hue-rotate(-20deg) drop-shadow(0 0 .6em rgba(255,90,0,.9))}
@@ -312,8 +312,8 @@ h3{margin:0 0 .3rem;font-size:1.02rem;text-align:center}.hint{font-size:.7rem;co
 .ftitle.dead .glow{color:#000;opacity:.6}
 .bflash{position:fixed;inset:0;z-index:24;pointer-events:none;animation:bfl .6s ease-out forwards}
 @keyframes bfl{0%{background:#fff;opacity:.9}30%{background:#ffb04a;opacity:.6}100%{opacity:0}}
-/* fix15f: นางฟ้าคริสต์มาส */
-/* fix17: นางฟ้าคริสต์มาส 2 ตน (ขนาดเท่าเดิม เด่นด้วยแสง) */
+/* fix15f: นางฟ้าวันเด็ก */
+/* fix17: นางฟ้าวันเด็ก 2 ตน (ขนาดเท่าเดิม เด่นด้วยแสง) */
 #spellWave{position:absolute;left:-15%;right:-15%;height:12%;bottom:-25%;z-index:4;pointer-events:none;opacity:0;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,rgba(255,255,235,1) 0%,rgba(255,226,140,.95) 22%,rgba(255,196,80,.7) 45%,rgba(120,200,255,.35) 75%,transparent 100%);box-shadow:0 -10px 30px rgba(255,220,120,.9),0 -2px 0 rgba(255,255,255,.9)}
 #spellWave.go{animation:spw 1.9s cubic-bezier(.3,.2,.3,1) forwards}
 @keyframes spw{0%{opacity:0;bottom:-25%}12%{opacity:1}85%{opacity:.85}100%{opacity:0;bottom:105%}}
@@ -389,6 +389,15 @@ h3{margin:0 0 .3rem;font-size:1.02rem;text-align:center}.hint{font-size:.7rem;co
 #swim .rw{display:flex;justify-content:space-between;gap:.4rem;font-size:.62rem;color:#CFEFFF;margin-top:.2rem}
 #swim .row{margin-top:.45rem;display:flex;justify-content:center}#swim .btn{font-size:.78rem}
 @media (prefers-reduced-motion:reduce){.boat .fire i,.mmx .rip i,.mmx .halo,.mmx .beam,.mmx .tw i,.mmsend.ready,#swim .hd .e,.shieldbig{animation:none}}
+/* s6race 🚗 ลู่พาสเทล: เส้นระยะ/ป้ายเลขเข้มขึ้นให้อ่านออกบนพื้นอ่อน */
+.line{border-top-color:rgba(176,58,132,.62)}
+.line.fin{border-top-color:rgba(160,40,120,.92)}
+.lbl{background:rgba(112,38,104,.82)}
+.mmx .cnt{color:#5B1E5A;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 .5em rgba(255,255,255,.8)}
+.mmx .cnt em{color:#A8550A}
+/* ผืนร่ายเวทต้องไม่รับแอนิเมชัน rise/pulse/poked ของตัวละคร (เดิมทำให้ภาพร่ายเวทขยับไปทางขวาครึ่งผืนและค้างทึบ) */
+.mmx canvas.cast{animation:none!important}
+.mmx canvas.cast.ang{filter:drop-shadow(0 0 .35em var(--mc)) drop-shadow(0 0 .9em color-mix(in srgb,var(--mc2) 60%,transparent)) drop-shadow(0 4px 6px rgba(0,30,70,.35))}
 </style><link rel="stylesheet" href="pv/s4ui.css?h=2196727d"><script src="pv/s4fit.js?h=7d03d256"></script></head><body>
 <div id="view"><div class="stage" id="stage"></div></div>
 <div class="top"><span class="chip mine" id="myTeam"></span><span class="spacer"></span><button class="rbtn" id="rainBtn" hidden aria-label="เรียกฝนกุศล">⛈️</button><button class="rbtn" id="logBtn">📜</button><button class="rbtn" id="setBtn">⚙️</button></div>
@@ -398,5 +407,5 @@ h3{margin:0 0 .3rem;font-size:1.02rem;text-align:center}.hint{font-size:.7rem;co
 <section class="sheet" id="sheet"><div id="sb"></div></section>
 <div class="pop" id="pop"><button class="px" id="popX" aria-label="ปิด">✕</button><div id="popBody"></div></div>
 <div class="ann" id="ann"><img id="aImg"><span id="aTxt"></span></div>
-<script src="boat-fx.js?v=ss3-fix17&h=56c90983"></script>
-<script type="module" src="boat.js?v=ss4-nakorn1&h=16049c7e"></script></body></html>
+<script src="boat-fx.js?v=ss3-fix17&h=6f5c18ad"></script>
+<script type="module" src="boat.js?v=ss4-nakorn1&h=7550e7d4"></script></body></html>
