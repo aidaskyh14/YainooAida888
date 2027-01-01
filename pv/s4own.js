@@ -31,3 +31,4 @@
   rules:S4FREE};
 })();
 /* s6kid 🎠 ของตกแต่งวันเด็กจากนคร: ไม่มีฟรี (ได้จากการแลกของในนคร/ยัยหนูส่ง) */try{Object.assign(window.S4OWN.rules,{s6k_ferris:0,s6k_carousel:0,s6k_bouncy:0,s6k_swing:0,s6k_elephant:0,s6k_balloonarch:0,s6k_train:0,s6k_icecart:0,s6k_horse:0,s6k_chest:0,s6k_balloons:0,s6k_pinwheel:0,});window.S4OWN.invalidate();}catch(e){}
+/* s6plane ✈️ เครื่องบินวันเด็ก: ไม่มีฟรี (ได้จากยัยหนูเท่านั้น) */try{Object.assign(window.S4OWN.rules,{d_city_plane_1:0,d_city_plane_2:0,d_city_plane_3:0,d_city_plane_4:0,d_city_plane_5:0});window.S4OWN.invalidate();}catch(e){}

@@ -1,5 +1,5 @@
 import {petSell,petBonusLeft,petHave} from './pet-sell-engine.js?h=97f61ba8';
-import {SELL_BY_KEY,sellHave} from './sell-price.js?h=a511ea26';
+import {SELL_BY_KEY,sellHave} from './sell-price.js?h=e09f0044';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 const TICK=15*60e3,DAY=864e5;
 const ST=[{k:'veg',n:'หุ้นผัก',b:.3,v:.014,lo:.2,hi:.45},{k:'fruit',n:'หุ้นผลไม้',b:.4,v:.02,lo:.25,hi:.65},{k:'fish',n:'หุ้นบ่อปลา',b:.45,v:.02,lo:.25,hi:.75},
@@ -19,7 +19,7 @@ const NEWS=[
 ['🐝','ผึ้งหนีรัง!!',{bee:-45}],['🐻','หมีขโมยน้ำผึ้งหมดรัง!',{bee:-35}],['🌧️','ฝนตกทั้งอาทิตย์ ผึ้งไม่ออกจากรัง!',{bee:-25}],['😵','ข่าวลือ: เจ้าของรังผึ้งหายตัว!',{bee:-30}],
 ['🎉','เทศกาลสวนประจำปีเริ่มแล้ว!',{all:10}],['🎆','วันเด็กมาแล้ว ทุกคนใช้จ่ายสนุก!',{all:12}],['💰','นักลงทุนต่างเมืองบุกตลาดสวน!',{all:8}],['🐷','น้องน้ำผึ้งบอกว่า…วันนี้ลางดี',{rnd:30}],
 ['🏮','ข่าวลือ: พายุหิมะถล่มตลาด!',{all:-10}],['🌀','พายุใหญ่ผ่านเมือง!',{all:-12}],['🧾','สรรพากรสวนมาตรวจ!',{all:-8}],['🐷','น้องน้ำผึ้งทำแจกันแตก…ลางร้าย',{rnd:-30}],
-['🔀','ขาใหญ่ย้ายพอร์ต!',{swap:20}],['🎰','ตลาดปั่นป่วน!!',{chaos:25}],['🎅','ซานตาเต้นรำกลางตลาด!',{chaos:20}],['🎲','ลูกเต๋ายักษ์กลิ้งผ่านตลาด!',{rnd:25}]];
+['🔀','ขาใหญ่ย้ายพอร์ต!',{swap:20}],['🎰','ตลาดปั่นป่วน!!',{chaos:25}],['🎈','ขบวนพาเหรดวันเด็กผ่านกลางตลาด!',{chaos:20}],['🎲','ลูกเต๋ายักษ์กลิ้งผ่านตลาด!',{rnd:25}]];
 export const WINE_BAG_RATE=.8,BAG_SELL_ROWS=300;
 const WINES=[['rose','ไวน์กุหลาบคริสต์มาส',.25],['moon','ไวน์องุ่นแสงจันทร์',.4],['blood','ไวน์องุ่นทับทิม',.6],['eclipse','ไวน์ราชันสุริยคราส',1]];
 
@@ -56,7 +56,7 @@ function price(i,t){build(t);const a=BASE[ST[i].k];return Math.exp(a[t-T0])*effe
 return {price,newsUpTo,autoNews,modeAt,daySeed,h32,SLOT,MODES,clear(){for(const k in BASE)delete BASE[k];for(const k in autoCache)delete autoCache[k];}};
 }
 
-/* fix14 มุมวันเด็ก: ขายของวันเด็ก (ช่วงไฟคริสต์มาส 18:00–22:00 เวลาไทย +20%) + หีบแม่มด (ชนิดละ 3 ครบ 8 ชนิด) */
+/* fix14 มุมวันเด็ก: ขายของวันเด็ก (ช่วงโบนัสวันเด็ก 18:00–22:00 เวลาไทย +20%) + หีบแม่มด (ชนิดละ 3 ครบ 8 ชนิด) */
 export const HW_ITEMS=[['candy','อมยิ้มสายรุ้ง',.02],['bat','กังหันลมวิเศษ',.02],['candle','ลูกโป่งดาว',.04],['web','เป้ผจญภัย',.06],['hat','เหรียญรางวัลเด็กดี',.12],['broom','จรวดทอง',.12],['pumpkin','กล่องของเล่น',.3],['cauldron','เข็มทิศทอง',1]];
 export const HW_CHEST_COST=3,HW_HAUNT_BONUS=.2;
 export const hwHaunting=now=>{const h=new Date(now+7*3600000).getUTCHours();return h>=18&&h<22;};
@@ -67,7 +67,7 @@ export const HW_GFOOD=['r1','r2','r3','r4','r5','r6','r7','r8','n1','n2','n3','n
 // fix15f: ยาพิษแม่มด 20% (เล็ก 10 · กลาง 6 · ใหญ่ 3 · ใหญ่สุด 1) แบ่งมาจากของเดิม
 export const HW_PRIZES=[[15,'merit'],[3,'boost'],[8,'wine'],[8,'gfood'],[8,'box'],[7,'musicbox'],[7,'hat'],[7,'cake'],[7,'wings'],[6,'coconut'],[4,'fert'],[10,'p0'],[6,'p1'],[3,'p2'],[1,'p3']];
 /* ยาพิษ: ได้แล้วต้องสาดใส่เพื่อนทันที (เลือกใน 1 นาที ไม่เลือก = ระบบสุ่มเพื่อน) · คนโดนลดกุศลผ่าน ledger · ไม่บอกชื่อคนสาด */
-export const HW_POISON=[{n:'ลูกบอลหิมะ',size:'ลูกเล็ก',d:1},{n:'ประทัดวันเด็ก',size:'ขนาดกลาง',d:1.5},{n:'พลุจรวด',size:'ลูกใหญ่',d:2.5},{n:'ระเบิดหิมะยักษ์',size:'ใหญ่ที่สุด',d:4}];// fix19: ×4 (เดิม 5k/12k/25k/50k) · ขวดที่สาดไปแล้วหักตามค่าที่บันทึกตอนสาด
+export const HW_POISON=[{n:'ลูกโป่งน้ำ',size:'ลูกเล็ก',d:1},{n:'ประทัดวันเด็ก',size:'ขนาดกลาง',d:1.5},{n:'จรวดของเล่น',size:'ลูกใหญ่',d:2.5},{n:'ระเบิดสีรุ้งยักษ์',size:'ใหญ่ที่สุด',d:4}];// fix19: ×4 (เดิม 5k/12k/25k/50k) · ขวดที่สาดไปแล้วหักตามค่าที่บันทึกตอนสาด
 /* fix16 น้ำมนต์แก้พิษ: คู่กับยาพิษ 1:1 (a0 แก้ขวดเล็กเท่านั้น …) · คราฟสำเร็จ 100% · เก็บที่ bag.antidote.a0..a3 */
 /* fix19: ของคราฟ ×2 */
 export const HW_ANTI=[{n:'น้ำมนต์ดอกมะลิ',coin:16,items:{candy:10,bat:10},pestle:100},{n:'น้ำมนต์โบว์ฟ้า',coin:30,items:{candle:10,web:10},pestle:200},
@@ -164,7 +164,7 @@ export function marketAction(account,world,ctx,input,rng=Math.random){
  return {...result(),thrown:{p:it.p,d:HW_POISON[it.p].d,id:it.id}};
  }
  if(input.type==='hw-chest'){
- if(Array.isArray(market.poison)&&market.poison.length)fail('❄️ ปาของแกล้งที่ได้ให้เสร็จก่อนนะ');
+ if(Array.isArray(market.poison)&&market.poison.length)fail('🎈 ปาของแกล้งที่ได้ให้เสร็จก่อนนะ');
  const n=input.count??1;if(!Number.isInteger(n)||n<1||n>10)fail('จำนวนหีบไม่ถูกต้อง');
  const short=HW_ITEMS.filter(([k])=>hwHave(game,k)<HW_CHEST_COST*n);if(short.length)fail('ของยังไม่ครบ: '+short.map(([k,nm])=>nm+' '+hwHave(game,k)+'/'+HW_CHEST_COST*n).join(' • '));
  for(const [k] of HW_ITEMS)game.bag.halloween[k]=hwHave(game,k)-HW_CHEST_COST*n;

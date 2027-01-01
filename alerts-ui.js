@@ -3,7 +3,7 @@
    · นางในวรรณคดี: players/{uid}/gameViews/mermaid = {round,active,earn,check:{n,at,until},dismiss:[{boat,until,crew}],notice}
      เช็กอิน (ตอบใน 5 นาที) · เลือกคนจ้างออกเส้น 350 · ประกาศรับตำแหน่ง/ตัวปลอม/ค่าประกอบวิชาชีพ
    อ่านเอกสารของตัวเองเท่านั้น (กฎ gameViews เดิม) · ทุกการกดส่งผ่านคลาวด์ */
-const POISON=[['ลูกบอลหิมะ','#A6E22E'],['ประทัดวันเด็ก','#FFA33A'],['พลุจรวด','#B66CFF'],['ระเบิดหิมะยักษ์','#FF3A55']];
+const POISON=[['ลูกโป่งน้ำ','#A6E22E'],['ประทัดวันเด็ก','#FFA33A'],['จรวดของเล่น','#B66CFF'],['ระเบิดสีรุ้งยักษ์','#FF3A55']];
 const CSS=`
 .ax-wrap{position:fixed;z-index:9000;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);display:grid;justify-items:center;gap:8px;pointer-events:none;font-family:'Mali',system-ui,sans-serif}
 .ax-card{pointer-events:auto;width:min(calc(100vw - 32px),22rem);box-sizing:border-box;background:#FFFBF5;color:#6E4B3A;border:3px solid #fff;border-radius:1.3rem;padding:.75rem .85rem .85rem;position:relative;overflow:hidden;box-shadow:0 0 0 3px var(--glow,#C79BFF),0 0 26px var(--glow,#C79BFF),0 12px 28px rgba(0,0,0,.45);animation:axin .55s cubic-bezier(.2,1.5,.4,1) both}
@@ -53,13 +53,13 @@ export function startAlerts({watch,act,now,toast,game,go,x17,screen}){
   const antiHave=k=>{try{const n=Number(game?.()?.bag?.antidote?.['a'+k]);return Number.isFinite(n)&&n>0?Math.floor(n):0;}catch(e){return 0;}};
   function pzResult(r){if(!r)return;const [n,glow]=POISON[r.k]||POISON[0];
     if(r.st==='u')card('pzr','<div class="ax-row"><img src="images/anti-'+((r.k|0)+1)+'.webp" alt=""><div><h3 style="color:#2F8F6C">🛡️ กันได้สำเร็จ!</h3><p>'+ANTI[r.k]+' ช่วยไว้ ✨</p><div class="d" style="color:#2F8F6C">กุศลไม่ถูกหัก</div></div></div>',{glow:'#7FE0B8',life:3500});
-    else card('pzr','<div class="ax-row"><img src="images/s5mk-poison-'+((r.k|0)+1)+'.webp" alt=""><div><h3 style="color:#B02A44">😵 โดนเต็ม ๆ</h3><p>'+n+'</p><div class="d">−'+Number(r.lost||0).toLocaleString('en-US')+' กุศล</div></div></div>',{glow,life:3500,bad:true});}
+    else card('pzr','<div class="ax-row"><img src="images/s6mk-poison-'+((r.k|0)+1)+'.webp" alt=""><div><h3 style="color:#B02A44">😵 โดนเต็ม ๆ</h3><p>'+n+'</p><div class="d">−'+Number(r.lost||0).toLocaleString('en-US')+' กุศล</div></div></div>',{glow,life:3500,bad:true});}
   function pzShow(v){const pend=(v?.hits||[]).filter(h=>h&&h.st==='p').sort((a,b)=>a.at-b.at);
     if(!pend.length){if(cards.has('poison'))drop('poison');pzShown=null;return;}
     const h=pend[0];if(!h.seen&&!seenAsk.has(h.id)){seenAsk.add(h.id);act('market',{type:'poison-seen',id:h.id}).catch(()=>seenAsk.delete(h.id));}
     const key=h.id+'|'+(h.seen||0)+'|'+pend.length+'|'+antiHave(h.k);if(pzShown===key&&cards.has('poison'))return;pzShown=key;
     const [n,glow]=POISON[h.k]||POISON[0],have=antiHave(h.k),until=(h.seen||now())+DECIDE;
-    const c=card('poison','<div class="ax-row"><img src="images/s5mk-poison-'+((h.k|0)+1)+'.webp" alt=""><div><h3 style="color:#B02A44">❄️ โดนแกล้ง!</h3><p>มีคนปา'+n+'ใส่คุณ 🤫'+(pend.length>1?' · รออีก '+(pend.length-1)+' ชิ้น':'')+'</p><div class="d">−'+Number(h.d||0).toLocaleString('en-US')+' กุศล</div></div></div>'
+    const c=card('poison','<div class="ax-row"><img src="images/s6mk-poison-'+((h.k|0)+1)+'.webp" alt=""><div><h3 style="color:#B02A44">🎈 โดนแกล้ง!</h3><p>มีคนปา'+n+'ใส่คุณ 🤫'+(pend.length>1?' · รออีก '+(pend.length-1)+' ชิ้น':'')+'</p><div class="d">−'+Number(h.d||0).toLocaleString('en-US')+' กุศล</div></div></div>'
       +'<div class="ax-pick"><img src="images/anti-'+((h.k|0)+1)+'.webp" alt=""><span>ใช้ล้างได้: <b>'+ANTI[h.k]+'</b><br>มีอยู่ '+have+' ขวด</span></div>'
       +'<div class="ax-two">'+(have?'<button class="ax-btn g" data-a="use">🛡️ ใช้น้ำมนต์</button>':'<button class="ax-btn" data-a="craft">🧪 ไปคราฟท์</button>')+'<button class="ax-btn r" data-a="ack">😵 รับทราบ</button></div>'
       +(pend.length>1?(()=>{let use=0,lose=0;const left=[0,1,2,3].map(antiHave);for(const x of pend){if(left[x.k]>0){left[x.k]--;use++;}else lose+=Number(x.d||0);}
@@ -67,7 +67,7 @@ export function startAlerts({watch,act,now,toast,game,go,x17,screen}){
       +'<p class="ax-tmr">⏰ <b class="cd">'+fmt(until-now())+'</b> ไม่เลือกภายในเวลา = หักกุศลอัตโนมัติ</p>',{glow});
     const resolve=async use=>{if(pzBusy)return;pzBusy=true;c.querySelectorAll('button').forEach(b=>b.disabled=true);try{const out=await act('market',{type:'poison-resolve',id:h.id,use});pzShown=null;pzResult(out?.resolved);}catch(err){toast?.(err.message||'ลองใหม่อีกครั้ง');pzShown=null;c.querySelectorAll('button').forEach(b=>b.disabled=false);}finally{pzBusy=false;}};
     const resolveAll=async()=>{if(pzBusy)return;pzBusy=true;c.querySelectorAll('button').forEach(b=>b.disabled=true);try{const out=await act('market',{type:'poison-resolve-all',use:true});pzShown=null;const a=out?.resolved?.all;
-      if(a)card('pzr','<div class="ax-row"><img src="images/s5mk-poison-4.webp" alt=""><div><h3>⚡ จัดการ '+a.n+' ขวดแล้ว</h3>'+(a.used?'<p style="color:#2F8F6C">🛡️ น้ำมนต์ช่วยไว้ '+a.used+' ขวด</p>':'')+(a.lost?'<div class="d">−'+Number(a.lost).toLocaleString('en-US')+' กุศล</div>':'<div class="d" style="color:#2F8F6C">กุศลไม่ถูกหัก</div>')+'</div></div>',{glow:a.lost?'#E5534B':'#7FE0B8',life:3500,bad:!!a.lost});}
+      if(a)card('pzr','<div class="ax-row"><img src="images/s6mk-poison-4.webp" alt=""><div><h3>⚡ จัดการ '+a.n+' ขวดแล้ว</h3>'+(a.used?'<p style="color:#2F8F6C">🛡️ น้ำมนต์ช่วยไว้ '+a.used+' ขวด</p>':'')+(a.lost?'<div class="d">−'+Number(a.lost).toLocaleString('en-US')+' กุศล</div>':'<div class="d" style="color:#2F8F6C">กุศลไม่ถูกหัก</div>')+'</div></div>',{glow:a.lost?'#E5534B':'#7FE0B8',life:3500,bad:!!a.lost});}
       catch(err){toast?.(err.message||'ลองใหม่อีกครั้ง');pzShown=null;c.querySelectorAll('button').forEach(b=>b.disabled=false);}finally{pzBusy=false;}};
     c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==='all')resolveAll();else if(a==='use')resolve(true);else if(a==='ack')resolve(false);else{try{sessionStorage.setItem('ss3OpenHw','1');}catch(e){}go?.('shop');}});
     c._i=setInterval(()=>{const l=until-now(),el=c.querySelector('.ax-tmr .cd');if(el)el.textContent=fmt(l);if(l<=0&&!pzBusy){clearInterval(c._i);resolve(false);}},500);}
