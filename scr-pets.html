@@ -25,7 +25,7 @@ body.sheet #pbar,body.dedit #pbar{display:none}
  Object.defineProperty(window,'__HOST',{get(){try{return parent.__HOST;}catch(e){return null;}}});
  window.toast=(...a)=>{try{return parent.toast&&parent.toast(...a);}catch(e){}};
  const $=id=>document.getElementById(id),zone=$('zone'),ctl=$('ctl'),bar=$('pbar'),wait=$('pwait');
- const SP={dog:{page:'scr-dog.html?h=56010912',src:'dog',e:'🐶',n:'หมา'},cat:{page:'scr-catpen.html?h=7b777a5a',src:'catpen',e:'🐱',n:'แมว'},ham:{page:'scr-backyard.html?h=153dc27e',src:'backyard',e:'🐹',n:'แฮมสเตอร์'}};
+ const SP={dog:{page:'scr-dog.html?h=56010912',src:'dog',e:'🐶',n:'หมา'},cat:{page:'scr-catpen.html?h=7b777a5a',src:'catpen',e:'🐱',n:'แมว'},ham:{page:'scr-backyard.html?h=5e57e79f',src:'backyard',e:'🐹',n:'แฮมสเตอร์'}};
  let active=null,ready=false,dock=[],queue=[],last={dog:{list:[]},cat:{list:[]},ham:{list:[]}},loadSeq=0;
  const Q=new URLSearchParams(location.search),HQ=(Q.get('h')?'&h='+encodeURIComponent(Q.get('h')):'')+(Q.get('v')?'&v='+encodeURIComponent(Q.get('v')):'');
  const cw=()=>{try{return ctl.contentWindow;}catch(e){return null;}};

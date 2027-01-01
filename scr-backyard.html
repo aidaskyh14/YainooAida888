@@ -290,7 +290,7 @@ function openBag(){closeAll();const H=parent.__HOST,cat=(t,k)=>{try{return H.cat
  const LN={gfood:k=>GFBY[k]&&GFBY[k].n,hamster:k=>HT[k],item:k=>({fuelcan:'แกลลอนน้ำมัน'}[k])},LI={gfood:k=>GFBY[k]&&gfImg(GFBY[k]),hamster:k=>IMG['card-'+k],item:k=>({musicbox:IMG.musicbox,fuelcan:IMG.fuel,cake:IMG.cake,coconut:IMG.coconut}[k])};
  const nm=(t,k)=>(LN[t]&&LN[t](k))||(cat(t,k)||{}).n||k,im=(t,k)=>(LI[t]&&LI[t](k))||((cat(t,k)||{}).i?'images/'+cat(t,k).i:emo('✨'));
  const sec=[['gfood','🍲 อาหารสวน'],['hamster','🐹 แฮมสเตอร์'],['item','✨ ไอเทม'],['box','🎁 กล่องสุ่ม']];
- open('<h3>🎒 กระเป๋า • ของหลังบ้าน</h3><div class="hint">🙏 กุศล '+fmt(S.merit)+' • กล่องสุ่มแฮมสเตอร์ '+fmt(quantity(S.bag.box.hamster))+'</div>'+sec.map(([t,l])=>{const e=Object.entries(S.bag[t]||{}).filter(([k,q])=>quantity(q)>0);
+ open('<h3>🎒 กระเป๋า • ของหลังบ้าน</h3><div class="hint">🙏 กุศล '+fmt(S.merit)+' • กล่องสุ่มแฮมสเตอร์ '+fmt(quantity(S.bag.box.hamster))+'</div>'+sec.map(([t,l])=>{const e=Object.entries(S.bag[t]||{}).filter(([k,q])=>quantity(q)>0&&!(cat(t,k)||{}).x/* s6gone */);
   return '<div class="sec">'+l+'</div><div class="grid">'+(e.length?e.map(([k,q])=>'<div class="cell"><img src="'+im(t,k)+'" alt=""><b>'+nm(t,k)+'</b><span>×'+fmt(q)+'</span></div>').join(''):'<div class="hint" style="grid-column:1/-1">ยังไม่มี</div>')+'</div>'}).join(''))}
 function openSet(){closeAll();
  open('<h3>⚙️ ตั้งค่าหน้าทดลอง</h3><div class="hint">มีเฉพาะในตัวอย่างนี้</div>'+

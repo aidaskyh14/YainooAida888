@@ -26,7 +26,7 @@ const priceOf=r=>r.kind==='wine'?(quote?.wine?.[r.w]??null):r.kind==='hw'?(quote
 const imgOf=r=>{if(r.img)return r.img;const m=r.path.match(/^bag\.([^.]+)\.(.+)$/);try{return m?bagImg(m[1],m[2]):'';}catch(e){return '';}};
 /* แต่ละแผนกขายอะไรบ้าง */
 const isAlp=r=>r.g==='ของแปรรูป';
-function rowsFor(tab){const all=SELL_ROWS.filter(r=>haveOf(r)>0);
+function rowsFor(tab){const all=SELL_ROWS.filter(r=>haveOf(r)>0&&!/\.rd\.|rdfood-|\.decor\.s5h_y(carousel|mermaid|candy|cave|egg|throne|pond|deer2)$|\.item\.(snow\d|icecrystal|rdkey\d|venison|rdblanket|rdlantern|rdwarmfire|rdegg\d|lt[a-z]+|hatchboost|santadish6)$/.test(r.path||'')/* s6gone */);
  if(tab==='pets')return all.filter(r=>r.kind==='pet');if(tab==='alp')return all.filter(isAlp);
  if(tab==='subx')return all.filter(r=>r.kind!=='pet'&&!isAlp(r)&&r.path.startsWith('sub.'));
  return all.filter(r=>r.path.startsWith('bag.'+tab+'.'));}

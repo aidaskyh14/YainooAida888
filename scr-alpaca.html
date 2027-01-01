@@ -328,7 +328,7 @@ async function battery(){const now=fNow(),run=S.jobs.filter(j=>!(j.dn||now>=j.en
 async function batteryN(n){if(fBusy)return;fBusy=true;let k=0,last='';try{for(let i=0;i<n;i++){const out=await HC('battery',{});k++;last=MB[out.battery?.id]?.n||'งาน';}}catch(e){if(!k)ann(e?.message||'ใช้แบตไม่สำเร็จ',1);}
  finally{syncFromHost();if(k)ann('🔋 ใช้แบต '+k+' อัน · '+(k>1?'งานเสร็จทันที '+k+' งาน':last+' เสร็จทันที'));fBusy=false;view='factory';openFactory();}}
 /* ---------- กระเป๋า / กล่องสุ่ม / วาง ---------- */
-function openBag(){closeAll();const ks=Object.keys(S.bag).filter(k=>S.bag[k]>0);
+function openBag(){closeAll();const ks=Object.keys(S.bag).filter(k=>S.bag[k]>0&&!/^rdfood-/.test(k)/* s6gone */);
  open('<h3>🎒 กระเป๋าอัลปาก้า</h3><div class="list">'+(ks.length?ks.map(k=>'<div class="li">'+(MB[k]?'<img src="'+MB[k].img+'" alt="">':iimg(k))+'<b>'+(MB[k]?MB[k].n:nm(k))+'</b><span>×'+fmt(S.bag[k])+'</span></div>').join(''):'<div class="hint">ว่าง</div>')+'</div>')}
 
 

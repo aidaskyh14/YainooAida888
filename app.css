@@ -318,3 +318,10 @@ body.sub #scr{top:calc(env(safe-area-inset-top,0px) + 2.4rem);height:calc(100% -
 .s6l .s5l-dates{color:#f0cfa6}.s6l .s5l-row{background:rgba(255,255,255,.1)}.s6l .s5l-row small{color:#f3dcae}
 .s6l-jg{display:inline-block;margin:2px 0 1px;background:linear-gradient(90deg,#ff9cc0,#ffd36b);color:#5a2a1e;border-radius:99px;padding:0 6px;font:800 10.5px/16px 'Mali',system-ui,sans-serif;font-style:normal;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.s6l .s5l-row{animation:none}}
+
+/* s6tribe 🎨 หน้าส่งของ: ผู้รับแบ่งกลุ่มตามสีผม */
+.as-chips.s6tg{max-height:19rem}
+.as-tg{flex:0 0 100%;display:flex;align-items:center;gap:.4rem;margin:.45rem 0 .05rem;padding:.25rem .55rem;border-radius:12px;background:color-mix(in srgb,var(--tc) 16%,#fff);border-left:5px solid var(--tc);font-size:.82rem}
+.as-tg:first-child{margin-top:0}.as-tg b{color:#4a2c1c;white-space:nowrap}.as-tg em{font-style:normal;font-size:.72rem;color:#8a6a58;flex:1}.as-tg .as-link{white-space:nowrap}
+.as-tgn{flex:0 0 100%;font-size:.74rem;color:#9a7a68;padding:.1rem .2rem}
+.as-tt{display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:99px;font:700 .66rem/1.25rem 'Mali',system-ui,sans-serif;font-style:normal;color:#fff;background:var(--tc);white-space:nowrap;vertical-align:middle}
