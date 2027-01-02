@@ -14,6 +14,10 @@ export const HALLOWEEN=[['candy','อมยิ้มสายรุ้ง',1,30,
 
 /* S5 🍇 แคมเปญ pump: พืชที่นับ + กี่แปลงได้ของ 1 ชิ้น (ใช้ทั้งเซิร์ฟเวอร์และหน้าเกม) */export const PUMP_CROP='grape',PUMP_N=6;
 export const CAMPAIGN_REWARDS=[.05,.1,.2,.35,.5,.75,1,1.5,2.5,5];
+/* s7camp 🎁 รางวัลนอกจากกุศล (ยัยหนูสั่ง): ขั้น 1–3 กุศลอย่างเดียว · ขั้น 4–8 จิ๊กซอว์สุ่มสี [จำนวนสี, สีละกี่ชิ้น] · ขั้น 9–10 ยกเซตครบ 12 สี · แคมเปญกลุ่มเนื้อเป็ด/กลุ่มขนเป็ดฟ้า ได้เพิ่มในขั้นสูง */
+export const CAMPAIGN_JIG=[null,null,null,[2,10],[2,15],[3,15],[3,20],[3,30],[12,10],[12,25]];
+export const CAMPAIGN_DUCK={meat:{ids:['fish','cook','proc','honey'],q:[0,0,0,0,0,5,0,10,0,20]},feather:{ids:['pet','box','pump','mkd'],q:[0,0,0,0,0,0,10,0,20,40]}};
+export function campaignItems(id,step){const D=CAMPAIGN_DUCK;return {jig:CAMPAIGN_JIG[step]||null,meat:D.meat.ids.includes(id)?D.meat.q[step]||0:0,feather:D.feather.ids.includes(id)?D.feather.q[step]||0:0};}
 /* fix114: กุศลลดลงแล้ว → แต้มแคมเปญที่คิดจากกุศลคูณกลับให้เท่าเดิม (เกณฑ์แคมเปญไม่ต้องแก้) */export const CAMP_K={pet:2000,honey:20000,proc:50000,box:10000};
 export const bkkHour=now=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',hour12:false}).format(new Date(now));
 export const dayKey=now=>new Date(now+7*3600e3).toISOString().slice(0,10);
@@ -35,9 +39,9 @@ export function campaignControl(config,input,ctx){
  else if(input.type==='news'){if(c.id!=='fish'||!out.fish?.start||out.fish.end<=ctx.now)throw new Error('การแข่งขันตกปลายังไม่เปิด');const hour=Math.floor(ctx.now/3600e3);if(out.fish.evHour===hour)throw new Error('แจ้งข่าวได้ชั่วโมงละครั้ง');if(!Number.isInteger(input.event)||!FISH_EVENTS[input.event])throw new Error('ข่าวไม่ถูกต้อง');out.fish.ev=input.event;out.fish.evHour=hour;}
  else throw new Error('รายการไม่ถูกต้อง');return out;
 }
-export function claimCampaign(game,config,input){
+export function claimCampaign(game,config,input,out/* s7camp: รับรายการของที่ได้กลับไป */,rng=Math.random){
  const c=CAMPAIGNS.find(c=>c.id===input.campaign),current=config?.[input.campaign],x=game.sub?.campaigns?.[input.campaign],step=input.step;
- if(!c||!current||x?.round!==current.round||!Number.isInteger(step)||step<0||step>=10||x.score<c.th[step])throw new Error('คะแนนยังไม่ถึงขั้นนี้');if(x.claimed.includes(step))throw new Error('รับรางวัลแล้ว');x.claimed.push(step);const rw=(c.rw||CAMPAIGN_REWARDS)[step];game.merit=(game.merit||0)+rw;return rw;
+ if(!c||!current||x?.round!==current.round||!Number.isInteger(step)||step<0||step>=10||x.score<c.th[step])throw new Error('คะแนนยังไม่ถึงขั้นนี้');if(x.claimed.includes(step))throw new Error('รับรางวัลแล้ว');x.claimed.push(step);const rw=(c.rw||CAMPAIGN_REWARDS)[step];game.merit=(game.merit||0)+rw;/* s7camp 🎁 ของเข้ากระเป๋าทันที (สีจิ๊กซอว์สุ่มตอนกดรับ ไม่ซ้ำสีในครั้งเดียว) */{const it=campaignItems(c.id,step),got={},give=(k,q)=>{if(!(q>0))return;game.bag ||= {};const b=game.bag.item ||= {};b[k]=(Math.floor(Number(b[k]))||0)+q;got['item.'+k]=q;};if(it.jig){const cs=[];if(it.jig[0]>=12)for(let i=0;i<12;i++)cs.push(i);else while(cs.length<it.jig[0]){const k=Math.min(11,Math.floor(rng()*12));if(!cs.includes(k))cs.push(k);}for(const k of cs)give('jig'+k,it.jig[1]);}give('duckmeat',it.meat);give('dqfeather',it.feather);if(out)out.items=got;}return rw;
 }
 
 export function seeded(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%10000)/10000;};}

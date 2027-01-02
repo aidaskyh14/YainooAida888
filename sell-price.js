@@ -2,8 +2,8 @@
    ราคาเป็นกุศลต่อชิ้น · ไวน์ = 80% ราคาตลาดสวน (ขึ้นลงตามหุ้น) · ของวันเด็ก 8 อย่าง = ราคาร้านวันเด็กเดิม (ช่วงผีออกได้โบนัส)
    สัตว์ = ราคาเดิมจากระบบขายสัตว์ (มีของแถมทุก 100 ตัว) · ของแปรรูปอัลปาก้า = 30% ของกุศลเมนู
    💳 บัตร ATM ขายได้ใบละ 100,000,000 (ขายแล้วใช้ตู้ ATM ไม่ได้จนกว่าจะได้บัตรใหม่) */
-import {CATALOG} from './catalog.js?h=44221715';
-import {ALPACA_MENU} from './alpaca-menu.js?h=8bc42399';
+import {CATALOG} from './catalog.js?h=11b55ea5';
+import {ALPACA_MENU} from './alpaca-menu.js?h=bd92d030';
 import {PET_SELL} from './pet-sell-engine.js?h=97f61ba8';
 import {decorSellPrice} from './decor-prices.js?h=c9563e10';
 const T=(list,p)=>Object.fromEntries(list.map(k=>[k,p]));

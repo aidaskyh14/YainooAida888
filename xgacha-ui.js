@@ -2,7 +2,7 @@
    · กติกาทั้งหมดอยู่ที่เซิร์ฟเวอร์ หน้านี้แสดงแค่ผลที่เซิร์ฟเวอร์ส่งมา
    · ไม่มีอะไรวิ่งค้างตอนไม่ได้หมุน (ภาพนิ่ง) · ขยับเฉพาะช่วงหมุน ~2 วิ · แตะระหว่างหมุน = ข้ามไปดูผล
    · รูปตกแต่ง (พื้นหลัง/กรอบรางวัล/แสงแจ็คพอต/ป้าย/ตุ๊กตาหิมะหลับ) มีก็ใช้ ไม่มีก็วาดด้วย CSS */
-import {CATALOG} from './catalog.js?h=44221715';
+import {CATALOG} from './catalog.js?h=11b55ea5';
 const D=document,P='images/gx6-'/* s6gx: รูปชุดวันเด็ก (ชื่อไฟล์ใหม่ กันเครื่องผู้เล่นจำรูปเก่า) */,IMG=n=>/^(data:|https?:|\.\.\/)/.test(String(n||''))?n:'images/'+n;
 const CAT=Object.fromEntries(CATALOG.map(c=>[c.p,c]));
 const nf=n=>Number(n||0).toLocaleString('en-US'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -104,23 +104,23 @@ function fit(){if(!page||!S.open||!opt.bg)return;const b=$('.gx-bg'),m=$('#gxM')
  const A=.5625,PY=.69/* s6gx: กลางเวทีของพื้นหลังชุดวันเด็ก */,W=P.width,Hh=P.height,t=Math.min(.95,Math.max(.3,(M.bottom-P.top-M.height*.035)/Hh)),k=Math.max(1,W/(A*Hh),t/PY,(1-t)/(1-PY)),bh=k*Hh,off=PY*bh-t*Hh;
  b.style.backgroundSize=(A*bh).toFixed(1)+'px '+bh.toFixed(1)+'px';b.style.backgroundPosition='50% '+(-off).toFixed(1)+'px';}
 function msg(t){if(!page)return;page.querySelectorAll('.gx-msg').forEach(e=>e.remove());const d=D.createElement('div');d.className='gx-msg';d.textContent=t;page.appendChild(d);setTimeout(()=>d.remove(),2300);}
-const coins=()=>{const v=S.view;let c=v?Number(v.coins)||0:0;try{const h=Number(H.coins);if(Number.isFinite(h)&&!S.busy)c=h;}catch(e){}return c;};
+const coins=()=>{const v=S.view;let c=v?Number(v.coins)||0:0;/* s6duck 🪙 ยอดเหรียญกาชาปองเป็ดมาจากเซิร์ฟเวอร์เท่านั้น (ไม่ใช่ยอดในกระเป๋าเงิน) */return c;};
 async function call(input){try{return await H.cloud('xgacha',input);}catch(e){msg(String(e&&e.message||'ลองใหม่อีกครั้งน้า').replace(/^.*?:\s*(?=[ก-๙])/,''));return null;}}
 function paintFoot(){const f=$('#gxFoot');if(!f)return;const v=S.view,c=coins();$('#gxCoin').textContent=nf(c);
  if(!v){f.innerHTML='<div class="gx-sleep"><span>⏳</span></div>';fit();return;}
  if(v.done){f.innerHTML='<div class="gx-sleep" id="gxSleep">'+(opt.sleep?'<img src="'+opt.sleep+'" alt="">':'<i>😴🧸</i>')+'<span>วันนี้หมุนครบแล้ว พรุ่งนี้มาใหม่น้า 💤</span></div><button class="gx-info" id="gxInfo">🎁 ในตู้มีอะไรบ้าง</button>';$('#gxInfo').onclick=info;fit();return;}
- const cost=Number(v.cost)||0,coin='<img src="images/s6kd-coin.webp" alt="">';
+ const cost=Number(v.cost)||0,coin='<img src="images/s6duck-coin.webp" alt="">';
  f.innerHTML='<div class="gx-row"><button class="gx-go'+(c<cost?' off':'')+'" id="gxGo1">หมุน 1 ครั้ง<small>'+coin+nf(cost)+'</small></button><button class="gx-go g10'+(c<cost*10?' off':'')+'" id="gxGo10">หมุน 10 ครั้ง<small>'+coin+nf(cost*10)+'</small></button></div><button class="gx-info" id="gxInfo">🎁 ในตู้มีอะไรบ้าง</button>';
  $('#gxGo1').onclick=()=>spin(1);$('#gxGo10').onclick=()=>spin(10);$('#gxInfo').onclick=info;fit();}
 function build(){page=D.createElement('div');page.className='gx-page';page.id='gxPage';
  page.innerHTML='<div class="gx-bg"></div><div class="gx-top"><button class="gx-back" id="gxBack" aria-label="กลับ">‹</button><div class="gx-title" id="gxTitle">🎈 กาชาปองวันเด็ก 🎈</div><div class="gx-sp"></div></div>'
-  +'<div class="gx-stage" id="gxStage"><div class="gx-coin"><img src="images/s6kd-coin.webp" alt="เหรียญวันเด็ก"><b id="gxCoin">…</b></div><div class="gx-m" id="gxM"><div class="gx-balls" id="gxBalls">'+G.pile.map((p,i)=>'<div class="gx-b" style="left:'+p[0]+'%;top:'+p[1]+'%;transform:rotate('+((i*47)%50-25)+'deg)"><img src="'+ball(G.kinds[i])+'" alt=""></div>').join('')+'</div><img class="gx-mi" src="'+P+'machine.webp" alt="ตู้กาชาปอง"><img class="gx-mb" src="'+P+'body.webp" alt=""><i class="gx-an" id="gxAn"></i><img class="gx-knob" id="gxKnob" src="'+P+'knob.webp" alt=""><div class="gx-out" id="gxOut"></div></div></div><div class="gx-foot" id="gxFoot"></div>';
+  +'<div class="gx-stage" id="gxStage"><div class="gx-coin"><img src="images/s6duck-coin.webp" alt="เหรียญกาชาปองเป็ด"><b id="gxCoin">…</b></div><div class="gx-m" id="gxM"><div class="gx-balls" id="gxBalls">'+G.pile.map((p,i)=>'<div class="gx-b" style="left:'+p[0]+'%;top:'+p[1]+'%;transform:rotate('+((i*47)%50-25)+'deg)"><img src="'+ball(G.kinds[i])+'" alt=""></div>').join('')+'</div><img class="gx-mi" src="'+P+'machine.webp" alt="ตู้กาชาปอง"><img class="gx-mb" src="'+P+'body.webp" alt=""><i class="gx-an" id="gxAn"></i><img class="gx-knob" id="gxKnob" src="'+P+'knob.webp" alt=""><div class="gx-out" id="gxOut"></div></div></div><div class="gx-foot" id="gxFoot"></div>';
  D.body.appendChild(page);apply();if(!S.rz){S.rz=true;window.addEventListener('resize',()=>{if(S.open)fit();});}
  $('#gxBack').onclick=()=>{if(S.busy||quiet())return;close();};
  /* กันนิ้วรัวทะลุ: หลังเปิดหน้า/ปิดหน้าต่าง ปุ่มหมุนจะติดก็ต่อเมื่อหยุดแตะสักแป๊บก่อน (นิ้วที่ยังรัวอยู่จะไม่เผลอหมุนเสียเหรียญ) · แตะระหว่างหมุน = ข้ามไปดูผล */
  page.addEventListener('pointerdown',e=>{const n=Date.now(),dt=n-S.tapAt;S.tapAt=n;if(S.calm&&dt>=CALM)S.calm=false;if(S.skip&&!e.target.closest('.gx-veil'))S.skip();},true);}
 async function open(){if(S.open)return;css();decor(['bg','ribbon','panel','jackpot','sleep','body','anim-a','anim-b']);S.open=true;S.anFirst=0;anIdle();S.view=null;if(!page)build();else D.body.appendChild(page);hush(350);S.tapAt=Date.now();S.calm=true;paintFoot();
- const o=await call({type:'status'});if(!S.open)return;if(o&&o.gx)S.view=o.gx;else S.view={cost:100,coins:coins(),done:false};paintFoot();}
+ const o=await call({type:'status'});if(!S.open)return;if(o&&o.gx)S.view=o.gx;else S.view={cost:30/* s6duck 🪙 */,coins:coins(),done:false};paintFoot();}
 function close(){if(!S.open)return;S.open=false;S.skip=null;clearTimeout(S.anT);anStop();if(page){page.querySelectorAll('.gx-veil,.gx-msg,.gx-flash,.gx-cf').forEach(e=>e.remove());page.remove();}}
 /* s6gx: ท่าขยับของตู้ — a = ตอนรอ (เล่น 1 รอบ 1.6 วิ เป็นระยะ) · b = ตอนหมุน (วนตลอดช่วงหมุน ~5 วิ หยุดเมื่อผลขึ้น) · รูปยังโหลดไม่ครบ/เครื่องตั้งลดการเคลื่อนไหว = ไม่เล่น ตู้นิ่งตามเดิม */
 const anRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
@@ -143,7 +143,7 @@ async function drop(n,skipped){const o=$('#gxOut');if(!o)return;o.innerHTML='<im
  if(skipped())return;try{await o.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(2.3) rotate(-7deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(2.45) rotate(7deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(2.3) rotate(-5deg)'},{transform:'translate('+dx+'px,'+dy+'px) scale(2.6) rotate(0)'}],{duration:300,fill:'forwards'}).finished;}catch(e){}}
 function clearOut(){const o=$('#gxOut');if(o){o.getAnimations().forEach(a=>a.cancel());o.style.opacity='0';o.innerHTML='';}}
 async function spin(n,sure){if(!S.open||S.busy||quiet()||(S.calm&&!sure)||page.querySelector('.gx-veil'))return;S.calm=false;const v=S.view;if(!v||v.done)return;
- if(coins()<(Number(v.cost)||0)*n){msg('เหรียญวันเด็กไม่พอน้า 🪙');hush(250);return;}
+ if(coins()<(Number(v.cost)||0)*n){msg('เหรียญกาชาปองเป็ดไม่พอน้า 🦆 ทำเมนูเป็ดที่โรงงานอัลปาก้าจะได้เหรียญ');hush(250);return;}
  S.busy=true;S.last=n;let skip=false,gate=null;const skipped=()=>skip;page.querySelectorAll('.gx-go').forEach(b=>b.classList.add('off'));
  const anims=crank(),req=call({type:'spin',n}),t0=Date.now();
  S.skip=()=>{if(Date.now()-t0<250)return;skip=true;if(gate)gate();};

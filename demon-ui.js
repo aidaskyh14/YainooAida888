@@ -1,4 +1,4 @@
-import {ALPACA_MB} from './alpaca-menu.js?v=ss3-fix22&h=8bc42399';
+import {ALPACA_MB} from './alpaca-menu.js?v=ss3-fix22&h=bd92d030';
 import {altPick,altHave,altText,ALT_X} from './broom-pay.js?v=ss3-fix23&h=e03ced7a';import {demonTossLeft,DEMON_TOSS_FREE} from './demon-engine.js?h=9aa52a76';/* fix37 🗑️ */
 /* fix17 🎭 ไอเทมปีศาจ — ฝั่งเปลือกเกม (ทุกหน้า): ฝั่งคนโดน + กระเป๋า 48 ชม.
    อ่าน players/{uid}/gameViews/demon ของตัวเองเท่านั้น (ไม่มีชื่อคนแกล้ง) · หักอัตโนมัติตามเวลาจริง (ส่ง settle เมื่อถึงกำหนด)

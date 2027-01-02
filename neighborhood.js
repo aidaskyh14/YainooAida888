@@ -1,5 +1,5 @@
 /* fix14 เนเบอร์ฮูด — หน้าเกม (หน้าตาตามที่อนุมัติ) · ทุกอย่างที่เปลี่ยนข้อมูลทำบนเซิร์ฟเวอร์ (Host.cloud('nb',…)) */
-import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=b9135cd1';
+import {NB_QUESTS,NB_MIN,NB_MAX,NB_LOCK,NB_GIFT_DAY,NB_GIFT_KINDS,NB_GIFT_MAX,NB_EMBLEMS,NB_STICKERS,NB_COST,nbProgress,nbBasket,costLeft,costDone,nbEmb} from './nb-engine.js?v=ss3-fix21&h=764c87ce';
 const H=parent.__HOST;if(!H)throw new Error('กรุณาเข้าเกมจากหน้าล็อกอิน');
 const $=id=>document.getElementById(id),fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -95,7 +95,7 @@ function openSheet(id,refresh){const nb=V.nb;if(!nb)return;const p=prog();
 }
 /* ---------- ส่งของ ---------- */
 let giftTo=null,giftQ={},sticker='❤️',giftSearch='';
-function giftables(){const g=game();return CAT.filter(c=>!c.x/* s6gone */&&!c.p.startsWith('sub.')&&!c.p.startsWith('decor.')&&!/^(item\.(lt[a-z]+|fishshard|phfreeze)|gf\.)/.test(c.p)/* fix146 · fix147 */&&!/^item\.rdkey[56]$/.test(c.p)/* fix153 */&&c.g!=='กวางเรนเดียร์·จากไข่'/* fix156 */&&c.p!=='item.baitturbo'&&c.p!=='item.hatchboost'/* fix143 */&&c.p!=='item.monkey'&&!/^item\.giftbox\d$/.test(c.p)/* fix138 */&&!/^item\.santadish\d$/.test(c.p)/* fix140 */&&bagGet(g,c.p)>0).map(c=>({c,have:bagGet(g,c.p)}));}
+function giftables(){const g=game();return CAT.filter(c=>!c.x/* s6gone */&&!c.p.startsWith('sub.')&&!c.p.startsWith('decor.')&&!/^(item\.(lt[a-z]+|fishshard|phfreeze)|gf\.)/.test(c.p)/* fix146 · fix147 */&&!/^item\.rdkey[56]$/.test(c.p)/* fix153 */&&c.g!=='กวางเรนเดียร์·จากไข่'/* fix156 */&&c.p!=='item.baitturbo'&&c.p!=='item.hatchboost'/* fix143 */&&c.p!=='item.monkey'&&!/^item\.giftbox\d$/.test(c.p)/* fix138 */&&!/^item\.santadish\d$/.test(c.p)/* fix140 */&&!/^item\.(duck-[a-z]+|duckcoin)$/.test(c.p)/* s6duck: ตัวเป็ด+เหรียญกาชาปองเป็ด ส่งให้กันไม่ได้ (เนื้อเป็ดส่งได้) */&&bagGet(g,c.p)>0).map(c=>({c,have:bagGet(g,c.p)}));}
 function openGift(uid){giftTo=uid;giftQ={};giftSearch='';drawGift();}
 function drawGift(){const list=giftables().filter(x=>!giftSearch||x.c.n.includes(giftSearch)),left=Math.max(0,NB_GIFT_DAY-(Number(V.today?.gifts?.[ME])||0));
  sheet('gift',head('<img src="images/nb-gift.webp" alt="">','ส่งให้ '+esc(nameOf(giftTo)))+`<div class="ppl" style="margin-bottom:.5rem"><span class="pill p-mint">🔁 เหลือ ${left}/${NB_GIFT_DAY}</span><span class="pill p-gold" id="gk">📦 0/${NB_GIFT_KINDS} ชนิด</span><span class="pill p-gray">🔢 ชนิดละ ≤${NB_GIFT_MAX}</span></div>
@@ -112,7 +112,7 @@ function drawGift(){const list=giftables().filter(x=>!giftSearch||x.c.n.includes
   pop(`<img class="face" src="images/nb-gift.webp" alt=""><h4>ส่งของแล้ว! ${esc(st)}</h4><p>📮 ของเข้าตู้ไปรษณีย์ของ <b style="color:#FFE08A">${esc(nameOf(to))}</b> แล้ว</p><div class="row"><button class="btn r" data-pclose>เยี่ยมเลย</button></div>`,true);};}
 function recalc(){const ks=Object.keys(giftQ),k=ks.length,left=Math.max(0,NB_GIFT_DAY-(Number(V.today?.gifts?.[ME])||0));if(!$('gk'))return;
  $('gk').textContent=`📦 ${k}/${NB_GIFT_KINDS} ชนิด`;$('gk').className='pill '+(k>NB_GIFT_KINDS?'p-red':'p-gold');
- $('gsum').innerHTML=k?(k>NB_GIFT_KINDS?'<b class="c-bad">เลือกได้ไม่เกิน '+NB_GIFT_KINDS+' ชนิด</b>':ks.map(x=>esc(catBy(x)?.n||x)+'×'+fmt(giftQ[x])).join(' · ')):'แตะของที่จะส่ง';$('gsend').disabled=!k||k>NB_GIFT_KINDS||left<=0;}
+ $('gsum').innerHTML=k?(k>NB_GIFT_KINDS?'<b class="c-bad">เลือกได้ไม่เกิน '+NB_GIFT_KINDS+' ชนิด</b>':ks.map(x=>esc(catBy(x)?.n||x)+'×'+fmt(giftQ[x])).join(' · ')):'แตะของที่จะส่ง';$('gsend').disabled=!k||k>NB_GIFT_KINDS||(left<=0&&!ks.every(x=>x==='duckmeat')/* s6duck 🍗 */);}
 
 /* ---------- สร้าง / เชิญ / ลงขัน ---------- */
 let emblem=NB_EMBLEMS[0];

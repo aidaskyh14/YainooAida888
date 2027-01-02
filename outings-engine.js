@@ -1,4 +1,4 @@
-import {CATALOG} from './catalog.js?h=44221715';
+import {CATALOG} from './catalog.js?h=11b55ea5';
 const R2=x=>Math.round((Number(x)||0)*1e5)/1e5;/* fix114: ปัดกุศลทศนิยม 5 ตำแหน่ง */
 export const VEHICLES={jeep:{trays:[3,6],menus:[1,2],wait:20,merit:[1,2],chance:.2,oil:300,hat:0},ship:{trays:[7,12],menus:[2,3],wait:10,merit:[2,4],chance:.3,oil:100,hat:50},raft:{trays:[13,20],menus:[3,4],wait:5,merit:[8,15],chance:.5,oil:500,hat:100}};
 const int=(rng,a,b)=>a+Math.floor(rng()*(b-a+1));
@@ -70,6 +70,7 @@ export function outingsAction(account,ctx,input,rng=Math.random){
    for(const[path,q]of Object.entries(items))add(game,path.startsWith('sub.')?path:'bag.'+path,q);
   }
   {const hb=HONEY_BONUS[h.v];if(hb)[['item.musicbox',hb[0]],['item.pestle',hb[1]],['item.medicine',hb[2]]].forEach(([p,q])=>{add(game,'bag.'+p,q);items[p]=(items[p]||0)+q;});}/* fix131 */
+  /* s7honey 🧩 ยัยหนูสั่ง: ส่งของสำเร็จทุกเที่ยว ได้จิ๊กซอว์ 1–2 สี (สุ่มสี ไม่ซ้ำ) สีละ 5–20 ชิ้น */{const nc=rng()<.4?2:1,cs=[];while(cs.length<nc){const c=int(rng,0,11);if(!cs.includes(c))cs.push(c);}for(const c of cs){const q=int(rng,5,20);add(game,'bag.item.jig'+c,q);items['item.jig'+c]=(items['item.jig'+c]||0)+q;}}
   h.delivered=true;h.leaveAt=ctx.now;return {game,gain,items,coins};
  }
  fail('คำสั่งน้ำผึ้งไม่ถูกต้อง');
