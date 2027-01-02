@@ -1,0 +1,240 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<!-- s8kf ✈️ กิจกรรมบินเพื่อเด็ก + ฉากบินไปนคร (?trip=1) · กติกา/ของรางวัลทั้งหมดอยู่ฝั่งเซิร์ฟเวอร์ (kidflyActionCloud) -->
+<title>บินเพื่อเด็ก</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Itim&display=swap">
+<style>
+:root{--ink:#24406b;--card:#fffdf7;--line:#f2d9a6;--gold:#f6b62e;--pink:#ff6fa0;--ok:#2e9d62;--bad:#d8394a;color-scheme:light}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#8fd0ff;color:var(--ink);font-family:Itim,"Mali",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:none}
+#stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#5db4ff 0%,#9bd5ff 42%,#d9f0ff 74%,#fff3df 100%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;pointer-events:none;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:8px}
+#hud[hidden]{display:none!important}
+.pill{background:rgba(255,255,255,.9);border-radius:999px;padding:.24rem .8rem;font-size:.9rem;box-shadow:0 2px 0 rgba(36,64,107,.14)}
+#bar{width:min(92%,420px);height:14px;border-radius:99px;background:rgba(255,255,255,.55);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd45e,#ff8fb3);border-radius:99px}
+#bar.p1 i{background:linear-gradient(90deg,#9fb6d8,#6f8fc7)}
+#row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:34px}
+#row .g{display:flex;align-items:center;gap:3px;background:rgba(255,255,255,.88);border-radius:99px;padding:2px 9px 2px 4px;font-size:1rem;font-variant-numeric:tabular-nums}
+#row .g img{width:26px;height:26px;object-fit:contain}
+#row .g.pop{animation:pop .28s}
+@keyframes pop{40%{transform:scale(1.28)}}
+#pips{display:flex;gap:6px;align-items:center}
+#pips b{width:18px;height:18px;border-radius:50%;background:#3ec27a;box-shadow:0 0 0 2px #fff}
+#pips b.off{background:#c9ced6}
+#buff{display:flex;gap:6px;min-height:30px}
+#buff img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+#msg{position:absolute;left:50%;top:25%;transform:translate(-50%,-50%) scale(.9);max-width:78%;text-align:center;background:rgba(255,255,255,.92);border-radius:14px;padding:.3rem .8rem;font-size:.9rem;line-height:1.3;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;box-shadow:0 4px 0 rgba(36,64,107,.16)}
+#msg.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#msg.bad{background:#ffe3e6;color:#a11a2c}
+#msg.good{background:#e3f8ea;color:#1c7043}
+#vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 30px rgba(216,57,74,.75);opacity:0;transition:opacity .25s}
+#vig.on{opacity:1}
+#white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .6s}
+#white.on{opacity:1}
+#hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;font-size:1rem;color:#fff;text-shadow:0 1px 4px rgba(36,64,107,.7);pointer-events:none;transition:opacity .5s}
+.veil{position:absolute;inset:0;display:none;touch-action:pan-y;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(16px,env(safe-area-inset-left,0px));background:rgba(36,64,107,.28);overflow:auto}
+.veil.on{display:flex}
+.card{width:min(100%,400px);background:var(--card);border:3px solid var(--line);border-radius:24px;padding:12px 14px;text-align:center;box-shadow:0 8px 0 rgba(36,64,107,.18)}
+.card h2{margin:.15rem 0 .2rem;font-size:1.3rem;font-weight:400;text-wrap:balance}
+.card p{margin:.2rem 0;font-size:.95rem;line-height:1.4}
+.card .cover{width:100%;aspect-ratio:16/6;object-fit:cover;border-radius:18px}
+.card .art{width:52%;max-height:34vh;object-fit:contain}
+.btn{display:block;width:100%;margin-top:8px;border:0;border-radius:16px;padding:.6rem 1rem;font:inherit;font-size:1.08rem;color:#fff;background:var(--pink);box-shadow:0 5px 0 #d94f80;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d94f80}
+.btn.b2{background:#5aa9f0;box-shadow:0 5px 0 #3b86cb}
+.btn.b3{background:#fff;color:var(--ink);box-shadow:0 5px 0 #e6d9be;border:2px solid var(--line)}
+.btn:disabled{filter:grayscale(.7);opacity:.7}
+.pv{display:flex;gap:6px;margin-top:8px}.pv .btn{margin:0;font-size:.78rem;padding:.42rem .15rem;border-radius:12px;box-shadow:0 3px 0 #e6d9be}
+.pv::before{content:'พรีวิว';writing-mode:vertical-rl;font-size:.62rem;color:#9a8a66;align-self:center}
+.fuel{display:inline-block;background:#fff3d6;border-radius:12px;padding:.3rem .7rem;margin:.3rem 0}
+.rw{display:grid;gap:6px;margin:10px 0 2px;text-align:left}
+.rw div{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.45rem .7rem;font-size:1.08rem}
+.rw div span{font-size:1.5rem;width:1.8rem;text-align:center}
+.rw div b{margin-left:auto;font-weight:400;color:#b0471f;font-variant-numeric:tabular-nums}
+.small{font-size:.86rem;color:#5b7193}
+#pick .card{padding:10px 10px 12px}
+#stock{display:flex;justify-content:center;gap:6px;margin:6px 0 8px;flex-wrap:wrap}
+#stock span{display:flex;align-items:center;gap:3px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:1px 9px 1px 4px;font-size:.95rem;font-variant-numeric:tabular-nums}
+#stock img{width:24px;height:24px;object-fit:contain}
+#kids{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#kids .kd{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;background:radial-gradient(closest-side at 50% 38%,#fff6cf,#ffe9a6 72%,#ffe092);border-radius:16px;padding:6px 4px 6px}
+#kids .kd img.k{width:64%;aspect-ratio:3/4;object-fit:contain}
+#kids .nd{display:flex;flex-direction:column;gap:1px;min-height:2.7rem;justify-content:center}
+#kids .nd span{display:flex;align-items:center;justify-content:center;gap:2px;font-size:.82rem;font-variant-numeric:tabular-nums;color:#a4452c}
+#kids .nd span.ok{color:var(--ok)}
+#kids .nd img{width:19px;height:19px;object-fit:contain}
+#kids .kd button{border:0;border-radius:11px;padding:.26rem 0;width:88%;font:inherit;font-size:.9rem;color:#fff;background:var(--pink);box-shadow:0 3px 0 #d94f80;cursor:pointer}
+#kids .kd button:disabled{background:#c9ced6;box-shadow:0 3px 0 #aeb4bd}
+#kids .kd.hit img.k{animation:flash .7s}
+@keyframes flash{0%{filter:brightness(1)}40%{filter:brightness(6)}100%{filter:brightness(1)}}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fx .plus{position:absolute;display:flex;align-items:center;gap:2px;transform:translate(-50%,-50%);font-size:1.4rem;color:#fff8d6;text-shadow:0 1px 0 #d9822b,0 0 6px rgba(217,130,43,.9);animation:rise .75s ease-out forwards}
+#fx .plus img{width:26px;height:26px;object-fit:contain}
+#fx .ring{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:4px solid #fff7c2;box-shadow:0 0 12px 3px rgba(255,221,105,.9);animation:ring .38s ease-out forwards}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-90%) scale(1.25)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(4.2);opacity:0}}
+#tag{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 6px);font-size:.72rem;color:rgba(255,255,255,.85);pointer-events:none}
+</style>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="vig"></div>
+  <div id="fx"></div>
+  <div id="hud" hidden>
+    <div class="pill" id="phase">ทรงตัวให้ได้!</div>
+    <div id="bar" class="p1"><i></i></div>
+    <div id="pips"></div>
+    <div id="row"></div>
+    <div id="buff"></div>
+  </div>
+  <div id="msg"></div>
+  <div id="hint">ลากนิ้วบนจอ เครื่องบินจะบินตามนิ้ว</div>
+  <div id="white"></div>
+  <div class="veil on" id="menu"><div class="card">
+    <img class="cover" id="cover" alt="">
+    <h2>กิจกรรมบินเพื่อเด็ก</h2>
+    <p>20 วินาทีแรก ประคองเครื่องให้รอด แล้วเก็บของขวัญสะสมไว้มอบให้เด็ก ๆ ตามที่เขาขอ</p>
+    <p class="fuel">⛽ เที่ยวนี้ใช้น้ำมัน <b id="fNeed">–</b> แกลลอน · มีอยู่ <b id="fHave">–</b></p>
+    <button class="btn" id="go">✈️ ขึ้นบิน</button>
+    <button class="btn b2" id="toBoard">👧 เด็ก ๆ บนก้อนเมฆ · มอบของขวัญ</button>
+    <button class="btn b2" id="trip">🏙️ ดูฉากบินไปนคร (ตัวอย่าง)</button>
+    <div class="pv" id="pv"><button class="btn b3" id="fast">⏩ ดูเร็ว: ปิด</button><button class="btn b3" id="sk2">🎁 ข้ามไปเก็บของ</button><button class="btn b3" id="sk3">👧 แถมของตัวอย่าง</button></div>
+    <p class="small" id="note"></p>
+  </div></div>
+  <div class="veil" id="pick"><div class="card">
+    <h2>เด็ก ๆ บนก้อนเมฆ</h2>
+    <p class="small">เด็กแต่ละคนขอของไม่เหมือนกัน · ของครบเมื่อไหร่ค่อยมอบ · ของที่เหลือเก็บไว้ใช้เที่ยวหน้าได้</p>
+    <div id="stock"></div>
+    <div id="kids"></div>
+    <button class="btn b2" id="bdClose">✈️ กลับหน้ากิจกรรม</button>
+  </div></div>
+  <div class="veil" id="res"><div class="card" id="resCard"></div></div>
+  <div id="tag"></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+
+<script type="module">
+// กิจกรรมบินเพื่อเด็ก + ฉากบินไปนคร (ฉากฟ้า 3D ตัวเดียวกัน) — หน้าเกมจริงและพรีวิวใช้ไฟล์เดียวกัน
+//   พรีวิว: window.KF_ASSETS (รูปฝังในหน้า) + window.KF_PLANE_B64 (โมเดลเครื่องบิน) + เซิร์ฟเวอร์จำลองในหน้า
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const $=id=>document.getElementById(id),A=window.KF_ASSETS||null,IMG=n=>A?A[n]:'images/'+n+'.webp';
+const Q=new URLSearchParams(location.search),TRIP=Q.get('trip')==='1';/* trip=1: ฉากบินไปนคร (หน้าแม่เปิดทับตอนนครกำลังโหลด) */
+const Host=(()=>{try{return parent!==window&&parent.__HOST?parent.__HOST:null;}catch(e){return null;}})(),DEMO=!Host&&!TRIP;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pickOf=a=>a[Math.floor(Math.random()*a.length)];
+const GIFTS=['bear','balloon','candy','book'],GNAME={bear:'ตุ๊กตาหมี',balloon:'ลูกโป่ง',candy:'ขนม',book:'สมุด',box:'กล่องของขวัญ'};
+let FAST=false,SV={t1:20e3,t2:90e3,cap:80};const T1=()=>FAST?8:SV.t1/1000,T2=()=>FAST?30:SV.t2/1000;
+// ───────── ฉาก 3D ─────────
+const cv=$('cv'),rd=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false,powerPreference:'low-power'});rd.setClearColor(0,0);
+const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xcfe9ff,45,118);
+const cam=new THREE.PerspectiveCamera(58,1,.1,220);cam.position.set(0,2.1,10);cam.lookAt(0,.4,-8);
+sc.add(new THREE.HemisphereLight(0xffffff,0xd8e8ff,2.6));{const d=new THREE.DirectionalLight(0xfff4dc,2.4);d.position.set(2,6,9);sc.add(d);}
+const B={x0:-2.4,x1:2.4,y0:-2.6,y1:3.6};const ray=new THREE.Raycaster(),P0=new THREE.Plane(new THREE.Vector3(0,0,1),0),v3=new THREE.Vector3();
+const at=(nx,ny)=>{ray.setFromCamera({x:nx,y:ny},cam);return ray.ray.intersectPlane(P0,v3)?v3.clone():new THREE.Vector3();};
+function fit(){const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,1.75);rd.setPixelRatio(dpr);rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.updateMatrixWorld();const a=at(-1,-1),b=at(1,1);B.x0=a.x*.86;B.x1=b.x*.86;B.y0=a.y*.62;B.y1=b.y*.74;}
+addEventListener('resize',fit);fit();
+const TL=new THREE.TextureLoader(),TX={};const tex=n=>{if(!TX[n]){const t=TL.load(IMG(n));t.colorSpace=THREE.SRGBColorSpace;TX[n]=t;}return TX[n];};
+const puffTex=(()=>{const mk=seed=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');let s=seed;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<9;i++){const x=128+(r()-.5)*120,y=140+(r()-.5)*56,R=46+r()*44;const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.6,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;};return [mk(7),mk(91),mk(333)];})();
+// เครื่องบิน
+const plane=new THREE.Group(),pm=new THREE.Group();plane.add(pm);sc.add(plane);const PL={x:0,y:.6,tx:0,ty:.6,vx:0,vy:0,gx:0,roll:0,inv:0,wob:0};
+function planeFallback(){const m=new THREE.MeshStandardMaterial({color:0xffc928}),b=new THREE.Mesh(new THREE.CapsuleGeometry(.28,.9,6,12),m);b.rotation.x=Math.PI/2;const w=new THREE.Mesh(new THREE.BoxGeometry(1.5,.07,.42),m);w.position.y=.05;pm.add(b,w);}
+function planeLoad(n){const done=g=>{const s=g.scene||g;const bb=new THREE.Box3().setFromObject(s),sz=bb.getSize(new THREE.Vector3()),k=1.65/Math.max(sz.x,sz.z);s.scale.setScalar(k);s.position.y=-sz.y*k*.5;s.rotation.y=window.KF_YAW??Math.PI;pm.clear();pm.add(s);};const L=new GLTFLoader();try{if(window.KF_PLANE_B64){const bin=atob(window.KF_PLANE_B64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);/* พรีวิว: ให้ตัวโหลดใช้แท็กรูปธรรมดา (หน้า Artifact ไม่ให้ fetch) */const cib=self.createImageBitmap;try{self.createImageBitmap=undefined;}catch(e){}L.parse(u.buffer,'',done,()=>planeFallback());try{self.createImageBitmap=cib;}catch(e){}}else L.load('farm3d/c2_city_plane_'+n+'.gltf.json',done,undefined,()=>planeFallback());}catch(e){planeFallback();}}
+const shield=new THREE.Sprite(new THREE.SpriteMaterial({map:tex('kf-p-shield'),transparent:true,opacity:.55,depthWrite:false}));shield.scale.set(2.1,2.1,1);shield.visible=false;plane.add(shield);
+// ของในฟ้า (สไปรต์หันเข้ากล้อง) + เมฆประกอบฉาก
+const OB=[],POOL=[];const SIZE={g:1.05,p:1.1,storm:2.3,tornado:2.1,rain:2.1,wind:2.4,cloud:3.2};const RAD={storm:.95,tornado:.8,rain:.85,cloud:1.05};
+function spawn(kind,type,x,y,o={}){const sp=POOL.pop()||new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthWrite:false}));const name=kind==='g'?'kf-g-'+type:kind==='p'?'kf-p-'+type:kind==='h'?'kf-w-'+type:null;sp.material.map=name?tex(name):puffTex[ri(0,2)];sp.material.opacity=o.op??1;sp.material.color.set(o.col??0xffffff);sp.material.needsUpdate=true;const s=o.s??(kind==='g'||kind==='p'?SIZE[kind]:SIZE[type]);sp.scale.set(s,s*(o.sy??1),1);sp.position.set(x,y,o.z??-112);sc.add(sp);const ob={sp,kind,type,x,y,bx:x,r:o.r??(kind==='h'||kind==='c'?RAD[type]||.9:.62),ph:Math.random()*7,done:false,decor:!!o.decor,vz:o.vz??1};OB.push(ob);return ob;}
+function kill(i){const o=OB[i];sc.remove(o.sp);POOL.push(o.sp);OB.splice(i,1);}
+function decorFill(){for(let i=0;i<50;i++)decorOne(rnd(-114,8));}
+function decorOne(z){/* เมฆหลายชั้น: ทะเลเมฆด้านล่าง · กำแพงเมฆสองข้าง · เมฆสูง · ม่านเมฆบางลอยผ่านทางบิน (บินทะลุได้) */const q=Math.random();let x,y,s,op=rnd(.86,1);if(q<.5){x=rnd(-22,22);y=rnd(-7.6,-4.3);s=rnd(10,18);}else if(q<.72){x=(Math.random()<.5?-1:1)*rnd(B.x1+2.6,16);y=rnd(-3,7);s=rnd(6,11);}else if(q<.85){x=rnd(-18,18);y=rnd(7,12);s=rnd(8,14);}else{x=rnd(B.x0-1,B.x1+1);y=rnd(B.y0-1,B.y1+1);s=rnd(4,7);op=rnd(.26,.4);}spawn('d','cloud',x,y,{z,s,sy:.62,op,decor:true,vz:rnd(.8,1)});}
+// ───────── HUD ─────────
+let msgT=0;function say(t,cls='',ms=1500){const m=$('msg');m.textContent=t;m.className='on '+cls;clearTimeout(msgT);msgT=setTimeout(()=>m.className=cls,ms);}
+function shake(ms=350){const t0=performance.now();const f=()=>{const k=1-(performance.now()-t0)/ms;if(k<=0){cv.style.transform='';return;}cv.style.transform=`translate(${(Math.random()-.5)*14*k}px,${(Math.random()-.5)*14*k}px)`;requestAnimationFrame(f);};f();}
+function hudRow(){$('row').innerHTML=GIFTS.map(g=>`<span class="g" data-g="${g}"><img src="${IMG('kf-g-'+g)}" alt="${GNAME[g]}"><b>${S.bag[g]}</b></span>`).join('');}
+function hudBump(g){const e=$('row').querySelector(`[data-g="${g}"]`);if(!e)return;e.querySelector('b').textContent=S.bag[g];e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}
+function hudPips(){$('pips').innerHTML=S.mode==='fly1'?'<span class="pill" style="font-size:.85rem;padding:.15rem .6rem">ความมั่นคง</span>'+[0,1,2].map(i=>`<b class="${i<3-S.hits?'':'off'}"></b>`).join(''):'';}
+function hudBuff(){$('buff').innerHTML=['magnet','shield','star'].filter(k=>S.buff[k]>0).map(k=>`<img src="${IMG('kf-p-'+k)}" alt="">`).join('');}
+// ───────── สถานะเกม ─────────
+const S={mode:'menu',t:0,hits:0,bag:{bear:0,balloon:0,candy:0,book:0},total:0,drops:0,buff:{magnet:0,shield:0,star:0},nextH:0,nextG:0,nextP:0,nextW:0,speed:24,fuel:null,auto:null,crashT:0,tripT:0};
+const SRV=DEMO?demoServer():hostServer();
+function resetRun(){for(let i=OB.length-1;i>=0;i--)if(!OB[i].decor)kill(i);Object.assign(S,{t:0,hits:0,fullSaid:0,bag:{bear:0,balloon:0,candy:0,book:0},total:0,drops:0,buff:{magnet:0,shield:0,star:0},nextH:1.2,nextG:0,nextP:6,nextW:3.5,speed:24,crashT:0,tripT:0});Object.assign(PL,{x:0,y:.6,tx:0,ty:.6,vx:0,vy:0,gx:0,inv:0,wob:0});plane.visible=true;plane.rotation.set(0,0,0);pm.rotation.set(0,0,0);shield.visible=false;$('white').classList.remove('on');$('vig').classList.remove('on');}
+async function startRun(skip){if(S.starting)return;S.starting=true;$('go').disabled=true;let r;try{r=await SRV.start();}catch(e){S.starting=false;$('note').textContent=String(e&&e.message||e);menu();return;}S.starting=false;if(r&&r.closed){$('note').textContent=r.closedMsg||'กิจกรรมปิดอยู่';return;}if(r.t1)SV={t1:r.t1,t2:r.t2,cap:r.cap||80};if(r.plane&&r.plane!==S.planeKey){S.planeKey=r.plane;planeLoad(+String(r.plane).slice(5)||5);}$('menu').classList.remove('on');resetRun();S.mode='fly1';$('hud').hidden=false;$('bar').className='p1';$('phase').textContent='ช่วงทรงตัว · ระวังพายุ!';hudRow();hudPips();hudBuff();$('row').style.visibility='hidden';say('⛽ หักน้ำมัน '+r.used+' แกลลอน · เหลือ '+r.left.toLocaleString('en-US'),'',2600);$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,4200);$('go').disabled=false;/* พรีวิว: ข้ามช่วง */if(skip==='collect'){S.t=T1();toPhase2();}}
+function toPhase2(){S.mode='fly2';$('bar').className='';$('phase').textContent='เก็บของขวัญ!';$('row').style.visibility='visible';hudPips();say('✅ ทรงตัวสำเร็จ! เริ่มเก็บของได้','good',1900);S.nextG=S.t+.4;S.nextP=S.t+7;S.nextH=S.t+1.6;}
+function hit(o){if(PL.inv>0)return;if(S.buff.shield>0){S.buff.shield=0;shield.visible=false;hudBuff();PL.inv=1;say('🛡️ เกราะกันไว้ให้!','good',1100);return;}PL.inv=1.4;PL.wob=S.mode==='fly2'?1.5:.9;shake();$('vig').classList.add('on');setTimeout(()=>$('vig').classList.remove('on'),420);
+  if(S.mode==='fly1'){S.hits++;hudPips();if(S.hits===1)say('⚠️ เครื่องสั่น! ระวังเมฆพายุ','bad');else if(S.hits===2)say('🚨 เครื่องยนต์ควันขึ้น! อีกครั้งเดียวเครื่องตก','bad',2000);else crash();}
+  else{let lost=0;for(let i=0;i<2;i++){const have=GIFTS.filter(g=>S.bag[g]>0);if(!have.length)break;const g=pickOf(have);S.bag[g]--;S.total--;lost++;hudBump(g);}S.drops+=lost;say(lost?'💥 ชนพายุ! ของหล่น '+lost+' ชิ้น':'💥 ชนพายุ!','bad',1200);}}
+function crash(){S.mode='crash';S.crashT=0;say('💥 เครื่องเสียการทรงตัว!','bad',2200);SRV.crash().catch(()=>{});}
+function fxGot(g,n){/* เก็บได้แล้ว: วงแสงแตกที่เครื่องบิน + รูปของกับ +จำนวน ลอยขึ้น + เครื่องบินเด้ง */const v=plane.position.clone().project(cam),x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight,F=$('fx');const r=document.createElement('i');r.className='ring';r.style.left=x+'px';r.style.top=y+'px';F.appendChild(r);const d=document.createElement('div');d.className='plus';d.style.left=x+'px';d.style.top=(y-26)+'px';d.innerHTML=`<img src="${IMG(g)}" alt="">+${n}`;F.appendChild(d);setTimeout(()=>{r.remove();},420);setTimeout(()=>{d.remove();},780);PL.pulse=.22;while(F.children.length>14)F.firstChild.remove();}
+function collect(o){if(o.kind==='g'){if(S.total>=SV.cap){if(!S.fullSaid){S.fullSaid=1;say('🧺 ของเต็มลำแล้ว!','good',1600);}return;}const n=Math.min(SV.cap-S.total,S.buff.star>0?2:1);if(o.type==='box'){const g=pickOf(GIFTS),m=Math.min(SV.cap-S.total,2*n);S.bag[g]+=m;S.total+=m;hudBump(g);fxGot('kf-g-'+g,m);}else{S.bag[o.type]+=n;S.total+=n;hudBump(o.type);fxGot('kf-g-'+o.type,n);}}else{fxGot('kf-p-'+o.type,1);S.buff[o.type]=o.type==='shield'?999:o.type==='magnet'?7:8;if(o.type==='shield')shield.visible=true;hudBuff();say({magnet:'🧲 แม่เหล็กดูดของ!',shield:'🛡️ ได้เกราะ กันชนได้ 1 ครั้ง',star:'⭐ ของขวัญคูณสอง!'}[o.type],'good',1200);}}
+function gust(){const dir=Math.random()<.5?-1:1;PL.gx=dir*rnd(5.5,7.5);/* ยัยหนูสั่ง: ห้ามมีลูกศร/ข้อความบอกทิศให้ขยับ เด็ดขาด — ผู้เล่นต้องรู้สึกเองจากเครื่องที่ถูกดัน */spawn('h','wind',dir>0?B.x0-2:B.x1+2,rnd(B.y0,B.y1),{z:-14,r:0,decor:false}).wind=dir;}
+function spawnHazard(){const aim=Math.random()<.6,x=aim?clamp(PL.x+rnd(-1.1,1.1),B.x0,B.x1):rnd(B.x0,B.x1),y=aim?clamp(PL.y+rnd(-1.1,1.1),B.y0,B.y1):rnd(B.y0,B.y1);const type=pickOf(['storm','storm','rain','tornado']);spawn('h',type,x,y);}
+function spawnGifts(){const n=ri(1,3),x0=rnd(B.x0+.3,B.x1-.3),y0=rnd(B.y0+.3,B.y1-.3),dx=rnd(-.9,.9),dy=rnd(-.7,.7),type=Math.random()<.07?'box':pickOf(GIFTS);for(let i=0;i<n;i++)spawn('g',type,clamp(x0+dx*i,B.x0,B.x1),clamp(y0+dy*i,B.y0,B.y1),{z:-112-i*5});}
+// ฉากบินไปนคร (ตัวอย่าง): นักบินอัตโนมัติบินหลบเมฆ
+const autoX=t=>Math.sin(t*.9)*.62*B.x1+Math.sin(t*2.1+1)*.22*B.x1,autoY=t=>.7+Math.sin(t*.7+2)*1.1+Math.sin(t*1.7)*.4;
+function startTrip(){$('menu').classList.remove('on');resetRun();S.mode='trip';$('hud').hidden=true;$('hint').style.opacity=0;const m=TRIP?(Q.get('msg')||''):'⛽ ใช้น้ำมัน 52 แกลลอน · เหลือ 248';if(m)say(m,'',4200);}
+function tripSpawn(){const eta=112/S.speed,tx=autoX(S.tripT+eta),ty=autoY(S.tripT+eta);for(let k=0;k<2;k++){let x,y,n=0;do{x=rnd(B.x0-1,B.x1+1);y=rnd(B.y0-.5,B.y1+.5);}while(Math.hypot(x-tx,y-ty)<2.1&&++n<20);spawn('c','cloud',x,y,{s:rnd(2.6,4.2),sy:.7,op:.96});}}
+// ───────── วนเฟรม ─────────
+let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;/* เครื่องที่วาดได้ ≥10 ภาพ/วิ เวลาในเกมเดินเท่าเวลาจริง (เที่ยวละ 90 วิจริง) · ช้ากว่านั้นเกมเดินช้าลงแทนการกระโดดข้าม · พับจอ = เกมหยุด (ข้ามช่วงทรงตัวไม่ได้) */const flying=S.mode==='fly1'||S.mode==='fly2'||S.mode==='trip';
+  if(flying){S.t+=dt;
+    if(S.mode==='trip'){S.tripT+=dt;PL.tx=autoX(S.tripT);PL.ty=autoY(S.tripT);if(S.t>S.nextH&&(TRIP?!S.dive:S.tripT<10.2)){S.nextH=S.t+.42;tripSpawn();}if(TRIP){if(S.dive){S.diveT=(S.diveT||0)+dt;if(S.diveT>.55)$('white').classList.add('on');if(S.diveT>1.25&&!S.diveDone){S.diveDone=1;try{parent.postMessage({s8sky:'done'},'*');}catch(e){}}}}else if(S.tripT>11&&!S.tripEnd){S.tripEnd=1;spawn('c','cloud',0,.6,{s:16,sy:.8,z:-60});}if(!TRIP&&S.tripT>12.6){$('white').classList.add('on');}if(!TRIP&&S.tripT>13.6){S.mode='menu';S.tripEnd=0;showRes({art:'kf-pilot',title:'ถึงนครยัยหนูแล้ว',html:'<p>ในเกมจริง พอนครโหลดเสร็จ เครื่องจะดิ่งทะลุเมฆแล้วต่อด้วยฉากลงจอดทันที ไม่มีจอโหลดสีชมพูคั่น</p><p class="small">ฉากนี้จะเล่นไปเรื่อย ๆ จนนครพร้อม เน็ตช้าก็บินนานขึ้นเอง</p>'});}}
+    else{const p1=S.mode==='fly1',tt=p1?S.t/T1():(S.t-T1())/(T2()-T1());$('bar').firstElementChild.style.width=clamp(tt,0,1)*100+'%';
+      if(p1){S.speed=24+S.t*.25;if(S.t>S.nextH){S.nextH=S.t+(S.t<5?1.05:.68);spawnHazard();}if(S.t>S.nextW){S.nextW=S.t+rnd(3.6,4.8);gust();}if(S.t>=T1())toPhase2();}
+      else{S.speed=28;if(S.t>S.nextG&&S.total<SV.cap){S.nextG=S.t+rnd(.5,.78);spawnGifts();}if(S.t>S.nextH){S.nextH=S.t+rnd(1.0,1.5);spawnHazard();}if(S.t>S.nextP){S.nextP=S.t+rnd(9,13);spawn('p',pickOf(['magnet','shield','star']),rnd(B.x0,B.x1),rnd(B.y0,B.y1));}if(S.t>S.nextW){S.nextW=S.t+rnd(7,10);gust();}
+        for(const k of ['magnet','star'])if(S.buff[k]>0){S.buff[k]-=dt;if(S.buff[k]<=0){S.buff[k]=0;hudBuff();}}
+        if(S.t>=T2())toLand();}}
+    // เครื่องบินตามนิ้ว + ลมดัน
+    PL.gx*=Math.pow(.12,dt);const ox=PL.x,oy=PL.y,k=1-Math.pow(.0008,dt);PL.x=clamp(lerp(PL.x,PL.tx,k)+PL.gx*dt,B.x0,B.x1);PL.y=clamp(lerp(PL.y,PL.ty,k),B.y0,B.y1);PL.vx=(PL.x-ox)/dt;PL.vy=(PL.y-oy)/dt;if(PL.inv>0)PL.inv-=dt;if(PL.wob>0)PL.wob-=dt;
+    plane.position.set(PL.x,PL.y+Math.sin(now/420)*.06,0);const wob=PL.wob>0?Math.sin(now/40)*.35*PL.wob:0;plane.rotation.z=lerp(plane.rotation.z,clamp(-PL.vx*.09,-.75,.75)+wob,.18);plane.rotation.x=lerp(plane.rotation.x,clamp(PL.vy*.06,-.4,.4),.18);plane.visible=!(PL.inv>0&&Math.floor(now/90)%2);if(PL.pulse>0){PL.pulse-=dt;}pm.scale.setScalar(1+Math.max(0,PL.pulse||0)*1.6);
+    cam.position.x=lerp(cam.position.x,PL.x*.28,.08);cam.position.y=lerp(cam.position.y,2.1+PL.y*.18,.08);}
+  else if(S.mode==='crash'){S.crashT+=dt;plane.visible=true;plane.rotation.z+=dt*7;plane.rotation.x=lerp(plane.rotation.x,-1.1,.05);PL.y-=dt*(.5+S.crashT*2.4);PL.x+=Math.sin(S.crashT*5)*dt*1.2;plane.position.set(PL.x,PL.y,0);cam.position.y=lerp(cam.position.y,2.1+(PL.y-.6)*.72,.12);if(Math.floor(S.crashT*14)!==Math.floor((S.crashT-dt)*14))spawn('s','smoke',PL.x+rnd(-.2,.2),PL.y+.3,{z:.2,s:rnd(.9,1.5),r:0}).smoke=1;if(S.crashT>2.7)$('white').classList.add('on');if(S.crashT>3.6){cam.position.y=2.1;S.mode='menu';$('hud').hidden=true;const f=S.fuel||{used:0,left:0};showRes({art:'kf-crash',title:'เครื่องบินตก!',html:`<p>นักบินโดดร่มปลอดภัย แต่เที่ยวนี้ไม่ได้ของ</p><p class="fuel">⛽ เสียน้ำมัน ${f.used} แกลลอน · เหลือ ${f.left.toLocaleString('en-US')}</p><p>บินใหม่ได้ในอีก 45 นาที</p>`});}}
+  // ขยับของในฟ้า
+  const spd=(flying?S.speed:S.mode==='crash'?10:6)*dt;
+  for(let i=OB.length-1;i>=0;i--){const o=OB[i],p=o.sp.position;
+    if(o.smoke){p.y+=dt*1.6;o.sp.material.opacity-=dt*.9;if(o.sp.material.opacity<=0)kill(i);continue;}
+    if(o.wind){p.x+=o.wind*dt*16;o.sp.material.opacity=.85;if(Math.abs(p.x)>B.x1+6)kill(i);continue;}
+    const pz=p.z;p.z+=spd*o.vz;
+    if(o.decor){if(p.z>14){kill(i);decorOne(rnd(-118,-108));}continue;}
+    if(o.type==='tornado'){p.x=o.bx+Math.sin(S.t*2.2+o.ph)*1.1;o.sp.material.rotation=Math.sin(S.t*6+o.ph)*.12;}
+    if(o.kind==='g'||o.kind==='p'){p.y=o.y+Math.sin(S.t*3+o.ph)*.12;if(S.buff.magnet>0&&o.kind==='g'&&p.z>-26){p.x=lerp(p.x,PL.x,1-Math.pow(.02,dt));o.y=lerp(o.y,PL.y,1-Math.pow(.02,dt));}}
+    if(!o.done&&p.z>-.9&&(p.z<1.1||pz<=-.9)/* ปกติ = ของอยู่ในช่วงตัวเครื่อง (เท่าเดิมทุกประการ) · เพิ่มเฉพาะกรณีภาพกระตุกจนของกระโดดข้ามทั้งช่วงในก้าวเดียว — ไม่ขยายระยะชน */&&(S.mode==='fly1'||S.mode==='fly2')){const d=Math.hypot(p.x-PL.x,p.y-PL.y);if(o.kind==='h'&&d<o.r+.42){o.done=true;hit(o);}else if((o.kind==='g'||o.kind==='p')&&d<o.r+.55){o.done=true;collect(o);kill(i);continue;}}
+    if(p.z>11)kill(i);}
+  rd.render(sc,cam);}
+// ───────── เลือกเด็กเงา + ผล ─────────
+let busy=false;const ico=(img,e)=>(!A&&img)?`<span><img src="images/${img}.webp" alt="" style="width:1.7rem;height:1.7rem;object-fit:contain;vertical-align:middle" onerror="this.replaceWith(document.createTextNode('${e}'))"></span>`:`<span>${e}</span>`;
+async function toLand(){S.mode='land';$('hud').hidden=true;for(let i=OB.length-1;i>=0;i--)if(!OB[i].decor)kill(i);PL.tx=0;PL.ty=.2;let b;try{b=await SRV.land({bag:S.bag,drops:S.drops});}catch(e){say(String(e&&e.message||e),'bad',2600);try{b=await SRV.board();}catch(e2){menu();return;}}say('🎁 เที่ยวนี้เก็บได้ '+S.total+' ชิ้น'+(S.drops?' (หล่น '+S.drops+')':''),'good',2600);openBoard(b);}
+function openBoard(b){S.mode='board';renderBoard(b);$('menu').classList.remove('on');$('pick').classList.add('on');}
+function renderBoard(b){S.board=b;$('stock').innerHTML=GIFTS.map(g=>`<span><img src="${IMG('kf-g-'+g)}" alt="${GNAME[g]}">${b.stock[g]}</span>`).join('');
+  $('kids').innerHTML=b.kids.map((k,i)=>{const ok=Object.entries(k.need).every(([g,q])=>b.stock[g]>=q);return `<div class="kd" data-i="${i}"><img class="k" src="${IMG('kf-k-shadow')}" alt="เด็กเงา"><div class="nd">${Object.entries(k.need).map(([g,q])=>`<span class="${b.stock[g]>=q?'ok':''}"><img src="${IMG('kf-g-'+g)}" alt="${GNAME[g]}">${Math.min(b.stock[g],q)}/${q}</span>`).join('')}</div><button type="button" ${ok?'':'disabled'}>${ok?'มอบของ':'ยังไม่ครบ'}</button></div>`;}).join('');}
+async function give(i){if(busy)return;busy=true;let r;try{r=await SRV.give({i});}catch(e){busy=false;say(String(e&&e.message||e),'bad');return;}const c=$('kids').children[i];c.classList.add('hit');c.querySelector('button').disabled=true;setTimeout(()=>{c.querySelector('img.k').src=IMG('kf-k-'+r.kid.art);},260);
+  setTimeout(()=>{$('pick').classList.remove('on');showRes({art:'kf-k-'+r.kid.art,title:r.kid.title,html:`<p>${r.kid.line}</p><div class="rw"><div>${ico(r.item.img,r.item.e)}${r.item.n}<b>×${r.item.q.toLocaleString('en-US')}</b></div><div>${ico(r.jig.img,'🧩')}จิ๊กซอว์สี${r.jig.c}<b>×${r.jig.q}</b></div><div><span>✨</span>แต้มกุศล<b>+${r.merit}</b></div></div><p class="small">ของเข้ากระเป๋าแล้ว ไม่ต้องกดรับ</p>`,label:'กลับไปหาเด็ก ๆ',next:()=>{busy=false;openBoard(r.board);}});},1300);}
+$('kids').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)give(+b.closest('.kd').dataset.i);});
+function showRes({art,title,html,label,next}){$('white').classList.remove('on');$('resCard').innerHTML=`<img class="art" src="${IMG(art)}" alt=""><h2>${title}</h2>${html}<button class="btn" id="again">${label||'กลับหน้ากิจกรรม'}</button>`;$('res').classList.add('on');$('again').onclick=()=>{$('res').classList.remove('on');if(next)next();else menu();};}
+let cdIv=0;
+async function menu(){S.mode='menu';$('hud').hidden=true;resetRun();$('pick').classList.remove('on');$('menu').classList.add('on');clearInterval(cdIv);try{const v=await SRV.view();if(v&&v.closed){$('go').disabled=true;$('toBoard').disabled=true;$('note').textContent=v.closedMsg||'กิจกรรมปิดอยู่';return;}$('toBoard').disabled=false;$('fNeed').textContent=v.need;$('fHave').textContent=Number(v.have).toLocaleString('en-US');
+  if(v.planes&&v.planes.length){const want=(()=>{try{return parent.__KFPLANE;}catch(e){return null;}})(),pk=v.planes.includes(want)?want:v.planes[0];if(pk!==S.planeKey){S.planeKey=pk;planeLoad(+String(pk).slice(5)||5);}}
+  let until=Date.now()+(v.cd||0);const tick=()=>{const left=until-Date.now(),noPlane=v.planes&&!v.planes.length;$('go').disabled=noPlane||left>0||v.have<v.need;$('go').textContent=noPlane?'ยังไม่มีเครื่องบิน':left>0?'⏳ เครื่องบินพัก อีก '+Math.ceil(left/60000)+' นาที':v.have<v.need?'⛽ น้ำมันไม่พอ':'✈️ ขึ้นบิน';};tick();cdIv=setInterval(tick,1000);
+  const t=v.today;$('note').textContent=v.note||(v.planes&&!v.planes.length?'เครื่องบินได้จากไปรษณีย์ที่แอดมินส่งให้เท่านั้น':t?('วันนี้: กุศลจากการบิน '+Number(t.m).toLocaleString('en-US')+' · บิน '+t.fl+' เที่ยว · มอบของ '+t.gv+' คน'+(v.rank?' · อันดับ '+v.rank:'')+' · ท็อป 5 ของวันได้รางวัลทางไปรษณีย์หลังเที่ยงคืน'):'');}catch(e){$('note').textContent=String(e&&e.message||e);}}
+// ───────── เซิร์ฟเวอร์ ─────────
+function hostServer(){if(TRIP)return {view:async()=>({})};const C=(t,d)=>Host.cloud('kidfly',{type:t,...d});return {view:()=>C('view'),start:async()=>{const r=await C('start',{plane:S.planeKey||''});if(r&&!r.closed)S.fuel=r;return r;},crash:()=>C('crash'),land:d=>C('land',{bag:d.bag}),board:()=>C('board'),give:d=>C('give',d)};}
+function demoServer(){let have=300,need=ri(30,100);const stock={bear:0,balloon:0,candy:0,book:0};const ITEMS=[['🌱','กล่องสุ่มพืช',10,99],['🎁','กล่องสุ่มมหากุศล',10,99],['😈','ไอเทมจอมแสบ',50,300],['🍗','เนื้อเป็ด',3,20],['🪶','ขนเป็ดฟ้า',1,5],['🎣','เบ็ดตกปลา',10,50],['🧚','ปีกนางฟ้า',10,99],['🎵','กล่องดนตรี',10,99],['🌿','หญ้า',100,1000],['🥚','ไข่นกกระจอกเทศ',10,99]],COL=['แดง','ชมพู','ส้ม','เหลือง','เขียว','ฟ้า','น้ำเงิน','ม่วง','ขาว','ครีม','น้ำตาล','ดำ'];
+  const KID={good:{art:()=>pickOf(['boy','girl']),title:'เด็กดี!',line:'ขอบคุณมากครับ/ค่ะ นี่ของตอบแทนจากใจ',m:[1,1,1]},angel:{art:()=>'angel',title:'เด็กเทวดา!',line:'โชคดีมาก เทวดาน้อยอวยพรให้เต็มที่',m:[1.5,1.6,1.8]},twins:{art:()=>'twins',title:'เด็กแฝด!',line:'ได้ของสองเท่าความน่ารัก',m:[1.3,1.2,1]},naughty:{art:()=>'naughty',title:'เด็กดื้อ!',line:'รับของแล้วแลบลิ้นใส่ แต่ก็ยังโยนของมาให้',m:[1.1,.6,.35]},ghost:{art:()=>'ghost',title:'เด็กผี!',line:'แบร่! ตกใจไหม ให้ของนิดเดียวพอนะ',m:[.35,.4,.3]}};
+  const roll=()=>{const r=Math.random();return r<.5?'good':r<.58?'angel':r<.7?'twins':r<.88?'naughty':'ghost';};
+  const newKid=()=>{const a=pickOf(GIFTS),need={[a]:ri(8,22)};if(Math.random()<.6){let b;do{b=pickOf(GIFTS);}while(b===a);need[b]=ri(8,22);}return {type:roll(),need};};const kids=[0,1,2,3,4,5].map(newKid);
+  const board=()=>({stock:{...stock},kids:kids.map(k=>({need:{...k.need}}))});
+  return {view:async()=>({need,have,cd:0,planes:['plane5'],can:have>=need,note:'พรีวิว: น้ำมัน คูลดาวน์ ของสะสม และของรางวัลเป็นตัวเลขจำลอง ไม่แตะบัญชีจริง'}),
+    start:async()=>{have-=need;const r={used:need,left:have};S.fuel=r;need=ri(30,100);if(have<100)have+=300;return r;},crash:async()=>({}),
+    board:async()=>board(),land:async({bag})=>{for(const g of GIFTS)stock[g]+=Math.max(0,bag[g]|0);return board();},cheat:()=>{for(const g of GIFTS)stock[g]+=25;},
+    give:async({i})=>{const k=kids[i];if(!k||!Object.entries(k.need).every(([g,q])=>stock[g]>=q))throw new Error('ของยังไม่ครบ');let sum=0;for(const [g,q] of Object.entries(k.need)){stock[g]-=q;sum+=q;}const K=KID[k.type],f=clamp(sum/44,.25,1),q=m=>clamp((f*.6+Math.random()*.4)*m,0,1),it=pickOf(ITEMS),amt=(lo,hi,x)=>Math.round(lo+(hi-lo)*x);kids[i]=newKid();
+      return {kid:{art:K.art(),title:K.title,line:K.line},item:{e:it[0],n:it[1],q:amt(it[2],it[3],q(K.m[0]))},jig:{c:pickOf(COL),q:amt(1,10,q(K.m[1]))},merit:amt(10,500,q(K.m[2])),board:board()};}};}
+// ───────── เริ่ม ─────────
+addEventListener('pointerdown',ptr,{passive:false});addEventListener('pointermove',ptr,{passive:false});
+function ptr(e){if(S.mode!=='fly1'&&S.mode!=='fly2')return;if(e.type==='pointermove'&&e.pointerType==='mouse'&&!e.buttons)return;const p=at(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1));PL.tx=clamp(p.x,B.x0,B.x1);PL.ty=clamp(p.y+.9,B.y0,B.y1);e.preventDefault();}
+$('go').onclick=()=>startRun();$('sk2').onclick=()=>startRun('collect');$('sk3').onclick=async()=>{SRV.cheat&&SRV.cheat();openBoard(await SRV.board());};$('toBoard').onclick=async()=>{openBoard(await SRV.board());};$('bdClose').onclick=()=>menu();$('trip').onclick=()=>startTrip();$('fast').onclick=()=>{FAST=!FAST;$('fast').textContent='⏩ ดูเร็ว: '+(FAST?'เปิด':'ปิด');};if(!DEMO){$('trip').hidden=true;$('pv').hidden=true;}
+$('cover').src=IMG('s5p-kidfly');$('tag').textContent=DEMO?'พรีวิว · ยังไม่ใช่ตัวเกมจริง':'';
+decorFill();if(TRIP){/* หน้าแม่: {s8sky:'dive'} = นครพร้อมแล้ว ให้ดิ่งทะลุเมฆ */$('menu').classList.remove('on');$('tag').hidden=true;planeLoad(+Q.get('plane')||5);startTrip();addEventListener('message',e=>{if(e.data&&e.data.s8sky==='dive'&&!S.dive){S.dive=1;S.diveT=0;spawn('c','cloud',PL.x,PL.y,{s:18,sy:.8,z:-34});}});try{parent.postMessage({s8sky:'ready'},'*');}catch(e){}}else{if(DEMO)planeLoad(5);menu();}requestAnimationFrame(frame);
+window.__kf={S,PL,OB,B,T:{T1,T2},crash};window.__kfcam=cam;
+
+</script>
+
+</html>

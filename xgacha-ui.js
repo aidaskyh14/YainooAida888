@@ -2,7 +2,7 @@
    · กติกาทั้งหมดอยู่ที่เซิร์ฟเวอร์ หน้านี้แสดงแค่ผลที่เซิร์ฟเวอร์ส่งมา
    · ไม่มีอะไรวิ่งค้างตอนไม่ได้หมุน (ภาพนิ่ง) · ขยับเฉพาะช่วงหมุน ~2 วิ · แตะระหว่างหมุน = ข้ามไปดูผล
    · รูปตกแต่ง (พื้นหลัง/กรอบรางวัล/แสงแจ็คพอต/ป้าย/ตุ๊กตาหิมะหลับ) มีก็ใช้ ไม่มีก็วาดด้วย CSS */
-import {CATALOG} from './catalog.js?h=11b55ea5';
+import {CATALOG} from './catalog.js?h=22dad8d3';
 const D=document,P='images/gx6-'/* s6gx: รูปชุดวันเด็ก (ชื่อไฟล์ใหม่ กันเครื่องผู้เล่นจำรูปเก่า) */,IMG=n=>/^(data:|https?:|\.\.\/)/.test(String(n||''))?n:'images/'+n;
 const CAT=Object.fromEntries(CATALOG.map(c=>[c.p,c]));
 const nf=n=>Number(n||0).toLocaleString('en-US'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -9,7 +9,7 @@
   set:(v,txt)=>{if(!on)return;p=Math.max(p,v);const w=doc();try{w&&w.__s4set&&w.__s4set(p,txt||null);}catch(e){}},
   finish:()=>{if(!on)return;on=false;const f=F;F=null;try{const w=f.contentWindow;w.__s4set&&w.__s4set(100);w.__s4done&&w.__s4done();}catch(e){}
    setTimeout(()=>{f.style.opacity='0';setTimeout(()=>f.remove(),700);},1100);},
-  show:()=>{if(on)return;on=true;p=0;t0=Date.now();hidden=false;F=document.createElement('iframe');F.id='s4ldf';F.title='กำลังโหลด';F.src='scr-loading.html?ov=1';
+  show:()=>{if(on||document.getElementById('s8sky'))return;/* s8kf: ระหว่างบินไปนครไม่ขึ้นจอโหลด (ฉากฟ้าทับอยู่) */on=true;p=0;t0=Date.now();hidden=false;F=document.createElement('iframe');F.id='s4ldf';F.title='กำลังโหลด';F.src='scr-loading.html?ov=1';
    F.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#120628;transition:opacity .6s';document.body.appendChild(F);}};
  const frame=()=>document.getElementById('scr');
  setInterval(()=>{const f=frame();if(!f)return;let s='';try{s=f.getAttribute('src')||'';}catch(e){}
